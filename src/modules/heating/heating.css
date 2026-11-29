@@ -1,0 +1,155 @@
+/* Heating and cooking */
+
+.heat-results > .kpi-list { margin-top: var(--s-2); }
+
+.heat-estimate { display: flex; align-items: flex-start; gap: var(--s-2); margin-top: var(--s-3); max-width: var(--measure); }
+
+.heat-estimate .icon { flex: none; margin-top: 2px; color: var(--ink-3); }
+
+.heat-warnings { list-style: none; margin-top: var(--s-5); border-top: 1px solid var(--line); }
+
+.heat-warning {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.heat-warning .status { justify-self: start; }
+
+.heat-warning p { max-width: var(--measure); }
+
+.heat-warning-critical p { font-weight: 600; }
+
+.heat-src { font-size: var(--fs-sm); color: var(--ink-2); }
+
+.heat-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-6);
+  margin-top: var(--s-4);
+}
+
+.heat-group { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.heat-legend {
+  width: 100%;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.heat-apps { list-style: none; }
+
+.heat-app {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+}
+
+.heat-app .check { flex: none; }
+
+.heat-app-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: var(--s-1) 0;
+  cursor: pointer;
+}
+
+.heat-app-icon { flex: none; color: var(--ink-3); }
+
+.heat-app-text { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s-2); min-width: 0; }
+
+.heat-app-name { font-weight: 550; }
+
+.heat-app .check:checked + .heat-app-label .heat-app-name { font-weight: 700; }
+
+.heat-app .check:checked + .heat-app-label .heat-app-icon { color: var(--accent-text); }
+
+.heat-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.heat-tag-out { border-color: var(--warning); color: var(--warning-text); background: var(--warning-soft); }
+
+.heat-fuels { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--line); }
+
+.heat-fuel {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1.3fr) minmax(7rem, 1fr) minmax(9rem, 1fr) var(--tap);
+  align-items: end;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.heat-fuel .field + .field { margin-top: 0; }
+
+.heat-fuel-empty { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+
+.heat-fuel-del:hover { color: var(--critical-text); }
+
+.heat-rooms { max-width: 8rem; }
+
+.heat-rates { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--line); }
+
+.heat-rate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.heat-rate.is-custom .label::after {
+  content: " *";
+  color: var(--accent-text);
+}
+
+.heat-rate-control { display: flex; align-items: center; gap: var(--s-2); }
+
+.heat-rate-input { width: 7.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+.heat-rate-unit { min-width: 4.5rem; font-size: var(--fs-sm); color: var(--ink-2); }
+
+.heat-nosrc { font-style: italic; }
+
+.heat-safety .acc { margin-top: 0; }
+
+.heat-notes { display: grid; gap: var(--s-3); margin-top: var(--s-3); padding-left: 1.4em; max-width: 72ch; }
+
+.heat-notes li::marker { color: var(--accent-text); font-weight: 700; }
+
+@media (max-width: 1023.98px) {
+  .heat-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+  .heat-groups { grid-template-columns: minmax(0, 1fr); }
+  .heat-warning { grid-template-columns: minmax(0, 1fr); }
+  .heat-fuel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--tap); }
+  .heat-fuel > .field:first-child { grid-column: 1 / -1; }
+  .heat-rate { grid-template-columns: minmax(0, 1fr); }
+  .heat-rate-input { flex: 1; width: auto; }
+}
