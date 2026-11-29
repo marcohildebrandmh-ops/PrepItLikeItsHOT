@@ -1,0 +1,207 @@
+{
+  "label": "Generado por IA, puede contener errores",
+  "providers": {
+    "openai": "Compatible con OpenAI",
+    "anthropic": "Anthropic"
+  },
+  "panel": {
+    "kicker": "Opcional · tu propia clave",
+    "title": {
+      "plan": "Segunda opinión de la IA",
+      "news": "Resumen de noticias con IA"
+    },
+    "lede": {
+      "plan": "Un modelo de lenguaje lee un resumen de tu plan y de los resultados del motor y redacta una valoración, las carencias principales y un plan de 30 días.",
+      "news": "Un modelo de lenguaje lee los titulares actuales junto con un breve resumen de tu hogar y explica qué podría afectarte."
+    },
+    "engineFirst": "La referencia es el resultado del motor Prepper. El texto de la IA aparece a su lado y nunca cambia tu puntuación.",
+    "target": "Se envía a {provider}:",
+    "change": "Cambiar",
+    "send": "Vista previa y envío",
+    "previewNote": "Verás exactamente qué se envía y tendrás que confirmar cada solicitud.",
+    "busy": "Esperando respuesta de {host}…",
+    "done": "Respuesta recibida de {host}"
+  },
+  "placeholder": {
+    "title": "El análisis con IA está desactivado",
+    "text": {
+      "plan": "Añade tu propia clave API para obtener una segunda opinión escrita y opcional sobre tu plan. Mientras tanto se muestra el análisis del motor.",
+      "news": "Añade tu propia clave API para obtener un resumen opcional de los titulares. Mientras tanto la lista de noticias se muestra tal cual."
+    },
+    "action": "Configurar el análisis con IA",
+    "would": {
+      "one": "Resumir tu situación citando las cifras del motor",
+      "two": "Enumerar las carencias más importantes e indicar qué datos faltan",
+      "three": "Proponer un plan priorizado para los próximos 30 días"
+    },
+    "engineNote": "No se envía nada sin una clave y sin tu confirmación. El análisis determinista del motor funciona por completo sin conexión."
+  },
+  "redact": {
+    "legend": "Antes de enviar",
+    "names": "Quitar nombres",
+    "namesHint": "Los miembros del hogar y los contactos pasan a ser [redacted].",
+    "coords": "Redondear la ubicación a unos 10 km",
+    "coordsHint": "Las coordenadas se redondean a 0,1 grados y se elimina el nombre del lugar.",
+    "contacts": "Quitar datos de contacto",
+    "contactsHint": "Se omiten teléfonos, correos electrónicos y direcciones de los puntos de encuentro.",
+    "selfProtection": "Excluir la autoprotección",
+    "selfProtectionHint": "La sección opcional de autoprotección solo se envía si desactivas esta opción.",
+    "selfProtectionOff": "La autoprotección no está activada, así que no hay nada que enviar."
+  },
+  "preview": {
+    "title": "Qué se enviará",
+    "intro": "Estos datos van a {host}. Se aplican sus condiciones y su política de privacidad. No se envía nada hasta que elijas Enviar.",
+    "recipient": "Destinatario",
+    "provider": "Proveedor",
+    "model": "Modelo",
+    "dataLabel": "Datos",
+    "systemLabel": "Instrucciones que se envían",
+    "keyNote": "Tu clave viaja solo en la cabecera de autorización, nunca dentro de los datos. Cancelar no envía nada.",
+    "cancel": "Cancelar",
+    "send": "Enviar a {host}"
+  },
+  "result": {
+    "age": "guardado {age}",
+    "truncated": "La respuesta se cortó por el límite de longitud del proveedor.",
+    "foot": "Contrasta este texto con las cifras del motor y las recomendaciones oficiales. No confíes en él en una emergencia; sigue a las autoridades locales.",
+    "delete": "Eliminar el análisis guardado"
+  },
+  "errors": {
+    "title": "Sin análisis",
+    "nokey": "No hay ninguna clave API para el análisis con IA.",
+    "endpoint": "La dirección del endpoint no es una URL https:// válida.",
+    "nomodel": "No hay ningún modelo configurado.",
+    "auth": "{host} rechazó la clave API (HTTP {status}).",
+    "ratelimit": "{host} está limitando las solicitudes ahora mismo (HTTP 429).",
+    "ratelimitWait": "{host} está limitando las solicitudes ahora mismo (HTTP 429). Vuelve a intentarlo dentro de {wait}.",
+    "waitSeconds_one": "{count} segundo",
+    "waitSeconds_other": "{count} segundos",
+    "waitMinutes_one": "{count} minuto",
+    "waitMinutes_other": "{count} minutos",
+    "cors": "El navegador no pudo conectar con {host}.",
+    "timeout": "{host} no respondió a tiempo.",
+    "offline": "No tienes conexión.",
+    "http": "{host} devolvió un error (HTTP {status}).",
+    "providerSaid": "Mensaje del proveedor: {detail}",
+    "parse": "No se pudo leer la respuesta de {host}.",
+    "refusal": "El modelo se negó a responder a esta solicitud.",
+    "empty": "{host} envió una respuesta vacía.",
+    "image": "El formato de la foto no es compatible. Usa JPEG, PNG, WebP o GIF.",
+    "imageTooLarge": "La foto pesa más de 5 MB. Haz una foto más pequeña.",
+    "cancelled": "Cancelado. No se envió nada.",
+    "unknown": "Algo salió mal al conectar con {host}."
+  },
+  "errorHints": {
+    "auth": "Revisa la clave en Ajustes, IA. Debe ser del proveedor elegido y seguir activa.",
+    "ratelimit": "Tu plan o el proveedor solo permiten un número limitado de solicitudes. Normalmente basta con esperar.",
+    "cors": "Algunos proveedores bloquean las llamadas directas desde páginas web (CORS), o un bloqueador de contenido detuvo la solicitud. Usa un endpoint que permita el acceso desde el navegador, como una pasarela compatible con OpenAI. Un proxy CORS también sirve, pero quien lo gestione puede leer tu clave.",
+    "timeout": "Los análisis detallados pueden tardar. Vuelve a intentarlo o elige un modelo más rápido.",
+    "offline": "El análisis con IA necesita conexión. El análisis del motor sigue funcionando sin conexión.",
+    "parse": "Puede que el endpoint no use el formato del proveedor elegido. Revisa el proveedor y el endpoint en Ajustes, IA.",
+    "refusal": "Vuelve a intentarlo con menos datos o apóyate en el análisis del motor.",
+    "endpoint": "Abre Ajustes, IA e introduce una dirección que empiece por https://.",
+    "nokey": "Abre Ajustes, IA para añadir tu propia clave.",
+    "http": "Revisa el endpoint y el nombre del modelo en Ajustes, IA."
+  },
+  "vision": {
+    "title": "¿Enviar esta foto?",
+    "intro": "La foto y las instrucciones siguientes van a {host} para sugerir artículos del inventario. No se envía nada hasta que elijas Enviar.",
+    "previewAlt": "Foto que se enviará",
+    "previewCaption": "Comprueba que la foto no muestre nada privado, como documentos o caras."
+  },
+  "test": {
+    "button": "Probar la conexión",
+    "confirmTitle": "¿Enviar una solicitud de prueba?",
+    "confirmIntro": "Se envía un mensaje de prueba mínimo a {host}. No contiene datos personales.",
+    "running": "Probando…",
+    "ok": "Conectado con {host}: {model} respondió en {ms} ms.",
+    "failed": "La prueba falló",
+    "cancelled": "Prueba cancelada. No se envió nada."
+  },
+  "settings": {
+    "kicker": "Opcional",
+    "title": "Análisis con IA",
+    "lede": "Usa tu propia clave para obtener una segunda opinión por escrito. PREPPER no tiene servidor ni IA integrada; las solicitudes van directamente de este navegador al proveedor que elijas.",
+    "principles": {
+      "engine": "El motor determinista Prepper sigue siendo la referencia. La IA nunca cambia la puntuación ni sustituye el resultado del motor.",
+      "label": "Todo texto de la IA se marca como generado por IA y puede contener errores.",
+      "preview": "Antes de cada solicitud ves exactamente qué se envía y a quién, y tienes que confirmarlo.",
+      "never": "La IA tiene instrucciones de no estimar nunca probabilidades de supervivencia o de saqueo y de no dar consejos sobre armas ni tácticas."
+    },
+    "connTitle": "Proveedor y clave",
+    "connLede": "Funciona con Anthropic y con cualquier endpoint de chat completions compatible con OpenAI.",
+    "provider": "Proveedor",
+    "providerHint": "Elige el formato de solicitud que entiende tu endpoint.",
+    "endpoint": "Endpoint",
+    "endpointHint": "Dirección https:// completa. Déjala vacía para usar la del proveedor.",
+    "endpointInvalid": "Introduce una dirección completa que empiece por https://.",
+    "model": "Modelo",
+    "modelHint": "Nombre del modelo tal como lo escribe tu proveedor. Predeterminado: {model}.",
+    "key": "Clave API",
+    "keyHint": "Se guarda solo en este navegador. Nunca se exporta ni se incluye en los datos para la IA.",
+    "keyPlaceholderOpenai": "sk-…",
+    "keyPlaceholderAnthropic": "sk-ant-…",
+    "keyStored": "Clave guardada en este navegador",
+    "keyMissing": "No hay ninguna clave guardada",
+    "clearKey": "Borrar la clave",
+    "keyCleared": "Clave eliminada de este navegador",
+    "privacyTitle": "Privacidad predeterminada",
+    "privacyLede": "Estos ajustes se aplican a cada solicitud. Puedes cambiarlos en el panel justo antes de enviar.",
+    "visionTitle": "Reconocimiento de fotos",
+    "visionLede": "Permite que el escáner de inventario sugiera artículos a partir de una foto. Necesita un modelo que acepte imágenes.",
+    "visionSame": "Usar los ajustes del análisis",
+    "visionSameHint": "Mismo proveedor, endpoint, modelo y clave que arriba.",
+    "cacheTitle": "Análisis guardado",
+    "cacheLede": "La última respuesta de la IA se conserva en este dispositivo para que puedas leerla sin conexión.",
+    "cacheClear": "Eliminar el análisis guardado",
+    "cacheCleared": "Análisis guardado eliminado",
+    "saved": "Guardado"
+  },
+  "keys": {
+    "warningLabel": "Guardado en este navegador",
+    "storageWarning": "Las claves se guardan en el localStorage de este navegador. Cualquier persona con acceso a este dispositivo, y las extensiones del navegador, pueden leerlas. Nunca se exportan ni se envían dentro de los datos para la IA.",
+    "warningMore": "Usa claves con límites bajos cuando puedas y elimínalas en dispositivos compartidos.",
+    "show": "Mostrar la clave",
+    "hide": "Ocultar la clave",
+    "placeholder": "Pega la clave",
+    "clear": "Borrar",
+    "cleared": "Eliminado de este navegador",
+    "getKey": "Obtener una clave gratuita",
+    "test": "Probar la conexión",
+    "testNoKey": "Introduce primero una clave.",
+    "testOk": "La clave funciona.",
+    "testRejected": "El servicio rechazó la clave (HTTP {status}).",
+    "testCors": "Este servicio bloquea las llamadas directas desde páginas web. Configura un proxy CORS arriba para probarla; el proxy podrá ver la clave.",
+    "testUnexpected": "El servicio respondió, pero no en el formato esperado.",
+    "proxyTitle": "Proxy CORS",
+    "proxyLede": "Algunos servicios de datos abiertos bloquean las solicitudes desde páginas web. Un proxy de confianza puede reenviarlas.",
+    "proxyLabel": "Plantilla de dirección del proxy",
+    "proxyHint": "Debe empezar por https:// y contener {url}, que se sustituye por la dirección codificada. Solo se usa si falla una solicitud directa. Quien gestiona el proxy ve cada dirección reenviada, incluidas las claves que contenga.",
+    "proxyInvalid": "La plantilla debe empezar por https:// y contener {url}.",
+    "nasaTitle": "Claves de datos de la NASA",
+    "nasaLede": "Claves gratuitas para la detección de incendios y la meteorología espacial. Sin ellas, estas capas del mapa siguen desactivadas.",
+    "firmsKey": {
+      "label": "Clave de mapa NASA FIRMS",
+      "hint": "Incendios activos detectados por satélite. FIRMS bloquea las llamadas directas del navegador, así que el mapa y esta prueba necesitan el proxy CORS de arriba."
+    },
+    "donkiKey": {
+      "label": "Clave API NASA DONKI",
+      "hint": "Avisos de meteorología espacial (fulguraciones solares, tormentas geomagnéticas)."
+    },
+    "aiTitle": "Clave de IA",
+    "aiLede": "La clave del análisis opcional con IA se gestiona junto con el proveedor y el modelo.",
+    "aiLink": "Abrir los ajustes de IA",
+    "customTitle": "Otras claves",
+    "customLede": "Claves para otros servicios o capas personalizadas. Los módulos las leen por su nombre.",
+    "customEmpty": "No hay otras claves guardadas.",
+    "customName": "Nombre",
+    "customValue": "Clave",
+    "customAdd": "Añadir clave",
+    "customAdded": "Clave {name} guardada",
+    "customNameInvalid": "Usa de 2 a 40 letras, cifras, puntos, guiones o guiones bajos, empezando por una letra.",
+    "customReserved": "Este nombre lo usa una de las claves integradas de arriba.",
+    "customValueMissing": "Introduce el valor de la clave.",
+    "customValueFor": "Valor de la clave {name}",
+    "removeNamed": "Eliminar {name}"
+  }
+}

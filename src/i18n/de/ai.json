@@ -1,0 +1,207 @@
+{
+  "label": "KI-generiert, kann falsch sein",
+  "providers": {
+    "openai": "OpenAI-kompatibel",
+    "anthropic": "Anthropic"
+  },
+  "panel": {
+    "kicker": "Optional · eigener Schlüssel",
+    "title": {
+      "plan": "KI-Zweitmeinung",
+      "news": "KI-Nachrichtenüberblick"
+    },
+    "lede": {
+      "plan": "Ein Sprachmodell liest eine Zusammenfassung Ihres Plans und der Engine-Ergebnisse und schreibt eine Einschätzung, die wichtigsten Lücken und einen 30-Tage-Plan.",
+      "news": "Ein Sprachmodell liest die aktuellen Schlagzeilen zusammen mit einer kurzen Haushaltsübersicht und erklärt, was für Sie wichtig sein könnte."
+    },
+    "engineFirst": "Maßgeblich ist das Ergebnis der Prepper-Engine. KI-Text erscheint daneben und ändert Ihre Punktzahl nie.",
+    "target": "Sendet an {provider}:",
+    "change": "Ändern",
+    "send": "Vorschau und senden",
+    "previewNote": "Sie sehen genau, was gesendet wird, und bestätigen jede Anfrage einzeln.",
+    "busy": "Warte auf Antwort von {host} …",
+    "done": "Antwort von {host} erhalten"
+  },
+  "placeholder": {
+    "title": "KI-Analyse ist aus",
+    "text": {
+      "plan": "Hinterlegen Sie einen eigenen API-Schlüssel, um eine optionale schriftliche Zweitmeinung zu Ihrem Plan zu erhalten. Bis dahin wird die Engine-Analyse angezeigt.",
+      "news": "Hinterlegen Sie einen eigenen API-Schlüssel, um einen optionalen Überblick über die Schlagzeilen zu erhalten. Bis dahin wird die Nachrichtenliste unverändert angezeigt."
+    },
+    "action": "KI-Analyse einrichten",
+    "would": {
+      "one": "Ihre Lage zusammenfassen und dabei die Zahlen der Engine nennen",
+      "two": "Die wichtigsten Lücken auflisten und sagen, wo Daten fehlen",
+      "three": "Einen priorisierten Plan für die nächsten 30 Tage vorschlagen"
+    },
+    "engineNote": "Ohne Schlüssel und Ihre Bestätigung wird nichts gesendet. Die deterministische Engine-Analyse funktioniert vollständig offline."
+  },
+  "redact": {
+    "legend": "Vor dem Senden",
+    "names": "Namen entfernen",
+    "namesHint": "Haushaltsmitglieder und Kontakte werden zu [redacted].",
+    "coords": "Standort auf etwa 10 km runden",
+    "coordsHint": "Koordinaten werden auf 0,1 Grad gerundet und die Ortsbezeichnung entfernt.",
+    "contacts": "Kontaktdaten entfernen",
+    "contactsHint": "Telefonnummern, E-Mail-Adressen und Adressen von Treffpunkten werden weggelassen.",
+    "selfProtection": "Selbstschutz weglassen",
+    "selfProtectionHint": "Der optionale Abschnitt zum Selbstschutz wird nur gesendet, wenn Sie dies ausschalten.",
+    "selfProtectionOff": "Selbstschutz ist nicht aktiviert, es gibt also nichts zu senden."
+  },
+  "preview": {
+    "title": "Was gesendet wird",
+    "intro": "Diese Daten gehen an {host}. Es gelten deren Bedingungen und Datenschutzerklärung. Nichts wird gesendet, bevor Sie auf Senden tippen.",
+    "recipient": "Empfänger",
+    "provider": "Anbieter",
+    "model": "Modell",
+    "dataLabel": "Daten",
+    "systemLabel": "Mitgesendete Anweisungen",
+    "keyNote": "Ihr Schlüssel steht nur im Authorization-Header, nie in den Daten. Abbrechen sendet nichts.",
+    "cancel": "Abbrechen",
+    "send": "An {host} senden"
+  },
+  "result": {
+    "age": "gespeichert {age}",
+    "truncated": "Die Antwort wurde durch das Längenlimit des Anbieters abgeschnitten.",
+    "foot": "Prüfen Sie diesen Text anhand der Engine-Zahlen und der offiziellen Empfehlungen. Verlassen Sie sich im Notfall nicht darauf; folgen Sie den örtlichen Behörden.",
+    "delete": "Gespeicherte Analyse löschen"
+  },
+  "errors": {
+    "title": "Keine Analyse",
+    "nokey": "Für die KI-Analyse ist kein API-Schlüssel hinterlegt.",
+    "endpoint": "Die Endpunkt-Adresse ist keine gültige https://-URL.",
+    "nomodel": "Es ist kein Modell eingestellt.",
+    "auth": "{host} hat den API-Schlüssel abgelehnt (HTTP {status}).",
+    "ratelimit": "{host} begrenzt gerade die Anfragen (HTTP 429).",
+    "ratelimitWait": "{host} begrenzt gerade die Anfragen (HTTP 429). Versuchen Sie es in {wait} erneut.",
+    "waitSeconds_one": "{count} Sekunde",
+    "waitSeconds_other": "{count} Sekunden",
+    "waitMinutes_one": "{count} Minute",
+    "waitMinutes_other": "{count} Minuten",
+    "cors": "Der Browser konnte {host} nicht erreichen.",
+    "timeout": "{host} hat nicht rechtzeitig geantwortet.",
+    "offline": "Sie sind offline.",
+    "http": "{host} hat einen Fehler gemeldet (HTTP {status}).",
+    "providerSaid": "Meldung des Anbieters: {detail}",
+    "parse": "Die Antwort von {host} konnte nicht gelesen werden.",
+    "refusal": "Das Modell hat die Beantwortung dieser Anfrage abgelehnt.",
+    "empty": "{host} hat eine leere Antwort gesendet.",
+    "image": "Das Fotoformat wird nicht unterstützt. Verwenden Sie JPEG, PNG, WebP oder GIF.",
+    "imageTooLarge": "Das Foto ist größer als 5 MB. Nehmen Sie ein kleineres Bild auf.",
+    "cancelled": "Abgebrochen. Es wurde nichts gesendet.",
+    "unknown": "Bei der Verbindung mit {host} ist etwas schiefgegangen."
+  },
+  "errorHints": {
+    "auth": "Prüfen Sie den Schlüssel unter Einstellungen, KI. Er muss zum gewählten Anbieter gehören und noch gültig sein.",
+    "ratelimit": "Ihr Tarif oder der Anbieter erlaubt nur eine begrenzte Zahl von Anfragen. Warten hilft meist.",
+    "cors": "Manche Anbieter blockieren direkte Aufrufe aus Webseiten (CORS), oder ein Inhaltsblocker hat die Anfrage gestoppt. Nutzen Sie einen Endpunkt, der Browserzugriffe erlaubt, etwa ein OpenAI-kompatibles Gateway. Ein CORS-Proxy funktioniert auch, aber wer ihn betreibt, kann Ihren Schlüssel lesen.",
+    "timeout": "Ausführliche Analysen können dauern. Versuchen Sie es erneut oder wählen Sie ein schnelleres Modell.",
+    "offline": "Die KI-Analyse braucht eine Verbindung. Die Engine-Analyse funktioniert weiter offline.",
+    "parse": "Der Endpunkt versteht womöglich das gewählte Anbieterformat nicht. Prüfen Sie Anbieter und Endpunkt unter Einstellungen, KI.",
+    "refusal": "Versuchen Sie es mit weniger Daten erneut oder verlassen Sie sich auf die Engine-Analyse.",
+    "endpoint": "Öffnen Sie Einstellungen, KI und geben Sie eine Adresse ein, die mit https:// beginnt.",
+    "nokey": "Öffnen Sie Einstellungen, KI, um einen eigenen Schlüssel hinzuzufügen.",
+    "http": "Prüfen Sie Endpunkt und Modellnamen unter Einstellungen, KI."
+  },
+  "vision": {
+    "title": "Dieses Foto senden?",
+    "intro": "Das Foto und die folgenden Anweisungen gehen an {host}, um Vorräte vorzuschlagen. Nichts wird gesendet, bevor Sie auf Senden tippen.",
+    "previewAlt": "Foto, das gesendet wird",
+    "previewCaption": "Prüfen Sie, dass das Foto nichts Privates zeigt, etwa Dokumente oder Gesichter."
+  },
+  "test": {
+    "button": "Verbindung testen",
+    "confirmTitle": "Testanfrage senden?",
+    "confirmIntro": "Eine winzige Testnachricht geht an {host}. Sie enthält keine persönlichen Daten.",
+    "running": "Teste …",
+    "ok": "Verbunden mit {host}: {model} hat in {ms} ms geantwortet.",
+    "failed": "Test fehlgeschlagen",
+    "cancelled": "Test abgebrochen. Es wurde nichts gesendet."
+  },
+  "settings": {
+    "kicker": "Optional",
+    "title": "KI-Analyse",
+    "lede": "Mit eigenem Schlüssel erhalten Sie eine schriftliche Zweitmeinung. PREPPER hat keinen Server und keine eingebaute KI; Anfragen gehen direkt aus diesem Browser an den Anbieter Ihrer Wahl.",
+    "principles": {
+      "engine": "Die deterministische Prepper-Engine bleibt maßgeblich. KI ändert nie die Punktzahl und ersetzt nie das Engine-Ergebnis.",
+      "label": "Jeder KI-Text ist als KI-generiert gekennzeichnet und kann falsch sein.",
+      "preview": "Vor jeder Anfrage sehen Sie genau, was an wen gesendet wird, und müssen bestätigen.",
+      "never": "Die KI ist angewiesen, nie Überlebens- oder Plünderungschancen zu schätzen und keine Waffen- oder Taktikratschläge zu geben."
+    },
+    "connTitle": "Anbieter und Schlüssel",
+    "connLede": "Funktioniert mit Anthropic und mit jedem OpenAI-kompatiblen Chat-Completions-Endpunkt.",
+    "provider": "Anbieter",
+    "providerHint": "Wählen Sie das Anfrageformat, das Ihr Endpunkt versteht.",
+    "endpoint": "Endpunkt",
+    "endpointHint": "Vollständige https://-Adresse. Leer lassen für die Standardadresse des Anbieters.",
+    "endpointInvalid": "Geben Sie eine vollständige Adresse ein, die mit https:// beginnt.",
+    "model": "Modell",
+    "modelHint": "Modellname, wie Ihr Anbieter ihn schreibt. Standard: {model}.",
+    "key": "API-Schlüssel",
+    "keyHint": "Nur in diesem Browser gespeichert. Nie exportiert, nie in KI-Daten enthalten.",
+    "keyPlaceholderOpenai": "sk-…",
+    "keyPlaceholderAnthropic": "sk-ant-…",
+    "keyStored": "Schlüssel in diesem Browser gespeichert",
+    "keyMissing": "Kein Schlüssel gespeichert",
+    "clearKey": "Schlüssel löschen",
+    "keyCleared": "Schlüssel aus diesem Browser entfernt",
+    "privacyTitle": "Datenschutz-Voreinstellungen",
+    "privacyLede": "Diese Einstellungen gelten für jede Anfrage. Sie können sie im Bereich direkt vor dem Senden ändern.",
+    "visionTitle": "Fotoerkennung",
+    "visionLede": "Damit schlägt der Vorrats-Scanner Artikel anhand eines Fotos vor. Benötigt ein Modell, das Bilder verarbeitet.",
+    "visionSame": "Analyse-Einstellungen verwenden",
+    "visionSameHint": "Gleicher Anbieter, Endpunkt, Modell und Schlüssel wie oben.",
+    "cacheTitle": "Gespeicherte Analyse",
+    "cacheLede": "Die letzte KI-Antwort bleibt auf diesem Gerät, damit Sie sie offline lesen können.",
+    "cacheClear": "Gespeicherte Analyse löschen",
+    "cacheCleared": "Gespeicherte Analyse gelöscht",
+    "saved": "Gespeichert"
+  },
+  "keys": {
+    "warningLabel": "In diesem Browser gespeichert",
+    "storageWarning": "Schlüssel werden im localStorage dieses Browsers gespeichert. Jeder mit Zugriff auf dieses Gerät sowie Browser-Erweiterungen können sie lesen. Sie werden nie exportiert und nie in KI-Daten mitgesendet.",
+    "warningMore": "Verwenden Sie nach Möglichkeit Schlüssel mit niedrigen Limits und entfernen Sie sie auf geteilten Geräten.",
+    "show": "Schlüssel anzeigen",
+    "hide": "Schlüssel verbergen",
+    "placeholder": "Schlüssel einfügen",
+    "clear": "Löschen",
+    "cleared": "Aus diesem Browser entfernt",
+    "getKey": "Kostenlosen Schlüssel holen",
+    "test": "Verbindung testen",
+    "testNoKey": "Geben Sie zuerst einen Schlüssel ein.",
+    "testOk": "Schlüssel funktioniert.",
+    "testRejected": "Der Dienst hat den Schlüssel abgelehnt (HTTP {status}).",
+    "testCors": "Dieser Dienst blockiert direkte Aufrufe aus Webseiten. Richten Sie oben einen CORS-Proxy ein, um zu testen; der Proxy kann den Schlüssel dann sehen.",
+    "testUnexpected": "Der Dienst hat geantwortet, aber nicht im erwarteten Format.",
+    "proxyTitle": "CORS-Proxy",
+    "proxyLede": "Manche offenen Datendienste blockieren Anfragen aus Webseiten. Ein Proxy Ihres Vertrauens kann sie weiterleiten.",
+    "proxyLabel": "Vorlage für die Proxy-Adresse",
+    "proxyHint": "Muss mit https:// beginnen und {url} enthalten, das durch die kodierte Adresse ersetzt wird. Wird nur genutzt, wenn eine direkte Anfrage scheitert. Der Betreiber sieht jede weitergeleitete Adresse samt enthaltener Schlüssel.",
+    "proxyInvalid": "Die Vorlage muss mit https:// beginnen und {url} enthalten.",
+    "nasaTitle": "NASA-Datenschlüssel",
+    "nasaLede": "Kostenlose Schlüssel für Feuererkennung und Weltraumwetter. Ohne sie bleiben diese Kartenebenen aus.",
+    "firmsKey": {
+      "label": "NASA-FIRMS-Kartenschlüssel",
+      "hint": "Aktive Brände aus Satellitendaten. FIRMS blockiert direkte Browseraufrufe, daher brauchen Karte und dieser Test den CORS-Proxy oben."
+    },
+    "donkiKey": {
+      "label": "NASA-DONKI-API-Schlüssel",
+      "hint": "Meldungen zum Weltraumwetter (Sonneneruptionen, geomagnetische Stürme)."
+    },
+    "aiTitle": "KI-Schlüssel",
+    "aiLede": "Der Schlüssel für die optionale KI-Analyse wird zusammen mit Anbieter und Modell verwaltet.",
+    "aiLink": "KI-Einstellungen öffnen",
+    "customTitle": "Weitere Schlüssel",
+    "customLede": "Schlüssel für andere Dienste oder eigene Ebenen. Module lesen sie über den Namen.",
+    "customEmpty": "Keine weiteren Schlüssel gespeichert.",
+    "customName": "Name",
+    "customValue": "Schlüssel",
+    "customAdd": "Schlüssel hinzufügen",
+    "customAdded": "Schlüssel {name} gespeichert",
+    "customNameInvalid": "Verwenden Sie 2 bis 40 Buchstaben, Ziffern, Punkte, Binde- oder Unterstriche, beginnend mit einem Buchstaben.",
+    "customReserved": "Dieser Name gehört zu einem der eingebauten Schlüssel oben.",
+    "customValueMissing": "Geben Sie den Schlüsselwert ein.",
+    "customValueFor": "Schlüsselwert für {name}",
+    "removeNamed": "{name} entfernen"
+  }
+}

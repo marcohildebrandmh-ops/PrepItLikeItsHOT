@@ -1,7 +1,7 @@
 /* PREPPER service worker. The build copies this file to ./sw.js and injects the version. */
 'use strict';
 
-const VERSION = 'cf1a4d0c5189';
+const VERSION = '46f9441c287e';
 const SHELL_PREFIX = 'prepper-shell-';
 const SHELL = SHELL_PREFIX + VERSION;
 const TILES = 'prepper-tiles';

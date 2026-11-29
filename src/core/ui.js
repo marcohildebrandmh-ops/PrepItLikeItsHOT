@@ -209,12 +209,12 @@ P.define('ui', (use) => {
       }))
       : null;
 
-    dlg.append(
+    dlg.append(...[
       h('div', { class: 'modal-head' }, h('h2', { class: 'modal-title', id: titleId }, title), closeBtn),
       lede ? h('p', { class: 'modal-lede' }, lede) : null,
       h('div', { class: 'modal-body' }, content),
       footer,
-    );
+    ].filter(Boolean));
     dlg.addEventListener('cancel', (e) => {
       e.preventDefault();
       close();

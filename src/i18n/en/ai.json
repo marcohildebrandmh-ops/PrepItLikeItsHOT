@@ -1,0 +1,207 @@
+{
+  "label": "AI-generated, may be wrong",
+  "providers": {
+    "openai": "OpenAI-compatible",
+    "anthropic": "Anthropic"
+  },
+  "panel": {
+    "kicker": "Optional · your own key",
+    "title": {
+      "plan": "AI second opinion",
+      "news": "AI news briefing"
+    },
+    "lede": {
+      "plan": "A language model reads a summary of your plan and the engine results and writes an assessment, the top gaps and a 30-day plan.",
+      "news": "A language model reads the current headlines with a short household summary and explains what may matter for you."
+    },
+    "engineFirst": "The Prepper Engine result is the reference. AI text appears next to it and never changes your score.",
+    "target": "Sends to {provider}:",
+    "change": "Change",
+    "send": "Preview and send",
+    "previewNote": "You will see exactly what is sent and must confirm each request.",
+    "busy": "Waiting for a reply from {host}…",
+    "done": "Reply received from {host}"
+  },
+  "placeholder": {
+    "title": "AI analysis is off",
+    "text": {
+      "plan": "Add your own API key to get an optional written second opinion on your plan. Until then the engine analysis is shown instead.",
+      "news": "Add your own API key to get an optional briefing on the headlines. Until then the news list is shown as it is."
+    },
+    "action": "Set up AI analysis",
+    "would": {
+      "one": "Summarise your situation, citing the engine figures",
+      "two": "List the most important gaps and say where data is missing",
+      "three": "Suggest a prioritised plan for the next 30 days"
+    },
+    "engineNote": "Nothing is sent anywhere without a key and your confirmation. The deterministic engine analysis works fully offline."
+  },
+  "redact": {
+    "legend": "Before sending",
+    "names": "Remove names",
+    "namesHint": "Household members and contacts become [redacted].",
+    "coords": "Round location to about 10 km",
+    "coordsHint": "Coordinates are rounded to 0.1 degrees and the place label is removed.",
+    "contacts": "Remove contact details",
+    "contactsHint": "Phone numbers, e-mail addresses and meeting-point addresses are left out.",
+    "selfProtection": "Leave out self-protection",
+    "selfProtectionHint": "The optional self-protection section is not sent unless you switch this off.",
+    "selfProtectionOff": "Self-protection is not enabled, so there is nothing to send."
+  },
+  "preview": {
+    "title": "What will be sent",
+    "intro": "This data goes to {host}. Their terms and privacy policy apply. Nothing is sent until you choose Send.",
+    "recipient": "Recipient",
+    "provider": "Provider",
+    "model": "Model",
+    "dataLabel": "Data",
+    "systemLabel": "Instructions sent with it",
+    "keyNote": "Your key travels only in the authorization header, never inside the data. Cancel sends nothing.",
+    "cancel": "Cancel",
+    "send": "Send to {host}"
+  },
+  "result": {
+    "age": "saved {age}",
+    "truncated": "The reply was cut off by the provider's length limit.",
+    "foot": "Check this text against the engine figures and official guidance. Do not rely on it in an emergency; follow local authorities.",
+    "delete": "Delete saved analysis"
+  },
+  "errors": {
+    "title": "No analysis",
+    "nokey": "No API key is set for AI analysis.",
+    "endpoint": "The endpoint address is not a valid https:// URL.",
+    "nomodel": "No model is set.",
+    "auth": "{host} rejected the API key (HTTP {status}).",
+    "ratelimit": "{host} is limiting requests right now (HTTP 429).",
+    "ratelimitWait": "{host} is limiting requests right now (HTTP 429). Try again in {wait}.",
+    "waitSeconds_one": "{count} second",
+    "waitSeconds_other": "{count} seconds",
+    "waitMinutes_one": "{count} minute",
+    "waitMinutes_other": "{count} minutes",
+    "cors": "The browser could not reach {host}.",
+    "timeout": "{host} did not answer in time.",
+    "offline": "You are offline.",
+    "http": "{host} returned an error (HTTP {status}).",
+    "providerSaid": "Provider message: {detail}",
+    "parse": "The reply from {host} could not be read.",
+    "refusal": "The model declined to answer this request.",
+    "empty": "{host} sent an empty reply.",
+    "image": "The photo format is not supported. Use JPEG, PNG, WebP or GIF.",
+    "imageTooLarge": "The photo is larger than 5 MB. Take a smaller picture.",
+    "cancelled": "Cancelled. Nothing was sent.",
+    "unknown": "Something went wrong while contacting {host}."
+  },
+  "errorHints": {
+    "auth": "Check the key in Settings, AI. It must belong to the selected provider and still be active.",
+    "ratelimit": "Your plan or the provider allows only a limited number of requests. Waiting usually helps.",
+    "cors": "Some providers block direct calls from web pages (CORS), or a content blocker stopped the request. Use an endpoint that allows browser access, such as an OpenAI-compatible gateway. A CORS proxy also works, but whoever runs it can read your key.",
+    "timeout": "Long analyses can take a while. Try again, or pick a faster model.",
+    "offline": "AI analysis needs a connection. The engine analysis keeps working offline.",
+    "parse": "The endpoint may not speak the selected provider format. Check the provider and endpoint in Settings, AI.",
+    "refusal": "Try again with less data, or rely on the engine analysis.",
+    "endpoint": "Open Settings, AI and enter an address that starts with https://.",
+    "nokey": "Open Settings, AI to add your own key.",
+    "http": "Check the endpoint and model name in Settings, AI."
+  },
+  "vision": {
+    "title": "Send this photo?",
+    "intro": "The photo and the instructions below go to {host} to suggest inventory items. Nothing is sent until you choose Send.",
+    "previewAlt": "Photo that will be sent",
+    "previewCaption": "Check that the photo shows nothing private, such as documents or faces."
+  },
+  "test": {
+    "button": "Test connection",
+    "confirmTitle": "Send a test request?",
+    "confirmIntro": "A tiny test message goes to {host}. It contains no personal data.",
+    "running": "Testing…",
+    "ok": "Connected to {host}: {model} answered in {ms} ms.",
+    "failed": "Test failed",
+    "cancelled": "Test cancelled. Nothing was sent."
+  },
+  "settings": {
+    "kicker": "Optional",
+    "title": "AI analysis",
+    "lede": "Bring your own key for a written second opinion. PREPPER has no server and no built-in AI; requests go straight from this browser to the provider you choose.",
+    "principles": {
+      "engine": "The deterministic Prepper Engine stays primary. AI never changes the score or replaces the engine result.",
+      "label": "Every AI text is labelled as AI-generated and may be wrong.",
+      "preview": "Before each request you see exactly what will be sent, and to whom, and must confirm.",
+      "never": "The AI is told never to estimate chances of survival or looting and to give no weapon or tactical advice."
+    },
+    "connTitle": "Provider and key",
+    "connLede": "Works with Anthropic and with any OpenAI-compatible chat completions endpoint.",
+    "provider": "Provider",
+    "providerHint": "Choose the request format your endpoint understands.",
+    "endpoint": "Endpoint",
+    "endpointHint": "Full https:// address. Leave empty to use the provider default.",
+    "endpointInvalid": "Enter a full address that starts with https://.",
+    "model": "Model",
+    "modelHint": "Model name as your provider spells it. Default: {model}.",
+    "key": "API key",
+    "keyHint": "Stored only in this browser. Never exported, never put into AI data.",
+    "keyPlaceholderOpenai": "sk-…",
+    "keyPlaceholderAnthropic": "sk-ant-…",
+    "keyStored": "Key stored in this browser",
+    "keyMissing": "No key stored",
+    "clearKey": "Clear key",
+    "keyCleared": "Key removed from this browser",
+    "privacyTitle": "Privacy defaults",
+    "privacyLede": "These settings apply to every request. You can change them in the panel just before sending.",
+    "visionTitle": "Photo recognition",
+    "visionLede": "Lets the inventory scanner suggest items from a photo. Needs a model that accepts images.",
+    "visionSame": "Use the analysis settings",
+    "visionSameHint": "Same provider, endpoint, model and key as above.",
+    "cacheTitle": "Saved analysis",
+    "cacheLede": "The last AI reply is kept on this device so you can read it offline.",
+    "cacheClear": "Delete saved analysis",
+    "cacheCleared": "Saved analysis deleted",
+    "saved": "Saved"
+  },
+  "keys": {
+    "warningLabel": "Stored in this browser",
+    "storageWarning": "Keys are stored in this browser's localStorage. Anyone with access to this device, and browser extensions, can read them. They are never exported and never sent inside AI data.",
+    "warningMore": "Use keys with low limits where you can, and remove them on shared devices.",
+    "show": "Show key",
+    "hide": "Hide key",
+    "placeholder": "Paste key",
+    "clear": "Clear",
+    "cleared": "Removed from this browser",
+    "getKey": "Get a free key",
+    "test": "Test connection",
+    "testNoKey": "Enter a key first.",
+    "testOk": "Key works.",
+    "testRejected": "The service rejected the key (HTTP {status}).",
+    "testCors": "This service blocks direct calls from web pages. Set a CORS proxy above to test; the proxy can then see the key.",
+    "testUnexpected": "The service answered, but not in the expected format.",
+    "proxyTitle": "CORS proxy",
+    "proxyLede": "Some open data services block requests from web pages. A proxy you trust can relay them.",
+    "proxyLabel": "Proxy address template",
+    "proxyHint": "Must start with https:// and contain {url}, which is replaced by the encoded address. Used only after a direct request fails. The proxy operator sees every address it relays, including keys inside them.",
+    "proxyInvalid": "The template must start with https:// and contain {url}.",
+    "nasaTitle": "NASA data keys",
+    "nasaLede": "Free keys for fire detections and space weather. Without them, these map layers stay off.",
+    "firmsKey": {
+      "label": "NASA FIRMS map key",
+      "hint": "Active fire detections from satellites. FIRMS blocks direct browser calls, so the map and this test need the CORS proxy above."
+    },
+    "donkiKey": {
+      "label": "NASA DONKI API key",
+      "hint": "Space weather notifications (solar flares, geomagnetic storms)."
+    },
+    "aiTitle": "AI key",
+    "aiLede": "The key for optional AI analysis is managed together with provider and model.",
+    "aiLink": "Open AI settings",
+    "customTitle": "Other keys",
+    "customLede": "Keys for other services or custom layers. Modules read them by name.",
+    "customEmpty": "No other keys stored.",
+    "customName": "Name",
+    "customValue": "Key",
+    "customAdd": "Add key",
+    "customAdded": "Key {name} saved",
+    "customNameInvalid": "Use 2 to 40 letters, digits, dots, dashes or underscores, starting with a letter.",
+    "customReserved": "This name is used by a built-in key above.",
+    "customValueMissing": "Enter the key value.",
+    "customValueFor": "Key value for {name}",
+    "removeNamed": "Remove {name}"
+  }
+}
