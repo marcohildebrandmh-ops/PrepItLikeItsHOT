@@ -1,0 +1,869 @@
+{
+  "verifiedAt": "2026-11-29",
+  "feeds": [
+    {
+      "id": "gdacs_rss",
+      "name": "GDACS all alerts RSS",
+      "url": "https://www.gdacs.org/xml/rss.xml",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "Free public alert feed; disclaimer: automated, confirm with local authorities. No explicit licence.",
+      "termsUrl": "https://www.gdacs.org/About/termofuse.aspx",
+      "attribution": "Source: GDACS",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description; gdacs:alertlevel, gdacs:eventtype, geo:Point. 500 kB - prefer GDACS JSON API (CORS yes) for the ticker.",
+      "testId": "gdacs_rss",
+      "testedAt": "2026-11-29T05:31:19Z"
+    },
+    {
+      "id": "gdacs_json",
+      "name": "GDACS current events (JSON API)",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/events4app",
+      "kind": "geojson",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "As GDACS terms (free, disclaimer).",
+      "termsUrl": "https://www.gdacs.org/About/termofuse.aspx",
+      "attribution": "Source: GDACS",
+      "fields": "features[].properties: name (title), url.report (link), fromdate/todate (date), alertlevel, eventtype, country",
+      "testId": "gdacs_events4app2",
+      "testedAt": "2026-11-29T05:37:44Z"
+    },
+    {
+      "id": "nws_atom",
+      "name": "NOAA NWS active alerts Atom (by state)",
+      "url": "https://api.weather.gov/alerts/active.atom?area={STATE}",
+      "kind": "atom",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "weather"
+      ],
+      "countries": [
+        "US"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "US public domain.",
+      "termsUrl": "https://www.weather.gov/disclaimer",
+      "attribution": "Source: NOAA National Weather Service",
+      "fields": "feed/entry: title, link@href, updated (ISO 8601), summary; cap:event, cap:severity, cap:areaDesc. JSON alternative /alerts/active?point= (CORS yes).",
+      "testId": "nws_atom_us",
+      "testedAt": "2026-11-29T05:36:34Z"
+    },
+    {
+      "id": "swpc_alerts",
+      "name": "NOAA SWPC space weather alerts",
+      "url": "https://services.swpc.noaa.gov/products/alerts.json",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "space",
+        "energy"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "US public domain.",
+      "termsUrl": "https://www.swpc.noaa.gov/",
+      "attribution": "Source: NOAA SWPC",
+      "fields": "[]: product_id, issue_datetime (date, UTC 'YYYY-MM-DD HH:MM:SS.mmm'), message (first 'ALERT:/WARNING:/WATCH:' line = title); link: https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+      "testId": "swpc_alerts_feed",
+      "testedAt": "2026-11-29T05:36:34Z"
+    },
+    {
+      "id": "usgs_significant_atom",
+      "name": "USGS significant earthquakes (week) Atom",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.atom",
+      "kind": "atom",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "US public domain.",
+      "termsUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/atom.php",
+      "attribution": "Source: U.S. Geological Survey",
+      "fields": "feed/entry: title, link@href, updated (ISO 8601), summary; georss:point. GeoJSON variant significant_week.geojson also CORS yes.",
+      "testId": "usgs_atom",
+      "testedAt": "2026-11-29T05:36:34Z"
+    },
+    {
+      "id": "meteoalarm_rss_fr",
+      "name": "MeteoAlarm warnings RSS (per country, e.g. France)",
+      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-rss-{country}",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "weather"
+      ],
+      "countries": [
+        "FR",
+        "DE",
+        "ES",
+        "IT",
+        "AT",
+        "CH",
+        "NL",
+        "BE",
+        "PL"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "Warnings of national met services aggregated by EUMETNET; redistribution per MeteoAlarm terms, attribute MeteoAlarm + NMS.",
+      "termsUrl": "https://meteoalarm.org/en/live/page/terms-and-conditions",
+      "attribution": "Source: MeteoAlarm (EUMETNET)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description. Atom variant meteoalarm-legacy-atom-{country} (ES tested 200) adds cap:* fields.",
+      "testId": "meteoalarm_rss_fr",
+      "testedAt": "2026-11-29T05:36:35Z"
+    },
+    {
+      "id": "metoffice_uk_warnings",
+      "name": "UK Met Office weather warnings (UK)",
+      "url": "https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/UK",
+      "kind": "atom",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "weather"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "Crown copyright; Met Office warnings may be displayed with attribution and link back; no alteration of warning text.",
+      "termsUrl": "https://www.metoffice.gov.uk/about-us/legal",
+      "attribution": "Contains Met Office data (c) Crown copyright",
+      "fields": "Served as atom+xml at the 'WarningsRSS' URL (RSS 2.0 body): item title, link, pubDate, description. Regional feeds: .../WarningsRSS/Region/{os|he|ee|...}.",
+      "testId": "metoffice_uk",
+      "testedAt": "2026-11-29T05:36:33Z"
+    },
+    {
+      "id": "brightsky_dwd_alerts",
+      "name": "DWD warnings via Bright Sky (point)",
+      "url": "https://api.brightsky.dev/alerts?lat={lat}&lon={lon}",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "weather"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "lang": "de",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "DWD open data CC BY 4.0.",
+      "termsUrl": "https://brightsky.dev/docs/",
+      "attribution": "Quelle: Deutscher Wetterdienst (via Bright Sky)",
+      "fields": "alerts[]: headline_de/headline_en (title), effective/onset (date), severity; no per-alert link - link to https://www.dwd.de/DE/wetter/warnungen/",
+      "testId": "brightsky_alerts",
+      "testedAt": "2026-11-29T05:31:17Z"
+    },
+    {
+      "id": "nina_mowas",
+      "name": "BBK NINA MoWaS warnings (map data)",
+      "url": "https://warnung.bund.de/api31/mowas/mapData.json",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "security"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "lang": "de",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "Official BBK warnings, no explicit API licence; community-documented API (bund.dev). Display verbatim with source.",
+      "termsUrl": "https://nina.api.bund.dev/",
+      "attribution": "Quelle: BBK, Warn-App NINA",
+      "fields": "[]: i18nTitle.de/en (title), startDate (date), severity, id -> link https://warnung.bund.de/meldungen/{id}. Also katwarn/biwapp/dwd/lhp/police mapData (all 200, no CORS).",
+      "testId": "nina_mowas",
+      "testedAt": "2026-11-29T05:36:32Z"
+    },
+    {
+      "id": "nina_dashboard",
+      "name": "BBK NINA dashboard per region (ARS)",
+      "url": "https://warnung.bund.de/api31/dashboard/{ARS12}.json",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "lang": "de",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "As NINA.",
+      "termsUrl": "https://nina.api.bund.dev/",
+      "attribution": "Quelle: BBK, Warn-App NINA",
+      "fields": "[]: payload.data.headline (title), sent (date), payload.id; [] when no warnings (as tested for Berlin)",
+      "testId": "nina_dashboard",
+      "testedAt": "2026-11-29T05:36:33Z"
+    },
+    {
+      "id": "reliefweb_updates_rss",
+      "name": "ReliefWeb latest updates RSS",
+      "url": "https://reliefweb.int/updates/rss.xml",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "health",
+        "security"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "ReliefWeb content: headlines/links reusable; individual reports copyright of their sources.",
+      "termsUrl": "https://reliefweb.int/terms-conditions",
+      "attribution": "Source: ReliefWeb (UN OCHA)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description; category, source in description",
+      "testId": "reliefweb_rss",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "reliefweb_disasters_rss",
+      "name": "ReliefWeb disasters RSS",
+      "url": "https://reliefweb.int/disasters/rss.xml",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "As ReliefWeb.",
+      "termsUrl": "https://reliefweb.int/terms-conditions",
+      "attribution": "Source: ReliefWeb (UN OCHA)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "reliefweb_disasters_rss",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "reliefweb_api_v2",
+      "name": "ReliefWeb API v2 reports",
+      "url": "https://api.reliefweb.int/v2/reports?appname={approvedAppname}&profile=list&sort[]=date:desc&limit=20",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "alerts",
+        "health"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "failed",
+      "httpStatus": 403,
+      "terms": "Requires a pre-approved appname (403 'not an approved appname' for unregistered). v1 decommissioned (410).",
+      "termsUrl": "https://apidoc.reliefweb.int/",
+      "attribution": "Source: ReliefWeb (UN OCHA)",
+      "fields": "data[].fields: title, url, date.created (after approval). CORS header * present even on 403.",
+      "testId": "reliefweb_v2",
+      "testedAt": "2026-11-29T05:36:33Z"
+    },
+    {
+      "id": "who_don",
+      "name": "WHO Disease Outbreak News (API)",
+      "url": "https://www.who.int/api/news/diseaseoutbreaknews?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=20",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "health"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "WHO content (c) WHO; headlines with link back for non-commercial information use acceptable; no modification.",
+      "termsUrl": "https://www.who.int/about/policies/publishing/copyright",
+      "attribution": "Source: World Health Organization",
+      "fields": "value[]: Title (title), ItemDefaultUrl -> https://www.who.int/emergencies/disease-outbreak-news/item{ItemDefaultUrl} (link), PublicationDateAndTime (date). 106 kB for $top=5 - select fields with $select=Title,ItemDefaultUrl,PublicationDateAndTime.",
+      "testId": "who_don_api",
+      "testedAt": "2026-11-29T05:36:33Z"
+    },
+    {
+      "id": "who_news_rss",
+      "name": "WHO news RSS (English)",
+      "url": "https://www.who.int/rss-feeds/news-english.xml",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "health"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "As WHO copyright policy.",
+      "termsUrl": "https://www.who.int/about/policies/publishing/copyright",
+      "attribution": "Source: World Health Organization",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description. Large (772 kB) - fetch rarely.",
+      "testId": "who_rss",
+      "testedAt": "2026-11-29T05:36:34Z"
+    },
+    {
+      "id": "ecdc_threats_rss",
+      "name": "ECDC news/threat reports RSS",
+      "url": "https://www.ecdc.europa.eu/en/taxonomy/term/1307/feed",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "health"
+      ],
+      "countries": [
+        "EU"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "(c) ECDC; reuse authorised with source acknowledgement.",
+      "termsUrl": "https://www.ecdc.europa.eu/en/copyright",
+      "attribution": "Source: European Centre for Disease Prevention and Control",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "ecdc_rss",
+      "testedAt": "2026-11-29T05:36:34Z"
+    },
+    {
+      "id": "cems_rapid_mapping",
+      "name": "Copernicus EMS rapid mapping activations",
+      "url": "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations-info/?limit=5",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "Copernicus EMS products free and open (Copernicus data policy), attribute (c) European Union.",
+      "termsUrl": "https://emergency.copernicus.eu/",
+      "attribution": "(c) European Union, Copernicus Emergency Management Service",
+      "fields": "results[]: name (title), code -> https://rapidmapping.emergency.copernicus.eu/{code} (link), activationTime (date), countries, category, centroid WKT. Old /mapping/activations-rapid/feed returns 404.",
+      "testId": "cems_rapid2",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "echo_flash",
+      "name": "EU ERCC ECHO Flash / Daily Map",
+      "url": "https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItems?Page=1&PageSize=5",
+      "kind": "json",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "failed",
+      "httpStatus": 500,
+      "terms": "EC content, reuse with attribution (Commission Decision 2011/833/EU).",
+      "termsUrl": "https://erccportal.jrc.ec.europa.eu/",
+      "attribution": "Source: ECHO / ERCC",
+      "fields": "Not usable: guessed API 500 'UnkwownException', /RSS 404. ECHO Flash items are mirrored on ReliefWeb (use ReliefWeb RSS).",
+      "testId": "echo_daily",
+      "testedAt": "2026-11-29T05:36:35Z"
+    },
+    {
+      "id": "fema_news",
+      "name": "FEMA news releases RSS",
+      "url": "https://www.fema.gov/feeds/news.rss",
+      "kind": "rss",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "US"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "failed",
+      "httpStatus": 403,
+      "terms": "US public domain.",
+      "termsUrl": "https://www.fema.gov/about/news-multimedia/rss",
+      "attribution": "Source: FEMA",
+      "fields": "403 from fema.gov (bot/IP filtering, also for ready.gov) - dropped; use NWS + USGS for US.",
+      "testId": "fema_rss",
+      "testedAt": "2026-11-29T05:36:33Z"
+    },
+    {
+      "id": "tsunami_ptwc",
+      "name": "NOAA PTWC tsunami messages Atom",
+      "url": "https://www.tsunami.gov/events/xml/PHEBAtom.xml",
+      "kind": "atom",
+      "type": "official",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "US public domain.",
+      "termsUrl": "https://www.tsunami.gov/?page=product_list",
+      "attribution": "Source: NOAA Tsunami Warning Centers",
+      "fields": "feed/entry: title, link@href, updated (ISO 8601), summary",
+      "testId": "tsunami_pacific_atom",
+      "testedAt": "2026-11-29T05:31:17Z"
+    },
+    {
+      "id": "tagesschau_api",
+      "name": "tagesschau API news (Inland)",
+      "url": "https://www.tagesschau.de/api2u/news/?ressort={inland|ausland|wirtschaft|wissen}",
+      "kind": "json",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts",
+        "energy"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "lang": "de",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Private, non-commercial use only; publication not allowed (except CC-licensed items); max 60 requests/hour (bund.dev docs). Commercial platforms must register with ARD Publishing Portal.",
+      "termsUrl": "https://www.tagesschau.de/infoservices/rssfeeds",
+      "attribution": "tagesschau.de (ARD)",
+      "fields": "news[]: title, topline, date (ISO), shareURL or detailsweb (link). CORS echoes origin.",
+      "testId": "tagesschau_api",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "tagesschau_rss",
+      "name": "tagesschau.de RSS (all)",
+      "url": "https://www.tagesschau.de/index~rss2.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts",
+        "energy"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "lang": "de",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Private, non-commercial use only; publication not allowed (except CC-licensed items); max 60 requests/hour (bund.dev docs). Commercial platforms must register with ARD Publishing Portal.",
+      "termsUrl": "https://www.tagesschau.de/infoservices/rssfeeds",
+      "attribution": "tagesschau.de (ARD)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description. Section feeds e.g. /inland/index~rss2.xml (200, CORS yes).",
+      "testId": "tagesschau_rss",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "bbc_world",
+      "name": "BBC News World RSS",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts"
+      ],
+      "countries": [
+        "GB",
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "BBC encourages use of its news feeds on websites provided proper format and attribution ('BBC News' or 'bbc.co.uk/news') are used; full BBC Terms of Use apply; headlines + link only.",
+      "termsUrl": "https://www.bbc.co.uk/news/10628494",
+      "attribution": "BBC News",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "bbc_world",
+      "testedAt": "2026-11-29T05:37:03Z"
+    },
+    {
+      "id": "bbc_uk",
+      "name": "BBC News UK RSS",
+      "url": "https://feeds.bbci.co.uk/news/uk/rss.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "alerts"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "BBC encourages use of its news feeds on websites provided proper format and attribution ('BBC News' or 'bbc.co.uk/news') are used; full BBC Terms of Use apply; headlines + link only.",
+      "termsUrl": "https://www.bbc.co.uk/news/10628494",
+      "attribution": "BBC News",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "bbc_uk",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "bbc_science",
+      "name": "BBC News Science & Environment RSS",
+      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "weather",
+        "energy",
+        "health"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "BBC encourages use of its news feeds on websites provided proper format and attribution ('BBC News' or 'bbc.co.uk/news') are used; full BBC Terms of Use apply; headlines + link only.",
+      "termsUrl": "https://www.bbc.co.uk/news/10628494",
+      "attribution": "BBC News",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "bbc_science",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "franceinfo_titres",
+      "name": "franceinfo - Les titres RSS",
+      "url": "https://www.francetvinfo.fr/titres.rss",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "lang": "fr",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Public RSS feed; no explicit RSS licence found on francetvinfo.fr in this pass - content (c) France Televisions. Display headline + link + source only, personal/non-commercial.",
+      "termsUrl": "https://www.francetvinfo.fr/rss/",
+      "attribution": "franceinfo (France Televisions)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "franceinfo_titres",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "franceinfo_monde",
+      "name": "franceinfo - Monde RSS",
+      "url": "https://www.francetvinfo.fr/monde.rss",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security"
+      ],
+      "countries": [
+        "FR",
+        "WORLD"
+      ],
+      "lang": "fr",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Public RSS feed; no explicit RSS licence found on francetvinfo.fr in this pass - content (c) France Televisions. Display headline + link + source only, personal/non-commercial.",
+      "termsUrl": "https://www.francetvinfo.fr/rss/",
+      "attribution": "franceinfo (France Televisions)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "franceinfo_monde",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "radiofrance_franceinter",
+      "name": "Radio France - France Inter RSS",
+      "url": "https://www.radiofrance.fr/franceinter/rss",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "lang": "fr",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "Public RSS listed on radiofrance.fr/rss; content (c) Radio France; no explicit reuse licence found - headline + link only.",
+      "termsUrl": "https://www.radiofrance.fr/rss",
+      "attribution": "Radio France / France Inter",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description (mostly programme/podcast items, less suited for news ticker)",
+      "testId": "radiofrance_franceinter",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "rtve_noticias",
+      "name": "RTVE Noticias RSS",
+      "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts"
+      ],
+      "countries": [
+        "ES"
+      ],
+      "lang": "es",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Public RSS; RTVE legal notice not retrievable in this pass (404) - content (c) RTVE; headline + link + source only, non-commercial.",
+      "termsUrl": "https://www.rtve.es/rss/",
+      "attribution": "RTVE Noticias",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description. 'temas_internacional.xml' returned 404.",
+      "testId": "rtve_portada",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "npr_news",
+      "name": "NPR News RSS",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts"
+      ],
+      "countries": [
+        "US"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "NPR Terms of Use: no reproduction/republishing without consent except as provided; personal, noncommercial use; linking permitted if it does not imply endorsement.",
+      "termsUrl": "https://www.npr.org/about-npr/179876898/terms-of-use",
+      "attribution": "NPR",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description. ACAO fixed to https://apps.npr.org -> browser blocked.",
+      "testId": "npr_news",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "npr_world",
+      "name": "NPR World RSS",
+      "url": "https://feeds.npr.org/1004/rss.xml",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security"
+      ],
+      "countries": [
+        "US",
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "needs-proxy",
+      "httpStatus": 200,
+      "terms": "NPR Terms of Use: no reproduction/republishing without consent except as provided; personal, noncommercial use; linking permitted if it does not imply endorsement.",
+      "termsUrl": "https://www.npr.org/about-npr/179876898/terms-of-use",
+      "attribution": "NPR",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description",
+      "testId": "npr_world",
+      "testedAt": "2026-11-29T05:37:04Z"
+    },
+    {
+      "id": "dw_en",
+      "name": "DW English - all (RSS 2.0)",
+      "url": "https://rss.dw.com/xml/rss-en-all",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "energy"
+      ],
+      "countries": [
+        "DE",
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Public DW RSS; content (c) Deutsche Welle (German copyright law); no explicit RSS licence found in this pass - headline + link + source only, non-commercial.",
+      "termsUrl": "https://www.dw.com/en/conditions-of-participation/a-16372765",
+      "attribution": "DW (Deutsche Welle)",
+      "fields": "channel/item: title, link, pubDate (RFC 822), description. RDF variant rss.dw.com/rdf/rss-en-all also 200.",
+      "testId": "dw_en_xml",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "dw_de",
+      "name": "DW Deutsch - alle (RDF)",
+      "url": "https://rss.dw.com/rdf/rss-de-all",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security",
+        "energy"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "lang": "de",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Public DW RSS; content (c) Deutsche Welle (German copyright law); no explicit RSS licence found in this pass - headline + link + source only, non-commercial.",
+      "termsUrl": "https://www.dw.com/en/conditions-of-participation/a-16372765",
+      "attribution": "DW (Deutsche Welle)",
+      "fields": "rdf:RDF/item: title, link, dc:date (ISO 8601), description",
+      "testId": "dw_de",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "dw_es",
+      "name": "DW Espanol - todo (RDF)",
+      "url": "https://rss.dw.com/rdf/rss-sp-all",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "es",
+      "cors": "yes",
+      "status": "ok",
+      "httpStatus": 200,
+      "terms": "Public DW RSS; content (c) Deutsche Welle (German copyright law); no explicit RSS licence found in this pass - headline + link + source only, non-commercial.",
+      "termsUrl": "https://www.dw.com/en/conditions-of-participation/a-16372765",
+      "attribution": "DW (Deutsche Welle)",
+      "fields": "rdf:RDF/item: title, link, dc:date (ISO 8601), description",
+      "testId": "dw_es",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "dw_fr",
+      "name": "DW Francais (rss-fr-all)",
+      "url": "https://rss.dw.com/rdf/rss-fr-all",
+      "kind": "rss",
+      "type": "media",
+      "topics": [
+        "security"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "fr",
+      "cors": "yes",
+      "status": "failed",
+      "httpStatus": 200,
+      "terms": "Public DW RSS; content (c) Deutsche Welle (German copyright law); no explicit RSS licence found in this pass - headline + link + source only, non-commercial.",
+      "termsUrl": "https://www.dw.com/en/conditions-of-participation/a-16372765",
+      "attribution": "DW (Deutsche Welle)",
+      "fields": "200 but body 'Error: no feed by that name.' for rss-fr-all, rss-fr-afr and xml/rss-fr-all - French feed name unknown; dropped.",
+      "testId": "dw_fr",
+      "testedAt": "2026-11-29T05:37:05Z"
+    },
+    {
+      "id": "gdelt_doc",
+      "name": "GDELT DOC 2.0 article list",
+      "url": "https://api.gdeltproject.org/api/v2/doc/doc?query={query}&mode=artlist&format=json&maxrecords=25&timespan=1d",
+      "kind": "json",
+      "type": "media",
+      "topics": [
+        "security",
+        "alerts",
+        "energy",
+        "health"
+      ],
+      "countries": [
+        "WORLD"
+      ],
+      "lang": "en",
+      "cors": "no",
+      "status": "failed",
+      "httpStatus": 0,
+      "terms": "GDELT data free for any use incl. commercial; must cite The GDELT Project with link. Rate limit: 1 request per 5 s (from 429 body). Linked articles remain publishers' copyright.",
+      "termsUrl": "https://www.gdeltproject.org/about.html#termsofuse",
+      "attribution": "Source: The GDELT Project (gdeltproject.org)",
+      "fields": "articles[]: title, url, seendate (YYYYMMDDTHHMMSSZ), domain, language, sourcecountry. Test: 3x 429 (shared IP) + 1 timeout; 429 response had no ACAO header -> CORS unverified (marked no).",
+      "testId": "gdelt4",
+      "testedAt": "2026-11-29T05:46:58Z"
+    }
+  ]
+}
