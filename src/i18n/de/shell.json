@@ -95,6 +95,10 @@
         "title": "Bewegung und Animationen",
         "keywords": "bewegung animation reduzieren übergänge"
       },
+      "theme": {
+        "title": "Design (hell oder dunkel)",
+        "keywords": "design thema dunkel hell dunkelmodus defcon editorial farben aussehen"
+      },
       "ticker": {
         "title": "Nachrichtenticker",
         "keywords": "ticker schlagzeilen nachrichten aktualisierung"

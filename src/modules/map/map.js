@@ -223,6 +223,7 @@ P.define('map', (use) => {
   events.on('layer:data', ({ id, loading } = {}) => {
     if (!loading) renderOverlay(id);
   });
+  events.on('theme:change', () => renderAllOverlays());
   events.on('state:change', (changed) => {
     if (!main) return;
     if (changed.includes('location')) drawLocations();

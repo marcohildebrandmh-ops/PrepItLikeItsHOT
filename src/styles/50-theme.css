@@ -1,0 +1,264 @@
+/* Theme layer. Part 1 maps vendor (Leaflet) colours onto tokens for every design.
+   Part 2 is the Defcon design: an operations-room look built only from tokens. */
+
+/* ---------- Leaflet on tokens ---------- */
+
+:root:root .leaflet-container { background: var(--surface-2); color: var(--ink); }
+
+:root:root .leaflet-container a { color: var(--accent-text); }
+
+:root:root .leaflet-bar,
+:root:root .leaflet-touch .leaflet-bar { border: 1px solid var(--line-strong); box-shadow: var(--shadow-1); }
+
+:root:root .leaflet-bar a,
+:root:root .leaflet-control-layers-toggle {
+  background-color: var(--surface);
+  border-bottom-color: var(--line);
+  color: var(--ink);
+}
+
+:root:root .leaflet-bar a:hover,
+:root:root .leaflet-bar a:focus { background-color: var(--surface-2); color: var(--ink); }
+
+:root:root .leaflet-bar a.leaflet-disabled { background-color: var(--surface-2); color: var(--ink-3); }
+
+:root:root .leaflet-control-layers { background: var(--surface); color: var(--ink); }
+
+:root:root .leaflet-control-layers-separator { border-top-color: var(--line); }
+
+:root:root .leaflet-container .leaflet-control-attribution { background: var(--map-attr); color: var(--ink-2); }
+
+:root:root .leaflet-control-scale-line { color: var(--ink-2); }
+
+:root:root .leaflet-control-scale-line { background: var(--map-attr); border-color: var(--ink-3); text-shadow: none; }
+
+:root:root .leaflet-popup-content-wrapper,
+:root:root .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
+
+:root:root .leaflet-container a.leaflet-popup-close-button { color: var(--ink-2); }
+
+:root:root .leaflet-container a.leaflet-popup-close-button:hover,
+:root:root .leaflet-container a.leaflet-popup-close-button:focus { color: var(--ink); }
+
+:root:root .leaflet-tooltip {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-1);
+}
+
+:root:root .leaflet-tooltip-top::before { border-top-color: var(--line-strong); }
+:root:root .leaflet-tooltip-bottom::before { border-bottom-color: var(--line-strong); }
+:root:root .leaflet-tooltip-left::before { border-left-color: var(--line-strong); }
+:root:root .leaflet-tooltip-right::before { border-right-color: var(--line-strong); }
+
+:root:root .leaflet-div-icon { background: var(--surface); border-color: var(--line-strong); }
+
+:root:root .leaflet-tile-pane { filter: var(--map-tiles-filter); }
+
+/* ---------- Defcon ---------- */
+
+@media screen {
+  html[data-theme="defcon"] body {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+  }
+
+  /* Masthead: a console bar with a faint scanline texture behind its content. */
+  html[data-theme="defcon"] .masthead {
+    background: var(--surface);
+    border-top-width: 2px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  html[data-theme="defcon"] .masthead::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, var(--scanline) 2px, var(--scanline) 3px);
+    pointer-events: none;
+  }
+
+  html[data-theme="defcon"] :is(.brand-word, .onb-brand-word) {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+  }
+
+  html[data-theme="defcon"] :is(.brand-dot, .onb-brand-dot) {
+    align-self: center;
+    margin: 0 0 0 4px;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 1px;
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+
+  @media (min-width: 768px) {
+    html[data-theme="defcon"] .search-trigger { background: var(--bg); border-color: var(--line-strong); }
+    html[data-theme="defcon"] .search-trigger:hover { border-color: var(--accent); }
+  }
+
+  html[data-theme="defcon"] kbd { background: var(--surface-2); border-color: var(--line-strong); font-family: var(--font-mono); }
+
+  html[data-theme="defcon"] .sos-trigger,
+  html[data-theme="defcon"] .sos-num { border-radius: var(--r-1); }
+
+  html[data-theme="defcon"] .sos-trigger-num { font-family: var(--font-mono); }
+
+  html[data-theme="defcon"] .lang { font-family: var(--font-mono); }
+
+  /* Rail */
+  html[data-theme="defcon"] .rail { background: var(--surface); }
+
+  html[data-theme="defcon"] .main-col { border-left-color: var(--line-strong); }
+
+  html[data-theme="defcon"] .nav-link { letter-spacing: 0.01em; }
+
+  html[data-theme="defcon"] .nav-link[aria-current="page"]::before { border-radius: 0; box-shadow: 0 0 10px var(--glow); }
+
+  html[data-theme="defcon"] .nav-index { color: var(--ink-3); }
+
+  /* Page head: monospaced kicker with a cursor, condensed title, sans lede. */
+  html[data-theme="defcon"] .page-head { border-bottom-color: var(--line-strong); }
+
+  html[data-theme="defcon"] .page-head .kicker::after {
+    content: "";
+    align-self: center;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: calc(-1 * var(--s-2));
+    background: var(--accent);
+    animation: defcon-blink 1.1s steps(1, end) infinite;
+  }
+
+  html[data-theme="defcon"] .kicker-num { color: var(--ink-3); }
+
+  html[data-theme="defcon"] .page-title { font-weight: 600; letter-spacing: 0; }
+
+  html[data-theme="defcon"] .lede,
+  html[data-theme="defcon"] .disclaimer-text { font-family: var(--font-sans); }
+
+  html[data-theme="defcon"] .block-title,
+  html[data-theme="defcon"] .acc-title,
+  html[data-theme="defcon"] .modal-title { letter-spacing: 0.01em; }
+
+  /* Labels and small caps become monospaced readouts. */
+  html[data-theme="defcon"] :is(.kpi-head, .ring-label, .ring-sub, .how-label, .how-static-kicker, .disclaimer-lang,
+    .lyr-group-title, .map-list-head, .lt-group-title, .news-filter-label, .ticker-label, .home-lever-kicker, .map-pick-kicker) {
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  /* Tabs: uppercase readouts with a square amber indicator. */
+  html[data-theme="defcon"] .tab {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  html[data-theme="defcon"] .tabs-indicator { height: 2px; border-radius: 0; box-shadow: 0 0 10px var(--glow); }
+
+  html[data-theme="defcon"] .page-head:has(+ .tabs) + .tabs .tablist-bar { border-top-color: var(--line-strong); }
+
+  /* Figures */
+  html[data-theme="defcon"] :is(.kpi-value, .ring-value, .home-ring .ring-value) {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  html[data-theme="defcon"] :is(.ring-label, .ring-sub) { font-size: 0.6875rem; letter-spacing: 0.08em; }
+
+  html[data-theme="defcon"] .kpi-list,
+  html[data-theme="defcon"] .kpi-rows { border-top-color: var(--line-strong); }
+
+  html[data-theme="defcon"] .ring-arc { filter: drop-shadow(0 0 4px var(--glow)); }
+
+  /* Status: squared tags with a hairline in the status colour. */
+  html[data-theme="defcon"] .status {
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px currentColor;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  html[data-theme="defcon"] .home-cov-label .status { box-shadow: none; }
+
+  /* Controls */
+  html[data-theme="defcon"] .btn { letter-spacing: 0.01em; }
+
+  html[data-theme="defcon"] .btn-secondary { background: var(--surface-2); }
+
+  html[data-theme="defcon"] .btn-secondary:hover { border-color: var(--accent); }
+
+  html[data-theme="defcon"] :is(.input, .select, .textarea) { background-color: var(--bg); }
+
+  html[data-theme="defcon"] :is(.input, .select, .textarea):focus-visible { border-color: var(--accent); }
+
+  html[data-theme="defcon"] .switch::before { background: var(--ink); box-shadow: none; }
+
+  html[data-theme="defcon"] .switch:checked::before { background: var(--accent-ink); }
+
+  html[data-theme="defcon"] .empty-icon,
+  html[data-theme="defcon"] .map-placeholder-icon { border-radius: var(--r-1); background: var(--surface-2); }
+
+  /* Overlays */
+  html[data-theme="defcon"] .modal { border-top-width: 2px; }
+
+  html[data-theme="defcon"] .modal-actions,
+  html[data-theme="defcon"] .palette-hint { background: var(--surface-2); }
+
+  html[data-theme="defcon"] .palette { border-color: var(--line-strong); }
+
+  html[data-theme="defcon"] .toast { border: 1px solid var(--line-strong); border-left-width: 4px; }
+
+  html[data-theme="defcon"] .toast-ok { border-left-color: var(--inverse-ok); }
+  html[data-theme="defcon"] .toast-watch { border-left-color: var(--inverse-watch); }
+  html[data-theme="defcon"] .toast-warning { border-left-color: var(--inverse-warning); }
+  html[data-theme="defcon"] .toast-critical { border-left-color: var(--inverse-critical); }
+
+  /* Selected segments and chips light up amber instead of inverting. */
+  html[data-theme="defcon"] .news-seg-input:checked + .news-seg-label,
+  html[data-theme="defcon"] .news-chip-input:checked + .news-chip-label {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  html[data-theme="defcon"] .news-chip-input:checked + .news-chip-label .news-chip-code { color: var(--accent-ink); }
+
+  html[data-theme="defcon"] .ticker { background: var(--surface); }
+
+  html[data-theme="defcon"] .ticker-label { color: var(--accent-text); }
+
+  /* Map frame */
+  html[data-theme="defcon"] .map-frame { border-color: var(--line-strong); }
+
+  html[data-theme="defcon"] .map-frame .leaflet-popup-content-wrapper { box-shadow: var(--shadow-2); }
+}
+
+@keyframes defcon-blink {
+  50% { opacity: 0; }
+}
+
+/* Decorative texture and the cursor are dropped whenever motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="defcon"]:not([data-motion="full"]) .masthead::after,
+  html[data-theme="defcon"]:not([data-motion="full"]) .page-head .kicker::after { display: none; }
+}
+
+html[data-theme="defcon"][data-motion="reduce"] .masthead::after,
+html[data-theme="defcon"][data-motion="reduce"] .page-head .kicker::after { display: none; }
+
+/* Printable sheets are previewed as white paper; their headings must not take the dark design's ink. */
+html[data-theme="defcon"] .g-sheet :is(h1, h2, h3, h4, h5, h6) { color: inherit; }

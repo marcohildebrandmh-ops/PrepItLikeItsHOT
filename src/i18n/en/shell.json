@@ -95,6 +95,10 @@
         "title": "Motion and animations",
         "keywords": "motion animation reduce transitions"
       },
+      "theme": {
+        "title": "Design (light or dark)",
+        "keywords": "design theme dark mode light defcon editorial colours colors appearance"
+      },
       "ticker": {
         "title": "News ticker",
         "keywords": "ticker headlines news refresh interval"

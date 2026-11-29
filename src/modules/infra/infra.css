@@ -269,7 +269,8 @@ button.infra-row:focus-visible { outline: 2px solid var(--accent); outline-offse
 .infra-pin-pharmacy { background: var(--critical); }
 
 .infra-pin-shelter,
-.infra-pin-water { background: #1F5F8B; }
+.infra-pin-water { background: var(--water); }
+.leaflet-container path.infra-wd-dot { stroke: var(--ink-2); fill: var(--surface); }
 
 .infra-pin-fire,
 .infra-pin-police { background: var(--warning); }
@@ -297,7 +298,7 @@ button.infra-row:focus-visible { outline: 2px solid var(--accent); outline-offse
 
 .infra-map-note-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s-3);
-  border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(255, 255, 255, .96);
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--map-chip-solid);
   font: 600 12px/1 var(--font-sans); color: var(--ink); cursor: pointer; box-shadow: var(--shadow-1);
 }
 
@@ -307,7 +308,7 @@ button.infra-row:focus-visible { outline: 2px solid var(--accent); outline-offse
 
 .infra-map-note-panel {
   max-height: 40vh; overflow: auto; padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--line); border-radius: var(--r-1); background: rgba(255, 255, 255, .97); color: var(--ink-2);
+  border: 1px solid var(--line); border-radius: var(--r-1); background: var(--map-chip-solid); color: var(--ink-2);
 }
 
 .infra-map-note-panel[hidden] { display: none; }

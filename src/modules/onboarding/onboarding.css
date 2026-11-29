@@ -15,7 +15,7 @@
   overflow: hidden;
 }
 
-.onb::backdrop { background: rgba(21, 19, 15, .58); }
+.onb::backdrop { background: var(--backdrop-strong); }
 
 .onb[open] { animation: fade-up var(--dur-2) var(--ease); }
 
@@ -34,7 +34,7 @@
   align-items: center;
   gap: var(--s-3);
   padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 .onb-brand { display: inline-flex; align-items: baseline; gap: 2px; margin-right: auto; }
@@ -130,7 +130,7 @@
 
 .onb-disclaimer {
   padding: var(--s-4) var(--s-5);
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid var(--rule);
   background: var(--surface);
   font-family: var(--font-display);
   font-size: 1.0625rem;
@@ -185,7 +185,7 @@
 
 /* Household counters */
 
-.onb-counters { list-style: none; border-top: 1px solid var(--ink); }
+.onb-counters { list-style: none; border-top: 1px solid var(--rule); }
 
 .onb-counter {
   display: grid;

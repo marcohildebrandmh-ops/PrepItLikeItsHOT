@@ -63,6 +63,7 @@ P.define('search', (use) => {
     { id: 'units', tab: 'general', param: 'units', icon: 'scale' },
     { id: 'language', tab: 'general', param: 'language', icon: 'languages' },
     { id: 'country', tab: 'general', param: 'country', icon: 'flag' },
+    { id: 'theme', tab: 'general', param: 'theme', icon: 'moon' },
     { id: 'motion', tab: 'general', param: 'motion', icon: 'sliders-horizontal' },
     { id: 'ticker', tab: 'general', param: 'ticker', icon: 'newspaper' },
     { id: 'proxy', tab: 'keys', icon: 'shield' },

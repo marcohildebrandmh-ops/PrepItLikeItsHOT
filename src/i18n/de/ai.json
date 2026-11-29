@@ -159,7 +159,7 @@
   },
   "keys": {
     "warningLabel": "In diesem Browser gespeichert",
-    "storageWarning": "Schlüssel werden im localStorage dieses Browsers gespeichert. Alle mit Zugriff auf dieses Gerät sowie Browser-Erweiterungen können sie lesen. Sie werden nie exportiert und nie in KI-Daten mitgesendet.",
+    "storageWarning": "Schlüssel bleiben in diesem Browser auf diesem Gerät. Wer dieses Gerät nutzt, und Browser-Erweiterungen könnten sie lesen. Sie werden nie exportiert und nie in den Analysedaten mitgesendet.",
     "warningMore": "Verwende nach Möglichkeit Schlüssel mit niedrigen Limits und entferne sie auf geteilten Geräten.",
     "show": "Schlüssel anzeigen",
     "hide": "Schlüssel verbergen",

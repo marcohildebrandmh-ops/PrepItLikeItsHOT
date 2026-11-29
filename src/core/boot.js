@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const settings = store.get().settings;
   i18n.setLang(settings.lang || i18n.detect(), { persist: false });
   html.dataset.motion = settings.motion || 'system';
+  const theme = P.use('theme');
+  theme.apply();
 
   const shell = P.use('shell');
   const router = P.use('router');
@@ -38,6 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!changed.includes('settings')) return;
     const s = store.get().settings;
     html.dataset.motion = s.motion || 'system';
+    theme.apply();
     const wanted = s.lang || i18n.detect();
     if (wanted !== i18n.lang()) i18n.setLang(wanted, { persist: false });
     shell.refreshEmergency();

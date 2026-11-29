@@ -144,7 +144,7 @@
 .home-lead {
   display: grid;
   grid-template-columns: minmax(22rem, 5fr) minmax(0, 8fr);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 .home-score {
@@ -408,7 +408,7 @@
 }
 
 .home-next-list,
-.home-near-list { list-style: none; border-top: 1px solid var(--ink); }
+.home-near-list { list-style: none; border-top: 1px solid var(--rule); }
 
 .home-next-row {
   position: relative;

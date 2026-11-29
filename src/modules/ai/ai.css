@@ -121,12 +121,12 @@
 .ai-result {
   margin-top: var(--s-6);
   padding-top: var(--s-4);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--rule);
 }
 
 .ai-result:focus { outline: none; }
 
-.ai-result:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.ai-result:focus-visible { outline: 2px solid var(--rule); outline-offset: 4px; }
 
 .ai-result-head {
   display: flex;
@@ -199,7 +199,7 @@ h4.ai-text-h { font-size: var(--fs-md); }
   color: var(--ink);
 }
 
-.ai-preview-json:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ai-preview-json:focus-visible { outline: 2px solid var(--rule); outline-offset: 2px; }
 
 .ai-preview-json-sm { max-height: 28vh; font-size: 0.75rem; }
 

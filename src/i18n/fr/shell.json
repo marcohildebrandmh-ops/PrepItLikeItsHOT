@@ -95,6 +95,10 @@
         "title": "Mouvements et animations",
         "keywords": "mouvement animation réduire transitions"
       },
+      "theme": {
+        "title": "Apparence (claire ou sombre)",
+        "keywords": "apparence thème sombre clair mode sombre defcon éditorial couleurs design"
+      },
       "ticker": {
         "title": "Bandeau d’actualités",
         "keywords": "bandeau titres actualités actualisation"

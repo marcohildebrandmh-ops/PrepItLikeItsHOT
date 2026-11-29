@@ -159,7 +159,7 @@
   },
   "keys": {
     "warningLabel": "Guardado en este navegador",
-    "storageWarning": "Las claves se guardan en el localStorage de este navegador. Cualquier persona con acceso a este dispositivo, y las extensiones del navegador, pueden leerlas. Nunca se exportan ni se envían dentro de los datos para la IA.",
+    "storageWarning": "Las claves se quedan en este navegador, en este dispositivo. Quien use este dispositivo y las extensiones del navegador podrían leerlas. Nunca se exportan ni se incluyen en los datos enviados para el análisis.",
     "warningMore": "Usa claves con límites bajos cuando puedas y elimínalas en dispositivos compartidos.",
     "show": "Mostrar la clave",
     "hide": "Ocultar la clave",

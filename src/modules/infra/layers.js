@@ -191,7 +191,7 @@ P.define('layer:military', (use) => {
         const label = s.n || t('infra.unnamed');
         let layer;
         if (s.src === 'wikidata') {
-          layer = L.circleMarker([s.la, s.lo], { radius: 6, weight: 1.5, dashArray: '3 3', color: '#4A463F', fillColor: '#FFFFFF', fillOpacity: 0.9, className: 'infra-wd-dot' });
+          layer = L.circleMarker([s.la, s.lo], { radius: 6, weight: 1.5, dashArray: '3 3', fillOpacity: 0.9, className: 'infra-wd-dot' });
           layer.bindPopup(() => popup(use, s, from, t('infra.wikidata.label')));
         } else {
           layer = L.marker([s.la, s.lo], {

@@ -26,7 +26,13 @@
     "unitsMetric": "Metric (L, kg, km)",
     "unitsImperial": "Imperial (gal, lb, mi)",
     "displayTitle": "Display and updates",
-    "displayLede": "How the app moves and how often it checks for news.",
+    "displayLede": "How the app looks and moves, and how often it checks for news.",
+    "theme": "Design",
+    "themeHint": "Defcon is a dark, high-contrast operations-room look. The name only describes the style; it does not show any alert level.",
+    "themeEditorial": "Editorial (light)",
+    "themeDefcon": "Defcon (dark, tactical)",
+    "themeSystem": "Follow system (light: Editorial, dark: Defcon)",
+    "themeApplied": "Design changed to {name}.",
     "motion": "Motion",
     "motionHint": "Reduce turns off animations and transitions.",
     "motionSystem": "Follow system setting",
@@ -156,10 +162,12 @@
     "authorityCall": "In an emergency, call {number}.",
     "authorityNone": "no official source on file yet",
     "authoritySetCountry": "Choose your country to see your national authority",
-    "euBaseline": "EU baseline"
+    "euBaseline": "EU baseline",
+    "storageLabel": "Storage",
+    "storageNote": "Data stays in this browser's storage for this site."
   },
   "keys": {
-    "originTitle": "Storage is shared with the whole web address",
-    "originText": "Browser storage belongs to the web origin ({origin}), not to this app alone. Every other page on the same origin, for example other projects on the same github.io account domain, can read your keys and saved data. For sensitive use, run PREPPER on its own domain and prefer keys with low spending limits."
+    "sharedTitle": "Shared hosting domain",
+    "sharedText": "This copy runs on a shared hosting domain ({domain}). Other sites on the same domain could read data stored by this browser for that domain. For sensitive keys, host PREPPER on its own domain."
   }
 }

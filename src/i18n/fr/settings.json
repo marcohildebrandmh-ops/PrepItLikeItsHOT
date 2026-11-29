@@ -26,7 +26,13 @@
     "unitsMetric": "Métrique (L, kg, km)",
     "unitsImperial": "Impérial (gal, lb, mi)",
     "displayTitle": "Affichage et mises à jour",
-    "displayLede": "Les animations de l’application et la fréquence de vérification des actualités.",
+    "displayLede": "L’apparence et les animations de l’application, et la fréquence de vérification des actualités.",
+    "theme": "Apparence",
+    "themeHint": "Defcon est un style sombre et très contrasté de salle d’opérations. Le nom décrit uniquement le style et n’indique aucun niveau d’alerte.",
+    "themeEditorial": "Éditorial (clair)",
+    "themeDefcon": "Defcon (sombre, tactique)",
+    "themeSystem": "Suivre le système (clair : Éditorial, sombre : Defcon)",
+    "themeApplied": "Apparence changée : {name}.",
     "motion": "Animations",
     "motionHint": "Réduites désactive animations et transitions.",
     "motionSystem": "Suivre le réglage du système",
@@ -156,10 +162,12 @@
     "authorityCall": "En cas d’urgence, appelez le {number}.",
     "authorityNone": "pas encore de source officielle enregistrée",
     "authoritySetCountry": "Choisissez votre pays pour voir votre autorité nationale",
-    "euBaseline": "référence UE"
+    "euBaseline": "référence UE",
+    "storageLabel": "Stockage",
+    "storageNote": "Les données restent dans le stockage de ce navigateur pour ce site."
   },
   "keys": {
-    "originTitle": "Le stockage est partagé avec toute l’adresse web",
-    "originText": "Le stockage du navigateur appartient à l’origine web ({origin}), pas à cette seule application. Toute autre page de la même origine, par exemple d’autres projets sur le même domaine de compte github.io, peut lire vos clés et vos données enregistrées. Pour un usage sensible, utilisez PREPPER sur son propre domaine et privilégiez des clés à faible plafond de dépenses."
+    "sharedTitle": "Domaine d’hébergement partagé",
+    "sharedText": "Cette copie fonctionne sur un domaine d’hébergement partagé ({domain}). D’autres sites du même domaine pourraient lire les données que ce navigateur enregistre pour ce domaine. Pour des clés sensibles, hébergez PREPPER sur son propre domaine."
   }
 }

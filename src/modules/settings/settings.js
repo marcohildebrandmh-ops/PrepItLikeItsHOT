@@ -51,6 +51,18 @@ P.define('section:settings', (use) => {
     saved();
   }
 
+  const THEMES = ['editorial', 'defcon', 'system'];
+  const themeLabel = (v) => t(`settings.general.theme${v[0].toUpperCase()}${v.slice(1)}`);
+
+  /* The design switches at once (boot listens to state:change); the toast names the new design. */
+  function setTheme(v) {
+    const value = THEMES.includes(v) ? v : 'editorial';
+    store.update((s) => {
+      s.settings.theme = value;
+    });
+    ui.toast(t('settings.general.themeApplied', { name: themeLabel(value) }), 'ok', { timeout: 2400 });
+  }
+
   function row(label, hint, control) {
     return h('div', { class: 'form-row' },
       h('div', { class: 'form-row-text' }, label, hint ? h('p', { class: 'hint', id: `${control.id}-hint` }, hint) : null),
@@ -135,6 +147,8 @@ P.define('section:settings', (use) => {
           ], s.units, (v) => setSetting('units', v)))),
       ui.section({ title: t('settings.general.displayTitle'), lede: t('settings.general.displayLede') },
         h('div', { class: 'form-rows' },
+          selectRow('settings-theme', 'settings.general.theme', 'settings.general.themeHint', THEMES.map((v) => ({ value: v, label: themeLabel(v) })),
+            THEMES.includes(s.theme) ? s.theme : 'editorial', setTheme),
           selectRow('settings-motion', 'settings.general.motion', 'settings.general.motionHint', [
             { value: 'system', label: t('settings.general.motionSystem') },
             { value: 'reduce', label: t('settings.general.motionReduce') },
@@ -149,16 +163,26 @@ P.define('section:settings', (use) => {
               'aria-describedby': 'settings-ticker-hint',
               on: { change: (e) => setSetting('tickerEnabled', e.currentTarget.checked) },
             })))));
-    focusParam(el, param, { language: 'settings-lang', country: 'settings-country', units: 'settings-units', motion: 'settings-motion', ticker: 'settings-ticker' });
+    focusParam(el, param, { language: 'settings-lang', country: 'settings-country', units: 'settings-units', theme: 'settings-theme', motion: 'settings-motion', ticker: 'settings-ticker' });
   }
 
-  /* Browser storage is shared by every page on the same origin, not only this app. */
+  /* Browser storage is shared by every page on the same origin. That only matters on multi-tenant
+     hosting domains where unrelated sites share one registrable domain; elsewhere nothing is shown. */
+  const SHARED_HOSTS = ['github.io', 'gitlab.io', 'netlify.app', 'vercel.app', 'pages.dev', 'web.app', 'firebaseapp.com', 'surge.sh', 'glitch.me', 'neocities.org'];
+
+  function sharedHost() {
+    const host = String(location.hostname || '').toLowerCase();
+    return SHARED_HOSTS.find((d) => host.endsWith(`.${d}`)) || null;
+  }
+
   function originNote() {
+    const domain = sharedHost();
+    if (!domain) return null;
     return h('aside', { class: 'origin-note' },
-      ui.icon('shield', { size: 18, cls: 'origin-note-icon' }),
+      ui.icon('info', { size: 18, cls: 'origin-note-icon' }),
       h('div', null,
-        h('p', { class: 'origin-note-title' }, t('settings.keys.originTitle')),
-        h('p', null, t('settings.keys.originText', { origin: location.origin }))));
+        h('p', { class: 'origin-note-title' }, t('settings.keys.sharedTitle')),
+        h('p', null, t('settings.keys.sharedText', { domain }))));
   }
 
   function hook(tab) {
@@ -170,8 +194,9 @@ P.define('section:settings', (use) => {
       if (tab !== 'keys' && tab !== 'ai') return P.use(`settings:${tab}`).render(el);
       /* the hook may redraw its own container, so the note lives next to it */
       const inner = h('div', { class: 'settings-hook' });
-      if (tab === 'keys') el.append(originNote(), inner);
-      else el.append(inner, originNote());
+      const note = originNote();
+      if (tab === 'keys') el.append(...[note, inner].filter(Boolean));
+      else el.append(...[inner, note].filter(Boolean));
       return P.use(`settings:${tab}`).render(inner);
     };
   }
@@ -423,7 +448,8 @@ P.define('section:settings', (use) => {
           h('div', null, h('dt', null, t('settings.about.version')), h('dd', { class: 'num' }, build.version)),
           h('div', null, h('dt', null, t('settings.about.build')), h('dd', { class: 'num mono' }, build.hash)),
           h('div', null, h('dt', null, t('settings.about.icons')), h('dd', null, build.icons || 'Lucide (ISC)')),
-          h('div', null, h('dt', null, t('settings.about.dataCreated')), h('dd', null, fmtDate(store.get().createdAt))))),
+          h('div', null, h('dt', null, t('settings.about.dataCreated')), h('dd', null, fmtDate(store.get().createdAt))),
+          h('div', null, h('dt', null, t('settings.about.storageLabel')), h('dd', null, t('settings.about.storageNote'))))),
       credits);
 
     if (param === 'credits') requestAnimationFrame(() => credits.scrollIntoView({ block: 'start' }));

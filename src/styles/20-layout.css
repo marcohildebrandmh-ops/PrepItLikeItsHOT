@@ -23,7 +23,7 @@
   padding: env(safe-area-inset-top) max(var(--s-6), env(safe-area-inset-right)) 0 max(var(--s-6), env(safe-area-inset-left));
   background: var(--bg);
   border-top: 3px solid var(--accent);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 .brand {
@@ -253,9 +253,12 @@
 .main {
   flex: 1;
   width: 100%;
+  min-width: 0;
   max-width: calc(var(--content-w) + 2 * var(--gutter));
   padding: var(--s-7) var(--gutter) var(--s-8);
 }
+
+.page, .panel, .tabs { min-width: 0; max-width: 100%; }
 
 .main:focus { outline: none; }
 
@@ -297,7 +300,7 @@
 
 .page-head {
   padding-bottom: var(--s-6);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 .kicker-num {
@@ -409,7 +412,7 @@
     height: auto;
     overflow: visible;
     padding: 0 max(var(--s-1), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--s-1), env(safe-area-inset-left));
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
     background: var(--surface);
   }
   .nav-list {

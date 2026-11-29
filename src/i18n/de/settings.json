@@ -26,7 +26,13 @@
     "unitsMetric": "Metrisch (l, kg, km)",
     "unitsImperial": "Imperial (gal, lb, mi)",
     "displayTitle": "Darstellung und Aktualisierung",
-    "displayLede": "Wie sich die App bewegt und wie oft sie nach Meldungen sucht.",
+    "displayLede": "Wie die App aussieht und sich bewegt und wie oft sie nach Meldungen sucht.",
+    "theme": "Design",
+    "themeHint": "Defcon ist eine dunkle, kontrastreiche Leitstand-Optik. Der Name beschreibt nur den Stil und zeigt keine Warnstufe an.",
+    "themeEditorial": "Editorial (hell)",
+    "themeDefcon": "Defcon (dunkel, taktisch)",
+    "themeSystem": "Wie System (hell: Editorial, dunkel: Defcon)",
+    "themeApplied": "Design auf {name} umgestellt.",
     "motion": "Bewegung",
     "motionHint": "Reduziert schaltet Animationen und Übergänge ab.",
     "motionSystem": "Systemeinstellung folgen",
@@ -156,10 +162,12 @@
     "authorityCall": "Im Notfall: {number}.",
     "authorityNone": "noch keine offizielle Quelle hinterlegt",
     "authoritySetCountry": "Wähle dein Land, um deine nationale Behörde zu sehen",
-    "euBaseline": "EU-Basis"
+    "euBaseline": "EU-Basis",
+    "storageLabel": "Speicher",
+    "storageNote": "Daten bleiben im Speicher dieses Browsers für diese Website."
   },
   "keys": {
-    "originTitle": "Der Speicher gehört zur ganzen Webadresse",
-    "originText": "Der Browserspeicher gehört zum Web-Ursprung ({origin}), nicht nur zu dieser App. Jede andere Seite mit demselben Ursprung, zum Beispiel andere Projekte unter derselben github.io-Kontodomain, kann deine Schlüssel und gespeicherten Daten lesen. Für sensible Nutzung betreibe PREPPER unter einer eigenen Domain und verwende Schlüssel mit niedrigem Ausgabelimit."
+    "sharedTitle": "Geteilte Hosting-Domain",
+    "sharedText": "Diese Kopie läuft auf einer geteilten Hosting-Domain ({domain}). Andere Websites unter derselben Domain könnten Daten lesen, die dieser Browser für diese Domain speichert. Für sensible Schlüssel betreibe PREPPER unter einer eigenen Domain."
   }
 }

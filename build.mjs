@@ -11,7 +11,7 @@ export const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const TEXT_EXT = /\.(js|mjs|css|json|html|svg|md|txt|webmanifest)$/i;
-const PLACEHOLDERS = ['<!--STYLE-->', '<!--SPRITE-->', '<!--DATA-->', '<!--SCRIPT-->', '<!--CSP-->'];
+const PLACEHOLDERS = ['<!--STYLE-->', '<!--PREPAINT-->', '<!--SPRITE-->', '<!--DATA-->', '<!--SCRIPT-->', '<!--CSP-->'];
 
 const rel = (p) => relative(ROOT, p).split(sep).join('/');
 const read = (p) => readFileSync(p, 'utf8');
@@ -195,6 +195,13 @@ function buildStyle() {
   return files.map((p) => `/* ${rel(p)} */\n${read(p).trim()}`).join('\n').replace(/\r\n?/g, '\n').replace(/<\/style/gi, '<\\/style');
 }
 
+/* Tiny head script that applies the saved design before the first paint (its own CSP hash). */
+function buildPrepaint() {
+  const p = join(SRC, 'head', 'prepaint.js');
+  if (!existsSync(p)) return '';
+  return escScript(read(p).trim().replace(/\r\n?/g, '\n'));
+}
+
 function buildData(json, bundles, buildInfo) {
   const blocks = [];
   for (const lang of LANGS) {
@@ -236,11 +243,13 @@ function build({ checkOnly }) {
   const buildInfo = { version: APP_VERSION, hash: contentHash, icons: ICON_SET };
   const data = buildData(json, i18n.bundles, buildInfo);
   const scriptHash = sha(script, 'base64');
+  const prepaint = buildPrepaint();
+  const prepaintSrc = prepaint ? ` 'sha256-${sha(prepaint, 'base64')}'` : '';
   const styleText = `\n${style}\n`;
   const styleHash = sha(styleText, 'base64');
   const csp = [
     "default-src 'self'",
-    `script-src 'self' 'sha256-${scriptHash}'`,
+    `script-src 'self' 'sha256-${scriptHash}'${prepaintSrc}`,
     `style-src 'self' 'sha256-${styleHash}'`,
     "img-src 'self' data: blob: https:",
     "connect-src 'self' https:",
@@ -255,6 +264,7 @@ function build({ checkOnly }) {
   const html = template
     .replace('<!--CSP-->', () => `<meta http-equiv="Content-Security-Policy" content="${csp}">`)
     .replace('<!--STYLE-->', () => `<style>${styleText}</style>`)
+    .replace('<!--PREPAINT-->', () => (prepaint ? `<script>${prepaint}</script>` : ''))
     .replace('<!--SPRITE-->', () => sprite)
     .replace('<!--DATA-->', () => data)
     .replace('<!--SCRIPT-->', () => `<script>${script}</script>`);

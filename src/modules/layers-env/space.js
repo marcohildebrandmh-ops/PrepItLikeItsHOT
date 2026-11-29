@@ -197,7 +197,7 @@ P.define('layer:aurora', (use) => {
     },
     render(L, map, d) {
       const renderer = L.canvas({ padding: 0.2 });
-      const color = kit.cssVar('--ok', '#2F7A4C');
+      const color = kit.cssVar('--ok', 'currentColor');
       const g = L.layerGroup();
       const c = d.cells || [];
       for (let i = 0; i < c.length; i += 3) {

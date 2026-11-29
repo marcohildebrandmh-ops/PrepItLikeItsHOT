@@ -1,9 +1,9 @@
 @media print {
   @page { margin: 16mm 14mm; }
 
-  html, body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  html, body { background: var(--print-paper); color: var(--print-ink); font-size: 11pt; }
 
-  .masthead { position: static; border-top: 0; border-bottom: 1pt solid #000000; min-height: 0; padding: 0 0 6pt; }
+  .masthead { position: static; border-top: 0; border-bottom: 1pt solid var(--print-ink); min-height: 0; padding: 0 0 6pt; }
 
   .masthead-tools,
   .rail,
@@ -24,9 +24,9 @@
 
   .main { max-width: none; padding: 12pt 0 0; }
 
-  .site-foot { margin: 12pt 0 0; padding: 6pt 0 0; border-top: 0.5pt solid #000000; color: #000000; }
+  .site-foot { margin: 12pt 0 0; padding: 6pt 0 0; border-top: 0.5pt solid var(--print-ink); color: var(--print-ink); }
 
-  .page-head { border-bottom: 1pt solid #000000; padding-bottom: 8pt; }
+  .page-head { border-bottom: 1pt solid var(--print-ink); padding-bottom: 8pt; }
 
   .panel { padding-top: 12pt; }
 
@@ -38,13 +38,13 @@
 
   h1, h2, h3, h4 { break-after: avoid; }
 
-  a { color: #000000; text-decoration: underline; }
+  a { color: var(--print-ink); text-decoration: underline; }
 
   a.ext[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; word-break: break-all; }
 
   .status { border: 0.5pt solid currentColor; background: none !important; }
 
-  .how { background: none; border: 0.5pt solid #000000; }
+  .how { background: none; border: 0.5pt solid var(--print-ink); }
 
   * { box-shadow: none !important; animation: none !important; transition: none !important; }
 }

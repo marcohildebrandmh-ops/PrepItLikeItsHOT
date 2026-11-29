@@ -95,6 +95,10 @@
         "title": "Movimiento y animaciones",
         "keywords": "movimiento animación reducir transiciones"
       },
+      "theme": {
+        "title": "Diseño (claro u oscuro)",
+        "keywords": "diseño tema oscuro claro modo oscuro defcon editorial colores apariencia"
+      },
       "ticker": {
         "title": "Teletipo de noticias",
         "keywords": "teletipo titulares noticias actualización"

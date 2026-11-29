@@ -12,7 +12,7 @@ P.define('store', (use) => {
       createdAt: now,
       updatedAt: now,
       settings: {
-        lang: null, country: null, units: 'metric', motion: 'system',
+        lang: null, country: null, units: 'metric', motion: 'system', theme: 'editorial',
         tickerEnabled: false, newsIntervalMin: 15, newsRegion: 'location', newsLangs: [],
         disclaimerAcceptedAt: null, onboardingDone: false, persistRequested: false,
       },

@@ -159,7 +159,7 @@
   },
   "keys": {
     "warningLabel": "Stored in this browser",
-    "storageWarning": "Keys are stored in this browser's localStorage. Anyone with access to this device, and browser extensions, can read them. They are never exported and never sent inside AI data.",
+    "storageWarning": "Keys stay in this browser on this device. Anyone using this device, and browser extensions, could read them. They are never exported and never included in the data sent for analysis.",
     "warningMore": "Use keys with low limits where you can, and remove them on shared devices.",
     "show": "Show key",
     "hide": "Hide key",

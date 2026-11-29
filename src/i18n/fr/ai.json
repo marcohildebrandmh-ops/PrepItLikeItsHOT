@@ -159,7 +159,7 @@
   },
   "keys": {
     "warningLabel": "Enregistré dans ce navigateur",
-    "storageWarning": "Les clés sont enregistrées dans le localStorage de ce navigateur. Toute personne ayant accès à cet appareil, ainsi que les extensions du navigateur, peuvent les lire. Elles ne sont jamais exportées ni envoyées dans les données destinées à l’IA.",
+    "storageWarning": "Les clés restent dans ce navigateur, sur cet appareil. Les personnes qui utilisent cet appareil et les extensions du navigateur pourraient les lire. Elles ne sont jamais exportées ni incluses dans les données envoyées pour l’analyse.",
     "warningMore": "Utilisez si possible des clés à faibles limites et supprimez-les sur les appareils partagés.",
     "show": "Afficher la clé",
     "hide": "Masquer la clé",

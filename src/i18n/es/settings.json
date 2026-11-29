@@ -26,7 +26,13 @@
     "unitsMetric": "Métrico (L, kg, km)",
     "unitsImperial": "Imperial (gal, lb, mi)",
     "displayTitle": "Pantalla y actualizaciones",
-    "displayLede": "Cómo se anima la aplicación y con qué frecuencia busca noticias.",
+    "displayLede": "Cómo se ve y se anima la aplicación, y con qué frecuencia busca noticias.",
+    "theme": "Diseño",
+    "themeHint": "Defcon es un estilo oscuro y de alto contraste de sala de operaciones. El nombre solo describe el estilo y no indica ningún nivel de alerta.",
+    "themeEditorial": "Editorial (claro)",
+    "themeDefcon": "Defcon (oscuro, táctico)",
+    "themeSystem": "Seguir el sistema (claro: Editorial, oscuro: Defcon)",
+    "themeApplied": "Diseño cambiado a {name}.",
     "motion": "Animaciones",
     "motionHint": "Reducidas desactiva animaciones y transiciones.",
     "motionSystem": "Seguir el ajuste del sistema",
@@ -156,10 +162,12 @@
     "authorityCall": "En una emergencia, llama al {number}.",
     "authorityNone": "aún no hay fuente oficial registrada",
     "authoritySetCountry": "Elige tu país para ver tu autoridad nacional",
-    "euBaseline": "referencia de la UE"
+    "euBaseline": "referencia de la UE",
+    "storageLabel": "Almacenamiento",
+    "storageNote": "Los datos permanecen en el almacenamiento de este navegador para este sitio."
   },
   "keys": {
-    "originTitle": "El almacenamiento se comparte con toda la dirección web",
-    "originText": "El almacenamiento del navegador pertenece al origen web ({origin}), no solo a esta app. Cualquier otra página del mismo origen, por ejemplo otros proyectos del mismo dominio de cuenta github.io, puede leer tus claves y tus datos guardados. Para un uso sensible, usa PREPPER en un dominio propio y elige claves con un límite de gasto bajo."
+    "sharedTitle": "Dominio de alojamiento compartido",
+    "sharedText": "Esta copia se ejecuta en un dominio de alojamiento compartido ({domain}). Otros sitios del mismo dominio podrían leer los datos que este navegador guarda para ese dominio. Para claves sensibles, aloja PREPPER en un dominio propio."
   }
 }

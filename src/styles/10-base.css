@@ -11,6 +11,12 @@ html {
   color-scheme: light;
   background: var(--bg);
   scroll-padding-top: calc(var(--head-h) + var(--s-4));
+  /* Nothing may widen the page sideways (WebKit shifts the whole layout left when it does). */
+  overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
 }
 
 body {
@@ -24,14 +30,16 @@ body {
   line-height: 1.55;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-family: var(--font-display);
+  font-stretch: var(--heading-stretch);
   font-weight: 600;
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--heading-tracking);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -49,7 +57,9 @@ p { text-wrap: pretty; }
 
 ul, ol { padding: 0; }
 
-img, svg, video, canvas { display: block; max-width: 100%; }
+img, svg, video, canvas, iframe { display: block; max-width: 100%; }
+
+img, video { height: auto; }
 
 .icon { flex: none; display: inline-block; vertical-align: middle; }
 
@@ -58,6 +68,24 @@ button, input, select, textarea {
   color: inherit;
   letter-spacing: inherit;
 }
+
+input, select, textarea { max-width: 100%; min-width: 0; }
+
+/* Fieldsets default to min-content width and would otherwise grow with long content. */
+fieldset { min-width: 0; min-inline-size: 0; }
+
+pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+code, samp { overflow-wrap: anywhere; }
+
+/* Long URLs and hostnames break instead of pushing their container wider. */
+a, .mono, .hint, .meta-line { overflow-wrap: anywhere; }
 
 button { cursor: pointer; }
 
@@ -105,7 +133,7 @@ kbd {
 :focus { outline: none; }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -147,12 +175,13 @@ kbd {
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--s-3);
-  font-family: var(--font-sans);
+  font-family: var(--font-label);
   font-size: var(--fs-xs);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--kicker-tracking);
   text-transform: uppercase;
   color: var(--accent-text);
+  overflow-wrap: anywhere;
 }
 
 .hint {

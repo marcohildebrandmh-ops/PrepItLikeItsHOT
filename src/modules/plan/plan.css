@@ -27,7 +27,7 @@
 }
 
 /* Editorial rows */
-.pl-rows { list-style: none; margin: var(--s-4) 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.pl-rows { list-style: none; margin: var(--s-4) 0 0; padding: 0; border-top: 1px solid var(--rule); }
 
 .pl-row {
   display: grid;
@@ -79,7 +79,7 @@
   align-items: center;
   gap: var(--s-6);
   padding-bottom: var(--s-5);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .pl-scorehead-text { display: grid; gap: var(--s-2); justify-items: start; }
 .pl-scorehead-text .block-title { margin: 0; }
@@ -125,7 +125,7 @@
 .pl-tips-label { margin-top: var(--s-4); }
 
 /* Sub-score accordions */
-.pl-accs { margin-top: var(--s-4); border-top: 1px solid var(--ink); }
+.pl-accs { margin-top: var(--s-4); border-top: 1px solid var(--rule); }
 .pl-sub .acc-badge { font-variant-numeric: tabular-nums; }
 .pl-sub-ok .acc-badge { background: var(--ok-soft); color: var(--ok-text); }
 .pl-sub-watch .acc-badge { background: var(--watch-soft); color: var(--watch-text); }
@@ -164,7 +164,7 @@
 #pl-sp-members { max-width: 8rem; }
 
 /* Family */
-.pl-mini { display: inline-flex; margin-top: var(--s-3); }
+.pl-mini { display: inline-flex; max-width: 100%; margin-top: var(--s-3); }
 .pl-mini:empty { display: none; }
 .pl-mp-row { align-items: start; }
 .pl-mp-fields { display: grid; gap: var(--s-3); }
@@ -182,10 +182,10 @@
 .pl-an-section .pl-subhead { margin-top: 0; }
 .pl-an-section .pl-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
 .pl-weeks { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-3); }
-.pl-week { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); padding-bottom: var(--s-1); border-bottom: 1px solid var(--ink); }
+.pl-week { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); padding-bottom: var(--s-1); border-bottom: 1px solid var(--rule); }
 .pl-an-scenario { max-width: 22rem; margin: var(--s-3) 0; }
 .pl-footnote { margin-top: var(--s-5); }
-.pl-ai { padding-top: var(--s-4); border-top: 1px solid var(--ink); }
+.pl-ai { padding-top: var(--s-4); border-top: 1px solid var(--rule); }
 .pl-ai > .kicker { display: inline-flex; align-items: center; gap: 6px; margin-bottom: var(--s-3); }
 
 @media (min-width: 1024px) {

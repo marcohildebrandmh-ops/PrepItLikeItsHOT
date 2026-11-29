@@ -25,7 +25,7 @@ P.define('risk-view:blast', (use) => {
   // Remembered while the app is open so switching tabs keeps the scenario.
   const mem = { yieldKt: 15, burst: 'airburst', gz: null, wind: null };
 
-  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#4A463F';
+  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'currentColor';
 
   function render(panel) {
     const cm = c();
@@ -309,7 +309,7 @@ P.define('risk-view:blast', (use) => {
           bounds = bounds ? bounds.extend(b) : b;
         }
       });
-      L.circleMarker(mem.gz, { radius: 5, color: cssVar('--ink'), weight: 2, fillColor: '#FFFFFF', fillOpacity: 1, interactive: false }).addTo(group);
+      L.circleMarker(mem.gz, { radius: 5, color: cssVar('--ink'), weight: 2, fillColor: cssVar('--surface'), fillOpacity: 1, interactive: false }).addTo(group);
       for (const f of facilities) {
         L.circleMarker([f.item.lat, f.item.lon], { radius: 6, color: cssVar('--ink'), weight: 2, fillColor: cssVar('--surface-2'), fillOpacity: 1 })
           .bindTooltip(h('span', null, `${t(`risk.blast.nearby.${f.kind}`)}: ${f.item.name || ''}`)).addTo(group);
@@ -395,9 +395,12 @@ P.define('risk-view:blast', (use) => {
       update();
     })();
     update();
+    /* ring colours come from theme tokens, so a design switch redraws them */
+    const offTheme = use('events').on('theme:change', () => update({ animate: false }));
 
     return () => {
       disposed = true;
+      offTheme();
       cancelAnimationFrame(raf);
       if (map) {
         try {
