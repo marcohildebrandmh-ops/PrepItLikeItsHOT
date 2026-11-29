@@ -1,0 +1,50 @@
+{
+  "offline": {
+    "line": "Hors ligne – affichage des données enregistrées",
+    "back": "De nouveau en ligne."
+  },
+  "update": {
+    "text": "Une nouvelle version de PREPPER est disponible.",
+    "reload": "Recharger",
+    "later": "Plus tard",
+    "dismiss": "Masquer l’avis de mise à jour"
+  },
+  "ios": {
+    "title": "Ajouter PREPPER à l’écran d’accueil",
+    "steps": "Touchez Partager, puis Sur l’écran d’accueil. Dans Chrome et les autres navigateurs sur iPhone et iPad, Partager se trouve dans la barre d’adresse.",
+    "eviction": "Safari peut supprimer les données des sites inutilisés depuis 7 jours. Ajouter PREPPER à l’écran d’accueil protège vos données ; gardez aussi une sauvegarde.",
+    "dismiss": "Compris",
+    "dismissLabel": "Masquer le conseil d’installation"
+  },
+  "panel": {
+    "title": "Installation et utilisation hors ligne",
+    "lede": "PREPPER fonctionne sans connexion dès qu’il a été ouvert une fois sur cet appareil. Installé, il reste à portée de main et vos données sont mieux protégées.",
+    "installLabel": "Application",
+    "offlineLabel": "Hors ligne",
+    "storageLabel": "Stockage",
+    "backupLabel": "Sauvegarde",
+    "state": {
+      "installed": "Installée sur cet appareil",
+      "available": "Peut être installée sur cet appareil",
+      "ios": "Installer via Partager, puis Sur l’écran d’accueil",
+      "unsupported": "Utilisez le menu du navigateur pour installer ou ajouter un favori"
+    },
+    "installButton": "Installer l’application",
+    "installDone": "PREPPER a été installé.",
+    "installDismissed": "Installation annulée.",
+    "offlineReady": "Prête : l’application est enregistrée sur cet appareil",
+    "offlinePending": "Enregistrement de l’application pour une utilisation hors ligne…",
+    "offlineUnsupported": "Indisponible ici (HTTPS et navigateur récent requis)",
+    "tiles_one": "{count} tuile de carte enregistrée",
+    "tiles_other": "{count} tuiles de carte enregistrées",
+    "persistButton": "Protéger les données enregistrées",
+    "persistGranted": "Protégées : le navigateur n’effacera pas vos données automatiquement",
+    "persistDenied": "Pas encore protégées. Installer l’application aide ; faites des sauvegardes régulières.",
+    "persistUnsupported": "Ce navigateur ne peut pas protéger les données enregistrées",
+    "usage": "{usage} utilisés sur environ {quota}",
+    "backupButton": "Télécharger une sauvegarde",
+    "backupDone": "Sauvegarde téléchargée. Gardez une copie hors ligne, par exemple sur une clé USB.",
+    "backupNever": "Aucune sauvegarde téléchargée sur cet appareil",
+    "backupLast": "Dernière sauvegarde téléchargée {age}"
+  }
+}

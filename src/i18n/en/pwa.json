@@ -1,0 +1,50 @@
+{
+  "offline": {
+    "line": "Offline – showing saved data",
+    "back": "Back online."
+  },
+  "update": {
+    "text": "A new version of PREPPER is available.",
+    "reload": "Reload",
+    "later": "Later",
+    "dismiss": "Hide update notice"
+  },
+  "ios": {
+    "title": "Add PREPPER to your Home Screen",
+    "steps": "Tap Share, then Add to Home Screen. In Chrome and other browsers on iPhone and iPad, Share sits in the address bar.",
+    "eviction": "Safari may delete data saved by websites that have not been used for 7 days. Adding PREPPER to the Home Screen protects your data; keep a backup as well.",
+    "dismiss": "Got it",
+    "dismissLabel": "Hide install tip"
+  },
+  "panel": {
+    "title": "Install and offline use",
+    "lede": "PREPPER works without a connection once it has been opened on this device. Installing it keeps it one tap away and better protects your data.",
+    "installLabel": "App",
+    "offlineLabel": "Offline",
+    "storageLabel": "Storage",
+    "backupLabel": "Backup",
+    "state": {
+      "installed": "Installed on this device",
+      "available": "Can be installed on this device",
+      "ios": "Install via Share, then Add to Home Screen",
+      "unsupported": "Use your browser menu to install or bookmark this page"
+    },
+    "installButton": "Install app",
+    "installDone": "PREPPER was installed.",
+    "installDismissed": "Installation cancelled.",
+    "offlineReady": "Ready: the app is saved on this device",
+    "offlinePending": "Saving the app for offline use…",
+    "offlineUnsupported": "Not available here (needs HTTPS and a current browser)",
+    "tiles_one": "{count} map tile saved",
+    "tiles_other": "{count} map tiles saved",
+    "persistButton": "Protect stored data",
+    "persistGranted": "Protected: the browser will not clear your data automatically",
+    "persistDenied": "Not protected yet. Installing the app helps; keep regular backups.",
+    "persistUnsupported": "This browser cannot protect stored data",
+    "usage": "{usage} used of about {quota}",
+    "backupButton": "Download backup now",
+    "backupDone": "Backup downloaded. Keep a copy offline, for example on a USB stick.",
+    "backupNever": "No backup downloaded on this device yet",
+    "backupLast": "Last backup downloaded {age}"
+  }
+}

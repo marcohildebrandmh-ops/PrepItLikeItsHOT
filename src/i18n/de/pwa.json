@@ -1,0 +1,50 @@
+{
+  "offline": {
+    "line": "Offline – gespeicherte Daten werden angezeigt",
+    "back": "Wieder online."
+  },
+  "update": {
+    "text": "Eine neue Version von PREPPER ist verfügbar.",
+    "reload": "Neu laden",
+    "later": "Später",
+    "dismiss": "Update-Hinweis ausblenden"
+  },
+  "ios": {
+    "title": "PREPPER zum Home-Bildschirm hinzufügen",
+    "steps": "Tippe auf Teilen und dann auf Zum Home-Bildschirm. In Chrome und anderen Browsern auf iPhone und iPad befindet sich Teilen in der Adressleiste.",
+    "eviction": "Safari kann Daten von Websites löschen, die 7 Tage lang nicht genutzt wurden. Auf dem Home-Bildschirm sind deine Daten besser geschützt; lege trotzdem eine Sicherung an.",
+    "dismiss": "Verstanden",
+    "dismissLabel": "Installationstipp ausblenden"
+  },
+  "panel": {
+    "title": "Installation und Offline-Nutzung",
+    "lede": "PREPPER funktioniert ohne Verbindung, sobald es einmal auf diesem Gerät geöffnet wurde. Installiert ist es nur einen Tipp entfernt und deine Daten sind besser geschützt.",
+    "installLabel": "App",
+    "offlineLabel": "Offline",
+    "storageLabel": "Speicher",
+    "backupLabel": "Sicherung",
+    "state": {
+      "installed": "Auf diesem Gerät installiert",
+      "available": "Kann auf diesem Gerät installiert werden",
+      "ios": "Installieren über Teilen und Zum Home-Bildschirm",
+      "unsupported": "Über das Browsermenü installieren oder als Lesezeichen speichern"
+    },
+    "installButton": "App installieren",
+    "installDone": "PREPPER wurde installiert.",
+    "installDismissed": "Installation abgebrochen.",
+    "offlineReady": "Bereit: Die App ist auf diesem Gerät gespeichert",
+    "offlinePending": "App wird für die Offline-Nutzung gespeichert …",
+    "offlineUnsupported": "Hier nicht verfügbar (benötigt HTTPS und einen aktuellen Browser)",
+    "tiles_one": "{count} Kartenkachel gespeichert",
+    "tiles_other": "{count} Kartenkacheln gespeichert",
+    "persistButton": "Gespeicherte Daten schützen",
+    "persistGranted": "Geschützt: Der Browser löscht deine Daten nicht automatisch",
+    "persistDenied": "Noch nicht geschützt. Die Installation hilft; lege regelmäßig Sicherungen an.",
+    "persistUnsupported": "Dieser Browser kann gespeicherte Daten nicht schützen",
+    "usage": "{usage} von etwa {quota} belegt",
+    "backupButton": "Jetzt Sicherung herunterladen",
+    "backupDone": "Sicherung heruntergeladen. Bewahre eine Kopie offline auf, etwa auf einem USB-Stick.",
+    "backupNever": "Auf diesem Gerät wurde noch keine Sicherung heruntergeladen",
+    "backupLast": "Letzte Sicherung heruntergeladen {age}"
+  }
+}

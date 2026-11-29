@@ -1,0 +1,50 @@
+{
+  "offline": {
+    "line": "Sin conexión – se muestran los datos guardados",
+    "back": "Conexión restablecida."
+  },
+  "update": {
+    "text": "Hay una nueva versión de PREPPER disponible.",
+    "reload": "Recargar",
+    "later": "Más tarde",
+    "dismiss": "Ocultar aviso de actualización"
+  },
+  "ios": {
+    "title": "Añade PREPPER a la pantalla de inicio",
+    "steps": "Toca Compartir y luego Añadir a pantalla de inicio. En Chrome y otros navegadores de iPhone y iPad, Compartir está en la barra de direcciones.",
+    "eviction": "Safari puede borrar los datos de sitios web que no se han usado durante 7 días. Añadir PREPPER a la pantalla de inicio protege tus datos; guarda también una copia de seguridad.",
+    "dismiss": "Entendido",
+    "dismissLabel": "Ocultar consejo de instalación"
+  },
+  "panel": {
+    "title": "Instalación y uso sin conexión",
+    "lede": "PREPPER funciona sin conexión una vez abierto en este dispositivo. Instalada, la app queda a un toque y tus datos están mejor protegidos.",
+    "installLabel": "App",
+    "offlineLabel": "Sin conexión",
+    "storageLabel": "Almacenamiento",
+    "backupLabel": "Copia de seguridad",
+    "state": {
+      "installed": "Instalada en este dispositivo",
+      "available": "Se puede instalar en este dispositivo",
+      "ios": "Instalar con Compartir y Añadir a pantalla de inicio",
+      "unsupported": "Usa el menú del navegador para instalarla o guardarla en marcadores"
+    },
+    "installButton": "Instalar app",
+    "installDone": "PREPPER se ha instalado.",
+    "installDismissed": "Instalación cancelada.",
+    "offlineReady": "Lista: la app está guardada en este dispositivo",
+    "offlinePending": "Guardando la app para usarla sin conexión…",
+    "offlineUnsupported": "No disponible aquí (requiere HTTPS y un navegador actual)",
+    "tiles_one": "{count} tesela de mapa guardada",
+    "tiles_other": "{count} teselas de mapa guardadas",
+    "persistButton": "Proteger los datos guardados",
+    "persistGranted": "Protegidos: el navegador no borrará tus datos automáticamente",
+    "persistDenied": "Aún no protegidos. Instalar la app ayuda; haz copias de seguridad con regularidad.",
+    "persistUnsupported": "Este navegador no puede proteger los datos guardados",
+    "usage": "{usage} usados de unos {quota}",
+    "backupButton": "Descargar copia ahora",
+    "backupDone": "Copia descargada. Guarda una copia sin conexión, por ejemplo en una memoria USB.",
+    "backupNever": "Aún no se ha descargado ninguna copia en este dispositivo",
+    "backupLast": "Última copia descargada {age}"
+  }
+}
