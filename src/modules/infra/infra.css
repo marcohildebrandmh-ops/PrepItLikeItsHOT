@@ -236,6 +236,9 @@ button.infra-row:focus-visible { outline: 2px solid var(--accent); outline-offse
 .infra-mirrors-foot { max-width: 78ch; }
 
 .linklike {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
   padding: 0;
   border: 0;
   background: none;

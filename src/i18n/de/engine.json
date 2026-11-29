@@ -191,7 +191,8 @@
     "checkIn": "Gegenseitiges Nachsehen mit Nachbarn vereinbaren",
     "localGroups": "Einer lokalen Gruppe oder einem Nachbarschaftsnetz beitreten",
     "shared": "Mit Nachbarn vereinbaren, Werkzeug oder Vorräte zu teilen",
-    "location": "Standort unter Karte und Risiko speichern, um die Standort-Resilienz einzubeziehen"
+    "location": "Standort unter Karte und Risiko speichern, um die Standort-Resilienz einzubeziehen",
+    "locationAnalyze": "Analysiere deinen gespeicherten Standort unter Karte und Risiko > Risikoindex, um die Standort-Resilienz einzubeziehen"
   },
   "country": {
     "recommends": "{authority} empfiehlt Vorräte für {days} Tage.",

@@ -361,7 +361,7 @@
 
 .inv-ai-out:not(:empty) { margin-top: var(--s-4); }
 
-.inv-link { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 600; color: var(--accent-text); }
+.inv-link { display: inline-flex; align-items: center; min-height: var(--tap); gap: var(--s-2); font-weight: 600; color: var(--accent-text); }
 
 @media (max-width: 1023.98px) {
   .inv-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }

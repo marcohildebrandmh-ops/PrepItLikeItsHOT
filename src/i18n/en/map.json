@@ -82,6 +82,9 @@
   "active": {
     "title": "Active layers",
     "emptyTitle": "No layers switched on",
+    "listsHint": "Or go straight to the lists of nearby places:",
+    "militaryList": "Military sites nearby",
+    "infraList": "Infrastructure nearby",
     "empty": "Open the layer list to add weather, hazards, rivers and more. Nothing is requested until you switch a layer on.",
     "fetched": "fetched {age}",
     "fromCache": "from cache",
@@ -97,7 +100,7 @@
     "radius": "Default radius for layers",
     "radiusHint": "Used for river gauges, radiation stations and similar lists. Earthquakes always use 500 km.",
     "militaryRadius": "Radius for military sites",
-    "militaryRadiusHint": "Used by the military sites list when that module is installed.",
+    "militaryRadiusHint": "Used for the list of publicly mapped military sites.",
     "customTitle": "Your own layers",
     "customLede": "Add a map service you trust: a WMS service, an XYZ tile template or a GeoJSON file. Only secure https addresses are accepted.",
     "none": "No custom layers yet.",

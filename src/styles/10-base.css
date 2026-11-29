@@ -74,6 +74,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .link { color: var(--accent-text); font-weight: 600; }
 
+/* A link that stands on its own line (not inside running text) gets a full touch target. */
+a.tap-link, button.tap-link { display: inline-flex; align-items: center; min-height: var(--tap); }
+
 .num, .tabular, td, .kpi-value, .ring-value, kbd {
   font-variant-numeric: tabular-nums lining-nums;
 }

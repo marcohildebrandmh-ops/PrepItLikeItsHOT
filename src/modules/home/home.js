@@ -317,13 +317,18 @@ P.define('section:home', (use) => {
       } else {
         main = h('span', { class: 'home-near-none' }, t('home.nearby.noData'));
       }
-      return h('li', null, h('a', { class: 'home-near-row', href: router.href('map', 'layers'), dataset: { k: `near-${kind}` } },
+      return h('li', null, h('a', { class: 'home-near-row', href: router.href('map', 'layers', kind === 'military' ? 'military' : 'infra'), dataset: { k: `near-${kind}` } },
         ui.icon(icon, { size: 18, cls: 'home-near-icon' }),
         h('span', { class: 'home-near-text' },
           h('span', { class: 'home-near-kind' }, t(`home.nearby.kinds.${kind}`)),
           h('span', { class: 'home-near-name' }, r.state === 'ok' ? (r.name || t('home.nearby.unnamed')) : t('home.nearby.loadHint'))),
         h('span', { class: 'home-near-right' }, main, meta ? h('span', { class: ['home-near-age', !online && 'is-offline'] }, meta) : null)));
     })));
+    if (!results.some((x) => x.r.state === 'ok')) {
+      wrap.appendChild(h('div', { class: 'actions-row home-near-actions' },
+        ui.button({ label: t('home.nearby.loadPlaces'), icon: 'map-pin', href: router.href('map', 'layers', 'infra'), variant: 'secondary', size: 'sm', attrs: { 'data-k': 'near-load' } }),
+        ui.button({ label: t('home.nearby.showMilitary'), icon: 'flag', href: router.href('map', 'layers', 'military'), variant: 'secondary', size: 'sm', attrs: { 'data-k': 'near-load-mil' } })));
+    }
     const place = util.stripText(String(state.location.saved.label || '').split(',')[0], 40);
     wrap.appendChild(h('p', { class: 'home-near-foot' },
       h('span', null, t('home.nearby.around', { place })),

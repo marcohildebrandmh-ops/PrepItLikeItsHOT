@@ -165,6 +165,9 @@
     "more_one": "Mostrar {count} más",
     "more_other": "Mostrar {count} más",
     "fewer": "Mostrar menos",
+    "details": "Mostrar detalles del aviso",
+    "moreCount_one": "+{count} más",
+    "moreCount_other": "+{count} más",
     "all": "Todos los avisos"
   },
   "ticker": {

@@ -273,7 +273,15 @@
 
 .risk-slider-value { font-size: var(--fs-sm); font-weight: 650; color: var(--ink-2); }
 
-.range.is-unset { opacity: .45; }
+/* Not set yet: no thumb and a muted track, so the middle position is not mistaken for a value.
+   The first touch, click or arrow key sets a value and the native slider returns. */
+.range.is-unset { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.range.is-unset::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line-control); }
+.range.is-unset::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 0; opacity: 0; }
+.range.is-unset::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-control); }
+.range.is-unset::-moz-range-thumb { width: 20px; height: 20px; border: 0; opacity: 0; }
+.range.is-unset::-moz-range-progress { background: transparent; }
+.risk-slider-control:has(.range.is-unset) .risk-slider-value { color: var(--ink-3); font-style: italic; }
 
 .risk-caveats { list-style: none; display: grid; gap: var(--s-3); margin-top: var(--s-4); max-width: var(--measure); }
 

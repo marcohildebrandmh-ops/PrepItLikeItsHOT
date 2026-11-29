@@ -151,6 +151,8 @@
     "noData": "No data",
     "unnamed": "Unnamed",
     "loadHint": "Open map layers to load",
+    "loadPlaces": "Load nearby places",
+    "showMilitary": "Show military sites",
     "kinds": {
       "hospital": "Hospital",
       "shelter": "Official shelter",

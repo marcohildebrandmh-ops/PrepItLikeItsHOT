@@ -997,3 +997,8 @@
   .how-sources a.ext,
   .credit-name a.ext { display: inline-flex; align-items: center; min-height: var(--tap); }
 }
+
+/* 320 px: a long button label wraps inside the button instead of pushing the page wider. */
+@media (max-width: 359.98px) {
+  .btn:not(.btn-icon) { max-width: 100%; padding-top: 6px; padding-bottom: 6px; white-space: normal; text-align: center; }
+}

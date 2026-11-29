@@ -55,19 +55,16 @@
   border-bottom: 1px solid var(--line);
 }
 
-.heat-app .check { flex: none; position: relative; z-index: 0; }
+.heat-app .check { flex: none; margin-right: var(--s-1); }
 
-/* The label also covers the checkbox, so the whole row (at least 48 px tall) is the touch target. */
+/* The label wraps the checkbox, so the whole row (at least 48 px tall) is the touch target. */
 .heat-app-label {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex: 1;
   align-items: center;
   gap: var(--s-2);
   min-height: 48px;
-  margin-left: calc(-22px - var(--s-3));
-  padding: var(--s-1) 0 var(--s-1) calc(22px + var(--s-3));
+  padding: var(--s-1) 0;
   cursor: pointer;
 }
 
@@ -77,9 +74,9 @@
 
 .heat-app-name { font-weight: 550; }
 
-.heat-app .check:checked + .heat-app-label .heat-app-name { font-weight: 700; }
+.heat-app-label:has(.check:checked) .heat-app-name { font-weight: 700; }
 
-.heat-app .check:checked + .heat-app-label .heat-app-icon { color: var(--accent-text); }
+.heat-app-label:has(.check:checked) .heat-app-icon { color: var(--accent-text); }
 
 .heat-tag {
   display: inline-flex;

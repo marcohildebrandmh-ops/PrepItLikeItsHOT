@@ -348,7 +348,7 @@ P.define('risk-view:blast', (use) => {
       h('div', null,
         h('p', { class: 'risk-guide-title' }, t('risk.blast.guide.title')),
         h('p', null, t('risk.blast.guide.text')),
-        h('a', { href: '#/guides/scenarios/nuclear_detonation', class: 'link' }, t('risk.blast.guide.link'))));
+        h('a', { href: '#/guides/scenarios/nuclear_detonation', class: 'link tap-link' }, t('risk.blast.guide.link'))));
 
     const mapHint = h('p', { class: 'risk-map-hint' }, ui.icon('mouse-pointer-click', { size: 18 }), h('span', null, t('risk.blast.mapHint')));
 

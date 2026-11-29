@@ -35,9 +35,10 @@ P.define('news.view', (use) => {
 
   function headline(text, href, cls = 'news-link') {
     if (!href) return h('span', { class: [cls, 'is-plain'] }, text);
-    return h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, text,
+    // One inline wrapper, so the arrow stays after the last word when the link is a flex box.
+    return h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, h('span', null, text,
       h('span', { class: 'visually-hidden' }, ` (${t('news.item.opensNew')})`),
-      ui.icon('arrow-up-right', { size: 14, cls: 'news-ext' }));
+      ui.icon('arrow-up-right', { size: 14, cls: 'news-ext' })));
   }
 
   function itemRow(it) {

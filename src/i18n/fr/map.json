@@ -82,6 +82,9 @@
   "active": {
     "title": "Couches actives",
     "emptyTitle": "Aucune couche activée",
+    "listsHint": "Ou accédez directement aux listes de lieux proches :",
+    "militaryList": "Sites militaires à proximité",
+    "infraList": "Infrastructures à proximité",
     "empty": "Ouvrez la liste des couches pour ajouter météo, dangers, cours d'eau et plus. Rien n'est demandé avant que vous activiez une couche.",
     "fetched": "récupéré {age}",
     "fromCache": "depuis le cache",
@@ -97,7 +100,7 @@
     "radius": "Rayon par défaut des couches",
     "radiusHint": "Utilisé pour les stations hydrométriques, de radioactivité et listes similaires. Les séismes utilisent toujours 500 km.",
     "militaryRadius": "Rayon pour les sites militaires",
-    "militaryRadiusHint": "Utilisé par la liste des sites militaires lorsque ce module est installé.",
+    "militaryRadiusHint": "Utilisé pour la liste des sites militaires cartographiés publiquement.",
     "customTitle": "Vos propres couches",
     "customLede": "Ajoutez un service cartographique de confiance : un service WMS, un modèle de tuiles XYZ ou un fichier GeoJSON. Seules les adresses https sécurisées sont acceptées.",
     "none": "Aucune couche personnalisée pour l'instant.",

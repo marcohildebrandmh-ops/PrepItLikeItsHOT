@@ -82,6 +82,9 @@
   "active": {
     "title": "Aktive Ebenen",
     "emptyTitle": "Keine Ebene eingeschaltet",
+    "listsHint": "Oder direkt zu den Listen von Orten in der Nähe:",
+    "militaryList": "Militärische Anlagen in der Nähe",
+    "infraList": "Infrastruktur in der Nähe",
     "empty": "Öffne die Ebenenliste, um Wetter, Gefahren, Flüsse und mehr hinzuzufügen. Abgefragt wird erst, wenn du eine Ebene einschaltest.",
     "fetched": "abgerufen {age}",
     "fromCache": "aus dem Speicher",
@@ -97,7 +100,7 @@
     "radius": "Standardradius für Ebenen",
     "radiusHint": "Gilt für Pegel, Strahlungsmessstellen und ähnliche Listen. Erdbeben nutzen immer 500 km.",
     "militaryRadius": "Radius für militärische Anlagen",
-    "militaryRadiusHint": "Wird von der Liste militärischer Anlagen genutzt, wenn dieses Modul installiert ist.",
+    "militaryRadiusHint": "Gilt für die Liste öffentlich kartierter militärischer Anlagen.",
     "customTitle": "Eigene Ebenen",
     "customLede": "Füge einen Kartendienst hinzu, dem du vertraust: einen WMS-Dienst, eine XYZ-Kachelvorlage oder eine GeoJSON-Datei. Nur sichere https-Adressen sind erlaubt.",
     "none": "Noch keine eigenen Ebenen.",

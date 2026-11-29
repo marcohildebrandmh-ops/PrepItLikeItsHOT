@@ -358,14 +358,15 @@ P.define('ui', (use) => {
       href || onClick ? icon('arrow-right', { size: 18, cls: 'kpi-go' }) : null);
   }
 
-  function empty({ icon: ic = 'circle-dot', title, text, action } = {}) {
+  /* level: heading level of the title; 2 when the empty state stands directly under the page title. */
+  function empty({ icon: ic = 'circle-dot', title, text, action, level = 3 } = {}) {
     let act = null;
     if (action instanceof Node) act = action;
     else if (action) act = button({ variant: 'secondary', ...action });
     return h('div', { class: 'empty' },
       h('span', { class: 'empty-icon' }, icon(ic, { size: 28 })),
       h('div', { class: 'empty-body' },
-        title ? h('h3', { class: 'empty-title' }, title) : null,
+        title ? h(`h${level}`, { class: 'empty-title' }, title) : null,
         text ? h('p', { class: 'empty-text' }, text) : null,
         act ? h('div', { class: 'empty-action' }, act) : null));
   }
@@ -419,9 +420,10 @@ P.define('ui', (use) => {
     ].filter(Boolean);
   }
 
-  function howCalculated({ formula = [], inputs = [], sources = [], title, id } = {}) {
+  /* Level 3 by default: a block title is h2, so an h3 never skips a level (axe heading-order). */
+  function howCalculated({ formula = [], inputs = [], sources = [], title, id, level = 3 } = {}) {
     return accordion({
-      id, title: title || t('common.howCalculated'), icon: 'scale', cls: 'how', level: 4,
+      id, title: title || t('common.howCalculated'), icon: 'scale', cls: 'how', level,
       body: () => howContent({ formula, inputs, sources }),
     });
   }

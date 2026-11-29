@@ -383,6 +383,14 @@ P.define('map-tab', (use) => {
           icon: 'layers', title: t('map.active.emptyTitle'), text: t('map.active.empty'),
           action: { icon: 'layers', label: t('map.drawer.open'), onClick: () => { toggleDrawer(true); drawer.scrollIntoView({ block: 'start', behavior: ui.motionOK() ? 'smooth' : 'auto' }); } },
         }));
+        if (P.has('infra')) {
+          const router = use('router');
+          active.appendChild(h('div', { class: 'map-active-lists' },
+            h('p', { class: 'hint' }, t('map.active.listsHint')),
+            h('div', { class: 'actions-row' },
+              ui.button({ icon: 'flag', label: t('map.active.militaryList'), variant: 'secondary', size: 'sm', href: router.href('map', 'layers', 'military'), attrs: { 'data-k': 'active-mil' } }),
+              ui.button({ icon: 'building-2', label: t('map.active.infraList'), variant: 'secondary', size: 'sm', href: router.href('map', 'layers', 'infra'), attrs: { 'data-k': 'active-infra' } }))));
+        }
         return;
       }
       active.appendChild(h('div', { class: 'lyr-actives' }, list.map(activeItem)));

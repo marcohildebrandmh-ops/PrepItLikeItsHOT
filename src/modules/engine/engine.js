@@ -754,7 +754,10 @@ P.define('engine', (use) => {
     if (!p.local_groups) out.push({ id: 'local-groups', sub: 'community', key: 'engine.tips.localGroups', params: {}, href: HREF.family, apply: setCommunity('localGroups', true) });
     if (!p.shared_resources) out.push({ id: 'shared', sub: 'community', key: 'engine.tips.shared', params: {}, href: HREF.family, apply: setCommunity('sharedResources', true) });
 
-    if (!byId.location.included) out.push({ id: 'location', sub: 'location', key: 'engine.tips.location', params: {}, href: HREF.mapIndex, data: true });
+    if (!byId.location.included) {
+      const key = state.location?.saved ? 'engine.tips.locationAnalyze' : 'engine.tips.location';
+      out.push({ id: 'location', sub: 'location', key, params: {}, href: HREF.mapIndex, data: true });
+    }
     return out;
   }
 

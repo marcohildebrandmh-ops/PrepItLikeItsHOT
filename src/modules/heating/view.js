@@ -162,8 +162,8 @@ P.define('heating.view', (use) => {
         });
         boxes.set(id, box);
         return h('li', { class: 'heat-app' },
-          box,
           h('label', { for: cid, class: 'heat-app-label' },
+            box,
             ui.icon(a.icon, { size: 18, cls: 'heat-app-icon' }),
             h('span', { class: 'heat-app-text' },
               h('span', { class: 'heat-app-name' }, t(`heating.appliance.${id}`)),
@@ -284,7 +284,12 @@ P.define('heating.view', (use) => {
     list.append(...H.heatingState(store.get()).fuels.map(row));
     syncPlaceholder();
     const block = ui.section({ title: t('heating.fuelsTitle'), lede: t('heating.fuelsLede') }, list, h('div', { class: 'actions-row' }, addBtn));
-    block.cleanup = () => pending.forEach((f) => f());
+    const flushAll = () => pending.forEach((f) => f());
+    const offHide = events.on('store:beforehide', flushAll);
+    block.cleanup = () => {
+      offHide();
+      flushAll();
+    };
     return block;
   }
 

@@ -483,7 +483,12 @@
 .sos-trigger[data-count="2"] .sos-trigger-num,
 .sos-trigger[data-count="3"] .sos-trigger-num { font-size: 1rem; letter-spacing: 0; }
 
+/* Below 18.66 px bold the number is not large text, so the fill must reach 4.5:1 with white. */
+.sos-trigger[data-count="2"],
+.sos-trigger[data-count="3"] { background: var(--accent-strong); }
+
 @media (max-width: 419.98px) {
+  .sos-trigger { background: var(--accent-strong); }
   .masthead { gap: var(--s-1); padding-left: max(var(--s-3), env(safe-area-inset-left)); padding-right: max(var(--s-2), env(safe-area-inset-right)); }
   .brand-word { font-size: 1.125rem; letter-spacing: 0.06em; }
   .sos-trigger { padding: 0 10px 0 8px; gap: 4px; }

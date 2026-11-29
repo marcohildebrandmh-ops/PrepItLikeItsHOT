@@ -73,7 +73,7 @@ P.define('risk-view:index', (use) => {
     const locBlock = l
       ? h('div', { class: 'risk-locrow' },
         cm.locationLine(l),
-        h('a', { href: '#/map/map', class: 'link risk-loc-change' }, t('risk.location.change')))
+        h('a', { href: '#/map/map', class: 'link tap-link risk-loc-change' }, t('risk.location.change')))
       : ui.empty({
         icon: 'map-pin', title: t('risk.location.noneTitle'), text: t('risk.location.noneText'),
         action: ui.button({ icon: 'map', label: t('risk.location.setOnMap'), variant: 'primary', href: '#/map/map' }),
@@ -108,7 +108,15 @@ P.define('risk-view:index', (use) => {
     const input = h('input', {
       type: 'range', id, class: 'range', min, max, step, value: value ?? (min + max) / 2,
       'aria-describedby': `${id}-hint`,
-      on: { input: (e) => { update(Number(e.currentTarget.value)); onChange(Number(e.currentTarget.value)); } },
+      on: {
+        input: (e) => { update(Number(e.currentTarget.value)); onChange(Number(e.currentTarget.value)); },
+        // A tap on the current position fires no input event; it still counts as setting the value.
+        pointerup: (e) => {
+          if (!e.currentTarget.classList.contains('is-unset')) return;
+          update(Number(e.currentTarget.value));
+          onChange(Number(e.currentTarget.value));
+        },
+      },
     });
     function update(v) {
       out.textContent = v == null ? t('risk.social.notSet') : fmt(v);

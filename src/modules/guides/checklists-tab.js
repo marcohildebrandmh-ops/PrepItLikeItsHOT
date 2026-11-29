@@ -46,12 +46,13 @@ P.define('guides:checklists', (use) => {
     }
     const canAdd = !st.inInventory && P.has('inventory') && typeof use('inventory').openAdd === 'function';
     return h('li', { class: 'g-kit-row', dataset: { kit: kitId, ready: String(st.ready) } },
-      h('input', {
-        type: 'checkbox', class: 'check', id, checked: st.manual || st.inInventory, disabled: st.inInventory,
-        'aria-describedby': `${id}-status`,
-        on: { change: (e) => onChange(kitId, e.currentTarget.checked) },
-      }),
-      h('label', { class: 'g-kit-label', for: id }, t(`guides.kit.${kitId}`)),
+      h('label', { class: 'g-kit-label', for: id },
+        h('input', {
+          type: 'checkbox', class: 'check', id, checked: st.manual || st.inInventory, disabled: st.inInventory,
+          'aria-describedby': `${id}-status`,
+          on: { change: (e) => onChange(kitId, e.currentTarget.checked) },
+        }),
+        h('span', null, t(`guides.kit.${kitId}`))),
       h('span', { id: `${id}-status`, class: 'g-kit-state' }, status),
       canAdd ? ui.button({
         icon: 'plus', variant: 'ghost', size: 'sm', iconOnly: true, label: t('guides.checklists.addToInventory', { item: t(`guides.kit.${kitId}`) }),

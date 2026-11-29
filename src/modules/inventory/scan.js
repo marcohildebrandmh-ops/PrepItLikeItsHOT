@@ -457,8 +457,7 @@ P.define('inventory.scan', (use) => {
         p.derivation.length ? h('ul', { class: 'inv-derivation-list' }, p.derivation.map((l) => h('li', { class: 'num' }, l))) : null,
         res.fromCache ? h('p', { class: 'hint' }, t('inventory.scan.fromCache', { age: fmtAge(res.fetchedAt) })) : null,
         h('div', { class: 'actions-row' },
-          ui.button({ icon: 'plus', label: t('inventory.scan.reviewAdd'), variant: 'primary', attrs: { id: 'inv-scan-add' }, onClick: () => api.openAdd(p.prefill, formOpts) })),
-        h('p', { class: 'source-line' }, ui.externalLink(OFF_DATA, t('inventory.scan.attribution')))));
+          ui.button({ icon: 'plus', label: t('inventory.scan.reviewAdd'), variant: 'primary', attrs: { id: 'inv-scan-add' }, onClick: () => api.openAdd(p.prefill, formOpts) }))));
       api.openAdd(p.prefill, formOpts);
     }
 
@@ -485,7 +484,7 @@ P.define('inventory.scan', (use) => {
     const available = !!(ai && typeof ai.visionAvailable === 'function' && typeof ai.vision === 'function' && ai.visionAvailable());
     if (!available) {
       return ui.section({ title: t('inventory.scan.aiTitle'), lede: t('inventory.scan.aiUnavailable'), cls: 'inv-ai' },
-        h('p', null, h('a', { href: use('router').href('settings', 'keys'), class: 'inv-link' }, ui.icon('key-round', { size: 16 }), ' ', t('inventory.scan.aiSetup'))));
+        h('p', null, h('a', { href: use('router').href('settings', 'keys'), class: 'inv-link tap-link' }, ui.icon('key-round', { size: 16 }), ' ', t('inventory.scan.aiSetup'))));
     }
     const out = h('div', { class: 'inv-ai-out', 'aria-live': 'polite' });
     const file = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'visually-hidden', id: 'inv-ai-photo', tabindex: '-1' });

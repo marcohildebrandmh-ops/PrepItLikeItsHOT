@@ -82,11 +82,10 @@ P.define('section:news', (use) => {
         const box = h('input', { type: 'checkbox', id, class: 'check', value: p.id });
         boxes.set(p.id, box);
         return h('li', { class: 'news-connect-row' },
-          box,
+          h('label', { for: id, class: 'news-connect-name' }, box, h('span', null, p.name)),
           h('div', { class: 'news-connect-text' },
-            h('label', { for: id, class: 'news-connect-name' }, p.name),
             h('p', { class: 'hint' }, n.dataSentText(p)),
-            p.termsUrl ? h('p', { class: 'news-connect-terms' }, ui.externalLink(p.termsUrl, t('news.sources.terms'))) : null));
+            p.termsUrl ? h('p', { class: 'news-connect-terms' }, ui.externalLink(p.termsUrl, t('news.sources.terms'), { cls: 'tap-link' })) : null));
       }))) : null);
     const services = pending.filter((p) => p.services);
     const feeds = pending.filter((p) => !p.services);
@@ -209,7 +208,8 @@ P.define('section:news', (use) => {
       });
     }
     let shown = PAGE;
-    const ol = h('ol', { class: 'news-list', 'aria-label': t('news.list.label', { topic: t(`news.tabs.${tab}`) }) });
+    const listTitle = t('news.list.label', { topic: t(`news.tabs.${tab}`) });
+    const ol = h('ol', { class: 'news-list', 'aria-label': listTitle });
     const more = h('div', { class: 'news-more' });
     function paint() {
       clear(ol);
@@ -228,7 +228,8 @@ P.define('section:news', (use) => {
       }
     }
     paint();
-    return h('div', { class: 'news-list-wrap' }, ol, more);
+    // Hidden h2 so the h3 headlines follow the page h1 without skipping a level.
+    return h('div', { class: 'news-list-wrap' }, h('h2', { class: 'visually-hidden' }, listTitle), ol, more);
   }
 
   function reasonStatus(row) {
@@ -258,9 +259,9 @@ P.define('section:news', (use) => {
           } }));
         }
         if (r.availability.reason === 'needsProxy' || st?.error === 'cors') {
-          actions.push(h('a', { class: 'link news-src-link', href: '#/settings/keys' }, t('news.problems.setProxy')));
+          actions.push(h('a', { class: 'link tap-link news-src-link', href: '#/settings/keys' }, t('news.problems.setProxy')));
         }
-        if (src.termsUrl) actions.push(ui.externalLink(src.termsUrl, t('news.sources.terms'), { cls: 'news-src-link' }));
+        if (src.termsUrl) actions.push(ui.externalLink(src.termsUrl, t('news.sources.terms'), { cls: 'tap-link news-src-link' }));
         return h('li', { class: 'news-src', dataset: { source: src.id } },
           h('div', { class: 'news-src-main' },
             h('p', { class: 'news-src-name' }, src.name),

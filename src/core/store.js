@@ -88,6 +88,7 @@ P.define('store', (use) => {
   let db = null;
   let mode = 'memory';
   let readyPromise = null;
+  let loaded = false;
   const cacheMem = new Map();
 
   function openDb() {
@@ -162,22 +163,60 @@ P.define('store', (use) => {
       db = null;
       mode = 'localstorage';
     }
-    if (!stored) stored = lsGet(LS_STATE);
-    if (isObj(stored)) {
+    const mirror = lsGet(LS_STATE);
+    const candidates = [stored, mirror].filter(isObj);
+    if (candidates.length === 2 && newer(mirror, stored)) candidates.reverse();
+    let chosen = null;
+    for (const c of candidates) {
       try {
-        state = normalize(migrate(stored));
+        state = normalize(migrate(c));
+        chosen = c;
+        break;
       } catch (err) {
-        console.error('store: stored state could not be migrated, starting fresh', err);
-        state = defaults();
+        console.error('store: stored state could not be migrated', err);
       }
     }
-    if (mode === 'indexeddb' && lsGet(LS_STATE)) {
-      await persistNow();
-      try {
-        localStorage.removeItem(LS_STATE);
-      } catch {
-        /* storage may be unavailable; the copy in IndexedDB is authoritative */
-      }
+    if (!chosen) state = defaults();
+    if (mode === 'indexeddb' && mirror !== null) {
+      if (chosen !== mirror || await persistNow()) dropMirror();
+    }
+    loaded = true;
+  }
+
+  /* True when a has a later updatedAt than b; ISO timestamps compare as strings. */
+  function newer(a, b) {
+    const ta = typeof a.updatedAt === 'string' ? a.updatedAt : '';
+    const tb = typeof b.updatedAt === 'string' ? b.updatedAt : '';
+    return ta > tb;
+  }
+
+  function dropMirror() {
+    try {
+      localStorage.removeItem(LS_STATE);
+    } catch {
+      /* storage may be unavailable; the copy in IndexedDB is authoritative */
+    }
+  }
+
+  /* Synchronous copy for page hide: an IndexedDB write started while the page unloads may
+     never complete, so the latest state also goes to localStorage, unless it is too large. */
+  const MIRROR_MAX = 2 * 1024 * 1024;
+  function writeMirror() {
+    if (mode !== 'indexeddb') return;
+    let json;
+    try {
+      json = JSON.stringify(state);
+    } catch {
+      return;
+    }
+    if (json.length > MIRROR_MAX) {
+      dropMirror();
+      return;
+    }
+    try {
+      localStorage.setItem(LS_STATE, json);
+    } catch {
+      /* quota or privacy mode: IndexedDB remains the only copy */
     }
   }
 
@@ -191,12 +230,13 @@ P.define('store', (use) => {
     if (db) {
       try {
         await tx('kv', (s) => s.put(state, 'state'), 'readwrite');
-        return;
+        return true;
       } catch (err) {
         console.error('store: IndexedDB write failed, falling back to localStorage', err);
       }
     }
     lsSet(LS_STATE, state);
+    return false;
   }
 
   const persist = use('util').debounce(() => {
@@ -370,11 +410,16 @@ P.define('store', (use) => {
     },
   };
 
-  const flush = () => {
-    if (document.visibilityState === 'hidden') persistNow();
-  };
-  document.addEventListener('visibilitychange', flush);
-  window.addEventListener('pagehide', () => persistNow());
+  function flushOnHide() {
+    if (!loaded) return;
+    events.emit('store:beforehide');
+    writeMirror();
+    persistNow();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushOnHide();
+  });
+  window.addEventListener('pagehide', flushOnHide);
 
   return {
     SCHEMA_VERSION, migrations, defaults, ready, get, update, reset, migrate,

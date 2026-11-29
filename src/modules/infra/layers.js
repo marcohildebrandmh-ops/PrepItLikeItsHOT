@@ -1,4 +1,5 @@
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors (ODbL)';
+// Same string as the base tile credit in map.js, so the Leaflet attribution control shows it once.
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>';
 const PROVIDER = { name: 'OpenStreetMap via Overpass API', url: 'https://www.openstreetmap.org/copyright', terms: 'ODbL 1.0', consentHandled: true };
 
 // Accepts a net result ({ok, data}), a cache entry ({fetchedAt, data}) or the payload itself.

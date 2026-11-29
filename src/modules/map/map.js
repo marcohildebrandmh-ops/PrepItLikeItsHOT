@@ -64,7 +64,25 @@ P.define('map', (use) => {
       keepBuffer: 1,
       className: 'base-tiles',
     }).addTo(map);
+    watchSize(map, el);
     return map;
+  }
+
+  // Leaflet measures its container once; re-measure when the layout around it changes size.
+  function watchSize(map, el) {
+    if (!('ResizeObserver' in window)) return;
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (el.isConnected && map._loaded) map.invalidateSize({ pan: false });
+      });
+    });
+    ro.observe(el);
+    map.on('unload', () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    });
   }
 
   function locIcon(kind) {

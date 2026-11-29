@@ -56,7 +56,7 @@ P.define('settings:feeds', (use) => {
         h('div', { class: 'feed-row-state' },
           verifiedStatus(row),
           row.status?.lastAttempt ? h('span', { class: 'hint' }, t('news.sources.lastFetch', { age: fmtAge(row.status.lastAttempt) })) : null,
-          src.termsUrl ? ui.externalLink(src.termsUrl, t('news.sources.terms'), { cls: 'news-src-link' }) : null,
+          src.termsUrl ? ui.externalLink(src.termsUrl, t('news.sources.terms'), { cls: 'tap-link news-src-link' }) : null,
           consent ? ui.button({
             label: t('news.settings.revoke'), variant: 'ghost', size: 'sm',
             onClick: () => {

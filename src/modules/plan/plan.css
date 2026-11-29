@@ -57,7 +57,7 @@
 }
 .pl-tag-assume { border-color: var(--watch); color: var(--watch-text); margin-right: var(--s-1); }
 
-.pl-tel { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: var(--accent-text); font-weight: 650; text-decoration: none; }
+.pl-tel { display: inline-flex; align-items: center; gap: 4px; min-height: var(--tap); color: var(--accent-text); font-weight: 650; text-decoration: none; }
 .pl-tel:hover { text-decoration: underline; }
 
 .pl-list { margin: var(--s-3) 0 0; padding-left: 1.1rem; display: grid; gap: var(--s-2); max-width: var(--measure); }

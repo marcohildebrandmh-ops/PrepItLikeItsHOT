@@ -151,6 +151,8 @@
     "noData": "Pas de données",
     "unnamed": "Sans nom",
     "loadHint": "Ouvrez les couches de la carte pour charger",
+    "loadPlaces": "Charger les lieux proches",
+    "showMilitary": "Afficher les sites militaires",
     "kinds": {
       "hospital": "Hôpital",
       "shelter": "Abri officiel",

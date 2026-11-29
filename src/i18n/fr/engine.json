@@ -191,7 +191,8 @@
     "checkIn": "Convenir avec un voisin de prendre des nouvelles",
     "localGroups": "Rejoindre un groupe local ou un réseau de voisinage",
     "shared": "Convenir avec des voisins de partager outils ou provisions",
-    "location": "Enregistrer votre lieu dans Carte et risques pour inclure la résilience du lieu"
+    "location": "Enregistrer votre lieu dans Carte et risques pour inclure la résilience du lieu",
+    "locationAnalyze": "Analyser votre lieu enregistré dans Carte et risques > Indice de risque pour inclure la résilience du lieu"
   },
   "country": {
     "recommends": "{authority} recommande des réserves pour {days} jours.",

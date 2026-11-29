@@ -191,7 +191,8 @@
     "checkIn": "Acuerda con un vecino interesaros el uno por el otro",
     "localGroups": "Únete a un grupo local o a una red vecinal",
     "shared": "Acuerda con tus vecinos compartir herramientas o provisiones",
-    "location": "Guarda tu ubicación en Mapa y riesgo para incluir la resiliencia del lugar"
+    "location": "Guarda tu ubicación en Mapa y riesgo para incluir la resiliencia del lugar",
+    "locationAnalyze": "Analiza tu ubicación guardada en Mapa y riesgo > Índice de riesgo para incluir la resiliencia del lugar"
   },
   "country": {
     "recommends": "{authority} recomienda reservas para {days} días.",

@@ -82,6 +82,9 @@
   "active": {
     "title": "Capas activas",
     "emptyTitle": "No hay capas activadas",
+    "listsHint": "O ve directamente a las listas de lugares cercanos:",
+    "militaryList": "Instalaciones militares cercanas",
+    "infraList": "Infraestructura cercana",
     "empty": "Abre la lista de capas para añadir tiempo, peligros, ríos y más. No se solicita nada hasta que actives una capa.",
     "fetched": "obtenido {age}",
     "fromCache": "desde la caché",
@@ -97,7 +100,7 @@
     "radius": "Radio predeterminado de las capas",
     "radiusHint": "Se usa para estaciones de aforo, de radiación y listas similares. Los terremotos siempre usan 500 km.",
     "militaryRadius": "Radio para instalaciones militares",
-    "militaryRadiusHint": "Lo usa la lista de instalaciones militares cuando ese módulo está instalado.",
+    "militaryRadiusHint": "Se usa para la lista de instalaciones militares cartografiadas públicamente.",
     "customTitle": "Tus propias capas",
     "customLede": "Añade un servicio de mapas de confianza: un servicio WMS, una plantilla de teselas XYZ o un archivo GeoJSON. Solo se aceptan direcciones https seguras.",
     "none": "Aún no hay capas propias.",

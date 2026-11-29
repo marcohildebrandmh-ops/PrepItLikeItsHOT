@@ -731,8 +731,13 @@ P.define('section:plan', (use) => {
     buildContacts();
     refreshMini();
     const off = onState(['plan', 'community', 'inventory', 'household', 'settings'], refreshMini);
+    const offHide = events.on('store:beforehide', () => {
+      persist.cancel();
+      flushMP();
+    });
     return () => {
       off();
+      offHide();
       persist.cancel();
       flushMP();
     };

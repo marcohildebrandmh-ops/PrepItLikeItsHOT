@@ -91,7 +91,7 @@ P.define('inventory.views', (use) => {
       if (!tot.items) {
         el.append(
           ui.empty({
-            icon: 'package', title: t('inventory.overview.emptyTitle'), text: t('inventory.overview.emptyText'),
+            level: 2, icon: 'package', title: t('inventory.overview.emptyTitle'), text: t('inventory.overview.emptyText'),
             action: h('div', { class: 'actions-row inv-empty-actions' },
               ui.button({ icon: 'plus', label: t('inventory.actions.addFirst'), variant: 'primary', attrs: { id: 'inv-add' }, onClick: () => api.openAdd() }),
               ui.button({ icon: 'scan-barcode', label: t('inventory.actions.scan'), onClick: () => api.openScan() })),
@@ -244,10 +244,10 @@ P.define('inventory.views', (use) => {
       clear(emptySlot);
       count.textContent = t('inventory.items.count', { count: out.length, total });
       if (!total) {
-        emptySlot.appendChild(ui.empty({ icon: 'package', title: t('inventory.overview.emptyTitle'), text: t('inventory.overview.emptyText'), action: { icon: 'plus', label: t('inventory.actions.addFirst'), variant: 'primary', onClick: () => api.openAdd() } }));
+        emptySlot.appendChild(ui.empty({ level: 2, icon: 'package', title: t('inventory.overview.emptyTitle'), text: t('inventory.overview.emptyText'), action: { icon: 'plus', label: t('inventory.actions.addFirst'), variant: 'primary', onClick: () => api.openAdd() } }));
       } else if (!out.length) {
         emptySlot.appendChild(ui.empty({
-          icon: 'filter', title: t('inventory.items.noMatchTitle'), text: t('inventory.items.noMatchText'),
+          level: 2, icon: 'filter', title: t('inventory.items.noMatchTitle'), text: t('inventory.items.noMatchText'),
           action: {
             icon: 'x', label: t('inventory.items.clearFilters'),
             onClick: () => {
@@ -349,11 +349,11 @@ P.define('inventory.views', (use) => {
       }))));
 
       if (!all.length) {
-        el.appendChild(ui.empty({ icon: 'calendar-clock', title: t('inventory.expiry.emptyTitle'), text: t('inventory.expiry.emptyNoItems'), action: { icon: 'plus', label: t('inventory.actions.addFirst'), variant: 'primary', onClick: () => api.openAdd() } }));
+        el.appendChild(ui.empty({ level: 2, icon: 'calendar-clock', title: t('inventory.expiry.emptyTitle'), text: t('inventory.expiry.emptyNoItems'), action: { icon: 'plus', label: t('inventory.actions.addFirst'), variant: 'primary', onClick: () => api.openAdd() } }));
         return;
       }
       if (!list.length) {
-        el.appendChild(ui.empty({ icon: 'circle-check', title: t('inventory.expiry.emptyTitle'), text: t('inventory.expiry.emptyText') }));
+        el.appendChild(ui.empty({ level: 2, icon: 'circle-check', title: t('inventory.expiry.emptyTitle'), text: t('inventory.expiry.emptyText') }));
       }
       for (const g of GROUPS) {
         const rows = list.filter((x) => g.test(x.days));

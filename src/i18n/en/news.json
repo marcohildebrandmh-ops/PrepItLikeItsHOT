@@ -165,6 +165,9 @@
     "more_one": "Show {count} more",
     "more_other": "Show {count} more",
     "fewer": "Show fewer",
+    "details": "Show warning details",
+    "moreCount_one": "+{count} more",
+    "moreCount_other": "+{count} more",
     "all": "All warnings"
   },
   "ticker": {

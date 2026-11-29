@@ -191,7 +191,8 @@
     "checkIn": "Agree a check-in with a neighbour",
     "localGroups": "Join a local group or neighbourhood network",
     "shared": "Agree to share tools or supplies with neighbours",
-    "location": "Save your location in Map and Risk to include location resilience"
+    "location": "Save your location in Map and Risk to include location resilience",
+    "locationAnalyze": "Analyze your saved location in Map and Risk > Risk index to include location resilience"
   },
   "country": {
     "recommends": "{authority} recommends supplies for {days} days.",

@@ -253,7 +253,7 @@ P.define('section:settings', (use) => {
       })));
 
     const file = h('input', {
-      type: 'file', accept: 'application/json,.json', id: 'settings-import-file', class: 'visually-hidden',
+      type: 'file', accept: 'application/json,.json', id: 'settings-import-file', class: 'visually-hidden', 'aria-hidden': 'true', tabindex: '-1',
       on: {
         change: async (e) => {
           const f = e.currentTarget.files?.[0];

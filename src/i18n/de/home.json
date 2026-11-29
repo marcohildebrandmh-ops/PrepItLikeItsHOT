@@ -151,6 +151,8 @@
     "noData": "Keine Daten",
     "unnamed": "Ohne Namen",
     "loadHint": "Zum Laden Kartenebenen öffnen",
+    "loadPlaces": "Orte in der Nähe laden",
+    "showMilitary": "Militärische Anlagen zeigen",
     "kinds": {
       "hospital": "Krankenhaus",
       "shelter": "Offizielle Notunterkunft",
