@@ -7,7 +7,6 @@ P.define('heating', (use) => {
     sintef: { title: 'SINTEF: Everything you need to know about wood logs', url: 'https://blog.sintef.com/energy/everything-you-need-to-know-about-wood-logs-and-wood-briquettes/' },
     epa: { title: 'US EPA Burn Wise: Choosing the right fireplace', url: 'https://www.epa.gov/burnwise/choosing-right-fireplace' },
     greet: { title: 'Biomass Energy Data Book, App. A: heating values (GREET, Argonne)', url: 'https://courses.grainger.illinois.edu/npre470/sp2018/web/Lower_and_Higher_Heating_Values_of_Gas_Liquid_and_Solid_Fuels.pdf' },
-    msr: { title: 'Cascade Designs (MSR): Stoves 101, how much fuel to carry', url: 'https://www.cascadedesigns.com/blog/stoves-101-how-much-fuel-should-i-carry/' },
   };
 
   // heat/cook: efficiency rate id used when the appliance serves that purpose.
@@ -30,21 +29,27 @@ P.define('heating', (use) => {
   ];
   const APP = new Map(APPLIANCES.map((a) => [a.id, a]));
 
+  // Stock units; lb and gal are the imperial display units for kg and l (converted on read).
   const FUELS = [
-    { id: 'wood', units: ['kg', 'm3'], kwh: 'kwh_wood' },
-    { id: 'pellets', units: ['kg', 'm3'], kwh: 'kwh_pellets' },
-    { id: 'charcoal', units: ['kg'], kwh: 'kwh_charcoal' },
-    { id: 'gas', units: ['cartridge', 'bottle', 'kg', 'l'], kwh: 'kwh_gas' },
-    { id: 'kerosene', units: ['l', 'kg'], kwh: 'kwh_kerosene' },
-    { id: 'alcohol', units: ['l', 'kg'], kwh: 'kwh_alcohol' },
-    { id: 'other', units: ['kg', 'l', 'cartridge', 'bottle', 'm3'], kwh: null },
+    { id: 'wood', units: ['kg', 'lb', 'm3'], kwh: 'kwh_wood' },
+    { id: 'pellets', units: ['kg', 'lb', 'm3'], kwh: 'kwh_pellets' },
+    { id: 'charcoal', units: ['kg', 'lb'], kwh: 'kwh_charcoal' },
+    { id: 'gas', units: ['cartridge', 'bottle', 'kg', 'lb', 'l', 'gal'], kwh: 'kwh_gas' },
+    { id: 'kerosene', units: ['l', 'gal', 'kg', 'lb'], kwh: 'kwh_kerosene' },
+    { id: 'alcohol', units: ['l', 'gal', 'kg', 'lb'], kwh: 'kwh_alcohol' },
+    { id: 'other', units: ['kg', 'lb', 'l', 'gal', 'cartridge', 'bottle', 'm3'], kwh: null },
   ];
+  const KG_PER_LB = 0.45359237;
+  const L_PER_GAL = 3.785411784;
+  const METRIC_ONLY = ['kg', 'l'];
+  const IMPERIAL_ONLY = ['lb', 'gal'];
   const FUEL = new Map(FUELS.map((f) => [f.id, f]));
 
   // Every number used by the model. Ranges feed the low/high estimate; group drives the editor.
   const RATES = {
     heat_demand: { value: 15, min: 8, max: 30, step: 1, unit: 'kWh', group: 'demand' },
-    cook_demand: { value: 0.3, min: 0.2, max: 0.6, step: 0.05, unit: 'kWh', group: 'demand', source: 'msr' },
+    // Cooking assumptions are rules of thumb without a single citable source (shown as such in the UI).
+    cook_demand: { value: 0.3, min: 0.2, max: 0.6, step: 0.05, unit: 'kWh', group: 'demand' },
     eff_wood_stove: { value: 0.65, min: 0.5, max: 0.8, step: 0.05, unit: '%', group: 'heat', source: 'sintef' },
     eff_fireplace: { value: 0.1, min: 0.05, max: 0.2, step: 0.05, unit: '%', group: 'heat', source: 'epa' },
     eff_tiled_stove: { value: 0.8, min: 0.7, max: 0.9, step: 0.05, unit: '%', group: 'heat', source: 'sintef' },
@@ -52,7 +57,7 @@ P.define('heating', (use) => {
     eff_gas_heater: { value: 0.9, min: 0.85, max: 0.95, step: 0.05, unit: '%', group: 'heat' },
     eff_kerosene_heater: { value: 0.9, min: 0.85, max: 0.95, step: 0.05, unit: '%', group: 'heat' },
     cook_wood_stove: { value: 0.15, min: 0.1, max: 0.3, step: 0.05, unit: '%', group: 'cook' },
-    cook_gas_stove: { value: 0.4, min: 0.25, max: 0.55, step: 0.05, unit: '%', group: 'cook', source: 'msr' },
+    cook_gas_stove: { value: 0.4, min: 0.25, max: 0.55, step: 0.05, unit: '%', group: 'cook' },
     cook_alcohol_stove: { value: 0.3, min: 0.2, max: 0.4, step: 0.05, unit: '%', group: 'cook' },
     cook_rocket_stove: { value: 0.25, min: 0.15, max: 0.35, step: 0.05, unit: '%', group: 'cook' },
     cook_fire_pit: { value: 0.1, min: 0.05, max: 0.15, step: 0.05, unit: '%', group: 'cook' },
@@ -115,6 +120,8 @@ P.define('heating', (use) => {
     const amount = Number(entry.amount);
     if (!Number.isFinite(amount) || amount <= 0) return 0;
     const f = entry.type;
+    if (entry.unit === 'lb') return fuelKg({ ...entry, unit: 'kg', amount: amount * KG_PER_LB }, R);
+    if (entry.unit === 'gal') return fuelKg({ ...entry, unit: 'l', amount: amount * L_PER_GAL }, R);
     switch (entry.unit) {
       case 'kg': return amount;
       case 'm3':
@@ -264,15 +271,21 @@ P.define('heating', (use) => {
       if (f.unit === 'm3') ids.add(`kg_per_m3_${f.type}`);
       if (f.type === 'gas' && f.unit === 'cartridge') ids.add('kg_per_cartridge');
       if (f.type === 'gas' && f.unit === 'bottle') ids.add('kg_per_bottle');
-      if (f.unit === 'l' && ['gas', 'kerosene', 'alcohol'].includes(f.type)) ids.add(`kg_per_l_${f.type}`);
+      if ((f.unit === 'l' || f.unit === 'gal') && ['gas', 'kerosene', 'alcohol'].includes(f.type)) ids.add(`kg_per_l_${f.type}`);
     }
     return Object.keys(RATES).filter((id) => ids.has(id) && RATES[id]);
+  }
+
+  // Nothing recorded: no appliance chosen (not even "none") and no fuel stock entered.
+  function recorded(hs) {
+    return hs.appliances.length > 0 || hs.fuels.some((f) => Number(f?.amount) > 0);
   }
 
   function days(state) {
     const hs = heatingState(state);
     const people = persons(state);
     const { rates: R, overridden } = resolveRates(hs);
+    const isRecorded = recorded(hs);
     const sim = simulate(hs, R, people.count);
     const lo = simulate(hs, resolveRates(hs, PESSIMISTIC).rates, people.count);
     const hi = simulate(hs, resolveRates(hs, OPTIMISTIC).rates, people.count);
@@ -296,10 +309,11 @@ P.define('heating', (use) => {
       };
     });
     return {
-      heatDays: sim.heatDays,
-      cookDays: sim.cookDays,
-      heatRange: [Math.min(lo.heatDays, sim.heatDays), Math.max(hi.heatDays, sim.heatDays)],
-      cookRange: [Math.min(lo.cookDays, sim.cookDays), Math.max(hi.cookDays, sim.cookDays)],
+      recorded: isRecorded,
+      heatDays: isRecorded ? sim.heatDays : null,
+      cookDays: isRecorded ? sim.cookDays : null,
+      heatRange: isRecorded ? [Math.min(lo.heatDays, sim.heatDays), Math.max(hi.heatDays, sim.heatDays)] : null,
+      cookRange: isRecorded ? [Math.min(lo.cookDays, sim.cookDays), Math.max(hi.cookDays, sim.cookDays)] : null,
       capped: sim.capped,
       maxDays: MAX_DAYS,
       persons: people.count,
@@ -316,9 +330,27 @@ P.define('heating', (use) => {
     };
   }
 
+  const imperial = () => use('store').get()?.settings?.units === 'imperial';
+
+  // Rates with a plain mass unit (cartridge and bottle mass) follow the units setting.
+  function rateDisplay(unit) {
+    if (unit === 'kg' && imperial()) return { unit: 'lb', factor: 1 / KG_PER_LB };
+    return { unit, factor: 1 };
+  }
+
+  function unitsFor(fuelDef, current) {
+    const hide = imperial() ? METRIC_ONLY : IMPERIAL_ONLY;
+    return fuelDef.units.filter((u) => u === current || !hide.includes(u));
+  }
+
+  function defaultUnit(fuelDef) {
+    return unitsFor(fuelDef, null)[0];
+  }
+
   function fmtRate(v, unit) {
     const util = use('util');
     if (unit === '%') return `${util.fmtNumber(v * 100, { maximumFractionDigits: 0 })} %`;
+    if (unit === 'kg') return util.fmtMass(v);
     return `${util.fmtNumber(v, { maximumFractionDigits: 3 })} ${unit.replace('m3', 'm³')}`;
   }
 
@@ -334,6 +366,9 @@ P.define('heating', (use) => {
     days,
     render,
     fmtRate,
+    rateDisplay,
+    unitsFor,
+    defaultUnit,
     heatingState,
     MAX_DAYS,
   };

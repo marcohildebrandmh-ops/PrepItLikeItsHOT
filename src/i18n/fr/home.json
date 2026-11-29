@@ -14,7 +14,7 @@
     "alertsNoLocation": "Alertes : indiquez votre position",
     "alertsAbsent": "Alertes : aucun flux chargé",
     "emergency": "Urgences",
-    "emergencyLabel": "Appeler le numéro d’urgence {number}"
+    "emergencyLabel": "{label} {number} : appeler"
   },
   "space": {
     "quiet": "calme",
@@ -27,7 +27,6 @@
   },
   "score": {
     "title": "Score de préparation",
-    "open": "Ouvrir le détail du score",
     "ringLabel": "Score",
     "kicker": "Score de préparation",
     "absentTitle": "Pas encore calculé",
@@ -37,7 +36,8 @@
       "ok": "Bien préparé",
       "watch": "Partiellement préparé",
       "warning": "Des lacunes à combler",
-      "critical": "Tout juste commencé"
+      "critical": "Tout juste commencé",
+      "unknown": "Pas encore calculé"
     },
     "trendUp_one": "{count} point de plus",
     "trendUp_other": "{count} points de plus",
@@ -51,12 +51,14 @@
     "trendNone": "L’évolution s’affiche après quelques jours",
     "lever": "Levier principal",
     "points_one": "+{count} point",
-    "points_other": "+{count} points"
+    "points_other": "+{count} points",
+    "leverLine": "{points} : {text}",
+    "openNamed": "{value} {label} : ouvrir le détail du score"
   },
   "coverage": {
     "title": "Combien de temps vous tiendriez",
-    "target_one": "Recommandé pour {country} : {count} jour",
-    "target_other": "Recommandé pour {country} : {count} jours",
+    "target_one": "Recommandation ({country}) : {count} jour",
+    "target_other": "Recommandation ({country}) : {count} jours",
     "targetFallback": "Base UE : {count} jours. Choisissez votre pays dans les réglages.",
     "emptyTitle": "Ajoutez votre foyer pour calculer les besoins",
     "emptyText": "L’autonomie compare vos stocks aux besoins de votre foyer pour les {count} jours recommandés.",
@@ -76,26 +78,13 @@
       "power": "électricité {value}",
       "light": "éclairage {value}"
     },
-    "status": {
-      "ok": "Objectif atteint",
-      "watch": "Sous l’objectif",
-      "warning": "Faible",
-      "critical": "Non couvert",
-      "unknown": "Non suivi"
-    },
-    "aria_one": "{days} jours sur {count} jour recommandé",
-    "aria_other": "{days} jours sur {count} jours recommandés",
     "daysUnit_one": "jour",
-    "daysUnit_other": "jours"
+    "daysUnit_other": "jours",
+    "ofTarget_one": "sur {count} jour recommandé",
+    "ofTarget_other": "sur {count} jours recommandés"
   },
   "strip": {
     "label": "Foyer, péremption et risque local"
-  },
-  "levels": {
-    "ok": "Bon",
-    "watch": "À vérifier",
-    "warning": "À traiter bientôt",
-    "critical": "À traiter maintenant"
   },
   "household": {
     "title": "Foyer",

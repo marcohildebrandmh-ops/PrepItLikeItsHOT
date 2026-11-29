@@ -35,6 +35,15 @@ P.define('home', (use) => {
     }
   }
 
+  function categoryIcon(id, fallback) {
+    const inv = mod('inventory');
+    try {
+      return (inv && inv.category(id)?.icon) || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
   const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
   const level = (l) => (LEVELS.includes(l) ? l : null);
 
@@ -149,14 +158,32 @@ P.define('home', (use) => {
     const s = res.value;
     if (!s || num(s.total) == null) return { state: 'error' };
     const total = Math.round(Math.max(0, Math.min(100, Number(s.total))));
-    return { state: 'ok', total, level: scoreLevel(total), lever: s.biggestLever || null, subs: s.subs || [] };
+    return { state: 'ok', total, level: level(s.status) || scoreLevel(total), lever: s.biggestLever || null, subs: s.subs || [] };
+  }
+
+  // One status scale everywhere: the engine's ratio thresholds (fallback mirrors them).
+  function statusOf(ratio) {
+    const eng = mod('engine');
+    if (eng && typeof eng.status === 'function') return eng.status(ratio);
+    if (ratio == null || Number.isNaN(Number(ratio))) return 'unknown';
+    if (ratio >= 0.9) return 'ok';
+    if (ratio >= 0.6) return 'watch';
+    if (ratio >= 0.3) return 'warning';
+    return 'critical';
   }
 
   function scoreLevel(total) {
-    if (total >= 75) return 'ok';
-    if (total >= 50) return 'watch';
-    if (total >= 25) return 'warning';
-    return 'critical';
+    return statusOf(total == null ? null : total / 100);
+  }
+
+  function statusLabel(lvl) {
+    return t(`common.status.${level(lvl) || 'unknown'}`);
+  }
+
+  function overallLabel(lvl) {
+    const eng = mod('engine');
+    if (eng && typeof eng.overallLabel === 'function') return eng.overallLabel(lvl);
+    return t(`home.score.band.${level(lvl) || 'unknown'}`);
   }
 
   function trend(state, total) {
@@ -257,16 +284,27 @@ P.define('home', (use) => {
     return { state: 'ok', count: list.length, level: list.length ? top : 'ok' };
   }
 
-  function emergency() {
-    if (P.has('shell')) {
+  const DIALABLE = /^\+?[\d\s*#]{2,}$/;
+
+  // Emergency numbers for the chosen country: { label: '110 / 119', dial: '110' }.
+  // 112 is used only when no country is chosen or the country is not in the dataset.
+  function emergency(cc) {
+    if (P.has('emergency')) {
       try {
-        const e = use('shell').emergency();
-        if (e?.general) return e.general;
-      } catch {
-        /* fall back to the EU number below */
+        const e = P.use('emergency');
+        const label = e.label(cc || null);
+        const first = (e.primary(cc || null) || [])[0];
+        if (label) return { label: String(label), dial: String(first?.number || label.split('/')[0]).trim() };
+      } catch (err) {
+        console.warn('home: emergency service failed', err);
       }
     }
-    return '112';
+    const nums = cc ? official().countries?.[cc]?.emergencyNumbers : null;
+    if (!nums) return { label: '112', dial: '112' };
+    const ok = (v) => typeof v === 'string' && DIALABLE.test(v.trim());
+    let list = ok(nums.general) ? [nums.general] : [...new Set(['police', 'fire', 'ambulance'].map((k) => nums[k]).filter(ok))];
+    if (!list.length) list = ['112'];
+    return { label: list.join(' / '), dial: list[0].trim() };
   }
 
   function fallbackNext(state) {
@@ -275,7 +313,7 @@ P.define('home', (use) => {
     if (!state.household?.members?.length) out.push({ key: 'home.next.household', href: '#/plan/household', icon: 'users' });
     if (!state.location?.saved) out.push({ key: 'home.next.location', action: 'location', icon: 'map-pin' });
     if (!items.some((i) => i.category === 'water' || num(i.litersPerUnit))) out.push({ key: 'home.next.water', href: '#/inventory/items', icon: 'droplet' });
-    if (!items.some((i) => i.category === 'food' || num(i.kcalPerUnit))) out.push({ key: 'home.next.food', href: '#/inventory/items', icon: 'wheat' });
+    if (!items.some((i) => i.category === 'food' || num(i.kcalPerUnit))) out.push({ key: 'home.next.food', href: '#/inventory/items', icon: categoryIcon('food', 'utensils') });
     if (!state.plan?.contacts?.length) out.push({ key: 'home.next.contacts', href: '#/plan/family', icon: 'phone' });
     if (!state.plan?.checks?.writtenPlan) out.push({ key: 'home.next.printCard', href: '#/guides/printables', icon: 'printer' });
     return out.slice(0, 3);
@@ -349,8 +387,8 @@ P.define('home', (use) => {
   }
 
   return {
-    mod, call, tipText, household, countryInfo, regionName, scenario, resilience, score, scoreLevel, trend,
+    mod, call, tipText, household, countryInfo, regionName, scenario, resilience, score, scoreLevel, statusOf, statusLabel, overallLabel, trend,
     coverage, expiring, nearest, spaceweather, alerts, emergency, recommendations, installState,
-    backup, openAdd, openScan, setLocation, download,
+    backup, openAdd, openScan, setLocation, download, categoryIcon,
   };
 });

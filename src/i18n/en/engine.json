@@ -3,18 +3,54 @@
   "badge": "Prepper Engine (rule-based, offline)",
   "assumptionLabel": "Assumption",
   "subs": {
-    "water": { "label": "Water", "desc": "Stored drinking water compared with the official daily amount for your household." },
-    "food": { "label": "Food", "desc": "Stored food energy (kcal) compared with your household's daily energy needs." },
-    "heat": { "label": "Heat and cooking", "desc": "Ways to stay warm and cook without mains power, plus carbon monoxide safety." },
-    "power": { "label": "Power", "desc": "Stored electricity (Wh) for phones, a lamp and a radio." },
-    "light": { "label": "Light", "desc": "Battery lights and lamps for the evenings." },
-    "comms": { "label": "Communication", "desc": "Getting warnings and staying in touch when mobile networks fail." },
-    "medical": { "label": "Health", "desc": "First aid, regular medication and hygiene supplies." },
-    "docs": { "label": "Documents and cash", "desc": "Copies of important documents and a cash reserve." },
-    "plan": { "label": "Family plan", "desc": "Meeting points, contacts and a plan you have written down and practised." },
-    "community": { "label": "Neighbours and community", "desc": "People nearby you know and can rely on, and who can rely on you." },
-    "location": { "label": "Location resilience", "desc": "From the resilience index for your saved location (Map and Risk)." },
-    "selfProtection": { "label": "Self-protection", "desc": "Optional factor you switched on yourself." }
+    "water": {
+      "label": "Water",
+      "desc": "Stored drinking water compared with the official daily amount for your household."
+    },
+    "food": {
+      "label": "Food",
+      "desc": "Stored food energy (kcal) compared with your household's daily energy needs."
+    },
+    "heat": {
+      "label": "Heat and cooking",
+      "desc": "Ways to stay warm and cook without mains power, plus carbon monoxide safety."
+    },
+    "power": {
+      "label": "Power",
+      "desc": "Stored electricity (Wh) for phones, a lamp and a radio."
+    },
+    "light": {
+      "label": "Light",
+      "desc": "Battery lights and lamps for the evenings."
+    },
+    "comms": {
+      "label": "Communication",
+      "desc": "Getting warnings and staying in touch when mobile networks fail."
+    },
+    "medical": {
+      "label": "Health",
+      "desc": "First aid, regular medication and hygiene supplies."
+    },
+    "docs": {
+      "label": "Documents and cash",
+      "desc": "Copies of important documents and a cash reserve."
+    },
+    "plan": {
+      "label": "Family plan",
+      "desc": "Meeting points, contacts and a plan you have written down and practised."
+    },
+    "community": {
+      "label": "Neighbours and community",
+      "desc": "People nearby you know and can rely on, and who can rely on you."
+    },
+    "location": {
+      "label": "Location resilience",
+      "desc": "From the resilience index for your saved location (Map and Risk)."
+    },
+    "selfProtection": {
+      "label": "Self-protection",
+      "desc": "Optional factor you switched on yourself."
+    }
   },
   "bands": {
     "low": "Low risk",
@@ -80,8 +116,8 @@
     "co_detector": "Carbon monoxide (CO) detector"
   },
   "formula": {
-    "waterDays": "Water days = stored litres / litres needed per day",
-    "waterNeed": "Litres per day = people x {perPerson} L (official figure for your country) + pets with a litre figure ({pets} L)",
+    "waterDays": "Water days = stored water / water needed per day",
+    "waterNeed": "Water per day = people x {perPerson} (official figure for your country) + pets with a daily figure ({pets})",
     "coverageRatio": "Ratio = smaller of 1 and (days covered / recommended days)",
     "foodDays": "Food days = sum of (quantity x kcal per unit) / kcal needed per day",
     "kcalNeed": "kcal per day = sum over members of the reference value for age group and activity",
@@ -100,17 +136,20 @@
     "selfProtection": "Ratio = 0 if not able; otherwise 0.5 + 0.5 x (members able / adults and teens)",
     "spWeight": "Share of the total score: {pct} % (set by you, at most 5 %)",
     "total": "Score = sum over included areas of (share x ratio x 100)",
-    "share": "Share of an area = its weight / sum of weights of all included areas (x (1 - self-protection share) if switched on)"
+    "share": "Share of an area = its weight / sum of weights of all included areas (x (1 - self-protection share) if switched on)",
+    "waterNeedDerived": "Water per day = people x {perPerson} (derived: median of {n} national figures, because your country publishes none) + pets with a daily figure ({pets})",
+    "waterNeedEu": "Water per day = people x {perPerson} (EU fallback, because your country publishes no figure) + pets with a daily figure ({pets})",
+    "waterNeedEuMedian": "Water per day = people x {perPerson} (derived: median of {n} national figures, because the EU publishes none) + pets with a daily figure ({pets})",
+    "pregnancy": "Plus {kcal} kcal per day for pregnancy or breastfeeding (Dietary Guidelines 2020-2025, Table A2-3)"
   },
   "assumptions": {
     "noMembers": "No household members entered yet: needs are calculated for one adult with moderate activity.",
-    "pregnant": "No extra energy or water is added for pregnancy or breastfeeding, because the dataset has no official figure for it. Ready.gov notes that nursing mothers may need more water. Please check with a health professional.",
     "infant": "Infants: the reference value applies from 12 months. Babies under 12 months need breast milk or formula as advised by a paediatrician.",
     "petWater_one": "{count} pet entry has no daily water figure and is not counted. No official per-pet amount exists; ask your vet and enter litres per day.",
     "petWater_other": "{count} pet entries have no daily water figure and are not counted. No official per-pet amount exists; ask your vet and enter litres per day.",
     "waterSame": "The official litre figure is per person and is used for every member regardless of age.",
-    "power": "Assumption (no official figure): {phones} phone charge(s) of {phoneWh} Wh, one LED lamp {lightWh} Wh and one radio {radioWh} Wh per day = {total} Wh.",
-    "light": "Assumption (no official figure): one LED lamp uses {lightWh} Wh per evening; a battery light without a stated capacity lasts {deviceDays} evenings.",
+    "power": "{phones} phone charge(s) of {phoneWh} Wh, one LED lamp {lightWh} Wh and one radio {radioWh} Wh per day = {total} Wh. No official figure exists.",
+    "light": "One LED lamp uses {lightWh} Wh per evening; a battery light without a stated capacity lasts {deviceDays} evenings. No official figure exists.",
     "expired_one": "{count} expired item is not counted.",
     "expired_other": "{count} expired items are not counted.",
     "uncountedWater_one": "{count} water item has no litre figure and is not counted.",
@@ -119,7 +158,10 @@
     "uncountedPower_other": "{count} power items have no Wh figure and are not counted.",
     "petFood_one": "{count} pet food item is not counted as food for people.",
     "petFood_other": "{count} pet food items are not counted as food for people.",
-    "heatNotRecorded": "Heating and cooking days are not recorded; the heat score uses the items present instead."
+    "heatNotRecorded": "Heating and cooking days are not recorded; the heat score uses the items present instead.",
+    "pregnancy_one": "{count} member is pregnant or breastfeeding: {kcal} kcal per day are added (Dietary Guidelines 2020-2025, Table A2-3: 2nd trimester +340, 3rd trimester +452, breastfeeding months 0 to 6 +330, months 7 to 12 +400). The values apply to a healthy prepregnancy weight; ask a health professional.",
+    "pregnancy_other": "{count} members are pregnant or breastfeeding: {kcal} kcal per day are added in total (Dietary Guidelines 2020-2025, Table A2-3: 2nd trimester +340, 3rd trimester +452, breastfeeding months 0 to 6 +330, months 7 to 12 +400). The values apply to a healthy prepregnancy weight; ask a health professional.",
+    "nursingWater": "No extra water is added for pregnancy or breastfeeding. Ready.gov notes that nursing mothers may need more water, so plan a margin."
   },
   "tips": {
     "water": "Store {volume} more water to reach {days} days",
@@ -153,12 +195,13 @@
   },
   "country": {
     "recommends": "{authority} recommends supplies for {days} days.",
-    "derivedEu": "{country} gives no fixed number here, so the EU baseline of {value} is used.",
-    "derivedMedian": "Neither {country} nor the EU gives a figure here, so the median of {n} national figures ({value}) is used.",
+    "derivedEu": "{country}: no fixed number here, so the EU baseline of {value} is used.",
+    "derivedMedian": "{country}: no figure here and none from the EU, so the median of {n} national figures ({value}) is used.",
     "fallback": "No country set: the EU baseline is used. Choose your country in Settings.",
-    "unknownCountry": "No official figures for {country} in the dataset yet: the EU baseline is used.",
+    "unknownCountry": "{country}: no official figures in the dataset yet, so the EU baseline is used.",
     "range": "Official guidance ranges from {min} to {max} days across the {n} countries in the dataset.",
-    "waterRange": "Official water figures range from {min} to {max} L per person per day."
+    "waterRange": "Official water figures range from {min} to {max} L per person per day.",
+    "derivedDefault": "{country}: no fixed number (\"several days\"), so {value}, the most common official minimum in the dataset, is used as a planning default."
   },
   "scenarios": {
     "general": "General preparedness",
@@ -200,5 +243,13 @@
       "supply": "In a supply disruption, food and water stocks, regular medication and good contact with neighbours matter most.",
       "winter": "In a winter storm, a safe way to stay warm, enough fuel and a CO detector matter most; never heat with grills or camp stoves indoors."
     }
+  },
+  "noSource": "No external source: this weight is a documented judgement, not a measured value.",
+  "overall": {
+    "ok": "Well prepared",
+    "watch": "Partly prepared",
+    "warning": "Clear gaps to close",
+    "critical": "Just getting started",
+    "unknown": "Not calculated yet"
   }
 }

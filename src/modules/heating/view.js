@@ -1,6 +1,6 @@
 P.define('heating.view', (use) => {
   const util = use('util');
-  const { h, clear, fmtNumber, debounce, uid } = util;
+  const { h, clear, fmtNumber, fmtMass, debounce, uid } = util;
   const ui = use('ui');
   const store = use('store');
   const events = use('events');
@@ -49,10 +49,14 @@ P.define('heating.view', (use) => {
     }
   }
 
+  // One status scale everywhere: the engine's ratio thresholds.
   function daysStatus(d, rec) {
-    if (d >= rec) return 'ok';
-    if (d >= rec / 2) return 'watch';
-    if (d > 0) return 'warning';
+    if (d == null) return 'unknown';
+    const ratio = Math.min(1, Math.max(0, d) / (rec || 10));
+    if (P.has('engine')) return P.use('engine').status(ratio);
+    if (ratio >= 0.9) return 'ok';
+    if (ratio >= 0.6) return 'watch';
+    if (ratio >= 0.3) return 'warning';
     return 'critical';
   }
 
@@ -63,18 +67,17 @@ P.define('heating.view', (use) => {
     const r = H.days(store.get());
     const rec = recommendedDays();
     const range = (a) => t('heating.range', { lo: fmtDays(a[0]), hi: fmtDays(a[1]) });
+    const persons = t(r.personsAssumed ? 'heating.result.personsAssumed' : 'heating.result.persons', { count: r.persons });
+    const rooms = t('heating.result.rooms', { count: r.heatedRooms });
+    const fig = (icon, label, d, rng, extra) => (d == null
+      ? ui.kpi({ icon, label, value: '–', sub: t('heating.result.notRecorded'), status: 'unknown' })
+      : ui.kpi({ icon, label, value: `≈ ${fmtDays(d)}`, unit: t('heating.result.days', { count: Math.round(d) }), sub: `${range(rng)} · ${extra}`, status: daysStatus(d, rec) }));
     clear(slot);
 
     slot.append(
       h('div', { class: 'kpi-list heat-kpis' },
-        ui.kpi({
-          icon: 'heater', label: t('heating.result.heat'), value: `≈ ${fmtDays(r.heatDays)}`, unit: t('heating.result.days', { count: Math.round(r.heatDays) }),
-          sub: `${range(r.heatRange)} · ${t('heating.result.rooms', { count: r.heatedRooms })}`, status: daysStatus(r.heatDays, rec),
-        }),
-        ui.kpi({
-          icon: 'cooking-pot', label: t('heating.result.cook'), value: `≈ ${fmtDays(r.cookDays)}`, unit: t('heating.result.days', { count: Math.round(r.cookDays) }),
-          sub: `${range(r.cookRange)} · ${t(r.personsAssumed ? 'heating.result.personsAssumed' : 'heating.result.persons', { count: r.persons })}`, status: daysStatus(r.cookDays, rec),
-        })),
+        fig('heater', t('heating.result.heat'), r.heatDays, r.heatRange, rooms),
+        fig('cooking-pot', t('heating.result.cook'), r.cookDays, r.cookRange, persons)),
       h('p', { class: 'hint heat-estimate' }, ui.icon('info', { size: 16 }), ' ', t('heating.result.estimate', { rec })));
 
     if (r.warnings.length) {
@@ -83,7 +86,7 @@ P.define('heating.view', (use) => {
         h('p', null, w.text, ' ', sourceLinks(w.sources))))));
     }
 
-    const fuelInputs = Object.entries(r.stockKwh).map(([f, kwh]) => [t(`heating.fuel.${f}`), t('heating.how.stock', { kg: fmtNumber(r.stockKg[f], { maximumFractionDigits: 1 }), kwh: fmtNumber(kwh, { maximumFractionDigits: 0 }) })]);
+    const fuelInputs = Object.entries(r.stockKwh).map(([f, kwh]) => [t(`heating.fuel.${f}`), t('heating.how.stock', { mass: fmtMass(r.stockKg[f]), kwh: fmtNumber(kwh, { maximumFractionDigits: 0 }) })]);
     const rateOf = (id) => r.assumptions.find((a) => a.id === id);
     const fmtA = (id) => {
       const a = rateOf(id);
@@ -104,7 +107,7 @@ P.define('heating.view', (use) => {
       const fuel = H.fuels.find((f) => f.id === o.fuel);
       const kwhPerKg = rateOf(fuel.kwh)?.value ?? H.rates[fuel.kwh].value;
       const grams = ((rateOf('cook_demand')?.value ?? H.rates.cook_demand.value) / o.eff / kwhPerKg) * 1000;
-      return [t(`heating.appliance.${o.id}`), t('heating.how.perPerson', { eff: H.fmtRate(o.eff, '%'), g: fmtNumber(grams, { maximumFractionDigits: 0 }), fuel: t(`heating.fuel.${o.fuel}`) })];
+      return [t(`heating.appliance.${o.id}`), t('heating.how.perPerson', { eff: H.fmtRate(o.eff, '%'), mass: fmtMass(grams / 1000), fuel: t(`heating.fuel.${o.fuel}`) })];
     });
 
     slot.append(
@@ -211,7 +214,7 @@ P.define('heating.view', (use) => {
       pending.add(flush);
       const unitSel = h('select', { class: 'select', id: `${fid}-unit` });
       const paintUnits = (fuelDef, current) => {
-        clear(unitSel).append(...fuelDef.units.map((u) => h('option', { value: u, selected: u === current }, t(`heating.unit.${u}`))));
+        clear(unitSel).append(...H.unitsFor(fuelDef, current).map((u) => h('option', { value: u, selected: u === current }, t(`heating.unit.${u}`))));
       };
       paintUnits(def, entry.unit);
       const typeSel = h('select', { class: 'select', id: `${fid}-type` },
@@ -220,7 +223,7 @@ P.define('heating.view', (use) => {
       const readAmount = () => (amount.value === '' ? 0 : Math.max(0, Number(amount.value) || 0));
       typeSel.addEventListener('change', () => {
         const nd = H.fuels.find((f) => f.id === typeSel.value);
-        const unit = nd.units.includes(unitSel.value) ? unitSel.value : nd.units[0];
+        const unit = H.unitsFor(nd, null).includes(unitSel.value) ? unitSel.value : H.defaultUnit(nd);
         paintUnits(nd, unit);
         queued = null;
         saveSoon.cancel();
@@ -267,7 +270,7 @@ P.define('heating.view', (use) => {
     const addBtn = ui.button({
       icon: 'plus', label: t('heating.fuelAdd'), attrs: { id: 'heat-fuel-add' },
       onClick: () => {
-        const entry = { id: uid('fuel-'), type: 'wood', amount: 0, unit: 'kg' };
+        const entry = { id: uid('fuel-'), type: 'wood', amount: 0, unit: H.defaultUnit(H.fuels[0]) };
         update((s) => {
           if (!Array.isArray(s.fuels)) s.fuels = [];
           s.fuels.push(entry);
@@ -329,7 +332,8 @@ P.define('heating.view', (use) => {
     const rows = r.assumptions.map((a) => {
       const pct = a.unit === '%';
       const id = `heat-rate-${a.id}`;
-      const toInput = (v) => (pct ? util.round(v * 100, 1) : util.round(v, 3));
+      const disp = H.rateDisplay(a.unit);
+      const toInput = (v) => (pct ? util.round(v * 100, 1) : util.round(v * disp.factor, 3));
       const input = h('input', {
         type: 'number', class: 'input heat-rate-input', id, step: pct ? 1 : a.step, min: 0, inputmode: 'decimal', value: toInput(a.value),
         'aria-describedby': `${id}-hint`,
@@ -341,10 +345,10 @@ P.define('heating.view', (use) => {
           return;
         }
         input.removeAttribute('aria-invalid');
-        const stored = pct ? v / 100 : v;
+        const stored = pct ? v / 100 : v / disp.factor;
         update((s) => {
           if (!s.rates || typeof s.rates !== 'object') s.rates = {};
-          if (Math.abs(stored - a.default) < 1e-9) delete s.rates[a.id];
+          if (Math.abs(stored - a.default) < Math.max(1e-9, Math.abs(a.default) * 1e-3)) delete s.rates[a.id];
           else s.rates[a.id] = stored;
         });
       };
@@ -355,7 +359,7 @@ P.define('heating.view', (use) => {
           h('p', { class: 'hint', id: `${id}-hint` },
             t('heating.rateRange', { min: H.fmtRate(a.min, a.unit), max: H.fmtRate(a.max, a.unit), def: H.fmtRate(a.default, a.unit) }), ' ',
             a.source ? ui.externalLink(a.source.url, t('heating.rateSource')) : h('span', { class: 'heat-nosrc' }, t('heating.rateNoSource')))),
-        h('div', { class: 'heat-rate-control' }, input, h('span', { class: 'heat-rate-unit' }, pct ? '%' : a.unit.replace('m3', 'm³')),
+        h('div', { class: 'heat-rate-control' }, input, h('span', { class: 'heat-rate-unit' }, pct ? '%' : disp.unit.replace('m3', 'm³')),
           a.overridden ? ui.button({ icon: 'refresh-cw', label: t('heating.rateReset', { label: t(a.labelKey) }), iconOnly: true, size: 'sm', variant: 'ghost', onClick: () => update((s) => { delete s.rates[a.id]; }) }) : null));
     });
     slot.append(

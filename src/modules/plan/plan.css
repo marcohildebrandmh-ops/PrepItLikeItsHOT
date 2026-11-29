@@ -198,7 +198,6 @@
   .pl-tip { gap: var(--s-2); }
   .pl-facts > div { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: var(--s-2) 0; }
   .pl-facts dd { text-align: right; }
-  .pl-row-actions .btn-icon { width: 40px; }
 }
 
 @media print {

@@ -14,7 +14,7 @@
     "alertsNoLocation": "Alertas: indica tu ubicación",
     "alertsAbsent": "Alertas: ningún canal cargado",
     "emergency": "Emergencias",
-    "emergencyLabel": "Llamar al número de emergencias {number}"
+    "emergencyLabel": "{label} {number}: llamar ahora"
   },
   "space": {
     "quiet": "tranquilo",
@@ -27,7 +27,6 @@
   },
   "score": {
     "title": "Puntuación de preparación",
-    "open": "Abrir el desglose de la puntuación",
     "ringLabel": "Puntos",
     "kicker": "Puntuación de preparación",
     "absentTitle": "Aún no calculada",
@@ -37,7 +36,8 @@
       "ok": "Bien preparado",
       "watch": "Preparado en parte",
       "warning": "Hay carencias claras",
-      "critical": "Recién empezando"
+      "critical": "Recién empezando",
+      "unknown": "Aún sin calcular"
     },
     "trendUp_one": "{count} punto más",
     "trendUp_other": "{count} puntos más",
@@ -49,14 +49,16 @@
     "trendDownSince_other": "{count} puntos menos desde el {date}",
     "trendFlat": "Sin cambios recientes",
     "trendNone": "La evolución aparece tras unos días",
-    "lever": "Mayor palanca",
+    "lever": "Lo que más suma",
     "points_one": "+{count} punto",
-    "points_other": "+{count} puntos"
+    "points_other": "+{count} puntos",
+    "leverLine": "{points}: {text}",
+    "openNamed": "{value} {label}: abrir el desglose"
   },
   "coverage": {
     "title": "Cuánto tiempo aguantarías",
-    "target_one": "Recomendado para {country}: {count} día",
-    "target_other": "Recomendado para {country}: {count} días",
+    "target_one": "Recomendación ({country}): {count} día",
+    "target_other": "Recomendación ({country}): {count} días",
     "targetFallback": "Base de la UE: {count} días. Elige tu país en Ajustes.",
     "emptyTitle": "Añade tu hogar para calcular las necesidades",
     "emptyText": "La autonomía compara tus reservas con lo que tu hogar necesita durante los {count} días recomendados.",
@@ -76,26 +78,13 @@
       "power": "energía {value}",
       "light": "luz {value}"
     },
-    "status": {
-      "ok": "En objetivo",
-      "watch": "Bajo el objetivo",
-      "warning": "Escaso",
-      "critical": "Sin cubrir",
-      "unknown": "Sin registrar"
-    },
-    "aria_one": "{days} días de {count} día recomendado",
-    "aria_other": "{days} días de {count} días recomendados",
     "daysUnit_one": "día",
-    "daysUnit_other": "días"
+    "daysUnit_other": "días",
+    "ofTarget_one": "de {count} día recomendado",
+    "ofTarget_other": "de {count} días recomendados"
   },
   "strip": {
     "label": "Hogar, caducidad y riesgo local"
-  },
-  "levels": {
-    "ok": "Bien",
-    "watch": "Revisar pronto",
-    "warning": "Actuar pronto",
-    "critical": "Actuar ya"
   },
   "household": {
     "title": "Hogar",

@@ -9,7 +9,7 @@ P.define('inventory.views', (use) => {
   const router = () => use('router');
 
   const STEP = { g: 100, ml: 100, mAh: 1000, Wh: 10 };
-  const LEVEL_LABEL = { critical: 'inventory.expiry.levelCritical', warning: 'inventory.expiry.levelWarning', watch: 'inventory.expiry.levelWatch', ok: 'inventory.expiry.levelOk' };
+  const levelLabel = (lvl) => t(`common.status.${lvl || 'unknown'}`);
 
   function onInventoryChange(fn) {
     return events.on('state:change', (keys) => {
@@ -42,12 +42,15 @@ P.define('inventory.views', (use) => {
     }
   }
 
+  // One status scale everywhere: the engine's ratio thresholds.
   function daysStatus(days, recommended) {
     if (days == null) return null;
     const rec = Number(recommended) || 10;
-    if (days >= rec) return 'ok';
-    if (days >= rec / 2) return 'watch';
-    if (days > 0) return 'warning';
+    const ratio = Math.min(1, Math.max(0, days) / rec);
+    if (P.has('engine')) return P.use('engine').status(ratio);
+    if (ratio >= 0.9) return 'ok';
+    if (ratio >= 0.6) return 'watch';
+    if (ratio >= 0.3) return 'warning';
     return 'critical';
   }
 
@@ -70,7 +73,7 @@ P.define('inventory.views', (use) => {
     const info = inv().expiryInfo(it);
     if (!info) return null;
     if (info.level === 'ok') return h('span', { class: 'inv-date' }, t('inventory.items.bestBefore', { date: fmtDate(it.expiry) }));
-    return ui.status(info.level, `${t(LEVEL_LABEL[info.level])} · ${relDays(info.days)}`);
+    return ui.status(info.level, `${levelLabel(info.level)} · ${relDays(info.days)}`);
   }
 
   // Overview
@@ -113,12 +116,13 @@ P.define('inventory.views', (use) => {
       const href = (tab, prm) => router().href('inventory', tab, prm);
       const imperial = state.settings?.units === 'imperial';
       const waterFig = imperial ? tot.liters * 0.264172 : tot.liters;
+      const catIcon = (id) => api.category(id).icon;
 
       el.append(actions,
         h('div', { class: 'kpi-list inv-kpis' },
-          ui.kpi({ icon: 'utensils', label: t('inventory.overview.food'), value: fmtKcal(tot.kcal), unit: 'kcal', sub: daySub(cov?.foodDays, 'inventory.overview.foodHint', tot.kcal), status: cov ? daysStatus(cov.foodDays, rec) : null, href: href('items', 'cat:food') }),
-          ui.kpi({ icon: 'droplet', label: t('inventory.overview.water'), value: fmtNumber(waterFig, { maximumFractionDigits: waterFig < 10 ? 1 : 0 }), unit: imperial ? 'gal' : 'L', sub: daySub(cov?.waterDays, 'inventory.overview.waterHint', tot.liters), status: cov ? daysStatus(cov.waterDays, rec) : null, href: href('items', 'cat:water') }),
-          ui.kpi({ icon: 'zap', label: t('inventory.overview.power'), value: fmtNumber(tot.wh, { maximumFractionDigits: 0 }), unit: 'Wh', sub: daySub(cov?.powerDays, 'inventory.overview.powerHint', tot.wh), status: cov ? daysStatus(cov.powerDays, rec) : null, href: href('items', 'cat:power') }),
+          ui.kpi({ icon: catIcon('food'), label: t('inventory.overview.food'), value: fmtKcal(tot.kcal), unit: 'kcal', sub: daySub(cov?.foodDays, 'inventory.overview.foodHint', tot.kcal), status: cov ? daysStatus(cov.foodDays, rec) : null, href: href('items', 'cat:food') }),
+          ui.kpi({ icon: catIcon('water'), label: t('inventory.overview.water'), value: fmtNumber(waterFig, { maximumFractionDigits: waterFig < 10 ? 1 : 0 }), unit: imperial ? t('inventory.units.gal', { count: waterFig }) : t('inventory.units.l', { count: waterFig }), sub: daySub(cov?.waterDays, 'inventory.overview.waterHint', tot.liters), status: cov ? daysStatus(cov.waterDays, rec) : null, href: href('items', 'cat:water') }),
+          ui.kpi({ icon: catIcon('power'), label: t('inventory.overview.power'), value: fmtNumber(tot.wh, { maximumFractionDigits: 0 }), unit: 'Wh', sub: daySub(cov?.powerDays, 'inventory.overview.powerHint', tot.wh), status: cov ? daysStatus(cov.powerDays, rec) : null, href: href('items', 'cat:power') }),
           ui.kpi({ icon: 'calendar-clock', label: t('inventory.overview.expiring'), value: String(soon), sub: t('inventory.overview.expiringSub', { expired: tot.expired, soon: tot.expiringSoon }), status: expiryLevel, href: href('expiry') })));
 
       if (!cov) el.appendChild(h('p', { class: 'hint inv-cov-hint' }, t('inventory.overview.noEngine')));
@@ -357,7 +361,7 @@ P.define('inventory.views', (use) => {
         const sec = ui.section({ title: t(`inventory.expiry.${g.id}Title`), lede: t(`inventory.expiry.${g.id}Lede`), cls: 'inv-exp-group' },
           h('ul', { class: 'inv-list' }, rows.map(row)));
         sec.id = `inv-exp-${g.id}`;
-        sec.querySelector('.block-title')?.prepend(ui.status(g.level, t(LEVEL_LABEL[g.level])), ' ');
+        sec.querySelector('.block-title')?.prepend(ui.status(g.level, levelLabel(g.level)), ' ');
         el.appendChild(sec);
       }
       if (noDate) el.appendChild(h('p', { class: 'meta-line inv-nodate' }, ui.icon('info', { size: 16 }), ' ', t('inventory.expiry.noDate', { count: noDate })));

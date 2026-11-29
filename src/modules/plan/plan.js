@@ -1,5 +1,5 @@
 P.define('section:plan', (use) => {
-  const { h, clear, fmtNumber, fmtVolume, fmtDate, debounce, uid } = use('util');
+  const { h, clear, fmtNumber, fmtVolume, fmtMass, fmtDate, debounce, uid } = use('util');
   const ui = use('ui');
   const store = use('store');
   const i18n = use('i18n');
@@ -10,9 +10,11 @@ P.define('section:plan', (use) => {
   const AGE_GROUPS = ['infant', 'child', 'teen', 'adult', 'senior'];
   const ACTIVITIES = ['low', 'moderate', 'high'];
   const PET_KINDS = ['dog', 'cat', 'small', 'bird', 'livestock', 'other'];
+  const PREGNANCY = ['none', 'pregnant_t2', 'pregnant_t3', 'nursing_0_6', 'nursing_7_12'];
+  const LB_PER_KG = 2.20462;
   const PET_ICON = { dog: 'dog', cat: 'cat', bird: 'bird', small: 'paw-print', livestock: 'paw-print', other: 'paw-print' };
   const SUB_ICON = {
-    water: 'droplet', food: 'utensils', heat: 'flame', power: 'battery-charging', light: 'flashlight', comms: 'radio',
+    water: 'droplet', food: categoryIcon('food', 'utensils'), heat: categoryIcon('heating', 'heater'), power: categoryIcon('power', 'battery-charging'), light: 'flashlight', comms: 'radio',
     medical: 'briefcase-medical', docs: 'file-text', plan: 'clipboard-list', community: 'handshake', location: 'map-pin', selfProtection: 'shield',
   };
   const MEETING_KINDS = ['near', 'outside', 'out-of-area'];
@@ -29,6 +31,20 @@ P.define('section:plan', (use) => {
   };
 
   /* ---------- shared helpers ---------- */
+
+  function categoryIcon(id, fallback) {
+    if (!P.has('inventory')) return fallback;
+    try {
+      return P.use('inventory').category(id)?.icon || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  const imperial = () => state().settings?.units === 'imperial';
+  // A static "how this is calculated" block inside an accordion: never nest accordions.
+  const howStatic = (opts) => (ui.howBlock || ui.howCalculated)(opts);
+  const fmtFormula = (f) => t(f.key, engine.fmtParams(f.params || {}));
 
   const state = () => store.get();
   const ctxOf = (s) => engine.context(s);
@@ -85,6 +101,10 @@ P.define('section:plan', (use) => {
     return engine.status(ratio);
   }
 
+  function statusText(level) {
+    return engine.statusLabel(level);
+  }
+
   function row({ icon, title, meta = [], tags = [], actions = [], cls }) {
     return h('li', { class: ['pl-row', cls] },
       icon ? h('span', { class: 'pl-row-icon' }, ui.icon(icon, { size: 20 })) : null,
@@ -101,11 +121,14 @@ P.define('section:plan', (use) => {
     const lines = [];
     if (c.unknownCountry) lines.push(t('engine.country.unknownCountry', { country: name }));
     else if (c.fallback) lines.push(t('engine.country.fallback'));
+    const daysValue = t('plan.common.days', { count: d.value, n: fmtNumber(d.value) });
     if (d.from === 'country') lines.push(t('engine.country.recommends', { authority: c.authority?.name || name, days: d.value }));
-    else if (d.from === 'eu') lines.push(t('engine.country.derivedEu', { country: name, value: t('plan.common.days', { count: d.value, n: fmtNumber(d.value) }) }));
+    else if (d.from === 'eu' && !engine.isEuMember(c.code)) lines.push(t('engine.country.derivedDefault', { country: name, value: daysValue }));
+    else if (d.from === 'eu') lines.push(t('engine.country.derivedEu', { country: name, value: daysValue }));
     else lines.push(t('engine.country.derivedMedian', { country: name, value: t('plan.common.days', { count: d.value, n: fmtNumber(d.value) }), n: d.medianOf }));
     const w = c.waterLPerPersonDay;
     if (w.from === 'eu') lines.push(t('plan.household.waterDerivedEu', { country: name, value: fmtVolume(w.value) }));
+    else if (w.from === 'median' && c.code === 'EU') lines.push(t('plan.household.waterDerivedEuOnly', { value: fmtVolume(w.value), n: w.medianOf }));
     else if (w.from === 'median') lines.push(t('plan.household.waterDerivedMedian', { country: name, value: fmtVolume(w.value), n: w.medianOf }));
     if (d.range.min != null) lines.push(t('engine.country.range', { min: d.range.min, max: d.range.max, n: d.range.countries }));
     return lines;
@@ -119,8 +142,12 @@ P.define('section:plan', (use) => {
   }
 
   function memberModal(existing) {
-    const draft = { ageGroup: 'adult', activity: 'moderate', pregnantOrNursing: false, name: '', needs: '', ...(existing || {}) };
-    const preg = ui.field({ type: 'toggle', id: 'pl-m-preg', label: t('plan.household.pregnant'), value: draft.pregnantOrNursing, hint: t('plan.household.pregnantHint'), onInput: (v) => { draft.pregnantOrNursing = v; } });
+    const draft = { ageGroup: 'adult', activity: 'moderate', name: '', needs: '', ...(existing || {}) };
+    draft.pregnancy = engine.pregnancyOf({ ...draft, ageGroup: 'adult' });
+    const preg = ui.field({
+      type: 'select', id: 'pl-m-preg', label: t('plan.household.pregnancy'), value: draft.pregnancy, hint: t('plan.household.pregnancyHint'),
+      options: PREGNANCY.map((k) => [k, t(`plan.household.pregnancyStages.${k}`)]), onInput: (v) => { draft.pregnancy = v; },
+    });
     const showPreg = () => { preg.hidden = !['teen', 'adult'].includes(draft.ageGroup); };
     showPreg();
     const body = h('div', { class: 'pl-form' },
@@ -139,8 +166,9 @@ P.define('section:plan', (use) => {
           onClick: () => {
             const m = {
               id: draft.id || uid('m-'), name: String(draft.name || '').trim(), ageGroup: draft.ageGroup, activity: draft.activity,
-              pregnantOrNursing: ['teen', 'adult'].includes(draft.ageGroup) && !!draft.pregnantOrNursing, needs: String(draft.needs || '').trim(),
+              pregnancy: ['teen', 'adult'].includes(draft.ageGroup) && PREGNANCY.includes(draft.pregnancy) ? draft.pregnancy : 'none', needs: String(draft.needs || '').trim(),
             };
+            m.pregnantOrNursing = m.pregnancy !== 'none';
             store.update((s) => {
               const list = s.household.members;
               const i = list.findIndex((x) => x.id === m.id);
@@ -156,11 +184,16 @@ P.define('section:plan', (use) => {
 
   function petModal(existing) {
     const draft = { kind: 'dog', count: 1, sizeKg: null, waterLPerDay: null, notes: '', ...(existing || {}) };
+    const imp = imperial();
+    const GAL_PER_L = 0.264172;
+    const toShown = (v, f) => (v == null || v === '' ? null : Math.round(Number(v) * f * 100) / 100);
+    draft.sizeShown = toShown(draft.sizeKg, imp ? LB_PER_KG : 1);
+    draft.waterShown = toShown(draft.waterLPerDay, imp ? GAL_PER_L : 1);
     const body = h('div', { class: 'pl-form' },
       ui.field({ type: 'select', id: 'pl-p-kind', label: t('plan.household.petKind'), value: draft.kind, options: PET_KINDS.map((k) => [k, t(`plan.petKinds.${k}`)]), onInput: (v) => { draft.kind = v; } }),
       ui.field({ type: 'number', id: 'pl-p-count', label: t('plan.household.petCount'), value: draft.count, min: 1, max: 999, step: 1, onInput: (v) => { draft.count = v; } }),
-      ui.field({ type: 'number', id: 'pl-p-size', label: t('plan.household.petSize'), value: draft.sizeKg, min: 0, step: 0.1, onInput: (v) => { draft.sizeKg = v; } }),
-      ui.field({ type: 'number', id: 'pl-p-water', label: t('plan.household.petWater'), value: draft.waterLPerDay, min: 0, step: 0.1, hint: t('plan.household.petWaterHint'), onInput: (v) => { draft.waterLPerDay = v; } }));
+      ui.field({ type: 'number', id: 'pl-p-size', label: t(imp ? 'plan.household.petSizeLb' : 'plan.household.petSize'), value: draft.sizeShown, min: 0, step: 0.1, onInput: (v) => { draft.sizeShown = v; } }),
+      ui.field({ type: 'number', id: 'pl-p-water', label: t(imp ? 'plan.household.petWaterGal' : 'plan.household.petWater'), value: draft.waterShown, min: 0, step: imp ? 0.01 : 0.1, hint: t('plan.household.petWaterHint'), onInput: (v) => { draft.waterShown = v; } }));
     ui.modal({
       title: existing ? t('plan.household.editPet') : t('plan.household.addPet'),
       body,
@@ -170,7 +203,11 @@ P.define('section:plan', (use) => {
           label: t('common.actions.save'), variant: 'primary', icon: 'check',
           onClick: () => {
             const n = (v) => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Math.max(0, Number(v)));
-            const p = { id: draft.id || uid('p-'), kind: draft.kind, count: Math.max(1, Math.round(n(draft.count) || 1)), sizeKg: n(draft.sizeKg), waterLPerDay: n(draft.waterLPerDay), notes: draft.notes || '' };
+            const back = (v, f) => (n(v) == null ? null : Math.round((n(v) / f) * 1000) / 1000);
+            const p = {
+              id: draft.id || uid('p-'), kind: draft.kind, count: Math.max(1, Math.round(n(draft.count) || 1)),
+              sizeKg: back(draft.sizeShown, imp ? LB_PER_KG : 1), waterLPerDay: back(draft.waterShown, imp ? GAL_PER_L : 1), notes: draft.notes || '',
+            };
             store.update((s) => {
               const list = s.household.pets;
               const i = list.findIndex((x) => x.id === p.id);
@@ -210,9 +247,9 @@ P.define('section:plan', (use) => {
     };
     const heatHas = cov.heatRecorded;
     const figures = h('div', { class: 'kpi-list pl-figures' },
-      fig('food', 'utensils', cov.foodDays, '#/inventory/items', 'plan.household.notRecorded'),
+      fig('food', categoryIcon('food', 'utensils'), cov.foodDays, '#/inventory/items', 'plan.household.notRecorded'),
       fig('water', 'droplet', cov.waterDays, '#/inventory/items', 'plan.household.notRecorded'),
-      fig('heat', 'flame', heatHas ? cov.heatDays : null, '#/inventory/heating', 'plan.household.heatNotRecorded'));
+      fig('heat', categoryIcon('heating', 'heater'), heatHas ? cov.heatDays : null, '#/inventory/heating', 'plan.household.heatNotRecorded'));
     const sentence = t(heatHas ? 'plan.household.headline' : 'plan.household.headlineNoHeat', {
       food: daysText(cov.foodDays), water: daysText(cov.waterDays), heat: heatHas ? daysText(cov.heatDays) : '',
     });
@@ -227,7 +264,7 @@ P.define('section:plan', (use) => {
         uniq.map((id, i) => [i ? ' · ' : null, srcLink(id)])) : null,
       ui.howCalculated({
         id: 'pl-how-cover',
-        formula: [t('engine.formula.waterDays'), t('engine.formula.foodDays'), t('plan.household.heatFormula')],
+        formula: [t('engine.formula.waterDays'), fmtFormula(engine.waterNeedFormula(c, n)), t('engine.formula.foodDays'), t('plan.household.heatFormula')],
         inputs: [
           [t('engine.factors.stored'), fmtVolume(cov.totals.waterL)],
           [t('engine.factors.needPerDay'), fmtVolume(n.waterLPerDay)],
@@ -253,7 +290,7 @@ P.define('section:plan', (use) => {
         const pm = n.perMember[i];
         const title = memberTitle(m, i);
         const tags = [];
-        if (m.pregnantOrNursing) tags.push(h('span', { class: 'pl-tag' }, t('plan.household.pregnantTag')));
+        if (pm.pregnancy && pm.pregnancy !== 'none') tags.push(h('span', { class: 'pl-tag' }, t(`plan.household.pregnancyStages.${pm.pregnancy}`)));
         if (String(m.needs || '').trim()) tags.push(h('span', { class: 'pl-tag' }, t('plan.household.needsTag')));
         return row({
           icon: m.ageGroup === 'infant' || m.ageGroup === 'child' ? 'baby' : 'user',
@@ -273,7 +310,7 @@ P.define('section:plan', (use) => {
         return row({
           icon: PET_ICON[p.kind] || 'paw-print',
           title,
-          meta: [p.sizeKg ? t('plan.household.petSizeMeta', { kg: fmtNumber(p.sizeKg, { maximumFractionDigits: 1 }) }) : null,
+          meta: [p.sizeKg ? t('plan.household.petSizeMeta', { size: fmtMass(p.sizeKg) }) : null,
             pp.waterL != null ? t('plan.household.perDay', { v: fmtVolume(pp.waterL) }) : null],
           tags: pp.waterL == null ? [ui.status('unknown', t('plan.household.petNotCounted'))] : [],
           actions: [
@@ -299,10 +336,10 @@ P.define('section:plan', (use) => {
         pets.length ? h('ul', { class: 'pl-rows', 'aria-label': t('plan.household.petsTitle') }, petRows) : null,
         ui.howCalculated({
           id: 'pl-how-needs',
-          formula: [t('engine.formula.kcalNeed'), t('engine.formula.waterNeed', { perPerson: fmtNumber(n.waterLPerPersonDay, { maximumFractionDigits: 1 }), pets: fmtNumber(n.petWaterL, { maximumFractionDigits: 1 }) })],
+          formula: [t('engine.formula.kcalNeed'), n.pregnancyKcal ? t('engine.formula.pregnancy', { kcal: fmtNumber(n.pregnancyKcal) }) : null, fmtFormula(engine.waterNeedFormula(c, n))].filter(Boolean),
           inputs: n.perMember.map((pm, i) => [members[i] ? memberTitle(members[i], i) : t('plan.household.assumedAdult'),
-            `${t(`plan.ageGroups.${pm.ageGroup}`)}, ${t(`plan.activities.${pm.activity}`)}: ${kcalText(pm.kcal)} · ${fmtVolume(pm.waterL)}`]),
-          sources: engine.sourceList(n.sources),
+            `${t(`plan.ageGroups.${pm.ageGroup}`)}, ${t(`plan.activities.${pm.activity}`)}: ${pm.extraKcal ? t('plan.household.kcalWithExtra', { base: kcalText(pm.baseKcal), extra: fmtNumber(pm.extraKcal) }) : kcalText(pm.kcal)} · ${fmtVolume(pm.waterL)}`]),
+          sources: engine.sourceList(n.sources.concat(n.pregnancyKcal ? ['intl1'] : [])),
         }));
 
       const assumptions = cov.assumptions.filter((a) => a.key || a.text);
@@ -366,7 +403,7 @@ P.define('section:plan', (use) => {
     return h('div', { class: 'pl-research' },
       h('p', { class: 'how-label' }, t('plan.score.research')),
       h('ul', { class: 'pl-list' }, list.map((f) => h('li', null,
-        CITATION_ONLY.includes(f.id) ? null : h('span', null, f.claim?.[lang] || f.claim?.en || ''), ' ',
+        CITATION_ONLY.includes(f.id) ? h('span', null, t('plan.score.spCaveat')) : h('span', null, f.claim?.[lang] || f.claim?.en || ''), ' ',
         h('span', { class: 'pl-tag' }, t(`plan.score.strength.${f.strength}`)), ' ',
         (f.citations || []).slice(0, 2).map((cit, i) => [i ? ' · ' : null, ui.externalLink(cit.url, `${String(cit.authors || '').split(/[;,]/)[0]} ${cit.year}`)])))));
   }
@@ -378,20 +415,21 @@ P.define('section:plan', (use) => {
       [t('plan.score.weight'), t('plan.score.weightValue', { w: sub.weight, share: fmtNumber(sub.share * 100, { maximumFractionDigits: 1 }) })],
       [t('plan.score.ratio'), sub.ratio == null ? '–' : fmtNumber(sub.ratio, { maximumFractionDigits: 2 })],
       [t('plan.score.pointsLabel'), t('plan.score.pointsOf', { p: fmtNumber(sub.points, { maximumFractionDigits: 1 }), max: fmtNumber(sub.maxPoints, { maximumFractionDigits: 1 }) })],
-      ...sub.factors.map((f) => [t(f[0]), f[3] != null ? `${factorValue(f)} (${pct(f[3])})` : factorValue(f)]),
+      ...sub.factors.filter((f) => f[3] != null).map((f) => [t(f[0]), `${factorValue(f)} (${pct(f[3])})`]),
     ];
-    const formula = [...sub.formula.map((f) => t(f.key, f.params)), t('engine.formula.share'), t('plan.score.pointsFormula')];
+    const formula = [...sub.formula.map(fmtFormula), t('engine.formula.share'), t('plan.score.pointsFormula')];
+    const sources = sub.sources && sub.sources.length ? sub.sources : [{ title: t('engine.noSource'), url: null }];
     return nodes([
       h('p', { class: 'pl-sub-desc' }, t(`engine.subs.${sub.id}.desc`)),
       sub.included ? h('div', { class: 'pl-sub-meter' },
-        ui.status(sub.status, t(`common.status.${sub.status}`)),
+        ui.status(sub.status, statusText(sub.status)),
         h('span', { class: 'pl-bar', role: 'img', 'aria-label': t('plan.score.ratioAria', { pct: pct(sub.ratio) }) }, h('span', { class: `pl-bar-fill pl-fill-${sub.status}`, style: { width: `${Math.round((sub.ratio || 0) * 100)}%` } })),
         h('span', { class: 'num pl-sub-pct' }, pct(sub.ratio))) : h('p', { class: 'meta-line' }, t(`plan.score.excluded.${sub.id}`)),
       h('dl', { class: 'facts pl-facts' }, sub.factors.map((f) => h('div', null, h('dt', null, t(f[0])), h('dd', null, factorValue(f))))),
       sub.tips && sub.tips.length ? [h('p', { class: 'how-label pl-tips-label' }, t('plan.score.improve')), tipList(sub.tips)] : null,
       sub.assumption ? h('p', { class: 'meta-line' }, h('span', { class: 'pl-tag pl-tag-assume' }, t('engine.assumptionLabel')), ' ', t('plan.score.assumptionNote')) : null,
       sub.research ? research(sub.research) : null,
-      ui.howCalculated({ id: `pl-how-${sub.id}`, formula, inputs, sources: sub.sources }),
+      howStatic({ id: `pl-how-${sub.id}`, formula, inputs, sources }),
     ]);
   }
 
@@ -445,7 +483,7 @@ P.define('section:plan', (use) => {
         h('div', { class: 'pl-scorehead-text' },
           h('p', { class: 'kicker' }, t('engine.badge')),
           h('h2', { class: 'block-title' }, t('plan.score.title')),
-          h('p', { class: 'pl-score-status' }, ui.status(sc.status, t(`plan.score.overall.${sc.status}`))),
+          h('p', { class: 'pl-score-status' }, ui.status(sc.status, engine.overallLabel(sc.status))),
           trendLine(s),
           lever ? h('p', { class: 'pl-lever' }, h('span', { class: 'pl-impact' }, t('plan.score.points', { n: fmtNumber(Math.max(1, Math.round(lever.impact))) })), ' ',
             h('a', { href: lever.href, class: 'link' }, engine.tipText(lever))) : h('p', { class: 'pl-lever' }, t('plan.score.noLever'))));
@@ -458,7 +496,7 @@ P.define('section:plan', (use) => {
       const shown = sc.subs.filter((x) => x.id !== 'selfProtection' || x.included);
       const accs = shown.map((sub) => ui.accordion({
         id: `pl-sub-${sub.id}`, title: t(`engine.subs.${sub.id}.label`), icon: SUB_ICON[sub.id],
-        badge: sub.included ? `${pct(sub.ratio)} · ${t(`common.status.${sub.status}`)}` : t('plan.score.notCounted'),
+        badge: sub.included ? `${pct(sub.ratio)} · ${statusText(sub.status)}` : t('plan.score.notCounted'),
         cls: `pl-sub pl-sub-${sub.status}`,
         body: () => subBody(sub),
       }));
@@ -848,7 +886,7 @@ P.define('section:plan', (use) => {
     tabs: [
       { id: 'household', labelKey: 'plan.tabs.household', icon: 'users', render: renderHousehold },
       { id: 'score', labelKey: 'plan.tabs.score', icon: 'gauge', render: renderScore },
-      { id: 'family', labelKey: 'plan.tabs.family', icon: 'map-pin', render: renderFamily },
+      { id: 'family', labelKey: 'plan.tabs.family', icon: 'hand-heart', render: renderFamily },
       { id: 'analysis', labelKey: 'plan.tabs.analysis', icon: 'chart-column', render: renderAnalysis },
     ],
   };

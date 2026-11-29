@@ -3,18 +3,54 @@
   "badge": "Prepper Engine (à base de règles, hors ligne)",
   "assumptionLabel": "Hypothèse",
   "subs": {
-    "water": { "label": "Eau", "desc": "Eau potable stockée, comparée à la quantité journalière officielle pour votre foyer." },
-    "food": { "label": "Nourriture", "desc": "Énergie alimentaire stockée (kcal), comparée aux besoins quotidiens de votre foyer." },
-    "heat": { "label": "Chauffage et cuisson", "desc": "Moyens de rester au chaud et de cuisiner sans réseau électrique, et sécurité face au monoxyde de carbone." },
-    "power": { "label": "Électricité", "desc": "Électricité stockée (Wh) pour les téléphones, une lampe et une radio." },
-    "light": { "label": "Éclairage", "desc": "Lampes à piles et lanternes pour les soirées." },
-    "comms": { "label": "Communication", "desc": "Recevoir les alertes et rester joignable quand le réseau mobile tombe." },
-    "medical": { "label": "Santé", "desc": "Premiers secours, traitements habituels et produits d'hygiène." },
-    "docs": { "label": "Documents et espèces", "desc": "Copies des documents importants et réserve d'espèces." },
-    "plan": { "label": "Plan familial", "desc": "Points de rendez-vous, contacts et un plan écrit et répété." },
-    "community": { "label": "Voisinage et entraide", "desc": "Des personnes proches que vous connaissez et sur qui vous pouvez compter, et inversement." },
-    "location": { "label": "Résilience du lieu", "desc": "D'après l'indice de résilience de votre lieu enregistré (Carte et risques)." },
-    "selfProtection": { "label": "Autoprotection", "desc": "Facteur facultatif que vous avez activé vous-même." }
+    "water": {
+      "label": "Eau",
+      "desc": "Eau potable stockée, comparée à la quantité journalière officielle pour votre foyer."
+    },
+    "food": {
+      "label": "Nourriture",
+      "desc": "Énergie alimentaire stockée (kcal), comparée aux besoins quotidiens de votre foyer."
+    },
+    "heat": {
+      "label": "Chauffage et cuisson",
+      "desc": "Moyens de rester au chaud et de cuisiner sans réseau électrique, et sécurité face au monoxyde de carbone."
+    },
+    "power": {
+      "label": "Électricité",
+      "desc": "Électricité stockée (Wh) pour les téléphones, une lampe et une radio."
+    },
+    "light": {
+      "label": "Éclairage",
+      "desc": "Lampes à piles et lanternes pour les soirées."
+    },
+    "comms": {
+      "label": "Communication",
+      "desc": "Recevoir les alertes et rester joignable quand le réseau mobile tombe."
+    },
+    "medical": {
+      "label": "Santé",
+      "desc": "Premiers secours, traitements habituels et produits d’hygiène."
+    },
+    "docs": {
+      "label": "Documents et espèces",
+      "desc": "Copies des documents importants et réserve d’espèces."
+    },
+    "plan": {
+      "label": "Plan familial",
+      "desc": "Points de rendez-vous, contacts et un plan écrit et répété."
+    },
+    "community": {
+      "label": "Voisinage et entraide",
+      "desc": "Des personnes proches que vous connaissez et sur qui vous pouvez compter, et inversement."
+    },
+    "location": {
+      "label": "Résilience du lieu",
+      "desc": "D’après l’indice de résilience de votre lieu enregistré (Carte et risques)."
+    },
+    "selfProtection": {
+      "label": "Autoprotection",
+      "desc": "Facteur facultatif que vous avez activé vous-même."
+    }
   },
   "bands": {
     "low": "Risque faible",
@@ -48,19 +84,19 @@
     "radio_known": "Vous savez quelle station diffuse les alertes",
     "first_aid_kit": "Trousse de premiers secours",
     "prescription_meds": "Traitements habituels en réserve",
-    "hygiene": "Produits d'hygiène",
+    "hygiene": "Produits d’hygiène",
     "documents_copies": "Copies des documents importants",
-    "cash": "Réserve d'espèces",
+    "cash": "Réserve d’espèces",
     "meeting_point": "Point de rendez-vous convenu",
     "out_of_area": "Contact ou point de rendez-vous hors de la région",
-    "contacts": "Contacts d'urgence avec numéro",
+    "contacts": "Contacts d’urgence avec numéro",
     "written_plan": "Plan écrit",
     "practiced": "Plan répété",
     "know_neighbors": "Voisins que vous connaissez",
     "check_in": "Prise de nouvelles convenue avec un voisin",
-    "local_groups": "Membre d'un groupe local",
+    "local_groups": "Membre d’un groupe local",
     "shared_resources": "Outils ou provisions partagés",
-    "volunteer_fire": "Lien avec les pompiers volontaires ou une association d'aide"
+    "volunteer_fire": "Lien avec les pompiers volontaires ou une association d’aide"
   },
   "kit": {
     "water": "Eau potable",
@@ -72,7 +108,7 @@
     "contact_list_paper": "Liste de contacts sur papier",
     "first_aid_kit": "Trousse de premiers secours",
     "prescription_meds": "Médicaments sur ordonnance",
-    "hygiene": "Produits d'hygiène",
+    "hygiene": "Produits d’hygiène",
     "cooking_heat_source": "Réchaud de camping",
     "fuel_reserve": "Réserve de combustible",
     "blankets_sleeping_bags": "Sacs de couchage ou couvertures",
@@ -80,72 +116,78 @@
     "co_detector": "Détecteur de monoxyde de carbone (CO)"
   },
   "formula": {
-    "waterDays": "Jours d'eau = litres stockés / litres nécessaires par jour",
-    "waterNeed": "Litres par jour = personnes x {perPerson} L (valeur officielle de votre pays) + animaux avec une valeur en litres ({pets} L)",
+    "waterDays": "Jours d’eau = eau stockée / eau nécessaire par jour",
+    "waterNeed": "Eau par jour = personnes x {perPerson} (valeur officielle de votre pays) + animaux avec une quantité journalière ({pets})",
     "coverageRatio": "Taux = le plus petit de 1 et de (jours couverts / jours recommandés)",
     "foodDays": "Jours de nourriture = somme de (quantité x kcal par unité) / kcal nécessaires par jour",
-    "kcalNeed": "kcal par jour = somme des valeurs de référence de chaque personne selon l'âge et l'activité",
+    "kcalNeed": "kcal par jour = somme des valeurs de référence de chaque personne selon l’âge et l’activité",
     "heatRecorded": "Taux = 0,7 x moyenne de (jours de chauffage, jours de cuisson) / jours recommandés, plafonné à 1, + 0,3 x articles de sécurité et de chaleur",
     "heatPresence": "Aucun jour de chauffage saisi : taux = part pondérée des articles de chauffage et de cuisson présents",
     "presence": "Chaque élément présent compte avec son poids ; taux = somme des poids des éléments présents",
-    "powerDays": "Jours d'électricité = Wh stockés / Wh supposés par jour",
+    "powerDays": "Jours d’électricité = Wh stockés / Wh supposés par jour",
     "powerNeed": "Wh supposés par jour = {phones} téléphone(s) x {phoneWh} Wh + lampe {lightWh} Wh + radio {radioWh} Wh",
-    "lightDays": "Jours d'éclairage = Wh des lampes / {lightWh} Wh par soirée + {deviceDays} soirées par lampe sans valeur en Wh",
-    "comms": "Radio 45 %, piles de rechange 20 %, liste de contacts sur papier 20 %, station d'alerte connue 15 %",
-    "medical": "Trousse de premiers secours 40 %, traitements habituels 30 %, produits d'hygiène 30 %",
-    "docs": "Copies de documents 50 %, réserve d'espèces 50 %",
+    "lightDays": "Jours d’éclairage = Wh des lampes / {lightWh} Wh par soirée + {deviceDays} soirées par lampe sans valeur en Wh",
+    "comms": "Radio 45 %, piles de rechange 20 %, liste de contacts sur papier 20 %, station d’alerte connue 15 %",
+    "medical": "Trousse de premiers secours 40 %, traitements habituels 30 %, produits d’hygiène 30 %",
+    "docs": "Copies de documents 50 %, réserve d’espèces 50 %",
     "plan": "Point de rendez-vous 25 %, contact hors région 20 %, contacts avec numéro 15 %, plan écrit 25 %, répété 15 %",
     "community": "Voisins connus (0 à 3) 50 %, prise de nouvelles convenue 20 %, groupe local 10 %, ressources partagées 10 %, lien bénévole 10 %",
     "location": "Taux selon le niveau de résilience : faible 1,0, modéré 0,7, élevé 0,4, très élevé 0,15",
-    "selfProtection": "Taux = 0 si le foyer ne s'en sent pas capable ; sinon 0,5 + 0,5 x (personnes pouvant aider / adultes et adolescents)",
+    "selfProtection": "Taux = 0 si le foyer ne s’en sent pas capable ; sinon 0,5 + 0,5 x (personnes pouvant aider / adultes et adolescents)",
     "spWeight": "Part du score total : {pct} % (choisie par vous, 5 % au maximum)",
     "total": "Score = somme, sur les domaines pris en compte, de (part x taux x 100)",
-    "share": "Part d'un domaine = son poids / somme des poids des domaines pris en compte (x (1 - part de l'autoprotection) si elle est activée)"
+    "share": "Part d’un domaine = son poids / somme des poids des domaines pris en compte (x (1 - part de l’autoprotection) si elle est activée)",
+    "waterNeedDerived": "Eau par jour = personnes x {perPerson} (valeur dérivée : médiane de {n} valeurs nationales, car votre pays n’en publie pas) + animaux avec une quantité journalière ({pets})",
+    "waterNeedEu": "Eau par jour = personnes x {perPerson} (valeur de repli de l’UE, car votre pays n’en publie pas) + animaux avec une quantité journalière ({pets})",
+    "waterNeedEuMedian": "Eau par jour = personnes x {perPerson} (valeur dérivée : médiane de {n} valeurs nationales, car l’UE n’en publie pas) + animaux avec une quantité journalière ({pets})",
+    "pregnancy": "Plus {kcal} kcal par jour pour la grossesse ou l’allaitement (Dietary Guidelines 2020-2025, tableau A2-3)"
   },
   "assumptions": {
     "noMembers": "Aucun membre du foyer saisi : les besoins sont calculés pour un adulte à activité modérée.",
-    "pregnant": "Aucun supplément d'énergie ou d'eau n'est ajouté pour la grossesse ou l'allaitement, car le jeu de données ne contient pas de valeur officielle. Ready.gov indique que les mères qui allaitent peuvent avoir besoin de plus d'eau. Demandez conseil à un professionnel de santé.",
-    "infant": "Jeunes enfants : la valeur de référence s'applique à partir de 12 mois. Avant 12 mois, les bébés ont besoin de lait maternel ou de lait infantile selon l'avis du pédiatre.",
-    "petWater_one": "{count} animal n'a pas de quantité d'eau journalière et n'est pas compté. Il n'existe pas de valeur officielle par animal ; demandez à votre vétérinaire et saisissez des litres par jour.",
-    "petWater_other": "{count} animaux n'ont pas de quantité d'eau journalière et ne sont pas comptés. Il n'existe pas de valeur officielle par animal ; demandez à votre vétérinaire et saisissez des litres par jour.",
-    "waterSame": "La valeur officielle en litres s'entend par personne et s'applique à chaque membre, quel que soit son âge.",
-    "power": "Hypothèse (pas de valeur officielle) : {phones} recharge(s) de téléphone de {phoneWh} Wh, une lampe LED de {lightWh} Wh et une radio de {radioWh} Wh par jour = {total} Wh.",
-    "light": "Hypothèse (pas de valeur officielle) : une lampe LED consomme {lightWh} Wh par soirée ; une lampe à piles sans capacité indiquée tient {deviceDays} soirées.",
-    "expired_one": "{count} article périmé n'est pas compté.",
+    "infant": "Jeunes enfants : la valeur de référence s’applique à partir de 12 mois. Avant 12 mois, les bébés ont besoin de lait maternel ou de lait infantile selon l’avis du pédiatre.",
+    "petWater_one": "{count} animal n’a pas de quantité d’eau journalière et n’est pas compté. Il n’existe pas de valeur officielle par animal ; demandez à votre vétérinaire et saisissez des litres par jour.",
+    "petWater_other": "{count} animaux n’ont pas de quantité d’eau journalière et ne sont pas comptés. Il n’existe pas de valeur officielle par animal ; demandez à votre vétérinaire et saisissez des litres par jour.",
+    "waterSame": "La valeur officielle en litres s’entend par personne et s’applique à chaque membre, quel que soit son âge.",
+    "power": "{phones} recharge(s) de téléphone de {phoneWh} Wh, une lampe LED de {lightWh} Wh et une radio de {radioWh} Wh par jour = {total} Wh. Il n’existe pas de valeur officielle.",
+    "light": "Une lampe LED consomme {lightWh} Wh par soirée ; une lampe à piles sans capacité indiquée tient {deviceDays} soirées. Il n’existe pas de valeur officielle.",
+    "expired_one": "{count} article périmé n’est pas compté.",
     "expired_other": "{count} articles périmés ne sont pas comptés.",
-    "uncountedWater_one": "{count} article d'eau n'a pas de valeur en litres et n'est pas compté.",
-    "uncountedWater_other": "{count} articles d'eau n'ont pas de valeur en litres et ne sont pas comptés.",
-    "uncountedPower_one": "{count} article électrique n'a pas de valeur en Wh et n'est pas compté.",
-    "uncountedPower_other": "{count} articles électriques n'ont pas de valeur en Wh et ne sont pas comptés.",
-    "petFood_one": "{count} article de nourriture pour animaux n'est pas compté comme nourriture pour les personnes.",
+    "uncountedWater_one": "{count} article d’eau n’a pas de valeur en litres et n’est pas compté.",
+    "uncountedWater_other": "{count} articles d’eau n’ont pas de valeur en litres et ne sont pas comptés.",
+    "uncountedPower_one": "{count} article électrique n’a pas de valeur en Wh et n’est pas compté.",
+    "uncountedPower_other": "{count} articles électriques n’ont pas de valeur en Wh et ne sont pas comptés.",
+    "petFood_one": "{count} article de nourriture pour animaux n’est pas compté comme nourriture pour les personnes.",
     "petFood_other": "{count} articles de nourriture pour animaux ne sont pas comptés comme nourriture pour les personnes.",
-    "heatNotRecorded": "Les jours de chauffage et de cuisson ne sont pas saisis ; le score de chauffage se base sur les articles présents."
+    "heatNotRecorded": "Les jours de chauffage et de cuisson ne sont pas saisis ; le score de chauffage se base sur les articles présents.",
+    "pregnancy_one": "{count} membre est enceinte ou allaite : {kcal} kcal par jour sont ajoutées (Dietary Guidelines 2020-2025, tableau A2-3 : 2e trimestre +340, 3e trimestre +452, allaitement mois 0 à 6 +330, mois 7 à 12 +400). Ces valeurs valent pour un poids sain avant la grossesse ; demandez conseil à un professionnel de santé.",
+    "pregnancy_other": "{count} membres sont enceintes ou allaitent : {kcal} kcal par jour sont ajoutées au total (Dietary Guidelines 2020-2025, tableau A2-3 : 2e trimestre +340, 3e trimestre +452, allaitement mois 0 à 6 +330, mois 7 à 12 +400). Ces valeurs valent pour un poids sain avant la grossesse ; demandez conseil à un professionnel de santé.",
+    "nursingWater": "Aucune eau supplémentaire n’est ajoutée pour la grossesse ou l’allaitement. Selon Ready.gov, les mères qui allaitent peuvent avoir besoin de plus d’eau : prévoyez une marge."
   },
   "tips": {
-    "water": "Stocker {volume} d'eau en plus pour atteindre {days} jours",
+    "water": "Stocker {volume} d’eau en plus pour atteindre {days} jours",
     "food": "Ajouter des aliments de longue conservation pour environ {kcal} kcal ({days} jours de plus)",
-    "power": "Ajouter environ {wh} Wh d'électricité stockée, par exemple une batterie externe chargée",
-    "powerWh_one": "Indiquer la capacité en Wh de {count} article électrique pour qu'il compte",
-    "powerWh_other": "Indiquer la capacité en Wh de {count} articles électriques pour qu'ils comptent",
+    "power": "Ajouter environ {wh} Wh d’électricité stockée, par exemple une batterie externe chargée",
+    "powerWh_one": "Indiquer la capacité en Wh de {count} article électrique pour qu’il compte",
+    "powerWh_other": "Indiquer la capacité en Wh de {count} articles électriques pour qu’ils comptent",
     "light_one": "Ajouter {count} lampe à piles",
     "light_other": "Ajouter {count} lampes à piles",
-    "waterUnits_one": "Indiquer les litres de {count} article d'eau pour qu'il compte",
-    "waterUnits_other": "Indiquer les litres de {count} articles d'eau pour qu'ils comptent",
-    "petWater_one": "Indiquer l'eau journalière pour {count} animal",
-    "petWater_other": "Indiquer l'eau journalière pour {count} animaux",
+    "waterUnits_one": "Indiquer les litres de {count} article d’eau pour qu’il compte",
+    "waterUnits_other": "Indiquer les litres de {count} articles d’eau pour qu’ils comptent",
+    "petWater_one": "Indiquer la quantité d’eau quotidienne pour {count} animal",
+    "petWater_other": "Indiquer la quantité d’eau quotidienne pour {count} animaux",
     "household": "Ajouter les membres du foyer pour des besoins exacts",
     "heatDays": "Stocker assez de combustible pour {days} jours de chauffage et de cuisson",
     "addKit": "Ajouter : {item}",
     "coDetector": "Installer un détecteur de monoxyde de carbone (CO)",
     "radioKnown": "Repérer la station de radio qui diffuse les alertes officielles",
     "documents": "Faire des copies des documents importants",
-    "cash": "Garder une réserve d'espèces en petites coupures et en pièces",
-    "meetingPoint": "Convenir d'un point de rendez-vous près du domicile",
+    "cash": "Garder une réserve d’espèces en petites coupures et en pièces",
+    "meetingPoint": "Convenir d’un point de rendez-vous près du domicile",
     "outOfArea": "Ajouter un contact hors de la région",
-    "contacts": "Ajouter des contacts d'urgence avec leur numéro",
-    "writtenPlan": "Mettre votre plan d'urgence par écrit",
+    "contacts": "Ajouter des contacts d’urgence avec leur numéro",
+    "writtenPlan": "Mettre votre plan d’urgence par écrit",
     "practiced": "Répéter le plan une fois avec tout le monde",
-    "neighbors": "Faire la connaissance d'un voisin de plus",
+    "neighbors": "Faire la connaissance d’un voisin de plus",
     "checkIn": "Convenir avec un voisin de prendre des nouvelles",
     "localGroups": "Rejoindre un groupe local ou un réseau de voisinage",
     "shared": "Convenir avec des voisins de partager outils ou provisions",
@@ -153,12 +195,13 @@
   },
   "country": {
     "recommends": "{authority} recommande des réserves pour {days} jours.",
-    "derivedEu": "{country} ne donne pas de chiffre précis ici ; la base de l'UE de {value} est donc utilisée.",
-    "derivedMedian": "Ni {country} ni l'UE ne donnent de chiffre ici ; la médiane de {n} valeurs nationales ({value}) est donc utilisée.",
-    "fallback": "Aucun pays choisi : la base de l'UE est utilisée. Choisissez votre pays dans les réglages.",
-    "unknownCountry": "Pas encore de valeurs officielles pour {country} dans le jeu de données : la base de l'UE est utilisée.",
+    "derivedEu": "{country} : pas de chiffre précis ici ; la base de l’UE de {value} est donc utilisée.",
+    "derivedMedian": "{country} : pas de chiffre ici, ni de la part de l’UE ; la médiane de {n} valeurs nationales ({value}) est donc utilisée.",
+    "fallback": "Aucun pays choisi : la base de l’UE est utilisée. Choisissez votre pays dans les réglages.",
+    "unknownCountry": "{country} : pas encore de valeurs officielles dans le jeu de données ; la base de l’UE est utilisée.",
     "range": "Les recommandations officielles vont de {min} à {max} jours selon les {n} pays du jeu de données.",
-    "waterRange": "Les quantités d'eau officielles vont de {min} à {max} L par personne et par jour."
+    "waterRange": "Les quantités d’eau officielles vont de {min} à {max} L par personne et par jour.",
+    "derivedDefault": "{country} : pas de chiffre précis (« plusieurs jours ») ; {value}, le minimum officiel le plus courant dans les données, sont donc retenus pour la planification."
   },
   "scenarios": {
     "general": "Préparation générale",
@@ -166,22 +209,22 @@
     "flood": "Inondation",
     "nuclear": "Urgence radiologique",
     "solar": "Forte météo spatiale",
-    "supply": "Rupture d'approvisionnement",
+    "supply": "Rupture d’approvisionnement",
     "winter": "Tempête hivernale et grand froid"
   },
   "analysis": {
     "title": "Analyse du moteur",
-    "lede": "Une lecture claire de votre score, produite sur cet appareil selon des règles fixes. Sans IA, rien n'est envoyé.",
+    "lede": "Une lecture claire de votre score, produite sur cet appareil selon des règles fixes. Sans IA, rien n’est envoyé.",
     "overview": "Votre foyer obtient {score} sur 100. {good} domaines sur {total} sont en bon état.",
     "overviewGaps": "Les plus grandes lacunes : {gaps}.",
-    "overviewNoGaps": "Aucun domaine n'est sous le niveau « À surveiller ». Continuez à renouveler vos réserves et à répéter votre plan.",
+    "overviewNoGaps": "Aucun domaine n’est sous le niveau « À surveiller ». Continuez à renouveler vos réserves et à répéter votre plan.",
     "coverage": "Votre eau tient {water}, votre nourriture {food}. La recommandation pour votre pays : {rec}.",
     "strengthsTitle": "Points forts",
-    "strengthsEmpty": "Aucun domaine n'est encore en bon état. C'est normal au début : les petits pas s'additionnent vite.",
+    "strengthsEmpty": "Aucun domaine n’est encore en bon état. C’est normal au début : les petits pas s’additionnent vite.",
     "gapsTitle": "Principales lacunes",
     "gapsEmpty": "Pas de grande lacune.",
     "planTitle": "Plan sur 30 jours",
-    "planLede": "Les étapes qui font le plus progresser votre score, deux par semaine, par ordre d'effet.",
+    "planLede": "Les étapes qui font le plus progresser votre score, deux par semaine, par ordre d’effet.",
     "week": "Semaine {n}",
     "planEmpty": "Aucune étape en attente. Vérifiez les dates chaque mois et répétez votre plan une fois par an.",
     "accuracyTitle": "Améliorer la précision",
@@ -189,16 +232,24 @@
     "scenarioPick": "Scénario",
     "scenarioFocus": "Le plus important pour ce scénario :",
     "scenarioGuide": "Ouvrir le guide",
-    "footnote": "Calculé le {date} à partir de vos saisies et des valeurs officielles de l'application. Règles et poids : Score > Fonctionnement du score.",
+    "footnote": "Calculé le {date} à partir de vos saisies et des valeurs officielles de l’application. Règles et poids : Score > Fonctionnement du score.",
     "and": "et",
     "notes": {
-      "general": "Commencez par l'eau, la nourriture et un plan familial : ils comptent dans presque toutes les situations d'urgence.",
-      "blackout": "Lors d'une coupure de courant, l'éclairage, une radio à piles, des batteries externes chargées et des espèces comptent le plus ; le chauffage et l'eau courante peuvent aussi s'arrêter.",
-      "flood": "Lors d'une inondation, partir tôt, des copies de documents et un point de rendez-vous comptent le plus ; ne marchez ni ne roulez jamais dans l'eau.",
-      "nuclear": "Lors d'une urgence radiologique, rester à l'intérieur avec de l'eau et de la nourriture pour plusieurs jours et suivre les annonces officielles à la radio compte le plus.",
-      "solar": "Une forte météo spatiale peut perturber l'électricité et les réseaux : l'électricité, une radio à piles et des copies papier des informations clés comptent le plus.",
-      "supply": "Lors d'une rupture d'approvisionnement, les réserves d'eau et de nourriture, les traitements habituels et de bons liens avec les voisins comptent le plus.",
-      "winter": "Lors d'une tempête hivernale, un moyen sûr de rester au chaud, assez de combustible et un détecteur de CO comptent le plus ; ne chauffez jamais à l'intérieur avec un barbecue ou un réchaud de camping."
+      "general": "Commencez par l’eau, la nourriture et un plan familial : ils comptent dans presque toutes les situations d’urgence.",
+      "blackout": "Lors d’une coupure de courant, l’éclairage, une radio à piles, des batteries externes chargées et des espèces comptent le plus ; le chauffage et l’eau courante peuvent aussi s’arrêter.",
+      "flood": "Lors d’une inondation, partir tôt, des copies de documents et un point de rendez-vous comptent le plus ; ne marchez ni ne roulez jamais dans l’eau.",
+      "nuclear": "Lors d’une urgence radiologique, rester à l’intérieur avec de l’eau et de la nourriture pour plusieurs jours et suivre les annonces officielles à la radio compte le plus.",
+      "solar": "Une forte météo spatiale peut perturber l’électricité et les réseaux : l’électricité, une radio à piles et des copies papier des informations clés comptent le plus.",
+      "supply": "Lors d’une rupture d’approvisionnement, les réserves d’eau et de nourriture, les traitements habituels et de bons liens avec les voisins comptent le plus.",
+      "winter": "Lors d’une tempête hivernale, un moyen sûr de rester au chaud, assez de combustible et un détecteur de CO comptent le plus ; ne chauffez jamais à l’intérieur avec un barbecue ou un réchaud de camping."
     }
+  },
+  "noSource": "Aucune source externe : ce poids est un choix documenté, pas une valeur mesurée.",
+  "overall": {
+    "ok": "Bien préparé",
+    "watch": "Partiellement préparé",
+    "warning": "Lacunes nettes à combler",
+    "critical": "Tout juste commencé",
+    "unknown": "Pas encore calculé"
   }
 }

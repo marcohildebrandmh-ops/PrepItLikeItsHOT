@@ -3,18 +3,54 @@
   "badge": "Prepper Engine (regelbasiert, offline)",
   "assumptionLabel": "Annahme",
   "subs": {
-    "water": { "label": "Wasser", "desc": "Gelagertes Trinkwasser im Vergleich zur offiziellen Tagesmenge für Ihren Haushalt." },
-    "food": { "label": "Lebensmittel", "desc": "Gelagerte Nahrungsenergie (kcal) im Vergleich zum täglichen Energiebedarf Ihres Haushalts." },
-    "heat": { "label": "Wärme und Kochen", "desc": "Möglichkeiten, ohne Netzstrom warm zu bleiben und zu kochen, dazu Schutz vor Kohlenmonoxid." },
-    "power": { "label": "Strom", "desc": "Gespeicherter Strom (Wh) für Handys, eine Lampe und ein Radio." },
-    "light": { "label": "Licht", "desc": "Batterieleuchten und Lampen für die Abende." },
-    "comms": { "label": "Kommunikation", "desc": "Warnungen empfangen und erreichbar bleiben, wenn das Mobilfunknetz ausfällt." },
-    "medical": { "label": "Gesundheit", "desc": "Erste Hilfe, regelmäßige Medikamente und Hygieneartikel." },
-    "docs": { "label": "Dokumente und Bargeld", "desc": "Kopien wichtiger Dokumente und eine Bargeldreserve." },
-    "plan": { "label": "Familienplan", "desc": "Treffpunkte, Kontakte und ein Plan, den Sie aufgeschrieben und geübt haben." },
-    "community": { "label": "Nachbarschaft und Gemeinschaft", "desc": "Menschen in der Nähe, die Sie kennen und auf die Sie sich verlassen können – und umgekehrt." },
-    "location": { "label": "Standort-Resilienz", "desc": "Aus dem Resilienzindex für Ihren gespeicherten Standort (Karte und Risiko)." },
-    "selfProtection": { "label": "Selbstschutz", "desc": "Optionaler Faktor, den Sie selbst eingeschaltet haben." }
+    "water": {
+      "label": "Wasser",
+      "desc": "Gelagertes Trinkwasser im Vergleich zur offiziellen Tagesmenge für deinen Haushalt."
+    },
+    "food": {
+      "label": "Lebensmittel",
+      "desc": "Gelagerte Nahrungsenergie (kcal) im Vergleich zum täglichen Energiebedarf deines Haushalts."
+    },
+    "heat": {
+      "label": "Wärme und Kochen",
+      "desc": "Möglichkeiten, ohne Netzstrom warm zu bleiben und zu kochen, dazu Schutz vor Kohlenmonoxid."
+    },
+    "power": {
+      "label": "Strom",
+      "desc": "Gespeicherter Strom (Wh) für Handys, eine Lampe und ein Radio."
+    },
+    "light": {
+      "label": "Licht",
+      "desc": "Batterieleuchten und Lampen für die Abende."
+    },
+    "comms": {
+      "label": "Kommunikation",
+      "desc": "Warnungen empfangen und erreichbar bleiben, wenn das Mobilfunknetz ausfällt."
+    },
+    "medical": {
+      "label": "Gesundheit",
+      "desc": "Erste Hilfe, regelmäßige Medikamente und Hygieneartikel."
+    },
+    "docs": {
+      "label": "Dokumente und Bargeld",
+      "desc": "Kopien wichtiger Dokumente und eine Bargeldreserve."
+    },
+    "plan": {
+      "label": "Familienplan",
+      "desc": "Treffpunkte, Kontakte und ein Plan, den du aufgeschrieben und geübt hast."
+    },
+    "community": {
+      "label": "Nachbarschaft und Gemeinschaft",
+      "desc": "Menschen in der Nähe, die du kennst und auf die du dich verlassen kannst – und umgekehrt."
+    },
+    "location": {
+      "label": "Standort-Resilienz",
+      "desc": "Aus dem Resilienzindex für deinen gespeicherten Standort (Karte und Risiko)."
+    },
+    "selfProtection": {
+      "label": "Selbstschutz",
+      "desc": "Optionaler Faktor, den du selbst eingeschaltet hast."
+    }
   },
   "bands": {
     "low": "Geringes Risiko",
@@ -45,7 +81,7 @@
     "radio_battery_or_crank": "Batterie- oder Kurbelradio",
     "spare_batteries": "Ersatzbatterien",
     "contact_list_paper": "Kontaktliste auf Papier",
-    "radio_known": "Sie wissen, welcher Sender Warnungen verbreitet",
+    "radio_known": "Du weißt, welcher Sender Warnungen verbreitet",
     "first_aid_kit": "Erste-Hilfe-Set",
     "prescription_meds": "Regelmäßige Medikamente vorrätig",
     "hygiene": "Hygieneartikel",
@@ -56,7 +92,7 @@
     "contacts": "Notfallkontakte mit Telefonnummer",
     "written_plan": "Plan aufgeschrieben",
     "practiced": "Plan geübt",
-    "know_neighbors": "Nachbarn, die Sie kennen",
+    "know_neighbors": "Nachbarn, die du kennst",
     "check_in": "Gegenseitiges Nachsehen mit Nachbarn vereinbart",
     "local_groups": "Mitglied in einer lokalen Gruppe",
     "shared_resources": "Werkzeug oder Vorräte werden geteilt",
@@ -80,8 +116,8 @@
     "co_detector": "CO-Melder (Kohlenmonoxid)"
   },
   "formula": {
-    "waterDays": "Wassertage = gelagerte Liter / benötigte Liter pro Tag",
-    "waterNeed": "Liter pro Tag = Personen x {perPerson} L (offizieller Wert für Ihr Land) + Haustiere mit Literangabe ({pets} L)",
+    "waterDays": "Wassertage = gelagertes Wasser / benötigtes Wasser pro Tag",
+    "waterNeed": "Wasser pro Tag = Personen x {perPerson} (offizieller Wert für dein Land) + Haustiere mit Tagesmenge ({pets})",
     "coverageRatio": "Anteil = der kleinere Wert aus 1 und (abgedeckte Tage / empfohlene Tage)",
     "foodDays": "Lebensmitteltage = Summe aus (Menge x kcal pro Einheit) / kcal-Bedarf pro Tag",
     "kcalNeed": "kcal pro Tag = Summe der Referenzwerte aller Personen nach Altersgruppe und Aktivität",
@@ -98,35 +134,41 @@
     "community": "Bekannte Nachbarn (0 bis 3) 50 %, gegenseitiges Nachsehen 20 %, lokale Gruppe 10 %, geteilte Ressourcen 10 %, Verbindung zu Ehrenamt 10 %",
     "location": "Anteil aus der Resilienzstufe: gering 1,0, mäßig 0,7, erhöht 0,4, hoch 0,15",
     "selfProtection": "Anteil = 0, wenn nicht in der Lage; sonst 0,5 + 0,5 x (Personen, die helfen können / Erwachsene und Jugendliche)",
-    "spWeight": "Anteil am Gesamtwert: {pct} % (von Ihnen festgelegt, höchstens 5 %)",
+    "spWeight": "Anteil am Gesamtwert: {pct} % (von dir festgelegt, höchstens 5 %)",
     "total": "Wert = Summe über alle einbezogenen Bereiche aus (Gewichtsanteil x Anteil x 100)",
-    "share": "Gewichtsanteil eines Bereichs = sein Gewicht / Summe der Gewichte aller einbezogenen Bereiche (x (1 - Selbstschutz-Anteil), falls eingeschaltet)"
+    "share": "Gewichtsanteil eines Bereichs = sein Gewicht / Summe der Gewichte aller einbezogenen Bereiche (x (1 - Selbstschutz-Anteil), falls eingeschaltet)",
+    "waterNeedDerived": "Wasser pro Tag = Personen x {perPerson} (abgeleitet: Median aus {n} nationalen Werten, weil dein Land keinen Wert veröffentlicht) + Haustiere mit Tagesmenge ({pets})",
+    "waterNeedEu": "Wasser pro Tag = Personen x {perPerson} (EU-Ersatzwert, weil dein Land keinen Wert veröffentlicht) + Haustiere mit Tagesmenge ({pets})",
+    "waterNeedEuMedian": "Wasser pro Tag = Personen x {perPerson} (abgeleitet: Median aus {n} nationalen Werten, weil die EU keinen Wert veröffentlicht) + Haustiere mit Tagesmenge ({pets})",
+    "pregnancy": "Plus {kcal} kcal pro Tag für Schwangerschaft oder Stillzeit (Dietary Guidelines 2020-2025, Tabelle A2-3)"
   },
   "assumptions": {
     "noMembers": "Noch keine Haushaltsmitglieder eingetragen: Der Bedarf wird für eine erwachsene Person mit mittlerer Aktivität berechnet.",
-    "pregnant": "Für Schwangerschaft oder Stillzeit wird keine zusätzliche Energie oder Wassermenge angesetzt, weil der Datensatz dafür keinen offiziellen Wert enthält. Ready.gov weist darauf hin, dass stillende Mütter mehr Wasser brauchen können. Bitte sprechen Sie mit medizinischem Fachpersonal.",
     "infant": "Kleinkinder: Der Referenzwert gilt ab 12 Monaten. Babys unter 12 Monaten brauchen Muttermilch oder Säuglingsnahrung nach kinderärztlicher Empfehlung.",
-    "petWater_one": "{count} Tiereintrag hat keine tägliche Wassermenge und wird nicht mitgezählt. Einen offiziellen Wert pro Tier gibt es nicht; fragen Sie Ihre Tierarztpraxis und tragen Sie Liter pro Tag ein.",
-    "petWater_other": "{count} Tiereinträge haben keine tägliche Wassermenge und werden nicht mitgezählt. Einen offiziellen Wert pro Tier gibt es nicht; fragen Sie Ihre Tierarztpraxis und tragen Sie Liter pro Tag ein.",
+    "petWater_one": "{count} Tiereintrag hat keine tägliche Wassermenge und wird nicht mitgezählt. Einen offiziellen Wert pro Tier gibt es nicht; frag deine Tierarztpraxis und trag die Menge pro Tag ein.",
+    "petWater_other": "{count} Tiereinträge haben keine tägliche Wassermenge und werden nicht mitgezählt. Einen offiziellen Wert pro Tier gibt es nicht; frag deine Tierarztpraxis und trag die Menge pro Tag ein.",
     "waterSame": "Der offizielle Literwert gilt pro Person und wird für jedes Haushaltsmitglied unabhängig vom Alter verwendet.",
-    "power": "Annahme (kein offizieller Wert): {phones} Handyladung(en) zu je {phoneWh} Wh, eine LED-Lampe {lightWh} Wh und ein Radio {radioWh} Wh pro Tag = {total} Wh.",
-    "light": "Annahme (kein offizieller Wert): Eine LED-Lampe braucht {lightWh} Wh pro Abend; eine Batterieleuchte ohne Kapazitätsangabe reicht für {deviceDays} Abende.",
+    "power": "{phones} Handyladung(en) zu je {phoneWh} Wh, eine LED-Lampe {lightWh} Wh und ein Radio {radioWh} Wh pro Tag = {total} Wh. Einen offiziellen Wert gibt es nicht.",
+    "light": "Eine LED-Lampe braucht {lightWh} Wh pro Abend; eine Batterieleuchte ohne Kapazitätsangabe reicht für {deviceDays} Abende. Einen offiziellen Wert gibt es nicht.",
     "expired_one": "{count} abgelaufener Artikel wird nicht mitgezählt.",
     "expired_other": "{count} abgelaufene Artikel werden nicht mitgezählt.",
     "uncountedWater_one": "{count} Wasserartikel hat keine Literangabe und wird nicht mitgezählt.",
     "uncountedWater_other": "{count} Wasserartikel haben keine Literangabe und werden nicht mitgezählt.",
-    "uncountedPower_one": "{count} Stromartikel hat keine Wh-Angabe und wird nicht mitgezählt.",
-    "uncountedPower_other": "{count} Stromartikel haben keine Wh-Angabe und werden nicht mitgezählt.",
+    "uncountedPower_one": "{count} Stromspeicher hat keine Wh-Angabe und wird nicht mitgezählt.",
+    "uncountedPower_other": "{count} Stromspeicher haben keine Wh-Angabe und werden nicht mitgezählt.",
     "petFood_one": "{count} Tierfutter-Artikel zählt nicht als Nahrung für Menschen.",
     "petFood_other": "{count} Tierfutter-Artikel zählen nicht als Nahrung für Menschen.",
-    "heatNotRecorded": "Heiz- und Kochtage sind nicht erfasst; der Wärmewert nutzt stattdessen die vorhandenen Artikel."
+    "heatNotRecorded": "Heiz- und Kochtage sind nicht erfasst; der Wärmewert nutzt stattdessen die vorhandenen Artikel.",
+    "pregnancy_one": "{count} Person ist schwanger oder stillt: {kcal} kcal pro Tag werden hinzugerechnet (Dietary Guidelines 2020-2025, Tabelle A2-3: 2. Schwangerschaftsdrittel +340, 3. Drittel +452, Stillzeit Monat 0 bis 6 +330, Monat 7 bis 12 +400). Die Werte gelten bei gesundem Gewicht vor der Schwangerschaft; frag medizinisches Fachpersonal.",
+    "pregnancy_other": "{count} Personen sind schwanger oder stillen: insgesamt {kcal} kcal pro Tag werden hinzugerechnet (Dietary Guidelines 2020-2025, Tabelle A2-3: 2. Schwangerschaftsdrittel +340, 3. Drittel +452, Stillzeit Monat 0 bis 6 +330, Monat 7 bis 12 +400). Die Werte gelten bei gesundem Gewicht vor der Schwangerschaft; frag medizinisches Fachpersonal.",
+    "nursingWater": "Für Schwangerschaft oder Stillzeit wird kein zusätzliches Wasser angesetzt. Laut Ready.gov brauchen stillende Mütter eventuell mehr Wasser, plane also einen Puffer ein."
   },
   "tips": {
     "water": "{volume} mehr Wasser lagern, um {days} Tage zu erreichen",
-    "food": "Haltbare Lebensmittel mit etwa {kcal} kcal ergänzen ({days} Tage mehr)",
+    "food": "Haltbare Lebensmittel mit etwa {kcal} kcal ergänzen (reicht {days} Tage länger)",
     "power": "Etwa {wh} Wh gespeicherten Strom ergänzen, zum Beispiel eine geladene Powerbank",
-    "powerWh_one": "Kapazität in Wh für {count} Stromartikel eintragen, damit er zählt",
-    "powerWh_other": "Kapazität in Wh für {count} Stromartikel eintragen, damit sie zählen",
+    "powerWh_one": "Kapazität in Wh für {count} Akku/Stromspeicher eintragen, damit er mitgezählt wird",
+    "powerWh_other": "Kapazität in Wh für {count} Akkus/Stromspeicher eintragen, damit sie mitgezählt werden",
     "light_one": "{count} Batterieleuchte ergänzen",
     "light_other": "{count} Batterieleuchten ergänzen",
     "waterUnits_one": "Liter für {count} Wasserartikel eintragen, damit er zählt",
@@ -153,12 +195,13 @@
   },
   "country": {
     "recommends": "{authority} empfiehlt Vorräte für {days} Tage.",
-    "derivedEu": "{country} nennt hier keine feste Zahl, daher wird der EU-Basiswert von {value} verwendet.",
-    "derivedMedian": "Weder {country} noch die EU nennen hier einen Wert, daher wird der Median aus {n} nationalen Werten ({value}) verwendet.",
-    "fallback": "Kein Land gewählt: Der EU-Basiswert wird verwendet. Wählen Sie Ihr Land in den Einstellungen.",
-    "unknownCountry": "Für {country} sind noch keine offiziellen Werte im Datensatz: Der EU-Basiswert wird verwendet.",
+    "derivedEu": "{country}: hier keine feste Zahl, daher wird der EU-Basiswert von {value} verwendet.",
+    "derivedMedian": "{country}: hier kein Wert und auch keiner von der EU, daher wird der Median aus {n} nationalen Werten ({value}) verwendet.",
+    "fallback": "Kein Land gewählt: Der EU-Basiswert wird verwendet. Wähle dein Land in den Einstellungen.",
+    "unknownCountry": "{country}: noch keine offiziellen Werte im Datensatz, daher wird der EU-Basiswert verwendet.",
     "range": "Die offiziellen Empfehlungen reichen von {min} bis {max} Tagen in den {n} Ländern des Datensatzes.",
-    "waterRange": "Die offiziellen Wassermengen reichen von {min} bis {max} L pro Person und Tag."
+    "waterRange": "Die offiziellen Wassermengen reichen von {min} bis {max} L pro Person und Tag.",
+    "derivedDefault": "{country}: keine feste Zahl („einige Tage“), daher werden {value} verwendet, das häufigste offizielle Minimum im Datensatz."
   },
   "scenarios": {
     "general": "Allgemeine Vorsorge",
@@ -171,34 +214,42 @@
   },
   "analysis": {
     "title": "Engine-Analyse",
-    "lede": "Eine verständliche Einordnung Ihres Werts, auf diesem Gerät nach festen Regeln erstellt. Ohne KI, es wird nichts gesendet.",
-    "overview": "Ihr Haushalt erreicht {score} von 100 Punkten. {good} von {total} Bereichen sind gut aufgestellt.",
+    "lede": "Eine verständliche Einordnung deines Werts, auf diesem Gerät nach festen Regeln erstellt. Ohne KI, es wird nichts gesendet.",
+    "overview": "Dein Haushalt erreicht {score} von 100 Punkten. {good} von {total} Bereichen sind gut aufgestellt.",
     "overviewGaps": "Die größten Lücken: {gaps}.",
-    "overviewNoGaps": "Kein Bereich liegt unter der Stufe „Beobachten“. Wälzen Sie Ihre Vorräte weiter um und üben Sie Ihren Plan.",
-    "coverage": "Ihr Wasser reicht {water}, Ihre Lebensmittel {food}. Die Empfehlung für Ihr Land: {rec}.",
+    "overviewNoGaps": "Kein Bereich liegt unter der Stufe „Beobachten“. Wälze deine Vorräte weiter um und übe deinen Plan.",
+    "coverage": "Dein Wasser reicht {water}, deine Lebensmittel {food}. Die Empfehlung für dein Land: {rec}.",
     "strengthsTitle": "Stärken",
     "strengthsEmpty": "Noch ist kein Bereich gut aufgestellt. Das ist am Anfang normal: Kleine Schritte summieren sich schnell.",
     "gapsTitle": "Größte Lücken",
     "gapsEmpty": "Keine großen Lücken.",
     "planTitle": "30-Tage-Plan",
-    "planLede": "Die Schritte, die Ihren Wert am stärksten erhöhen, zwei pro Woche, nach Wirkung sortiert.",
+    "planLede": "Die Schritte, die deinen Wert am stärksten erhöhen, zwei pro Woche, nach Wirkung sortiert.",
     "week": "Woche {n}",
-    "planEmpty": "Keine offenen Schritte. Prüfen Sie monatlich die Haltbarkeitsdaten und üben Sie Ihren Plan einmal im Jahr.",
+    "planEmpty": "Keine offenen Schritte. Prüf monatlich die Haltbarkeitsdaten und übe deinen Plan einmal im Jahr.",
     "accuracyTitle": "Genauigkeit verbessern",
     "scenarioTitle": "Hinweise zum Szenario",
     "scenarioPick": "Szenario",
     "scenarioFocus": "Für dieses Szenario besonders wichtig:",
     "scenarioGuide": "Ratgeber öffnen",
-    "footnote": "Berechnet am {date} aus Ihren Angaben und den offiziellen Werten in der App. Regeln und Gewichte stehen unter Wert > So funktioniert der Wert.",
+    "footnote": "Berechnet am {date} aus deinen Angaben und den offiziellen Werten in der App. Regeln und Gewichte stehen unter Wert > So funktioniert der Wert.",
     "and": "und",
     "notes": {
-      "general": "Beginnen Sie mit Wasser, Lebensmitteln und einem Familienplan: Sie sind in fast jedem Notfall wichtig.",
+      "general": "Fang mit Wasser, Lebensmitteln und einem Familienplan an, denn sie sind in fast jedem Notfall wichtig.",
       "blackout": "Bei einem Stromausfall zählen vor allem Licht, ein Batterieradio, geladene Powerbanks und Bargeld; auch Heizung und Wasserversorgung können ausfallen.",
-      "flood": "Bei Hochwasser zählen vor allem frühes Verlassen, Dokumentkopien und ein Treffpunkt; gehen oder fahren Sie nie durch Hochwasser.",
+      "flood": "Bei Hochwasser zählen vor allem frühes Verlassen, Dokumentkopien und ein Treffpunkt; geh oder fahr nie durch Hochwasser.",
       "nuclear": "Bei einem radiologischen Notfall zählt vor allem, mit Wasser und Lebensmitteln für mehrere Tage im Haus zu bleiben und den amtlichen Durchsagen im Radio zu folgen.",
       "solar": "Starkes Weltraumwetter kann Strom und Netze stören: Strom, ein Batterieradio und Papierkopien wichtiger Informationen zählen am meisten.",
       "supply": "Bei einem Versorgungsengpass zählen vor allem Lebensmittel- und Wasservorräte, regelmäßige Medikamente und guter Kontakt zu den Nachbarn.",
-      "winter": "Bei einem Wintersturm zählen vor allem eine sichere Wärmequelle, genug Brennstoff und ein CO-Melder; heizen Sie drinnen nie mit Grill oder Campingkocher."
+      "winter": "Bei einem Wintersturm zählen vor allem eine sichere Wärmequelle, genug Brennstoff und ein CO-Melder; heiz drinnen nie mit Grill oder Campingkocher."
     }
+  },
+  "noSource": "Keine externe Quelle: Dieses Gewicht ist eine dokumentierte Einschätzung, kein gemessener Wert.",
+  "overall": {
+    "ok": "Gut vorbereitet",
+    "watch": "Teilweise vorbereitet",
+    "warning": "Deutliche Lücken",
+    "critical": "Gerade erst begonnen",
+    "unknown": "Noch nicht berechnet"
   }
 }

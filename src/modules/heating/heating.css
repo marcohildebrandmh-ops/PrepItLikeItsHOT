@@ -55,15 +55,19 @@
   border-bottom: 1px solid var(--line);
 }
 
-.heat-app .check { flex: none; }
+.heat-app .check { flex: none; position: relative; z-index: 0; }
 
+/* The label also covers the checkbox, so the whole row (at least 48 px tall) is the touch target. */
 .heat-app-label {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   align-items: center;
   gap: var(--s-2);
   min-height: 48px;
-  padding: var(--s-1) 0;
+  margin-left: calc(-22px - var(--s-3));
+  padding: var(--s-1) 0 var(--s-1) calc(22px + var(--s-3));
   cursor: pointer;
 }
 

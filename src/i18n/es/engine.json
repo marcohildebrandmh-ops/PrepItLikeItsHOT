@@ -3,18 +3,54 @@
   "badge": "Prepper Engine (basado en reglas, sin conexión)",
   "assumptionLabel": "Supuesto",
   "subs": {
-    "water": { "label": "Agua", "desc": "Agua potable almacenada frente a la cantidad diaria oficial para tu hogar." },
-    "food": { "label": "Alimentos", "desc": "Energía alimentaria almacenada (kcal) frente a las necesidades diarias de tu hogar." },
-    "heat": { "label": "Calor y cocina", "desc": "Formas de mantenerse caliente y cocinar sin red eléctrica, más la seguridad frente al monóxido de carbono." },
-    "power": { "label": "Electricidad", "desc": "Electricidad almacenada (Wh) para móviles, una lámpara y una radio." },
-    "light": { "label": "Luz", "desc": "Linternas y lámparas de pilas para las noches." },
-    "comms": { "label": "Comunicación", "desc": "Recibir avisos y seguir localizable cuando falla la red móvil." },
-    "medical": { "label": "Salud", "desc": "Primeros auxilios, medicación habitual y productos de higiene." },
-    "docs": { "label": "Documentos y efectivo", "desc": "Copias de documentos importantes y una reserva de efectivo." },
-    "plan": { "label": "Plan familiar", "desc": "Puntos de encuentro, contactos y un plan escrito y ensayado." },
-    "community": { "label": "Vecindario y comunidad", "desc": "Personas cercanas a las que conoces y en las que puedes confiar, y que pueden confiar en ti." },
-    "location": { "label": "Resiliencia del lugar", "desc": "Según el índice de resiliencia de tu ubicación guardada (Mapa y riesgo)." },
-    "selfProtection": { "label": "Autoprotección", "desc": "Factor opcional que has activado tú." }
+    "water": {
+      "label": "Agua",
+      "desc": "Agua potable almacenada frente a la cantidad diaria oficial para tu hogar."
+    },
+    "food": {
+      "label": "Alimentos",
+      "desc": "Energía alimentaria almacenada (kcal) frente a las necesidades diarias de tu hogar."
+    },
+    "heat": {
+      "label": "Calor y cocina",
+      "desc": "Formas de mantenerse caliente y cocinar sin red eléctrica, más la seguridad frente al monóxido de carbono."
+    },
+    "power": {
+      "label": "Electricidad",
+      "desc": "Electricidad almacenada (Wh) para móviles, una lámpara y una radio."
+    },
+    "light": {
+      "label": "Luz",
+      "desc": "Linternas y lámparas de pilas para las noches."
+    },
+    "comms": {
+      "label": "Comunicación",
+      "desc": "Recibir avisos y seguir localizable cuando falla la red móvil."
+    },
+    "medical": {
+      "label": "Salud",
+      "desc": "Primeros auxilios, medicación habitual y productos de higiene."
+    },
+    "docs": {
+      "label": "Documentos y efectivo",
+      "desc": "Copias de documentos importantes y una reserva de efectivo."
+    },
+    "plan": {
+      "label": "Plan familiar",
+      "desc": "Puntos de encuentro, contactos y un plan escrito y ensayado."
+    },
+    "community": {
+      "label": "Vecindario y comunidad",
+      "desc": "Personas cercanas a las que conoces y en las que puedes confiar, y que pueden confiar en ti."
+    },
+    "location": {
+      "label": "Resiliencia del lugar",
+      "desc": "Según el índice de resiliencia de tu ubicación guardada (Mapa y riesgo)."
+    },
+    "selfProtection": {
+      "label": "Autoprotección",
+      "desc": "Factor opcional que has activado tú."
+    }
   },
   "bands": {
     "low": "Riesgo bajo",
@@ -80,8 +116,8 @@
     "co_detector": "Detector de monóxido de carbono (CO)"
   },
   "formula": {
-    "waterDays": "Días de agua = litros almacenados / litros necesarios al día",
-    "waterNeed": "Litros al día = personas x {perPerson} L (valor oficial de tu país) + mascotas con valor en litros ({pets} L)",
+    "waterDays": "Días de agua = agua almacenada / agua necesaria al día",
+    "waterNeed": "Agua al día = personas x {perPerson} (valor oficial de tu país) + mascotas con cantidad diaria ({pets})",
     "coverageRatio": "Proporción = el menor entre 1 y (días cubiertos / días recomendados)",
     "foodDays": "Días de alimentos = suma de (cantidad x kcal por unidad) / kcal necesarias al día",
     "kcalNeed": "kcal al día = suma de los valores de referencia de cada persona según edad y actividad",
@@ -100,35 +136,41 @@
     "selfProtection": "Proporción = 0 si no se siente capaz; si no, 0,5 + 0,5 x (personas que pueden ayudar / adultos y adolescentes)",
     "spWeight": "Parte de la puntuación total: {pct} % (elegida por ti, como máximo 5 %)",
     "total": "Puntuación = suma, en las áreas incluidas, de (parte x proporción x 100)",
-    "share": "Parte de un área = su peso / suma de los pesos de las áreas incluidas (x (1 - parte de autoprotección) si está activada)"
+    "share": "Parte de un área = su peso / suma de los pesos de las áreas incluidas (x (1 - parte de autoprotección) si está activada)",
+    "waterNeedDerived": "Agua al día = personas x {perPerson} (valor derivado: mediana de {n} valores nacionales, porque tu país no publica ninguno) + mascotas con cantidad diaria ({pets})",
+    "waterNeedEu": "Agua al día = personas x {perPerson} (valor de reserva de la UE, porque tu país no publica ninguno) + mascotas con cantidad diaria ({pets})",
+    "waterNeedEuMedian": "Agua al día = personas x {perPerson} (valor derivado: mediana de {n} valores nacionales, porque la UE no publica ninguno) + mascotas con cantidad diaria ({pets})",
+    "pregnancy": "Más {kcal} kcal al día por embarazo o lactancia (Dietary Guidelines 2020-2025, tabla A2-3)"
   },
   "assumptions": {
     "noMembers": "Aún no hay miembros del hogar: las necesidades se calculan para una persona adulta con actividad moderada.",
-    "pregnant": "No se añade energía ni agua extra por embarazo o lactancia, porque el conjunto de datos no tiene un valor oficial. Ready.gov indica que las madres lactantes pueden necesitar más agua. Consulta a un profesional sanitario.",
-    "infant": "Niños pequeños: el valor de referencia se aplica a partir de los 12 meses. Los bebés menores de 12 meses necesitan leche materna o de fórmula según indique su pediatra.",
+    "infant": "Niños pequeños: el valor de referencia se aplica a partir de los 12 meses. Los bebés menores de 12 meses necesitan leche materna o de fórmula según indique tu pediatra.",
     "petWater_one": "{count} mascota no tiene cantidad diaria de agua y no se cuenta. No hay un valor oficial por animal; pregunta a tu veterinario e introduce litros al día.",
     "petWater_other": "{count} mascotas no tienen cantidad diaria de agua y no se cuentan. No hay un valor oficial por animal; pregunta a tu veterinario e introduce litros al día.",
     "waterSame": "El valor oficial en litros es por persona y se aplica a cada miembro sin importar la edad.",
-    "power": "Supuesto (sin valor oficial): {phones} carga(s) de móvil de {phoneWh} Wh, una lámpara LED de {lightWh} Wh y una radio de {radioWh} Wh al día = {total} Wh.",
-    "light": "Supuesto (sin valor oficial): una lámpara LED usa {lightWh} Wh por noche; una luz de pilas sin capacidad indicada dura {deviceDays} noches.",
+    "power": "{phones} carga(s) de móvil de {phoneWh} Wh, una lámpara LED de {lightWh} Wh y una radio de {radioWh} Wh al día = {total} Wh. No existe un valor oficial.",
+    "light": "Una lámpara LED usa {lightWh} Wh por noche; una luz de pilas sin capacidad indicada dura {deviceDays} noches. No existe un valor oficial.",
     "expired_one": "{count} artículo caducado no se cuenta.",
     "expired_other": "{count} artículos caducados no se cuentan.",
     "uncountedWater_one": "{count} artículo de agua no tiene valor en litros y no se cuenta.",
     "uncountedWater_other": "{count} artículos de agua no tienen valor en litros y no se cuentan.",
-    "uncountedPower_one": "{count} artículo de electricidad no tiene valor en Wh y no se cuenta.",
-    "uncountedPower_other": "{count} artículos de electricidad no tienen valor en Wh y no se cuentan.",
+    "uncountedPower_one": "{count} artículo de energía (batería) no tiene valor en Wh y no se cuenta.",
+    "uncountedPower_other": "{count} artículos de energía (batería) no tienen valor en Wh y no se cuentan.",
     "petFood_one": "{count} artículo de comida para mascotas no cuenta como alimento para personas.",
     "petFood_other": "{count} artículos de comida para mascotas no cuentan como alimento para personas.",
-    "heatNotRecorded": "No hay días de calefacción ni de cocina registrados; la puntuación de calor usa los artículos presentes."
+    "heatNotRecorded": "No hay días de calefacción ni de cocina registrados; la puntuación de calor usa los artículos presentes.",
+    "pregnancy_one": "{count} miembro está embarazada o en lactancia: se suman {kcal} kcal al día (Dietary Guidelines 2020-2025, tabla A2-3: 2.º trimestre +340, 3.er trimestre +452, lactancia meses 0 a 6 +330, meses 7 a 12 +400). Los valores se aplican a un peso saludable antes del embarazo; consulta a un profesional sanitario.",
+    "pregnancy_other": "{count} miembros están embarazadas o en lactancia: se suman {kcal} kcal al día en total (Dietary Guidelines 2020-2025, tabla A2-3: 2.º trimestre +340, 3.er trimestre +452, lactancia meses 0 a 6 +330, meses 7 a 12 +400). Los valores se aplican a un peso saludable antes del embarazo; consulta a un profesional sanitario.",
+    "nursingWater": "No se añade agua extra por embarazo o lactancia. Según Ready.gov, las madres lactantes pueden necesitar más agua, así que prevé un margen."
   },
   "tips": {
     "water": "Almacena {volume} más de agua para llegar a {days} días",
     "food": "Añade alimentos de larga duración por unas {kcal} kcal ({days} días más)",
     "power": "Añade unos {wh} Wh de electricidad almacenada, por ejemplo una batería externa cargada",
-    "powerWh_one": "Indica la capacidad en Wh de {count} artículo de electricidad para que cuente",
-    "powerWh_other": "Indica la capacidad en Wh de {count} artículos de electricidad para que cuenten",
-    "light_one": "Añade {count} luz de pilas",
-    "light_other": "Añade {count} luces de pilas",
+    "powerWh_one": "Indica la capacidad en Wh de {count} artículo de energía (batería) para que cuente",
+    "powerWh_other": "Indica la capacidad en Wh de {count} artículos de energía (batería) para que cuenten",
+    "light_one": "Añade {count} linterna o lámpara a pilas",
+    "light_other": "Añade {count} linternas o lámparas a pilas",
     "waterUnits_one": "Indica los litros de {count} artículo de agua para que cuente",
     "waterUnits_other": "Indica los litros de {count} artículos de agua para que cuenten",
     "petWater_one": "Indica el agua diaria de {count} mascota",
@@ -153,12 +195,13 @@
   },
   "country": {
     "recommends": "{authority} recomienda reservas para {days} días.",
-    "derivedEu": "{country} no da una cifra fija aquí, así que se usa la base de la UE de {value}.",
-    "derivedMedian": "Ni {country} ni la UE dan una cifra aquí, así que se usa la mediana de {n} valores nacionales ({value}).",
+    "derivedEu": "{country}: aquí no hay una cifra fija, así que se usa la base de la UE de {value}.",
+    "derivedMedian": "{country}: aquí no hay cifra y la UE tampoco da una, así que se usa la mediana de {n} valores nacionales ({value}).",
     "fallback": "No has elegido país: se usa la base de la UE. Elige tu país en Ajustes.",
-    "unknownCountry": "Aún no hay valores oficiales para {country} en el conjunto de datos: se usa la base de la UE.",
+    "unknownCountry": "{country}: aún no hay valores oficiales en el conjunto de datos, así que se usa la base de la UE.",
     "range": "Las recomendaciones oficiales van de {min} a {max} días en los {n} países del conjunto de datos.",
-    "waterRange": "Las cantidades oficiales de agua van de {min} a {max} L por persona y día."
+    "waterRange": "Las cantidades oficiales de agua van de {min} a {max} L por persona y día.",
+    "derivedDefault": "{country}: no hay una cifra fija («varios días»), así que se usan {value}, el mínimo oficial más frecuente en los datos, como valor de planificación."
   },
   "scenarios": {
     "general": "Preparación general",
@@ -200,5 +243,13 @@
       "supply": "En una interrupción del abastecimiento importan sobre todo las reservas de agua y alimentos, la medicación habitual y una buena relación con los vecinos.",
       "winter": "En un temporal de invierno importan sobre todo una forma segura de mantenerse caliente, combustible suficiente y un detector de CO; nunca calientes la casa con barbacoas ni hornillos de camping."
     }
+  },
+  "noSource": "Sin fuente externa: este peso es una valoración documentada, no un valor medido.",
+  "overall": {
+    "ok": "Bien preparado",
+    "watch": "Parcialmente preparado",
+    "warning": "Carencias claras",
+    "critical": "Acabas de empezar",
+    "unknown": "Aún sin calcular"
   }
 }

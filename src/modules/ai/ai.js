@@ -230,7 +230,8 @@ P.define('ai', (use) => {
       household: {
         persons: members.length,
         members: members.map((m) => ({
-          ageGroup: m.ageGroup, activity: m.activity, pregnantOrNursing: !!m.pregnantOrNursing,
+          ageGroup: m.ageGroup, activity: m.activity,
+          pregnancy: typeof m.pregnancy === 'string' && m.pregnancy !== 'none' ? m.pregnancy : (m.pregnantOrNursing ? 'pregnant_t2' : undefined),
           needs: m.needs ? stripText(m.needs, 200) : undefined,
           name: redact.names ? undefined : m.name,
         })),

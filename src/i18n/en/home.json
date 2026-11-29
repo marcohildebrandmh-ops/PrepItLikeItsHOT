@@ -14,7 +14,7 @@
     "alertsNoLocation": "Alerts: set your location",
     "alertsAbsent": "Alerts: no feed loaded",
     "emergency": "Emergency",
-    "emergencyLabel": "Call emergency number {number}"
+    "emergencyLabel": "{label} {number}: call now"
   },
   "space": {
     "quiet": "quiet",
@@ -27,7 +27,6 @@
   },
   "score": {
     "title": "Prepper Score",
-    "open": "Open the score breakdown",
     "ringLabel": "Score",
     "kicker": "Prepper Score",
     "absentTitle": "Not calculated yet",
@@ -37,7 +36,8 @@
       "ok": "Well prepared",
       "watch": "Partly prepared",
       "warning": "Clear gaps to close",
-      "critical": "Just getting started"
+      "critical": "Just getting started",
+      "unknown": "Not calculated yet"
     },
     "trendUp_one": "Up {count} point",
     "trendUp_other": "Up {count} points",
@@ -51,12 +51,14 @@
     "trendNone": "Trend appears after a few days",
     "lever": "Biggest lever",
     "points_one": "+{count} point",
-    "points_other": "+{count} points"
+    "points_other": "+{count} points",
+    "leverLine": "{points}: {text}",
+    "openNamed": "{value} {label}: open the score breakdown"
   },
   "coverage": {
     "title": "How long you could manage",
-    "target_one": "Recommended for {country}: {count} day",
-    "target_other": "Recommended for {country}: {count} days",
+    "target_one": "Recommended ({country}): {count} day",
+    "target_other": "Recommended ({country}): {count} days",
     "targetFallback": "EU baseline: {count} days. Choose your country in Settings.",
     "emptyTitle": "Add your household to calculate needs",
     "emptyText": "Coverage compares your supplies with what your household needs for the recommended {count} days.",
@@ -76,26 +78,13 @@
       "power": "power {value}",
       "light": "light {value}"
     },
-    "status": {
-      "ok": "On target",
-      "watch": "Below target",
-      "warning": "Low",
-      "critical": "Not covered",
-      "unknown": "Not tracked"
-    },
-    "aria_one": "{days} days of {count} recommended day",
-    "aria_other": "{days} days of {count} recommended days",
     "daysUnit_one": "day",
-    "daysUnit_other": "days"
+    "daysUnit_other": "days",
+    "ofTarget_one": "of {count} recommended day",
+    "ofTarget_other": "of {count} recommended days"
   },
   "strip": {
     "label": "Household, expiry and local risk"
-  },
-  "levels": {
-    "ok": "Good",
-    "watch": "Check soon",
-    "warning": "Act soon",
-    "critical": "Act now"
   },
   "household": {
     "title": "Household",

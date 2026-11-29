@@ -14,7 +14,7 @@
     "alertsNoLocation": "Warnungen: Standort festlegen",
     "alertsAbsent": "Warnungen: kein Feed geladen",
     "emergency": "Notruf",
-    "emergencyLabel": "Notrufnummer {number} anrufen"
+    "emergencyLabel": "{label} {number}: jetzt anrufen"
   },
   "space": {
     "quiet": "ruhig",
@@ -27,7 +27,6 @@
   },
   "score": {
     "title": "Vorsorge-Score",
-    "open": "Aufschlüsselung des Scores öffnen",
     "ringLabel": "Score",
     "kicker": "Vorsorge-Score",
     "absentTitle": "Noch nicht berechnet",
@@ -37,7 +36,8 @@
       "ok": "Gut vorbereitet",
       "watch": "Teilweise vorbereitet",
       "warning": "Deutliche Lücken",
-      "critical": "Gerade erst begonnen"
+      "critical": "Gerade erst begonnen",
+      "unknown": "Noch nicht berechnet"
     },
     "trendUp_one": "{count} Punkt mehr",
     "trendUp_other": "{count} Punkte mehr",
@@ -49,14 +49,16 @@
     "trendDownSince_other": "{count} Punkte weniger seit {date}",
     "trendFlat": "Zuletzt unverändert",
     "trendNone": "Der Verlauf erscheint nach einigen Tagen",
-    "lever": "Größter Hebel",
+    "lever": "Größte Wirkung",
     "points_one": "+{count} Punkt",
-    "points_other": "+{count} Punkte"
+    "points_other": "+{count} Punkte",
+    "leverLine": "{points}: {text}",
+    "openNamed": "{value} {label}: Aufschlüsselung öffnen"
   },
   "coverage": {
     "title": "Wie lange du durchhältst",
-    "target_one": "Empfohlen für {country}: {count} Tag",
-    "target_other": "Empfohlen für {country}: {count} Tage",
+    "target_one": "Empfehlung ({country}): {count} Tag",
+    "target_other": "Empfehlung ({country}): {count} Tage",
     "targetFallback": "EU-Basis: {count} Tage. Wähle dein Land in den Einstellungen.",
     "emptyTitle": "Lege deinen Haushalt an, um den Bedarf zu berechnen",
     "emptyText": "Die Reichweite vergleicht deine Vorräte mit dem Bedarf deines Haushalts für die empfohlenen {count} Tage.",
@@ -76,26 +78,13 @@
       "power": "Strom {value}",
       "light": "Licht {value}"
     },
-    "status": {
-      "ok": "Im Ziel",
-      "watch": "Unter dem Ziel",
-      "warning": "Knapp",
-      "critical": "Nicht gedeckt",
-      "unknown": "Nicht erfasst"
-    },
-    "aria_one": "{days} Tage von {count} empfohlenen Tag",
-    "aria_other": "{days} Tage von {count} empfohlenen Tagen",
     "daysUnit_one": "Tag",
-    "daysUnit_other": "Tage"
+    "daysUnit_other": "Tage",
+    "ofTarget_one": "von {count} empfohlenen Tag",
+    "ofTarget_other": "von {count} empfohlenen Tagen"
   },
   "strip": {
     "label": "Haushalt, Ablaufdaten und lokales Risiko"
-  },
-  "levels": {
-    "ok": "Gut",
-    "watch": "Bald prüfen",
-    "warning": "Bald handeln",
-    "critical": "Jetzt handeln"
   },
   "household": {
     "title": "Haushalt",

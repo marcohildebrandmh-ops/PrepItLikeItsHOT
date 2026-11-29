@@ -243,7 +243,7 @@ P.define('inventory.scan', (use) => {
     const startBtn = ui.button({ icon: 'camera', label: t('inventory.scan.start'), variant: 'primary', attrs: { id: 'inv-scan-start' }, onClick: () => start() });
     const stopBtn = ui.button({ icon: 'camera-off', label: t('inventory.scan.stop'), attrs: { id: 'inv-scan-stop', hidden: true }, onClick: () => stop(true) });
     const torchBtn = ui.button({ icon: 'flashlight', label: t('inventory.scan.torchOn'), variant: 'ghost', attrs: { id: 'inv-scan-torch', hidden: true, 'aria-pressed': 'false' }, onClick: () => toggleTorch() });
-    const photoInput = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'visually-hidden', id: 'inv-scan-photo', tabindex: '-1' });
+    const photoInput = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'visually-hidden', id: 'inv-scan-photo', tabindex: '-1', 'aria-hidden': 'true' });
     const photoBtn = ui.button({ icon: 'image', label: t('inventory.scan.fromPhoto'), variant: 'ghost', attrs: { id: 'inv-scan-photo-btn' }, onClick: () => photoInput.click() });
 
     const codeInput = h('input', { id: 'inv-code', type: 'text', class: 'input', inputmode: 'numeric', autocomplete: 'off', spellcheck: 'false', maxlength: 48, placeholder: t('inventory.scan.manualPlaceholder'), 'aria-describedby': 'inv-code-hint inv-code-err' });

@@ -25,12 +25,8 @@ P.define('section:home', (use) => {
   }
 
   function coverLevel(days, rec) {
-    if (days == null) return 'unknown';
-    if (days <= 0) return 'critical';
-    const ratio = days / rec;
-    if (ratio >= 1) return 'ok';
-    if (ratio >= 0.5) return 'watch';
-    return 'warning';
+    if (days == null || !(rec > 0)) return 'unknown';
+    return model.statusOf(Math.min(1, Math.max(0, days) / rec));
   }
 
   function chip({ href, icon, level = 'unknown', text, pulse = false, key, title }) {
@@ -42,7 +38,7 @@ P.define('section:home', (use) => {
   function dateline(state) {
     const sw = model.spaceweather();
     const al = model.alerts(state);
-    const sos = model.emergency();
+    const sos = model.emergency(state.settings.country || null);
     const chips = [];
 
     if (sw.state === 'ok') {
@@ -72,9 +68,9 @@ P.define('section:home', (use) => {
     }
 
     chips.push(h('li', null, h('a', {
-      class: 'home-chip home-chip-sos', href: `tel:${String(sos).replace(/[^\d+*#]/g, '')}`, dataset: { k: 'chip-sos' },
-      'aria-label': t('home.chips.emergencyLabel', { number: sos }),
-    }, ui.icon('phone', { size: 16, cls: 'home-chip-icon' }), h('span', null, t('home.chips.emergency')), h('strong', { class: 'num' }, sos))));
+      class: 'home-chip home-chip-sos', href: `tel:${sos.dial.replace(/[^\d+*#]/g, '')}`, dataset: { k: 'chip-sos' },
+      'aria-label': t('home.chips.emergencyLabel', { label: t('home.chips.emergency'), number: sos.label }),
+    }, ui.icon('phone', { size: 16, cls: 'home-chip-icon' }), h('span', null, t('home.chips.emergency')), ' ', h('strong', { class: 'num' }, sos.label))));
 
     const country = model.countryInfo(state);
     const today = util.fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' });
@@ -84,11 +80,14 @@ P.define('section:home', (use) => {
   }
 
   function scoreBlock(state, sc, tr) {
-    const ringHost = h('div', { class: 'home-ring' });
+    const ringHost = h('div', { class: 'home-ring', 'aria-hidden': 'true' });
     const body = h('div', { class: 'home-score-body' });
     const wrap = h('section', { class: 'home-score', 'aria-labelledby': 'home-score-h' },
       h('h2', { class: 'visually-hidden', id: 'home-score-h' }, t('home.score.title')),
-      h('a', { class: 'home-ring-link', href: router.href('plan', 'score'), dataset: { k: 'score-ring' }, 'aria-label': t('home.score.open') }, ringHost),
+      // Named by its content (visible figure and label first) so the accessible name contains the visible text.
+      h('a', { class: 'home-ring-link', href: router.href('plan', 'score'), dataset: { k: 'score-ring' } },
+        ringHost,
+        h('span', { class: 'visually-hidden' }, t('home.score.openNamed', { value: sc.state === 'ok' ? String(sc.total) : '–', label: t('home.score.ringLabel') }))),
       body);
 
     if (sc.state !== 'ok') {
@@ -123,18 +122,21 @@ P.define('section:home', (use) => {
     if (lever && model.tipText(lever)) {
       const text = model.tipText(lever);
       const impact = Number(lever.impact);
+      const points = t('home.score.points', { count: Math.round(impact) });
+      const [before, after] = t('home.score.leverLine', { points: '\u0000', text: '\u0001' }).split('\u0000');
+      const [sep, tail] = String(after ?? '').split('\u0001');
       leverEl = h('a', { class: 'home-lever', href: lever.href || router.href('plan', 'score'), dataset: { k: 'score-lever' } },
         h('span', { class: 'home-lever-kicker' }, t('home.score.lever')),
         h('span', { class: 'home-lever-text' },
-          impact > 0 ? h('strong', { class: 'num' }, t('home.score.points', { count: Math.round(impact) })) : null,
-          impact > 0 ? ': ' : null, text),
+          impact > 0 ? [before || null, h('strong', { class: 'num' }, points), sep, text, tail || null] : text),
         ui.icon('arrow-right', { size: 18, cls: 'home-lever-go' }));
     }
 
     body.append(
       h('p', { class: 'kicker' }, t('home.score.kicker')),
-      h('p', { class: 'home-score-head' }, t(`home.score.band.${sc.level}`)),
-      trendEl);
+      h('p', { class: 'home-score-head' }, model.overallLabel(sc.level)));
+    trendEl.classList.add('home-score-trend');
+    wrap.appendChild(trendEl);
     if (leverEl) wrap.appendChild(leverEl);
     return wrap;
   }
@@ -146,6 +148,8 @@ P.define('section:home', (use) => {
     const head = h('div', { class: 'home-block-head' },
       h('h2', { class: 'home-h', id: 'home-cov-h' }, t('home.coverage.title')),
       h('p', { class: 'home-block-meta' }, t(country.hasData ? 'home.coverage.target' : 'home.coverage.targetFallback', { count: rec, country: country.name })));
+    const foodIcon = model.categoryIcon('food', 'utensils');
+    const powerIcon = model.categoryIcon('power', 'battery-charging');
     const wrap = h('section', { class: 'home-coverage', 'aria-labelledby': 'home-cov-h' }, head);
 
     if (cov.state === 'absent' || !people.persons) {
@@ -166,9 +170,9 @@ P.define('section:home', (use) => {
     const c = cov.value;
     const rows = [
       { id: 'water', icon: 'droplet', days: c.waterDays, href: router.href('inventory', 'items', 'water') },
-      { id: 'food', icon: 'wheat', days: c.foodDays, href: router.href('inventory', 'items', 'food') },
-      { id: 'heat', icon: 'flame', days: minDefined(c.heatDays, c.cookDays), parts: [['heat', c.heatDays], ['cook', c.cookDays]], href: router.href('inventory', 'heating') },
-      { id: 'power', icon: 'flashlight', days: minDefined(c.powerDays, c.lightDays), parts: [['power', c.powerDays], ['light', c.lightDays]], href: router.href('inventory', 'items', 'power') },
+      { id: 'food', icon: foodIcon, days: c.foodDays, href: router.href('inventory', 'items', 'food') },
+      { id: 'heat', icon: model.categoryIcon('heating', 'heater'), days: minDefined(c.heatDays, c.cookDays), parts: [['heat', c.heatDays], ['cook', c.cookDays]], href: router.href('inventory', 'heating') },
+      { id: 'power', icon: powerIcon, days: minDefined(c.powerDays, c.lightDays), parts: [['power', c.powerDays], ['light', c.lightDays]], href: router.href('inventory', 'items', 'power') },
     ];
     const scale = rec * 1.5;
     const list = h('ul', { class: 'home-cov-list', style: { '--target': `${(100 / 1.5).toFixed(2)}%` } }, rows.map((r) => {
@@ -176,23 +180,22 @@ P.define('section:home', (use) => {
       const lvl = coverLevel(days, rec);
       const pct = days == null ? 0 : Math.max(0, Math.min(100, (days / scale) * 100));
       const label = t(`home.coverage.rows.${r.id}`);
-      const statusLabel = t(`home.coverage.status.${lvl}`);
+      const statusLabel = model.statusLabel(lvl);
       const figure = days == null ? '–' : fmtDays(days);
       const parts = r.parts && r.parts.every(([, v]) => v != null)
         ? h('span', { class: 'home-cov-parts' }, r.parts.map(([k, v]) => t(`home.coverage.parts.${k}`, { value: fmtDays(v) })).join(' · '))
         : null;
-      const aria = days == null
-        ? `${label}: ${statusLabel}`
-        : `${label}: ${t('home.coverage.aria', { days: figure, count: rec })}, ${statusLabel}`;
-      return h('li', null, h('a', { class: ['home-cov-row', `is-${lvl}`], href: r.href, dataset: { k: `cov-${r.id}` }, 'aria-label': aria },
+      // The visible text names the link; a visually hidden suffix adds the target (label in name).
+      return h('li', null, h('a', { class: ['home-cov-row', `is-${lvl}`], href: r.href, dataset: { k: `cov-${r.id}` } },
         ui.icon(r.icon, { size: 20, cls: 'home-cov-icon' }),
-        h('span', { class: 'home-cov-label', 'aria-hidden': 'true' }, h('span', { class: 'home-cov-name' }, label), ui.status(lvl, statusLabel)),
+        h('span', { class: 'home-cov-label' }, h('span', { class: 'home-cov-name' }, label), ' ', ui.status(lvl, statusLabel)),
         h('span', { class: 'home-cov-meter', 'aria-hidden': 'true' },
           h('span', { class: 'home-cov-bar' }, h('span', { class: 'home-cov-fill', style: { width: `${pct.toFixed(1)}%` } })),
           parts),
-        h('span', { class: 'home-cov-fig', 'aria-hidden': 'true' },
-          h('span', { class: 'home-cov-num num' }, figure),
+        h('span', { class: 'home-cov-fig' },
+          ' ', h('span', { class: 'home-cov-num num' }, figure), ' ',
           h('span', { class: 'home-cov-unit' }, days == null ? '' : t('home.coverage.daysUnit', { count: days >= 999 ? 999 : Math.round(days * 10) / 10 }))),
+        days == null ? null : h('span', { class: 'visually-hidden' }, ` ${t('home.coverage.ofTarget', { count: rec })}`),
         ui.icon('chevron-right', { size: 18, cls: 'home-cov-go' })));
     }));
     wrap.appendChild(list);
@@ -221,7 +224,7 @@ P.define('section:home', (use) => {
       h('span', { class: 'home-fig-label' }, ui.icon(icon, { size: 16, cls: 'home-fig-icon' }), h('span', null, label)),
       h('span', { class: ['home-fig-figure', valueText && 'is-text'] }, h('span', { class: 'home-fig-value' }, value), unit ? h('span', { class: 'home-fig-unit' }, unit) : null),
       sub ? h('span', { class: 'home-fig-sub' }, sub) : null,
-      level && level !== 'unknown' ? ui.status(level, t(`home.levels.${level}`)) : null,
+      level && level !== 'unknown' ? ui.status(level, model.statusLabel(level)) : null,
       ui.icon('arrow-right', { size: 16, cls: 'home-fig-go' }));
   }
 
@@ -285,7 +288,7 @@ P.define('section:home', (use) => {
   }
 
   function nearbyBlock(state) {
-    const kinds = [['hospital', 'hospital'], ['shelter', 'house'], ['military', 'shield']];
+    const kinds = [['hospital', 'hospital'], ['shelter', 'house'], ['military', 'flag']];
     const online = P.has('net') ? use('net').online() : navigator.onLine !== false;
     const head = h('div', { class: 'home-block-head' },
       h('h2', { class: 'home-h', id: 'home-near-h' }, t('home.nearby.title')),
@@ -428,6 +431,6 @@ P.define('section:home', (use) => {
     order: 10,
     titleKey: 'home.title',
     ledeKey: 'home.lede',
-    tabs: [{ id: 'overview', labelKey: 'home.tabs.overview', icon: 'gauge', render }],
+    tabs: [{ id: 'overview', labelKey: 'home.tabs.overview', icon: 'house', render }],
   };
 });

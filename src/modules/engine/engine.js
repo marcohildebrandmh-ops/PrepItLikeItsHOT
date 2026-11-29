@@ -36,6 +36,13 @@ P.define('engine', (use) => {
     heatSafety: [['blankets_sleeping_bags', 0.4], ['warm_clothing', 0.3], ['co_detector', 0.3]],
   };
 
+  // Extra energy per day during pregnancy and lactation compared with prepregnancy needs.
+  // Source: Dietary Guidelines for Americans 2020-2025, Appendix 2, Table A2-3 (page 141), intl1.
+  // 1st trimester: +0 kcal, so it is not offered as a separate stage.
+  const PREGNANCY = { none: 0, pregnant_t2: 340, pregnant_t3: 452, nursing_0_6: 330, nursing_7_12: 400 };
+  const PREGNANCY_SOURCE = 'intl1';
+  const EU_MEMBERS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
+
   // Band of the location resilience index (risk band) mapped to a ratio. Higher risk = lower ratio.
   const BAND_RATIO = { low: 1, moderate: 0.7, elevated: 0.4, high: 0.15 };
 
@@ -199,20 +206,29 @@ P.define('engine', (use) => {
     return Array.isArray(state?.household?.members) ? state.household.members : [];
   }
 
+  // Stage of pregnancy or lactation; the old boolean pregnantOrNursing reads as the 2nd trimester.
+  function pregnancyOf(m) {
+    if (!m || !['teen', 'adult'].includes(AGE_GROUPS.includes(m.ageGroup) ? m.ageGroup : 'adult')) return 'none';
+    if (typeof m.pregnancy === 'string' && m.pregnancy in PREGNANCY) return m.pregnancy;
+    return m.pregnantOrNursing ? 'pregnant_t2' : 'none';
+  }
+
   function needs(state) {
     const c = country(state);
     const energy = official().energyReference || {};
     const table = energy.kcal || {};
     const real = members(state);
     const assumedHousehold = real.length === 0;
-    const list = assumedHousehold ? [{ id: null, ageGroup: 'adult', activity: 'moderate', pregnantOrNursing: false }] : real;
+    const list = assumedHousehold ? [{ id: null, ageGroup: 'adult', activity: 'moderate', pregnancy: 'none' }] : real;
     const waterPP = c.waterLPerPersonDay.value;
     const perMember = list.map((m) => {
       const ageGroup = AGE_GROUPS.includes(m.ageGroup) ? m.ageGroup : 'adult';
       const activity = ACTIVITIES.includes(m.activity) ? m.activity : 'moderate';
       const row = table[ageGroup] || table.adult || {};
-      const kcal = num(row[activity]) ?? num(row.moderate) ?? 0;
-      return { id: m.id ?? null, ageGroup, activity, kcal, waterL: waterPP ?? 0, pregnantOrNursing: !!m.pregnantOrNursing };
+      const baseKcal = num(row[activity]) ?? num(row.moderate) ?? 0;
+      const pregnancy = pregnancyOf(m);
+      const extraKcal = PREGNANCY[pregnancy];
+      return { id: m.id ?? null, ageGroup, activity, kcal: baseKcal + extraKcal, baseKcal, extraKcal, pregnancy, waterL: waterPP ?? 0, pregnantOrNursing: pregnancy !== 'none' };
     });
     const pets = Array.isArray(state?.household?.pets) ? state.household.pets : [];
     const perPet = pets.map((p) => {
@@ -225,7 +241,11 @@ P.define('engine', (use) => {
     const kcalPerDay = perMember.reduce((s, m) => s + m.kcal, 0);
     const assumptions = [];
     if (assumedHousehold) assumptions.push({ key: 'engine.assumptions.noMembers' });
-    if (perMember.some((m) => m.pregnantOrNursing)) assumptions.push({ key: 'engine.assumptions.pregnant', source: 'us2' });
+    const pregnant = perMember.filter((m) => m.extraKcal > 0);
+    if (pregnant.length) {
+      assumptions.push({ key: 'engine.assumptions.pregnancy', params: { count: pregnant.length, kcal: pregnant.reduce((s, m) => s + m.extraKcal, 0) }, source: PREGNANCY_SOURCE });
+      assumptions.push({ key: 'engine.assumptions.nursingWater', source: 'us2' });
+    }
     if (perMember.some((m) => m.ageGroup === 'infant')) assumptions.push({ key: 'engine.assumptions.infant', source: energy.source || 'intl1' });
     if (perPet.some((p) => p.waterL == null)) assumptions.push({ key: 'engine.assumptions.petWater', params: { count: perPet.filter((p) => p.waterL == null).length } });
     assumptions.push({ key: 'engine.assumptions.waterSame' });
@@ -241,6 +261,7 @@ P.define('engine', (use) => {
       petWaterL,
       perPet,
       petsUncounted: perPet.filter((p) => p.waterL == null).length,
+      pregnancyKcal: pregnant.reduce((s, m) => s + m.extraKcal, 0),
       sources: [energy.source || 'intl1', c.waterLPerPersonDay.source].filter(Boolean),
       assumptions,
     };
@@ -418,6 +439,53 @@ P.define('engine', (use) => {
     }, 0);
   }
 
+  /* ---------- formula and source helpers ---------- */
+
+  function waterNeedFormula(c, n) {
+    const w = c.waterLPerPersonDay;
+    const params = { perPersonL: n.waterLPerPersonDay, petsL: n.petWaterL };
+    if (w.from === 'country') return { key: 'engine.formula.waterNeed', params };
+    if (w.from === 'eu') return { key: 'engine.formula.waterNeedEu', params };
+    if (c.code === (official().fallbackCountry || 'EU')) return { key: 'engine.formula.waterNeedEuMedian', params: { ...params, n: w.medianOf } };
+    return { key: 'engine.formula.waterNeedDerived', params: { ...params, n: w.medianOf } };
+  }
+
+  // Findings whose citation titles name weapon types: show authors and year only.
+  const CITATION_ONLY = ['self-protection-weak'];
+
+  // Citations from social.json, shaped like official sources ({ title, url }) for "how calculated" lists.
+  function researchCitations(ids) {
+    let social = {};
+    try {
+      social = use('data').get('social') || {};
+    } catch {
+      social = {};
+    }
+    const out = [];
+    for (const f of social.findings || []) {
+      if (!ids.includes(f.id)) continue;
+      for (const cit of f.citations || []) {
+        if (!cit?.url || out.some((x) => x.url === cit.url)) continue;
+        const author = String(cit.authors || '').split(/[;,]/)[0].trim();
+        const title = CITATION_ONLY.includes(f.id) ? null : cit.title;
+        out.push({ id: cit.doi || cit.url, title: [author, cit.year, title].filter(Boolean).join(' · '), url: cit.url });
+      }
+    }
+    return out;
+  }
+
+  function locationCitations() {
+    if (!has('resilience')) return [];
+    try {
+      const r = P.use('resilience');
+      const raw = r.SOURCES || {};
+      const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([id, v]) => ({ id, ...v }));
+      return list.filter((x) => x && x.url).map((x) => ({ id: x.id || x.url, title: x.title || x.name || x.url, url: x.url }));
+    } catch {
+      return [];
+    }
+  }
+
   /* ---------- scoring core (no tips) ---------- */
 
   function spSettings(state) {
@@ -453,14 +521,14 @@ P.define('engine', (use) => {
     add('water', ratioOf(cov.waterDays), {
       days: cov.waterDays,
       factors: [['engine.factors.stored', cov.totals.waterL, 'l'], ['engine.factors.needPerDay', n.waterLPerDay, 'l'], ['engine.factors.days', cov.waterDays, 'days'], ['engine.factors.recommended', rec, 'days']],
-      formula: [{ key: 'engine.formula.waterDays' }, { key: 'engine.formula.waterNeed', params: { perPerson: n.waterLPerPersonDay, pets: n.petWaterL } }, { key: 'engine.formula.coverageRatio' }],
+      formula: [{ key: 'engine.formula.waterDays' }, waterNeedFormula(c, n), { key: 'engine.formula.coverageRatio' }],
       sources: [c.waterLPerPersonDay.source, countrySrc],
     });
     add('food', ratioOf(cov.foodDays), {
       days: cov.foodDays,
       factors: [['engine.factors.storedKcal', cov.totals.kcal, 'kcal'], ['engine.factors.kcalPerDay', n.kcalPerDay, 'kcal'], ['engine.factors.days', cov.foodDays, 'days'], ['engine.factors.recommended', rec, 'days']],
-      formula: [{ key: 'engine.formula.foodDays' }, { key: 'engine.formula.kcalNeed' }, { key: 'engine.formula.coverageRatio' }],
-      sources: [n.sources[0], countrySrc],
+      formula: [{ key: 'engine.formula.foodDays' }, { key: 'engine.formula.kcalNeed' }, n.pregnancyKcal ? { key: 'engine.formula.pregnancy', params: { kcal: n.pregnancyKcal } } : null, { key: 'engine.formula.coverageRatio' }].filter(Boolean),
+      sources: [n.sources[0], n.pregnancyKcal ? PREGNANCY_SOURCE : null, countrySrc],
     });
 
     let heatRatio;
@@ -486,7 +554,7 @@ P.define('engine', (use) => {
       days: cov.powerDays,
       factors: [['engine.factors.storedWh', cov.totals.wh, 'wh'], ['engine.factors.whPerDay', cov.totals.powerWhPerDay, 'wh'], ['engine.factors.days', cov.powerDays, 'days'], ['engine.factors.uncounted', cov.totals.uncountedPower, 'count']],
       formula: [{ key: 'engine.formula.powerDays' }, { key: 'engine.formula.powerNeed', params: { phones: cov.totals.phones, phoneWh: ASSUME.phoneWh, lightWh: ASSUME.lightWh, radioWh: ASSUME.radioWh } }, { key: 'engine.formula.coverageRatio' }],
-      sources: [countrySrc], assumption: true,
+      sources: [], assumption: true,
     });
     add('light', ratioOf(cov.lightDays), {
       days: cov.lightDays,
@@ -502,6 +570,7 @@ P.define('engine', (use) => {
         formula: [{ key: 'engine.formula.presence' }, { key: `engine.formula.${id}` }],
         weights: list,
         sources: { comms: ['de2', 'gb3'], medical: ['de1', 'se6'], docs: ['gb3', 'eu1'], plan: ['us1', 'ca2'], community: [] }[id],
+        citations: id === 'community' ? researchCitations(['prosocial-emergence', 'social-capital-recovery', 'isolation-mortality']) : [],
         research: id === 'community' ? ['prosocial-emergence', 'social-capital-recovery', 'isolation-mortality'] : null,
       });
     }
@@ -513,6 +582,7 @@ P.define('engine', (use) => {
       band,
       factors: [['engine.factors.band', band, 'band'], ['engine.factors.completeness', res && num(res.completeness) != null ? res.completeness : null, 'fraction']],
       formula: [{ key: 'engine.formula.location' }],
+      citations: locationCitations(),
     });
 
     const sp = spSettings(state);
@@ -524,6 +594,7 @@ P.define('engine', (use) => {
       factors: [['engine.factors.spCapable', sp.capable, 'bool'], ['engine.factors.spMembers', sp.members, 'count']],
       formula: [{ key: 'engine.formula.selfProtection' }, { key: 'engine.formula.spWeight', params: { pct: r1(sp.weight * 100) } }],
       research: ['self-protection-weak'],
+      citations: researchCitations(['self-protection-weak']),
     });
 
     const regular = subs.filter((s) => s.id !== 'selfProtection' && s.included);
@@ -536,7 +607,7 @@ P.define('engine', (use) => {
       s.status = s.included ? status(s.ratio) : 'unknown';
       s.points = s.included && s.ratio != null ? s.share * s.ratio * 100 : 0;
       s.maxPoints = s.share * 100;
-      s.sources = sourceList(s.sources || []);
+      s.sources = [...sourceList(s.sources || []), ...(s.citations || [])];
     }
     const exact = subs.reduce((sum, s) => sum + s.points, 0);
     subs.sort((a, b) => SUB_ORDER.indexOf(a.id) - SUB_ORDER.indexOf(b.id));
@@ -772,11 +843,12 @@ P.define('engine', (use) => {
         assumed: n.assumedHousehold,
         byAgeGroup: count(realMembers.map((m) => ({ g: AGE_GROUPS.includes(m.ageGroup) ? m.ageGroup : 'adult' })), 'g'),
         byActivity: count(realMembers.map((m) => ({ a: ACTIVITIES.includes(m.activity) ? m.activity : 'moderate' })), 'a'),
-        pregnantOrNursing: realMembers.filter((m) => m.pregnantOrNursing).length,
+        pregnantOrNursing: realMembers.filter((m) => pregnancyOf(m) !== 'none').length,
+        pregnancy: n.perMember.filter((m) => m.extraKcal > 0).map((m) => ({ stage: m.pregnancy, extraKcalPerDay: m.extraKcal })),
         withSpecialNeeds: realMembers.filter((m) => String(m.needs || '').trim()).length,
         pets: (state?.household?.pets || []).map((p) => ({ kind: p.kind || 'other', count: num(p.count) ?? 1, waterLPerDay: num(p.waterLPerDay) })),
       },
-      needs: { kcalPerDay: n.kcalPerDay, waterLPerDay: r1(n.waterLPerDay), petWaterLPerDay: r1(n.petWaterL), petsWithoutWaterFigure: n.petsUncounted },
+      needs: { kcalPerDay: n.kcalPerDay, pregnancyExtraKcalPerDay: n.pregnancyKcal, pregnancySource: n.pregnancyKcal ? 'Dietary Guidelines for Americans 2020-2025, Table A2-3' : null, waterLPerDay: r1(n.waterLPerDay), petWaterLPerDay: r1(n.petWaterL), petsWithoutWaterFigure: n.petsUncounted },
       inventory: {
         byCategory,
         totals: { waterL: r1(cov.totals.waterL), kcal: Math.round(cov.totals.kcal), wh: Math.round(cov.totals.wh), lightDevices: cov.totals.lightDevices },
@@ -884,6 +956,9 @@ P.define('engine', (use) => {
     if (params.kcal != null) out.kcal = fmt(params.kcal, { maximumFractionDigits: 0 });
     if (params.wh != null) out.wh = fmt(params.wh, { maximumFractionDigits: 0 });
     if (params.days != null) out.days = fmt(params.days, { maximumFractionDigits: 1 });
+    for (const [k, v] of Object.entries(params)) {
+      if (k.length > 1 && k.endsWith('L') && typeof v === 'number') out[k.slice(0, -1)] = util ? util.fmtVolume(v) : `${v} L`;
+    }
     if (params.itemKey && i18n()) out.item = i18n().t(params.itemKey);
     return out;
   }
@@ -894,13 +969,26 @@ P.define('engine', (use) => {
     return t.t(tip.key, fmtParams(tip.params));
   }
 
+  // One status scale everywhere: the core status labels for every ratio-based level.
+  function statusLabel(level) {
+    const t = i18n();
+    return t ? t.t(`common.status.${level || 'unknown'}`) : String(level || 'unknown');
+  }
+
+  // Labels for the overall score, using the same bands as status().
+  function overallLabel(level) {
+    const t = i18n();
+    return t ? t.t(`engine.overall.${level || 'unknown'}`) : String(level || 'unknown');
+  }
+
   function subLabel(id) {
     const t = i18n();
     return t ? t.t(`engine.subs.${id}.label`) : id;
   }
 
   return {
-    VERSION, WEIGHTS: { ...WEIGHTS }, SP: { ...SP }, ASSUME: { ...ASSUME }, PRESENCE, KIT, BAND_RATIO, SUB_ORDER,
+    VERSION, WEIGHTS: { ...WEIGHTS }, SP: { ...SP }, ASSUME: { ...ASSUME }, PRESENCE, KIT, BAND_RATIO, SUB_ORDER, PREGNANCY: { ...PREGNANCY },
+    pregnancyOf, statusLabel, overallLabel, waterNeedFormula, isEuMember: (code) => EU_MEMBERS.includes(code),
     needs, coverage, score, recommendations, summary, country, status, trend, nextHistory, context,
     source, sourceList, tipText, subLabel, fmtParams, todayISO,
   };

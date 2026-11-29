@@ -12,7 +12,8 @@
     "persons_other": "{count} people",
     "personsAssumed_one": "{count} person (assumed, add your household in Plan)",
     "personsAssumed_other": "{count} people (assumed)",
-    "estimate": "Estimate, not a measurement. The range uses the low and high end of every assumption you have not changed. The status compares with a target of {rec} days."
+    "estimate": "Estimate, not a measurement. The range uses the low and high end of every assumption you have not changed. The status compares with a target of {rec} days.",
+    "notRecorded": "Not recorded yet: choose appliances and enter fuel below."
   },
   "range": "range {lo} to {hi}",
   "warningsLabel": "Safety warnings",
@@ -93,7 +94,9 @@
     "l": "litres",
     "cartridge": "cartridges",
     "bottle": "bottles",
-    "m3": "m³ stacked (ster)"
+    "m3": "m³ stacked (ster)",
+    "lb": "lb",
+    "gal": "US gallons"
   },
   "safetyGearTitle": "Home and safety equipment",
   "safetyGearLede": "Used for the heat estimate and for the warnings above.",
@@ -157,9 +160,9 @@
     "c1": "Cooking heat per day = {demand} × people ({persons}) = {need} kWh",
     "c2": "Bringing 1 litre of water to the boil takes about 0.1 kWh in the pot",
     "c3": "Fuel used per day = cooking heat ÷ share reaching the pot (fuels not needed for heating first)",
-    "stock": "{kg} kg ≈ {kwh} kWh",
+    "stock": "{mass} ≈ {kwh} kWh",
     "eff": "efficiency {eff}",
-    "perPerson": "{eff} reaches the pot ≈ {g} g {fuel} per person and day",
+    "perPerson": "{eff} reaches the pot ≈ {mass} {fuel} per person and day",
     "roomsLabel": "Heated rooms",
     "personsLabel": "People"
   },

@@ -6,7 +6,7 @@ P.define('section:inventory', (use) => {
     titleKey: 'inventory.title',
     ledeKey: 'inventory.lede',
     tabs: [
-      { id: 'overview', labelKey: 'inventory.tabs.overview', icon: 'gauge', render: (el) => views().renderOverview(el) },
+      { id: 'overview', labelKey: 'inventory.tabs.overview', icon: 'layout-list', render: (el) => views().renderOverview(el) },
       { id: 'items', labelKey: 'inventory.tabs.items', icon: 'package', render: (el, param) => views().renderItems(el, param) },
       { id: 'scan', labelKey: 'inventory.tabs.scan', icon: 'scan-barcode', render: (el) => use('inventory.scan').render(el) },
       { id: 'heating', labelKey: 'inventory.tabs.heating', icon: 'heater', render: (el) => use('heating').render(el) },

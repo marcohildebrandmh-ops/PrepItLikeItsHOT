@@ -40,7 +40,7 @@
     "other": "Otro animal"
   },
   "household": {
-    "kicker": "Recomendación para {country}",
+    "kicker": "Recomendación ({country})",
     "coverTitle": "Lo que cubren tus reservas",
     "headline": "{food} de alimentos, {water} de agua, {heat} de calor.",
     "headlineNoHeat": "{food} de alimentos y {water} de agua. El calor aún no está registrado.",
@@ -53,8 +53,8 @@
     "notRecorded": "Aún no hay nada registrado",
     "heatNotRecorded": "Sin registrar: añade calefacción y combustible en Reservas",
     "heatFormula": "Los días de calor salen de las entradas de calefacción y combustible en Reservas.",
-    "waterDerivedEu": "{country} no da una cantidad en litros, así que se usa el valor de la UE de {value} por persona y día.",
-    "waterDerivedMedian": "Ni {country} ni la UE dan una cantidad en litros, así que se usa la mediana de {n} valores nacionales ({value} por persona y día).",
+    "waterDerivedEu": "{country}: no hay cantidad en litros, así que se usa el valor de la UE de {value} por persona y día.",
+    "waterDerivedMedian": "{country}: no hay cantidad en litros y la UE tampoco da una, así que se usa la mediana de {n} valores nacionales ({value} por persona y día).",
     "peopleTitle": "Personas y mascotas",
     "peopleLede": "Las necesidades se basan en valores oficiales de referencia según edad y actividad, y en la cantidad oficial de agua de tu país.",
     "and": "y",
@@ -75,9 +75,6 @@
     "ageGroup": "Grupo de edad",
     "activity": "Nivel de actividad",
     "activityHint": "Poco: casi siempre sentado. Moderado: caminar, trabajo ligero. Muy activo: trabajo físico o deporte a diario.",
-    "pregnant": "Embarazo o lactancia",
-    "pregnantHint": "No se añade nada automáticamente: el conjunto de datos no tiene un valor oficial. Consulta a un profesional sanitario.",
-    "pregnantTag": "Embarazo o lactancia",
     "needs": "Necesidades especiales",
     "needsHint": "Por ejemplo medicación, ayudas de movilidad, dieta o alergias.",
     "needsTag": "Necesidades especiales anotadas",
@@ -87,22 +84,28 @@
     "petKind": "Animal",
     "petCount": "Número de animales",
     "petSize": "Peso en kg (opcional)",
-    "petSizeMeta": "{kg} kg",
+    "petSizeMeta": "{size}",
     "petWater": "Agua por animal y día, en litros (opcional)",
     "petWaterHint": "No hay un valor oficial para mascotas. Pregunta a tu veterinario; mientras no indiques un valor, el agua de las mascotas no se cuenta.",
     "petNotCounted": "Agua no contada",
-    "assumptionsTitle": "Supuestos y notas"
+    "assumptionsTitle": "Supuestos y notas",
+    "pregnancy": "Embarazo o lactancia",
+    "pregnancyHint": "Suma la energía extra de las Dietary Guidelines 2020-2025 (tabla A2-3). El 1.er trimestre no necesita energía extra. Los valores suponen un peso saludable antes del embarazo; consulta a un profesional sanitario.",
+    "pregnancyStages": {
+      "none": "No",
+      "pregnant_t2": "Embarazada, 2.º trimestre (+340 kcal)",
+      "pregnant_t3": "Embarazada, 3.er trimestre (+452 kcal)",
+      "nursing_0_6": "Lactancia, meses 0 a 6 (+330 kcal)",
+      "nursing_7_12": "Lactancia, meses 7 a 12 (+400 kcal)"
+    },
+    "kcalWithExtra": "{base} + {extra} kcal",
+    "petSizeLb": "Peso en lb (opcional)",
+    "petWaterGal": "Agua por animal y día, en galones EE. UU. (opcional)",
+    "waterDerivedEuOnly": "La UE no da una cantidad en litros, así que se usa la mediana de {n} valores nacionales ({value} por persona y día)."
   },
   "score": {
     "title": "Puntuación Prepper",
     "ringLabel": "de 100",
-    "overall": {
-      "ok": "Bien preparado",
-      "watch": "Por buen camino",
-      "warning": "Carencias claras",
-      "critical": "Empezando",
-      "unknown": "Desconocido"
-    },
     "trend": "{delta} desde el {date}",
     "trendNone": "Tu evolución aparece tras unos días de uso.",
     "noLever": "No quedan pasos pendientes. Sigue rotando tus reservas.",
@@ -162,7 +165,8 @@
       "includeExport": "Incluir en las copias de seguridad",
       "includeExportHint": "Desactivado: este factor no aparece en los archivos exportados.",
       "legal": "Las leyes varían según el país. Cumple la ley local; guardar todo de forma segura es importante."
-    }
+    },
+    "spCaveat": "Solo hay un estudio directo, de la pandemia de 2020 y no de un desastre natural; sus estimaciones dependían del modelo utilizado."
   },
   "family": {
     "mpTitle": "Puntos de encuentro",
@@ -226,7 +230,7 @@
       "sharedResourcesHint": "Habéis acordado compartir herramientas, un generador o provisiones con los vecinos."
     },
     "cardTitle": "Tarjeta de emergencia",
-    "cardLede": "Una tarjeta imprimible con vuestros puntos de encuentro y contactos para cada cartera y mochila.",
+    "cardLede": "Una tarjeta imprimible con tus puntos de encuentro y contactos para cada cartera y mochila.",
     "cardButton": "Imprimir tarjeta de emergencia"
   },
   "analysis": {

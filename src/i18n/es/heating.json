@@ -12,7 +12,8 @@
     "persons_other": "{count} personas",
     "personsAssumed_one": "{count} persona (supuesta, añade tu hogar en Plan)",
     "personsAssumed_other": "{count} personas (supuestas)",
-    "estimate": "Estimación, no medición. El intervalo usa el extremo bajo y alto de cada supuesto que no hayas cambiado. El estado se compara con un objetivo de {rec} días."
+    "estimate": "Estimación, no medición. El intervalo usa el extremo bajo y alto de cada supuesto que no hayas cambiado. El estado se compara con un objetivo de {rec} días.",
+    "notRecorded": "Aún sin registrar: elige aparatos e indica el combustible abajo."
   },
   "range": "intervalo de {lo} a {hi}",
   "warningsLabel": "Avisos de seguridad",
@@ -93,7 +94,9 @@
     "l": "litros",
     "cartridge": "cartuchos",
     "bottle": "bombonas",
-    "m3": "estéreos (m³ apilado)"
+    "m3": "estéreos (m³ apilado)",
+    "lb": "lb",
+    "gal": "galones EE. UU."
   },
   "safetyGearTitle": "Vivienda y equipo de seguridad",
   "safetyGearLede": "Se usa para la estimación de calefacción y para los avisos de arriba.",
@@ -157,9 +160,9 @@
     "c1": "Calor para cocinar al día = {demand} × personas ({persons}) = {need} kWh",
     "c2": "Llevar 1 litro de agua a ebullición requiere unos 0,1 kWh en la olla",
     "c3": "Combustible al día = calor para cocinar ÷ parte que llega a la olla (primero los combustibles que no hacen falta para calentar)",
-    "stock": "{kg} kg ≈ {kwh} kWh",
+    "stock": "{mass} ≈ {kwh} kWh",
     "eff": "rendimiento {eff}",
-    "perPerson": "{eff} llega a la olla ≈ {g} g de {fuel} por persona y día",
+    "perPerson": "{eff} llega a la olla ≈ {mass} de {fuel} por persona y día",
     "roomsLabel": "Habitaciones caldeadas",
     "personsLabel": "Personas"
   },

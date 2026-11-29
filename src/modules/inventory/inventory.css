@@ -122,7 +122,13 @@
   overflow-wrap: anywhere;
 }
 
-.inv-row-name { cursor: pointer; }
+.inv-row-name {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  cursor: pointer;
+}
 
 .inv-row-name:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
@@ -162,7 +168,7 @@
   background: var(--surface);
 }
 
-.inv-qty .btn { min-height: 40px; width: 40px; border-radius: 999px; }
+.inv-qty .btn { min-height: var(--tap); width: var(--tap); border-radius: 999px; }
 
 .inv-qty-val {
   min-width: 5.5rem;

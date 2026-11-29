@@ -7,10 +7,10 @@ P.define('inventory', (use) => {
   const CATEGORIES = [
     { id: 'food', icon: 'utensils', defaultUnit: 'can', field: 'kcalPerUnit' },
     { id: 'water', icon: 'droplet', defaultUnit: 'l', field: 'litersPerUnit' },
-    { id: 'water_treatment', icon: 'flask-conical', defaultUnit: 'pack', field: null },
+    { id: 'water_treatment', icon: 'filter', defaultUnit: 'pack', field: null },
     { id: 'batteries', icon: 'battery', defaultUnit: 'pcs', field: 'whPerUnit' },
     { id: 'light', icon: 'flashlight', defaultUnit: 'pcs', field: null },
-    { id: 'power', icon: 'zap', defaultUnit: 'pcs', field: 'whPerUnit' },
+    { id: 'power', icon: 'battery-charging', defaultUnit: 'pcs', field: 'whPerUnit' },
     { id: 'medical', icon: 'briefcase-medical', defaultUnit: 'pack', field: null },
     { id: 'hygiene', icon: 'spray-can', defaultUnit: 'pcs', field: null },
     { id: 'docs', icon: 'file-text', defaultUnit: 'pcs', field: null },
@@ -21,7 +21,7 @@ P.define('inventory', (use) => {
     { id: 'pets_baby', icon: 'paw-print', defaultUnit: 'pack', field: 'kcalPerUnit' },
     { id: 'forage', icon: 'sprout', defaultUnit: 'pcs', field: null },
     { id: 'boat', icon: 'sailboat', defaultUnit: 'pcs', field: null },
-    { id: 'heating', icon: 'flame', defaultUnit: 'pcs', field: null },
+    { id: 'heating', icon: 'heater', defaultUnit: 'pcs', field: null },
   ].map((c) => ({ ...c, labelKey: `inventory.cat.${c.id}` }));
 
   const CAT = new Map(CATEGORIES.map((c) => [c.id, c]));

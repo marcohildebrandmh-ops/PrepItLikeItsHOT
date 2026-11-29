@@ -1,6 +1,6 @@
 {
   "resultTitle": "Wie lange Wärme und Kochen reichen",
-  "resultLede": "Eine grobe Schätzung aus Ihren Geräten und Brennstoffvorräten. Der tatsächliche Verbrauch hängt von Wetter, Gebäude und Kochweise ab.",
+  "resultLede": "Eine grobe Schätzung aus deinen Geräten und Brennstoffvorräten. Der tatsächliche Verbrauch hängt von Wetter, Gebäude und Kochweise ab.",
   "result": {
     "heat": "Wärme",
     "cook": "Kochen",
@@ -12,7 +12,8 @@
     "persons_other": "{count} Personen",
     "personsAssumed_one": "{count} Person (angenommen, Haushalt unter Plan eintragen)",
     "personsAssumed_other": "{count} Personen (angenommen)",
-    "estimate": "Schätzung, keine Messung. Die Spanne nutzt das untere und obere Ende jeder Annahme, die Sie nicht geändert haben. Der Status vergleicht mit einem Ziel von {rec} Tagen."
+    "estimate": "Schätzung, keine Messung. Die Spanne nutzt das untere und obere Ende jeder Annahme, die du nicht geändert hast. Der Status vergleicht mit einem Ziel von {rec} Tagen.",
+    "notRecorded": "Noch nicht erfasst: Wähle unten Geräte und trag Brennstoff ein."
   },
   "range": "Spanne {lo} bis {hi}",
   "warningsLabel": "Sicherheitshinweise",
@@ -24,18 +25,18 @@
   },
   "sourcePrefix": "Quelle:",
   "warn": {
-    "noCo": "Sie nutzen Geräte mit Verbrennung, haben aber keinen Kohlenmonoxid-Melder (CO). CO ist unsichtbar und geruchlos und kann Menschen im Schlaf töten. Bringen Sie einen batteriebetriebenen CO-Melder in der Nähe jedes Schlafbereichs an.",
+    "noCo": "Du nutzt Geräte mit Verbrennung, hast aber keinen Kohlenmonoxid-Melder (CO). CO ist unsichtbar und geruchlos und kann Menschen im Schlaf töten. Bring einen batteriebetriebenen CO-Melder in der Nähe jedes Schlafbereichs an.",
     "outdoorOnly": "Nur im Freien verwenden, nie in Wohnung, Garage, Zelt oder Carport und nicht in der Nähe von Türen und Fenstern: {list}.",
     "generator": "Stromerzeuger im Freien mindestens 6 m von Türen, Fenstern und Lüftungsöffnungen entfernt betreiben.",
-    "chimneyUnknown": "Datum der Schornsteinprüfung unbekannt. Lassen Sie Schornstein und Abgasweg jährlich prüfen, bevor Sie sich auf Ofen oder Kamin verlassen.",
+    "chimneyUnknown": "Datum der Schornsteinprüfung unbekannt. Lass Schornstein und Abgasweg jährlich prüfen, bevor du dich auf Ofen oder Kamin verlässt.",
     "chimneyOld_one": "Der Schornstein wurde zuletzt vor {count} Monat geprüft. Eine jährliche Prüfung wird empfohlen.",
     "chimneyOld_other": "Der Schornstein wurde zuletzt vor {count} Monaten geprüft. Eine jährliche Prüfung wird empfohlen.",
     "ventilate": "Heizgeräte ohne Abzug und Spirituskocher verbrauchen Raumluft und geben CO und Feuchtigkeit ab. Nur für Innenräume zugelassene Geräte nutzen, regelmäßig lüften und nie im Schlaf laufen lassen.",
     "noSmoke": "Kein Rauchmelder erfasst. Mehr offene Flammen bedeuten ein höheres Brandrisiko.",
     "noExtinguisher": "Kein Feuerlöscher und keine Löschdecke erfasst.",
-    "pelletPower": "Die meisten Pelletöfen brauchen Strom für Gebläse und Förderschnecke. Prüfen Sie, ob Ihrer bei Stromausfall funktioniert.",
+    "pelletPower": "Die meisten Pelletöfen brauchen Strom für Gebläse und Förderschnecke. Prüf, ob deiner bei Stromausfall funktioniert.",
     "noAppliance": "Kein Heiz- oder Kochgerät ausgewählt, daher sind beide Werte 0 Tage.",
-    "fuelNoAppliance": "{fuel}: vorrätig, aber keines Ihrer gewählten Geräte nutzt diesen Brennstoff. Dieser Vorrat wird nicht gezählt.",
+    "fuelNoAppliance": "{fuel}: vorrätig, aber keines deiner gewählten Geräte nutzt diesen Brennstoff. Dieser Vorrat wird nicht gezählt.",
     "applianceNoFuel": "{appliance} ist ausgewählt, aber es ist kein Vorrat an {fuel} erfasst.",
     "unconvertible_one": "{count} Brennstoffeintrag ließ sich nicht in Energie umrechnen (Einheit oder Art) und wird nicht gezählt.",
     "unconvertible_other": "{count} Brennstoffeinträge ließen sich nicht in Energie umrechnen (Einheit oder Art) und werden nicht gezählt.",
@@ -43,7 +44,7 @@
     "capped": "Das Ergebnis ist auf {days} Tage begrenzt."
   },
   "appliancesTitle": "Geräte",
-  "appliancesLede": "Wählen Sie alles, was Sie ohne Netzstrom nutzen könnten.",
+  "appliancesLede": "Wähle alles, was du ohne Netzstrom nutzen könntest.",
   "group": {
     "heat": "Heizen",
     "cook": "Kochen",
@@ -72,7 +73,7 @@
     "ventilate": "lüften"
   },
   "fuelsTitle": "Brennstoffvorrat",
-  "fuelsLede": "Brennholz, Pellets, Gas und flüssige Brennstoffe, die Sie zu Hause haben.",
+  "fuelsLede": "Brennholz, Pellets, Gas und flüssige Brennstoffe, die du zu Hause hast.",
   "fuelsEmpty": "Noch kein Brennstoff erfasst.",
   "fuelAdd": "Brennstoff hinzufügen",
   "fuelType": "Brennstoff",
@@ -93,11 +94,13 @@
     "l": "Liter",
     "cartridge": "Kartuschen",
     "bottle": "Flaschen",
-    "m3": "Raummeter (Ster)"
+    "m3": "Raummeter (Ster)",
+    "lb": "lb",
+    "gal": "US-Gallonen"
   },
   "safetyGearTitle": "Wohnung und Sicherheitsausstattung",
   "safetyGearLede": "Fließt in die Wärmeschätzung und die Hinweise oben ein.",
-  "rooms": "Räume, die Sie heizen würden",
+  "rooms": "Räume, die du heizen würdest",
   "roomsHint": "Bei längerem Ausfall ein oder zwei Räume heizen und den Rest schließen.",
   "chimney": "Schornstein zuletzt geprüft",
   "chimneyHint": "Leer lassen, wenn unbekannt.",
@@ -111,7 +114,7 @@
   "fireBlanketHint": "Für Fettbrände und kleine Brände am Herd.",
   "assumptionsTitle": "Annahmen",
   "assumptionsToggle": "Annahmen anpassen",
-  "assumptionsLede": "Jede Zahl, die die Schätzung verwendet. Mit Stern markierte Werte stammen von Ihnen. Die Spannen sind typische Streuungen, keine Grenzen.",
+  "assumptionsLede": "Jede Zahl, die die Schätzung verwendet. Mit Stern markierte Werte stammen von dir. Die Spannen sind typische Streuungen, keine Grenzen.",
   "rateRange": "Typisch {min} bis {max}, Standard {def}.",
   "rateSource": "Quelle",
   "rateNoSource": "Faustwert, keine einzelne Quelle.",
@@ -157,14 +160,14 @@
     "c1": "Kochwärme pro Tag = {demand} × Personen ({persons}) = {need} kWh",
     "c2": "1 Liter Wasser zum Kochen zu bringen braucht im Topf etwa 0,1 kWh",
     "c3": "Brennstoff pro Tag = Kochwärme ÷ Anteil, der im Topf ankommt (zuerst Brennstoffe, die nicht zum Heizen gebraucht werden)",
-    "stock": "{kg} kg ≈ {kwh} kWh",
+    "stock": "{mass} ≈ {kwh} kWh",
     "eff": "Wirkungsgrad {eff}",
-    "perPerson": "{eff} kommt im Topf an ≈ {g} g {fuel} pro Person und Tag",
+    "perPerson": "{eff} kommt im Topf an ≈ {mass} {fuel} pro Person und Tag",
     "roomsLabel": "Beheizte Räume",
     "personsLabel": "Personen"
   },
   "safetyNotesTitle": "Offizielle Sicherheitshinweise",
-  "safetyNotesLede": "Von Bevölkerungsschutz- und Gesundheitsbehörden. Beachten Sie die Anleitung Ihres Geräts und Ihrer örtlichen Feuerwehr.",
+  "safetyNotesLede": "Von Bevölkerungsschutz- und Gesundheitsbehörden. Beachte die Anleitung deines Geräts und deiner örtlichen Feuerwehr.",
   "safety": {
     "p0": "Stromerzeuger, Grills, Campingkocher und andere Benzin-, Propan- oder Holzkohlegeräte nie in Wohnung, Garage oder Carport verwenden.",
     "p1": "Stromerzeuger im Freien mindestens 6 m von Türen, Fenstern und Lüftungsöffnungen entfernt betreiben.",

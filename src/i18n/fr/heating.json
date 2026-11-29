@@ -12,7 +12,8 @@
     "persons_other": "{count} personnes",
     "personsAssumed_one": "{count} personne (supposée, ajoutez votre foyer dans Plan)",
     "personsAssumed_other": "{count} personnes (supposées)",
-    "estimate": "Estimation, pas une mesure. La fourchette utilise le bas et le haut de chaque hypothèse que vous n’avez pas modifiée. Le statut compare avec un objectif de {rec} jours."
+    "estimate": "Estimation, pas une mesure. La fourchette utilise le bas et le haut de chaque hypothèse que vous n’avez pas modifiée. Le statut compare avec un objectif de {rec} jours.",
+    "notRecorded": "Pas encore saisi : choisissez des appareils et indiquez le combustible ci-dessous."
   },
   "range": "fourchette {lo} à {hi}",
   "warningsLabel": "Alertes de sécurité",
@@ -57,7 +58,7 @@
     "fire_pit": "Foyer extérieur",
     "gas_camping_stove": "Réchaud de camping au gaz",
     "butane_cartridge_stove": "Réchaud à cartouche de butane",
-    "rocket_stove": "Rocket stove",
+    "rocket_stove": "Poêle-fusée (rocket stove)",
     "alcohol_stove": "Réchaud à alcool",
     "charcoal_grill": "Barbecue au charbon de bois",
     "solar_cooker": "Cuiseur solaire",
@@ -93,7 +94,9 @@
     "l": "litres",
     "cartridge": "cartouches",
     "bottle": "bouteilles",
-    "m3": "stères"
+    "m3": "stères",
+    "lb": "lb",
+    "gal": "gallons US"
   },
   "safetyGearTitle": "Logement et équipement de sécurité",
   "safetyGearLede": "Utilisé pour l’estimation du chauffage et pour les alertes ci-dessus.",
@@ -130,7 +133,7 @@
     "cook_wood_stove": "Cuisson sur le poêle à bois, part qui atteint la casserole",
     "cook_gas_stove": "Réchaud à gaz, part qui atteint la casserole",
     "cook_alcohol_stove": "Réchaud à alcool, part qui atteint la casserole",
-    "cook_rocket_stove": "Rocket stove, part qui atteint la casserole",
+    "cook_rocket_stove": "Poêle-fusée, part qui atteint la casserole",
     "cook_fire_pit": "Feu ouvert, part qui atteint la casserole",
     "cook_charcoal_grill": "Barbecue au charbon, part qui atteint la casserole",
     "kwh_wood": "Énergie du bois (environ 20 % d’humidité)",
@@ -157,9 +160,9 @@
     "c1": "Chaleur de cuisson par jour = {demand} × personnes ({persons}) = {need} kWh",
     "c2": "Porter 1 litre d’eau à ébullition demande environ 0,1 kWh dans la casserole",
     "c3": "Combustible par jour = chaleur de cuisson ÷ part qui atteint la casserole (d’abord les combustibles non nécessaires au chauffage)",
-    "stock": "{kg} kg ≈ {kwh} kWh",
+    "stock": "{mass} ≈ {kwh} kWh",
     "eff": "rendement {eff}",
-    "perPerson": "{eff} atteint la casserole ≈ {g} g de {fuel} par personne et par jour",
+    "perPerson": "{eff} atteint la casserole ≈ {mass} de {fuel} par personne et par jour",
     "roomsLabel": "Pièces chauffées",
     "personsLabel": "Personnes"
   },

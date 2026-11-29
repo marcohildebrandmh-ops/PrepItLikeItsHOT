@@ -1,6 +1,6 @@
 {
-  "title": "Plan für Ihren Haushalt",
-  "lede": "Für wen Sie vorsorgen, wie weit Ihre Vorräte reichen und wie Ihre Familie in Kontakt bleibt.",
+  "title": "Plan für deinen Haushalt",
+  "lede": "Für wen du vorsorgst, wie weit deine Vorräte reichen und wie deine Familie in Kontakt bleibt.",
   "tabs": {
     "household": "Haushalt",
     "score": "Wert",
@@ -17,7 +17,7 @@
     "kcal": "{n} kcal",
     "wh": "{n} Wh",
     "removeTitle": "Eintrag entfernen?",
-    "removeText": "„{name}“ aus Ihrem Plan entfernen? Das lässt sich nicht rückgängig machen."
+    "removeText": "„{name}“ aus deinem Plan entfernen? Das lässt sich nicht rückgängig machen."
   },
   "ageGroups": {
     "infant": "Kleinkind (unter 2)",
@@ -40,8 +40,8 @@
     "other": "Anderes Tier"
   },
   "household": {
-    "kicker": "Empfehlung für {country}",
-    "coverTitle": "So weit reichen Ihre Vorräte",
+    "kicker": "Empfehlung ({country})",
+    "coverTitle": "So weit reichen deine Vorräte",
     "headline": "{food} Lebensmittel, {water} Wasser, {heat} Wärme.",
     "headlineNoHeat": "{food} Lebensmittel und {water} Wasser. Wärme ist noch nicht erfasst.",
     "fig": {
@@ -53,17 +53,17 @@
     "notRecorded": "Noch nichts erfasst",
     "heatNotRecorded": "Nicht erfasst: Heizung und Brennstoff unter Vorräte eintragen",
     "heatFormula": "Heiztage stammen aus den Einträgen zu Heizung und Brennstoff unter Vorräte.",
-    "waterDerivedEu": "{country} nennt keine Litermenge, daher wird der EU-Wert von {value} pro Person und Tag verwendet.",
-    "waterDerivedMedian": "Weder {country} noch die EU nennen eine Litermenge, daher wird der Median aus {n} nationalen Werten ({value} pro Person und Tag) verwendet.",
+    "waterDerivedEu": "{country}: keine Litermenge, daher wird der EU-Wert von {value} pro Person und Tag verwendet.",
+    "waterDerivedMedian": "{country}: keine Litermenge und auch keine von der EU, daher wird der Median aus {n} nationalen Werten ({value} pro Person und Tag) verwendet.",
     "peopleTitle": "Menschen und Tiere",
-    "peopleLede": "Der Bedarf beruht auf offiziellen Energie-Referenzwerten nach Alter und Aktivität und auf der offiziellen Wassermenge für Ihr Land.",
+    "peopleLede": "Der Bedarf beruht auf offiziellen Energie-Referenzwerten nach Alter und Aktivität und auf der offiziellen Wassermenge für dein Land.",
     "and": "und",
     "perDayShort": "pro Tag",
     "perDay": "{v} pro Tag",
     "memberN": "Person {n}",
     "assumedAdult": "Eine erwachsene Person (angenommen)",
     "emptyTitle": "Noch niemand eingetragen",
-    "emptyText": "Tragen Sie alle ein, die bei Ihnen wohnen. Ein Name ist freiwillig; Altersgruppe und Aktivität genügen.",
+    "emptyText": "Trag alle ein, die bei dir wohnen. Ein Name ist freiwillig; Altersgruppe und Aktivität genügen.",
     "addMember": "Person hinzufügen",
     "editMember": "Person bearbeiten",
     "addPet": "Haustier hinzufügen",
@@ -71,13 +71,10 @@
     "editNamed": "{name} bearbeiten",
     "removeNamed": "{name} entfernen",
     "name": "Name (freiwillig)",
-    "nameHint": "Bleibt auf diesem Gerät. Wird nur an eine KI gesendet, wenn Sie Namen in den KI-Einstellungen freigeben.",
+    "nameHint": "Bleibt auf diesem Gerät. Wird nur an eine KI gesendet, wenn du Namen in den KI-Einstellungen freigibst.",
     "ageGroup": "Altersgruppe",
     "activity": "Aktivität",
     "activityHint": "Wenig: meist sitzend. Mäßig: Gehen, leichte Arbeit. Sehr aktiv: täglich körperliche Arbeit oder Sport.",
-    "pregnant": "Schwanger oder stillend",
-    "pregnantHint": "Es wird nichts automatisch hinzugerechnet: Der Datensatz enthält keinen offiziellen Wert. Fragen Sie medizinisches Fachpersonal.",
-    "pregnantTag": "Schwanger oder stillend",
     "needs": "Besondere Bedürfnisse",
     "needsHint": "Zum Beispiel Medikamente, Hilfsmittel, Ernährung oder Allergien.",
     "needsTag": "Besondere Bedürfnisse vermerkt",
@@ -87,25 +84,31 @@
     "petKind": "Tier",
     "petCount": "Anzahl der Tiere",
     "petSize": "Gewicht in kg (freiwillig)",
-    "petSizeMeta": "{kg} kg",
+    "petSizeMeta": "{size}",
     "petWater": "Wasser pro Tier und Tag in Litern (freiwillig)",
-    "petWaterHint": "Für Haustiere gibt es keinen offiziellen Wert. Fragen Sie Ihre Tierarztpraxis; ohne Eintrag wird Tierwasser nicht mitgezählt.",
+    "petWaterHint": "Für Haustiere gibt es keinen offiziellen Wert. Frag deine Tierarztpraxis; ohne Eintrag wird Tierwasser nicht mitgezählt.",
     "petNotCounted": "Wasser nicht mitgezählt",
-    "assumptionsTitle": "Annahmen und Hinweise"
+    "assumptionsTitle": "Annahmen und Hinweise",
+    "pregnancy": "Schwangerschaft oder Stillzeit",
+    "pregnancyHint": "Rechnet die zusätzliche Energie aus den Dietary Guidelines 2020-2025 (Tabelle A2-3) hinzu. Im 1. Schwangerschaftsdrittel ist keine zusätzliche Energie nötig. Die Werte gelten bei gesundem Gewicht vor der Schwangerschaft; frag medizinisches Fachpersonal.",
+    "pregnancyStages": {
+      "none": "Nein",
+      "pregnant_t2": "Schwanger, 2. Drittel (+340 kcal)",
+      "pregnant_t3": "Schwanger, 3. Drittel (+452 kcal)",
+      "nursing_0_6": "Stillend, Monat 0 bis 6 (+330 kcal)",
+      "nursing_7_12": "Stillend, Monat 7 bis 12 (+400 kcal)"
+    },
+    "kcalWithExtra": "{base} + {extra} kcal",
+    "petSizeLb": "Gewicht in lb (freiwillig)",
+    "petWaterGal": "Wasser pro Tier und Tag in US-Gallonen (freiwillig)",
+    "waterDerivedEuOnly": "Die EU nennt keine Litermenge, daher wird der Median aus {n} nationalen Werten ({value} pro Person und Tag) verwendet."
   },
   "score": {
     "title": "Prepper-Wert",
     "ringLabel": "von 100",
-    "overall": {
-      "ok": "Gut vorbereitet",
-      "watch": "Auf gutem Weg",
-      "warning": "Deutliche Lücken",
-      "critical": "Am Anfang",
-      "unknown": "Unbekannt"
-    },
     "trend": "{delta} seit {date}",
-    "trendNone": "Ihr Verlauf erscheint nach einigen Tagen Nutzung.",
-    "noLever": "Keine offenen Schritte. Wälzen Sie Ihre Vorräte weiter um.",
+    "trendNone": "Dein Verlauf erscheint nach einigen Tagen Nutzung.",
+    "noLever": "Keine offenen Schritte. Wälze deine Vorräte weiter um.",
     "nextTitle": "Nächste Schritte",
     "nextLede": "Sortiert danach, wie viele Punkte jeder Schritt bringt; berechnet, indem der Wert mit dem Schritt neu berechnet wird.",
     "points": "+{n}",
@@ -113,9 +116,9 @@
     "addNow": "Hinzufügen",
     "goNamed": "Öffnen: {tip}",
     "subsTitle": "Bereiche",
-    "subsLede": "Jeder Bereich vergleicht, was Sie haben, mit dem, was empfohlen ist. Vorräte werden an {rec} gemessen.",
+    "subsLede": "Jeder Bereich vergleicht, was du hast, mit dem, was empfohlen ist. Vorräte werden an {rec} gemessen.",
     "notCounted": "nicht gezählt",
-    "improve": "So verbessern Sie sich",
+    "improve": "So verbesserst du dich",
     "assumptionNote": "Dieser Bereich nutzt eine gekennzeichnete Annahme, weil es keinen offiziellen Wert gibt. Siehe Formel unten.",
     "research": "Forschung",
     "strength": {
@@ -132,12 +135,12 @@
     "pointsFormula": "Punkte = Gewichtsanteil x Anteil erfüllt x 100",
     "ratioAria": "Erfüllt {pct}",
     "excluded": {
-      "location": "Noch nicht gezählt: Speichern Sie Ihren Standort und öffnen Sie den Resilienzindex unter Karte und Risiko. Die übrigen Gewichte werden hochgerechnet, sodass die Summe weiter 100 ergibt.",
+      "location": "Noch nicht gezählt: Speichere deinen Standort und öffne den Resilienzindex unter Karte und Risiko. Die übrigen Gewichte werden hochgerechnet, sodass die Summe weiter 100 ergibt.",
       "selfProtection": "Nicht gezählt: Dieser optionale Faktor ist ausgeschaltet."
     },
     "howTitle": "So funktioniert der Wert",
-    "howIntro": "Der Wert ist eine gewichtete Summe von Bereichen. Vorräte werden in Tagen an der offiziellen Empfehlung für Ihr Land gemessen; bei den übrigen Bereichen zählt, welche empfohlenen Dinge oder Schritte vorhanden sind.",
-    "howRenorm": "Die Grundgewichte ergeben zusammen {sum}. Bereiche ohne Daten, etwa die Standort-Resilienz vor dem Speichern eines Standorts, bleiben außen vor; die übrigen Gewichte werden so skaliert, dass ihre Anteile zusammen 100 % ergeben. Schalten Sie Selbstschutz ein, erhält er den eingestellten Anteil (höchstens 5 %) und die übrigen Bereiche teilen sich den Rest.",
+    "howIntro": "Der Wert ist eine gewichtete Summe von Bereichen. Vorräte werden in Tagen an der offiziellen Empfehlung für dein Land gemessen; bei den übrigen Bereichen zählt, welche empfohlenen Dinge oder Schritte vorhanden sind.",
+    "howRenorm": "Die Grundgewichte ergeben zusammen {sum}. Bereiche ohne Daten, etwa die Standort-Resilienz vor dem Speichern eines Standorts, bleiben außen vor; die übrigen Gewichte werden so skaliert, dass ihre Anteile zusammen 100 % ergeben. Schaltest du Selbstschutz ein, erhält er den eingestellten Anteil (höchstens 5 %) und die übrigen Bereiche teilen sich den Rest.",
     "howStatus": "Status je Bereich: ab 90 % gut, ab 60 % beobachten, ab 30 % Warnung, darunter kritisch.",
     "howNoProb": "Der Wert ist eine Planungshilfe. Er ist keine Wahrscheinlichkeit und sagt nichts darüber aus, wie jemand durch einen Notfall kommt.",
     "colArea": "Bereich",
@@ -148,37 +151,38 @@
     "sp": {
       "kicker": "Optional",
       "title": "Faktor Selbstschutz",
-      "lede": "Standardmäßig aus. Eingeschaltet ergänzt er einen kleinen Faktor dafür, ob sich Ihr Haushalt in der Lage fühlt, sich zu schützen. Er fragt nie nach Ausrüstung und gibt keine Ratschläge.",
+      "lede": "Standardmäßig aus. Eingeschaltet ergänzt er einen kleinen Faktor dafür, ob sich dein Haushalt in der Lage fühlt, sich zu schützen. Er fragt nie nach Ausrüstung und gibt keine Ratschläge.",
       "enable": "Selbstschutz einbeziehen",
       "enableHint": "Fügt dem Wert einen Faktor von bis zu 5 % hinzu.",
       "capable": "Haushalt fühlt sich in der Lage, sich zu schützen",
       "capableHint": "Ein einfaches Ja oder Nein.",
       "members": "Personen, die helfen können",
-      "membersHint": "Anzahl der Personen in Ihrem Haushalt.",
+      "membersHint": "Anzahl der Personen in deinem Haushalt.",
       "weight": "Gewicht im Wert",
       "weightHint": "Von 0 bis 5 %. Standard 3 %.",
       "includeAI": "In KI-Analyse einbeziehen",
       "includeAIHint": "Aus: Dieser Faktor wird nie an einen KI-Anbieter gesendet.",
       "includeExport": "In Sicherungen einbeziehen",
       "includeExportHint": "Aus: Dieser Faktor fehlt in exportierten Dateien.",
-      "legal": "Gesetze unterscheiden sich von Land zu Land. Halten Sie sich an das örtliche Recht; sichere Aufbewahrung ist wichtig."
-    }
+      "legal": "Gesetze unterscheiden sich von Land zu Land. Halte dich an das örtliche Recht; sichere Aufbewahrung ist wichtig."
+    },
+    "spCaveat": "Es gibt nur eine direkte Studie, aus der Pandemie 2020 und nicht aus einer Naturkatastrophe; ihre Schätzungen hingen vom gewählten Modell ab."
   },
   "family": {
     "mpTitle": "Treffpunkte",
-    "mpLede": "Wo Sie sich treffen, wenn Sie getrennt werden oder nicht nach Hause können. Vereinbaren Sie alle drei mit allen.",
+    "mpLede": "Wo ihr euch trefft, wenn ihr getrennt werdet oder nicht nach Hause könnt. Vereinbart alle drei mit allen.",
     "mp": {
       "near": "In der Nähe der Wohnung",
       "nearHint": "Für ein plötzliches Ereignis wie einen Brand: ein Ort direkt vor dem Haus.",
-      "outside": "Außerhalb Ihres Viertels",
-      "outsideHint": "Wenn Sie nicht nach Hause können: eine Bibliothek, Freunde, ein Gemeindezentrum.",
+      "outside": "Außerhalb deines Viertels",
+      "outsideHint": "Wenn du nicht nach Hause kannst: eine Bibliothek, Freunde, ein Gemeindezentrum.",
       "out-of-area": "Außerhalb der Region",
       "out-of-areaHint": "Wenn die ganze Gegend betroffen ist: ein Ort in einer anderen Stadt.",
       "label": "Ort",
       "address": "Adresse oder Wegbeschreibung"
     },
     "contactsTitle": "Notfallkontakte",
-    "contactsLede": "Schreiben Sie diese auch auf Papier: Akkus werden leer und Netze fallen aus. Ein Kontakt außerhalb der Region ist oft leichter erreichbar, wenn die Leitungen vor Ort überlastet sind.",
+    "contactsLede": "Schreib diese auch auf Papier: Akkus werden leer und Netze fallen aus. Ein Kontakt außerhalb der Region ist oft leichter erreichbar, wenn die Leitungen vor Ort überlastet sind.",
     "contactsEmpty": "Noch keine Kontakte.",
     "contactUnnamed": "Kontakt ohne Namen",
     "noPhone": "Keine Telefonnummer",
@@ -197,20 +201,20 @@
       "writtenPlan": "Plan aufgeschrieben",
       "writtenPlanHint": "Alle wissen, wo die Papierfassung liegt.",
       "practiced": "Plan geübt",
-      "practicedHint": "Sie sind ihn mindestens einmal gemeinsam durchgegangen.",
+      "practicedHint": "Ihr seid ihn mindestens einmal gemeinsam durchgegangen.",
       "documentsCopied": "Dokumente kopiert",
       "documentsCopiedHint": "Kopien von Ausweisen, Versicherungen und medizinischen Unterlagen sicher verwahrt, am besten wasserdicht.",
       "cashReserve": "Bargeldreserve",
       "cashReserveHint": "Kleine Scheine und Münzen: Karten und Geldautomaten funktionieren ohne Strom eventuell nicht.",
       "radioKnown": "Warnsender bekannt",
-      "radioKnownHint": "Sie wissen, welcher Radiosender in Ihrer Region amtliche Warnungen verbreitet.",
+      "radioKnownHint": "Du weißt, welcher Radiosender in deiner Region amtliche Warnungen verbreitet.",
       "neighborContact": "Nachsehen mit Nachbarn",
-      "neighborContactHint": "Sie haben vereinbart, wer nach wem sieht, besonders bei allein lebenden Menschen."
+      "neighborContactHint": "Ihr habt vereinbart, wer nach wem sieht, besonders bei allein lebenden Menschen."
     },
     "communityTitle": "Nachbarschaft und Gemeinschaft",
     "communityLede": "Menschen in der Nähe zu kennen und sich auf sie verlassen zu können, gehört zum Wirksamsten, was ein Haushalt tun kann.",
-    "knowNeighbors": "Nachbarn, die Sie kennen",
-    "knowNeighborsHint": "Menschen in der Nähe, die Sie um Hilfe bitten könnten und die Sie bitten könnten.",
+    "knowNeighbors": "Nachbarn, die du kennst",
+    "knowNeighborsHint": "Menschen in der Nähe, die du um Hilfe bitten könntest und die dich bitten könnten.",
     "neighbors": {
       "0": "Noch keine",
       "1": "Ein oder zwei",
@@ -221,18 +225,18 @@
       "localGroups": "Lokale Gruppe",
       "localGroupsHint": "Ein Nachbarschaftsnetz, Verein, eine Gemeinde oder Ehrenamtsgruppe.",
       "volunteerFire": "Freiwillige Feuerwehr oder Hilfsorganisation",
-      "volunteerFireHint": "Jemand im Haushalt ist dabei, oder Sie wissen, wie Sie sie erreichen.",
+      "volunteerFireHint": "Jemand im Haushalt ist dabei, oder du weißt, wie du sie erreichst.",
       "sharedResources": "Geteilte Ressourcen",
-      "sharedResourcesHint": "Sie haben vereinbart, Werkzeug, einen Generator oder Vorräte mit Nachbarn zu teilen."
+      "sharedResourcesHint": "Ihr habt vereinbart, Werkzeug, einen Generator oder Vorräte mit Nachbarn zu teilen."
     },
     "cardTitle": "Notfallkarte",
-    "cardLede": "Eine druckbare Karte mit Ihren Treffpunkten und Kontakten für jede Geldbörse und Tasche.",
+    "cardLede": "Eine druckbare Karte mit deinen Treffpunkten und Kontakten für jede Geldbörse und Tasche.",
     "cardButton": "Notfallkarte drucken"
   },
   "analysis": {
     "aiKicker": "Optional",
     "aiTitle": "KI-Analyse",
-    "aiText": "Mit dem Schlüssel Ihres eigenen KI-Anbieters erhalten Sie eine zweite, ausformulierte Einschätzung Ihres Plans. Die Engine-Analyse auf dieser Seite funktioniert auch ohne, offline.",
+    "aiText": "Mit dem Schlüssel deines eigenen KI-Anbieters erhältst du eine zweite, ausformulierte Einschätzung deines Plans. Die Engine-Analyse auf dieser Seite funktioniert auch ohne, offline.",
     "aiButton": "KI-Analyse einrichten"
   }
 }
