@@ -197,7 +197,7 @@ test.describe('iPad landscape', () => {
         },
       }],
     }));
-    await seed(page, screenshotState({ ai: { provider: 'openai', endpoint: AI_ENDPOINT, model: 'demo-model' } }), { keys: { aiKey: 'sk-demo-0000000000000000' } });
+    await seed(page, screenshotState({ ai: { provider: 'openai', endpoint: AI_ENDPOINT, model: 'demo-model' } }), { keys: { aiKey: 'demo-placeholder-key' } });
     await gotoApp(page, '#/home');
     await warm(page);
     await gotoApp(page, '#/plan/analysis');
