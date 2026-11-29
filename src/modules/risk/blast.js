@@ -69,8 +69,8 @@ P.define('blast', () => {
     return Math.round(n * f) / f;
   }
 
-  // G&D §9.97: downwind distances scale with F = 1 + (v - 15)/60 above 15 mph and
-  // F = 1 + (v - 15)/30 below; stated to hold for effective winds of about 8 to 45 mph.
+  // Downwind scaling factor from Glasstone & Dolan §9.97 (divisor 60 above 15 mph,
+  // 30 below), stated to hold for effective winds of about 8 to 45 mph.
   function windFactor(windKmh) {
     const mph = Math.min(45, Math.max(8, (Number(windKmh) || 0) / KMH_PER_MPH));
     return mph >= 15 ? 1 + (mph - 15) / 60 : 1 + (mph - 15) / 30;

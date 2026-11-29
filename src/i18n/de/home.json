@@ -1,0 +1,267 @@
+{
+  "title": "Deine Vorsorge heute",
+  "lede": "Was du hast, was fehlt und was als Nächstes zu tun ist, berechnet auf diesem Gerät.",
+  "tabs": {
+    "overview": "Übersicht"
+  },
+  "chips": {
+    "label": "Aktueller Status",
+    "space": "Weltraumwetter {value}: {label}",
+    "spaceNone": "Weltraumwetter: noch keine Daten",
+    "alerts_one": "{count} aktive Warnung in deiner Nähe",
+    "alerts_other": "{count} aktive Warnungen in deiner Nähe",
+    "alertsNone": "Keine aktiven Warnungen in deiner Nähe",
+    "alertsNoLocation": "Warnungen: Standort festlegen",
+    "alertsAbsent": "Warnungen: kein Feed geladen",
+    "emergency": "Notruf",
+    "emergencyLabel": "Notrufnummer {number} anrufen"
+  },
+  "space": {
+    "quiet": "ruhig",
+    "unsettled": "unruhig",
+    "minor": "schwacher Sturm",
+    "moderate": "mäßiger Sturm",
+    "strong": "starker Sturm",
+    "severe": "schwerer Sturm",
+    "extreme": "extremer Sturm"
+  },
+  "score": {
+    "title": "Vorsorge-Score",
+    "open": "Aufschlüsselung des Scores öffnen",
+    "ringLabel": "Score",
+    "kicker": "Vorsorge-Score",
+    "absentTitle": "Noch nicht berechnet",
+    "absentText": "Der Score wird vom Planungsmodul berechnet, das in dieser Version fehlt. Haushalt und Vorräte bleiben trotzdem gespeichert.",
+    "errorText": "Der Score konnte gerade nicht berechnet werden. Deine Daten sind davon nicht betroffen.",
+    "band": {
+      "ok": "Gut vorbereitet",
+      "watch": "Teilweise vorbereitet",
+      "warning": "Deutliche Lücken",
+      "critical": "Gerade erst begonnen"
+    },
+    "trendUp_one": "{count} Punkt mehr",
+    "trendUp_other": "{count} Punkte mehr",
+    "trendDown_one": "{count} Punkt weniger",
+    "trendDown_other": "{count} Punkte weniger",
+    "trendUpSince_one": "{count} Punkt mehr seit {date}",
+    "trendUpSince_other": "{count} Punkte mehr seit {date}",
+    "trendDownSince_one": "{count} Punkt weniger seit {date}",
+    "trendDownSince_other": "{count} Punkte weniger seit {date}",
+    "trendFlat": "Zuletzt unverändert",
+    "trendNone": "Der Verlauf erscheint nach einigen Tagen",
+    "lever": "Größter Hebel",
+    "points_one": "+{count} Punkt",
+    "points_other": "+{count} Punkte"
+  },
+  "coverage": {
+    "title": "Wie lange du durchhältst",
+    "target_one": "Empfohlen für {country}: {count} Tag",
+    "target_other": "Empfohlen für {country}: {count} Tage",
+    "targetFallback": "EU-Basis: {count} Tage. Wähle dein Land in den Einstellungen.",
+    "emptyTitle": "Lege deinen Haushalt an, um den Bedarf zu berechnen",
+    "emptyText": "Die Reichweite vergleicht deine Vorräte mit dem Bedarf deines Haushalts für die empfohlenen {count} Tage.",
+    "absentTitle": "Reichweite ist in dieser Version nicht verfügbar",
+    "absentText": "Das Berechnungsmodul fehlt. Als Richtwert: Vorräte für mindestens {count} Tage anlegen.",
+    "errorTitle": "Reichweite konnte nicht berechnet werden",
+    "errorText": "Bei der Berechnung ist etwas schiefgegangen. Deine Daten sind nicht betroffen; versuche es später erneut.",
+    "rows": {
+      "water": "Wasser",
+      "food": "Lebensmittel",
+      "heat": "Wärme & Kochen",
+      "power": "Strom & Licht"
+    },
+    "parts": {
+      "heat": "Wärme {value}",
+      "cook": "Kochen {value}",
+      "power": "Strom {value}",
+      "light": "Licht {value}"
+    },
+    "status": {
+      "ok": "Im Ziel",
+      "watch": "Unter dem Ziel",
+      "warning": "Knapp",
+      "critical": "Nicht gedeckt",
+      "unknown": "Nicht erfasst"
+    },
+    "aria_one": "{days} Tage von {count} empfohlenen Tag",
+    "aria_other": "{days} Tage von {count} empfohlenen Tagen",
+    "daysUnit_one": "Tag",
+    "daysUnit_other": "Tage"
+  },
+  "strip": {
+    "label": "Haushalt, Ablaufdaten und lokales Risiko"
+  },
+  "levels": {
+    "ok": "Gut",
+    "watch": "Bald prüfen",
+    "warning": "Bald handeln",
+    "critical": "Jetzt handeln"
+  },
+  "household": {
+    "title": "Haushalt",
+    "add": "Haushalt anlegen",
+    "empty": "Lege deinen Haushalt an, um den Bedarf zu berechnen.",
+    "people_one": "Person",
+    "people_other": "Personen",
+    "adults_one": "{count} Erwachsene/r",
+    "adults_other": "{count} Erwachsene",
+    "children_one": "{count} Kind",
+    "children_other": "{count} Kinder",
+    "seniors_one": "{count} Senior/in",
+    "seniors_other": "{count} Senioren",
+    "pets_one": "{count} Haustier",
+    "pets_other": "{count} Haustiere"
+  },
+  "expiry": {
+    "title": "Läuft in 30 Tagen ab",
+    "emptyNoItems": "Erfasse Vorräte, um Ablaufdaten im Blick zu behalten.",
+    "emptyNoDates": "Trage Ablaufdaten bei deinen Vorräten ein, um hier erinnert zu werden.",
+    "none": "In den nächsten 30 Tagen läuft nichts ab.",
+    "next": "Als Nächstes: {name}, {when}",
+    "expired_one": "{count} Artikel bereits abgelaufen",
+    "expired_other": "{count} Artikel bereits abgelaufen",
+    "expiredAndNext_one": "{count} bereits abgelaufen · als Nächstes: {name}, {when}",
+    "expiredAndNext_other": "{count} bereits abgelaufen · als Nächstes: {name}, {when}",
+    "items_one": "Artikel",
+    "items_other": "Artikel"
+  },
+  "risk": {
+    "title": "Lokaler Risikoindex",
+    "noLocation": "Lege deinen Standort fest, um den lokalen Risikoindex zu sehen.",
+    "absent": "Der Risikoindex ist in dieser Version nicht enthalten.",
+    "pending": "Wird für deinen Standort berechnet…",
+    "noData": "Noch nicht genug lokale Daten. Öffne die Karte, um sie zu laden.",
+    "band": {
+      "low": "Niedrig",
+      "moderate": "Mäßig",
+      "elevated": "Erhöht",
+      "high": "Hoch"
+    },
+    "sub": "Szenario {scenario}",
+    "subPlace": "Szenario {scenario} · {place}"
+  },
+  "scenario": {
+    "general": "Allgemein",
+    "blackout": "Stromausfall",
+    "flood": "Hochwasser",
+    "nuclear": "Nuklear",
+    "solar": "Sonnensturm",
+    "supply": "Versorgungsengpass",
+    "winter": "Wintersturm"
+  },
+  "nearby": {
+    "title": "Nächste Hilfe",
+    "more": "Kartenebenen",
+    "noLocationTitle": "Kein Standort gespeichert",
+    "noLocationText": "Speichere einen Standort, um das nächste Krankenhaus, die nächste offizielle Notunterkunft und den nächsten militärischen Standort mit Entfernung und Richtung zu sehen.",
+    "setLocation": "Standort festlegen",
+    "absentTitle": "Orte in der Nähe sind in dieser Version nicht verfügbar",
+    "absentText": "Das Infrastrukturmodul fehlt, daher können keine Entfernungen angezeigt werden.",
+    "updated": "aktualisiert {age}",
+    "cached": "aus dem Speicher, {age}",
+    "noData": "Keine Daten",
+    "unnamed": "Ohne Namen",
+    "loadHint": "Zum Laden Kartenebenen öffnen",
+    "kinds": {
+      "hospital": "Krankenhaus",
+      "shelter": "Offizielle Notunterkunft",
+      "military": "Militärischer Standort"
+    },
+    "around": "Rund um {place}",
+    "change": "Standort ändern"
+  },
+  "next": {
+    "title": "Als Nächstes",
+    "more": "Ganze Aufschlüsselung",
+    "doneTitle": "Gerade nichts Dringendes",
+    "doneText": "Prüfe deinen Plan ab und zu und halte die Vorräte frisch.",
+    "impact_one": "+{count} Pkt.",
+    "impact_other": "+{count} Pkt.",
+    "household": "Erfasse, wer mit dir lebt, auch Kinder, Senioren und Haustiere",
+    "location": "Speichere deinen Standort für lokale Risiken und Hilfe in der Nähe",
+    "water": "Trinkwasser lagern: etwa 2 Liter pro Person und Tag",
+    "food": "Erfasse haltbare Lebensmittel, die du schon hast",
+    "contacts": "Notfallkontakte notieren, auch einen außerhalb der Region",
+    "printCard": "Notfallkarte für den Geldbeutel ausdrucken"
+  },
+  "quick": {
+    "title": "Schnellaktionen",
+    "add": "Artikel hinzufügen",
+    "scan": "Artikel scannen",
+    "guide": "Leitfaden {scenario}",
+    "backup": "Sicherung",
+    "backupDone": "Sicherung heruntergeladen. Bewahre eine Kopie sicher auf, am besten offline."
+  },
+  "restart": "Einrichtung neu starten",
+  "search": {
+    "sub": "Schnellaufgabe",
+    "add": {
+      "title": "Artikel zum Vorrat hinzufügen",
+      "keywords": "neu vorrat lebensmittel wasser hinzufügen anlegen"
+    },
+    "scan": {
+      "title": "Barcode scannen",
+      "keywords": "kamera barcode scanner ean strichcode produkt"
+    },
+    "expiry": {
+      "title": "Ablaufende Artikel prüfen",
+      "keywords": "ablauf mhd haltbarkeit verfallsdatum alt"
+    },
+    "backup": {
+      "title": "Sicherung exportieren (JSON)",
+      "keywords": "export herunterladen speichern sicherung backup json datei"
+    },
+    "restore": {
+      "title": "Sicherung wiederherstellen",
+      "keywords": "import wiederherstellen laden sicherung backup json datei"
+    },
+    "emergency": {
+      "title": "Notrufnummern",
+      "keywords": "anrufen telefon 112 110 polizei rettung feuerwehr notruf sos"
+    },
+    "language": {
+      "title": "Sprache ändern",
+      "keywords": "sprache deutsch englisch französisch spanisch"
+    },
+    "country": {
+      "title": "Land ändern",
+      "keywords": "land region staat behörde offiziell"
+    },
+    "location": {
+      "title": "Meinen Standort festlegen",
+      "keywords": "standort ort adresse stadt gps position"
+    },
+    "military": {
+      "title": "Militärische Standorte in der Nähe",
+      "keywords": "militär bundeswehr kaserne stützpunkt armee"
+    },
+    "hospital": {
+      "title": "Nächstes Krankenhaus und Notunterkunft",
+      "keywords": "krankenhaus klinik notunterkunft schutzraum bunker apotheke hilfe"
+    },
+    "space": {
+      "title": "Weltraumwetter und Kp-Index",
+      "keywords": "kp index sonnensturm geomagnetisch polarlicht sonne g-skala"
+    },
+    "printCard": {
+      "title": "Notfallkarte drucken",
+      "keywords": "drucken karte geldbeutel papier ausdruck pdf"
+    },
+    "proxy": {
+      "title": "CORS-Proxy und API-Schlüssel festlegen",
+      "keywords": "cors proxy api schlüssel key token"
+    },
+    "household": {
+      "title": "Haushalt bearbeiten",
+      "keywords": "familie personen mitglieder kinder haustiere haushalt"
+    },
+    "disclaimer": {
+      "title": "Haftungsausschluss",
+      "keywords": "haftungsausschluss haftung rechtliches hinweis offiziell"
+    },
+    "restart": {
+      "title": "Einrichtung neu starten",
+      "keywords": "einrichtung onboarding willkommen neu starten assistent"
+    }
+  }
+}

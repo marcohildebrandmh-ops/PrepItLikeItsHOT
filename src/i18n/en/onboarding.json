@@ -1,0 +1,109 @@
+{
+  "progress": "Step {n} of {total}",
+  "progressLabel": "Setup progress",
+  "single": "Quick setup",
+  "language": "Language",
+  "close": "Close setup",
+  "back": "Back",
+  "next": "Next",
+  "skip": "Skip this step",
+  "finish": "Finish",
+  "doneButton": "Done",
+  "closed": "Setup closed. You can restart it anytime from Home.",
+  "done": "You are set up. Your overview is ready.",
+  "doneWithItems_one": "You are set up, with {count} supply added.",
+  "doneWithItems_other": "You are set up, with {count} supplies added.",
+  "authority": "Official guidance for {country}:",
+  "authorityNone": "no official source on file yet",
+  "emergency": "emergency number {number}",
+  "steps": {
+    "region": "Region",
+    "household": "Household",
+    "location": "Location",
+    "supplies": "Supplies"
+  },
+  "disclaimer": {
+    "kicker": "Please read before you start",
+    "title": "PREPPER is a planning aid, not an authority",
+    "lede": "Accept this once to continue. You can read it again any time under Settings, About.",
+    "fallback": "PREPPER is an independent open-source project. It is not a government agency or official authority and does not replace official warnings, guidance or emergency services. Data and estimates may be wrong or outdated. Use at your own risk and always follow your local authorities.",
+    "checkbox": "I have read and accept this disclaimer.",
+    "accept": "Accept and continue",
+    "required": "Required to use PREPPER"
+  },
+  "region": {
+    "title": "Where do you live?",
+    "lede": "Your country selects the official recommendations and emergency numbers. It is stored only on this device.",
+    "country": "Country",
+    "countryHint": "Countries with official guidance on file. Every other country can be chosen later in Settings.",
+    "other": "Another country (use EU baseline)",
+    "euName": "the EU"
+  },
+  "household": {
+    "title": "Who are you preparing for?",
+    "lede": "Water and food needs depend on how many people and animals live with you.",
+    "refine": "You can add names, exact ages, activity levels and special needs later under Plan, Household.",
+    "groups": {
+      "adults": "Adults",
+      "children": "Children",
+      "seniors": "Seniors",
+      "pets": "Pets"
+    },
+    "hints": {
+      "adults": "18 to 64 years",
+      "children": "Babies to teenagers",
+      "seniors": "65 years and older",
+      "pets": "Dogs, cats and other animals"
+    },
+    "less": {
+      "adults": "One adult fewer",
+      "children": "One child fewer",
+      "seniors": "One senior fewer",
+      "pets": "One pet fewer"
+    },
+    "more": {
+      "adults": "One more adult",
+      "children": "One more child",
+      "seniors": "One more senior",
+      "pets": "One more pet"
+    }
+  },
+  "location": {
+    "title": "Where should PREPPER look?",
+    "lede": "A saved location enables the local risk index, the nearest hospitals and shelters, and nearby alerts. It stays on this device.",
+    "label": "Town, city or postcode",
+    "search": "Search",
+    "searching": "Searching…",
+    "privacy": "Searching sends only the text you type to OpenStreetMap Nominatim, and only after you agree.",
+    "pick": "Choose your place",
+    "or": "or",
+    "useDevice": "Use my current position",
+    "deviceHint": "Your browser asks for permission. The position is rounded and never leaves this device.",
+    "saved": "Saved location:",
+    "savedMsg": "Location saved: {place}",
+    "tooShort": "Type at least two letters, then search.",
+    "consentData": "The place name you typed, plus your IP address as with any website.",
+    "consentDenied": "Nothing was sent. You can use your current position or skip this step.",
+    "noResults": "No places found. Try another spelling or add the country name.",
+    "locating": "Finding your position…",
+    "deviceLabel": "My position ({lat}, {lon})",
+    "geo": {
+      "denied": "Location permission was denied. You can search by place name instead.",
+      "timeout": "Finding your position took too long. Try again or search by place name.",
+      "unavailable": "Your position is not available right now. Search by place name instead."
+    }
+  },
+  "supplies": {
+    "title": "What do you already have?",
+    "lede": "Tap what is in your home right now. Amounts and expiry dates can be adjusted later.",
+    "hint": "Calorie values are typical averages. Check the labels of your own products.",
+    "later": "Later",
+    "other": "Add something else",
+    "presets": {
+      "water6": { "name": "Drinking water", "amount": "{volume}", "note": "For example four 1.5 L bottles" },
+      "water12": { "name": "Drinking water", "amount": "{volume}", "note": "For example two 6-packs of 1 L bottles" },
+      "rice": { "name": "Rice or pasta", "amount": "{mass}", "note": "Dry, about {kcal} kcal in total" },
+      "cans": { "name": "Canned meals", "amount": "{count} cans", "note": "About {each} kcal per can" }
+    }
+  }
+}

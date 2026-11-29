@@ -1,0 +1,267 @@
+{
+  "title": "Tu preparación hoy",
+  "lede": "Lo que tienes, lo que falta y qué hacer a continuación, calculado en este dispositivo.",
+  "tabs": {
+    "overview": "Resumen"
+  },
+  "chips": {
+    "label": "Estado en directo",
+    "space": "Clima espacial {value}: {label}",
+    "spaceNone": "Clima espacial: aún sin datos",
+    "alerts_one": "{count} alerta activa cerca de ti",
+    "alerts_other": "{count} alertas activas cerca de ti",
+    "alertsNone": "No hay alertas activas cerca de ti",
+    "alertsNoLocation": "Alertas: indica tu ubicación",
+    "alertsAbsent": "Alertas: ningún canal cargado",
+    "emergency": "Emergencias",
+    "emergencyLabel": "Llamar al número de emergencias {number}"
+  },
+  "space": {
+    "quiet": "tranquilo",
+    "unsettled": "inestable",
+    "minor": "tormenta débil",
+    "moderate": "tormenta moderada",
+    "strong": "tormenta fuerte",
+    "severe": "tormenta severa",
+    "extreme": "tormenta extrema"
+  },
+  "score": {
+    "title": "Puntuación de preparación",
+    "open": "Abrir el desglose de la puntuación",
+    "ringLabel": "Puntos",
+    "kicker": "Puntuación de preparación",
+    "absentTitle": "Aún no calculada",
+    "absentText": "La puntuación la calcula el módulo de planificación, que no forma parte de esta versión. Tu hogar y tus reservas siguen guardados.",
+    "errorText": "No se ha podido calcular la puntuación en este momento. Tus datos no se ven afectados.",
+    "band": {
+      "ok": "Bien preparado",
+      "watch": "Preparado en parte",
+      "warning": "Hay carencias claras",
+      "critical": "Recién empezando"
+    },
+    "trendUp_one": "{count} punto más",
+    "trendUp_other": "{count} puntos más",
+    "trendDown_one": "{count} punto menos",
+    "trendDown_other": "{count} puntos menos",
+    "trendUpSince_one": "{count} punto más desde el {date}",
+    "trendUpSince_other": "{count} puntos más desde el {date}",
+    "trendDownSince_one": "{count} punto menos desde el {date}",
+    "trendDownSince_other": "{count} puntos menos desde el {date}",
+    "trendFlat": "Sin cambios recientes",
+    "trendNone": "La evolución aparece tras unos días",
+    "lever": "Mayor palanca",
+    "points_one": "+{count} punto",
+    "points_other": "+{count} puntos"
+  },
+  "coverage": {
+    "title": "Cuánto tiempo aguantarías",
+    "target_one": "Recomendado para {country}: {count} día",
+    "target_other": "Recomendado para {country}: {count} días",
+    "targetFallback": "Base de la UE: {count} días. Elige tu país en Ajustes.",
+    "emptyTitle": "Añade tu hogar para calcular las necesidades",
+    "emptyText": "La autonomía compara tus reservas con lo que tu hogar necesita durante los {count} días recomendados.",
+    "absentTitle": "La autonomía no está disponible en esta versión",
+    "absentText": "Falta el módulo de cálculo. Como referencia, ten reservas para al menos {count} días.",
+    "errorTitle": "No se ha podido calcular la autonomía",
+    "errorText": "Algo ha fallado durante el cálculo. Tus datos no se ven afectados; inténtalo más tarde.",
+    "rows": {
+      "water": "Agua",
+      "food": "Comida",
+      "heat": "Calor y cocina",
+      "power": "Energía y luz"
+    },
+    "parts": {
+      "heat": "calor {value}",
+      "cook": "cocina {value}",
+      "power": "energía {value}",
+      "light": "luz {value}"
+    },
+    "status": {
+      "ok": "En objetivo",
+      "watch": "Bajo el objetivo",
+      "warning": "Escaso",
+      "critical": "Sin cubrir",
+      "unknown": "Sin registrar"
+    },
+    "aria_one": "{days} días de {count} día recomendado",
+    "aria_other": "{days} días de {count} días recomendados",
+    "daysUnit_one": "día",
+    "daysUnit_other": "días"
+  },
+  "strip": {
+    "label": "Hogar, caducidad y riesgo local"
+  },
+  "levels": {
+    "ok": "Bien",
+    "watch": "Revisar pronto",
+    "warning": "Actuar pronto",
+    "critical": "Actuar ya"
+  },
+  "household": {
+    "title": "Hogar",
+    "add": "Añadir tu hogar",
+    "empty": "Añade tu hogar para calcular las necesidades.",
+    "people_one": "persona",
+    "people_other": "personas",
+    "adults_one": "{count} adulto",
+    "adults_other": "{count} adultos",
+    "children_one": "{count} niño",
+    "children_other": "{count} niños",
+    "seniors_one": "{count} mayor",
+    "seniors_other": "{count} mayores",
+    "pets_one": "{count} mascota",
+    "pets_other": "{count} mascotas"
+  },
+  "expiry": {
+    "title": "Caduca en 30 días",
+    "emptyNoItems": "Añade reservas para controlar las fechas de caducidad.",
+    "emptyNoDates": "Añade fechas de caducidad a tus reservas para recibir avisos aquí.",
+    "none": "Nada caduca en los próximos 30 días.",
+    "next": "Siguiente: {name}, {when}",
+    "expired_one": "{count} artículo ya caducado",
+    "expired_other": "{count} artículos ya caducados",
+    "expiredAndNext_one": "{count} ya caducado · siguiente: {name}, {when}",
+    "expiredAndNext_other": "{count} ya caducados · siguiente: {name}, {when}",
+    "items_one": "artículo",
+    "items_other": "artículos"
+  },
+  "risk": {
+    "title": "Índice de riesgo local",
+    "noLocation": "Indica tu ubicación para ver el índice de riesgo local.",
+    "absent": "El índice de riesgo no forma parte de esta versión.",
+    "pending": "Calculando para tu ubicación…",
+    "noData": "Aún no hay suficientes datos locales. Abre el mapa para cargarlos.",
+    "band": {
+      "low": "Bajo",
+      "moderate": "Moderado",
+      "elevated": "Elevado",
+      "high": "Alto"
+    },
+    "sub": "Escenario {scenario}",
+    "subPlace": "Escenario {scenario} · {place}"
+  },
+  "scenario": {
+    "general": "General",
+    "blackout": "Apagón",
+    "flood": "Inundación",
+    "nuclear": "Nuclear",
+    "solar": "Tormenta solar",
+    "supply": "Desabastecimiento",
+    "winter": "Temporal invernal"
+  },
+  "nearby": {
+    "title": "Ayuda más cercana",
+    "more": "Capas del mapa",
+    "noLocationTitle": "No hay ubicación guardada",
+    "noLocationText": "Guarda una ubicación para ver el hospital, el refugio oficial y la instalación militar más cercanos, con distancia y dirección.",
+    "setLocation": "Indicar ubicación",
+    "absentTitle": "Los lugares cercanos no están disponibles en esta versión",
+    "absentText": "Falta el módulo de infraestructuras, así que no se pueden mostrar distancias.",
+    "updated": "actualizado {age}",
+    "cached": "desde caché, {age}",
+    "noData": "Sin datos",
+    "unnamed": "Sin nombre",
+    "loadHint": "Abre las capas del mapa para cargar",
+    "kinds": {
+      "hospital": "Hospital",
+      "shelter": "Refugio oficial",
+      "military": "Instalación militar"
+    },
+    "around": "Alrededor de {place}",
+    "change": "Cambiar ubicación"
+  },
+  "next": {
+    "title": "Lo siguiente",
+    "more": "Desglose completo",
+    "doneTitle": "Nada urgente por ahora",
+    "doneText": "Revisa tu plan de vez en cuando y mantén las reservas al día.",
+    "impact_one": "+{count} pto",
+    "impact_other": "+{count} ptos",
+    "household": "Indica quién vive contigo, incluidos niños, mayores y mascotas",
+    "location": "Guarda tu ubicación para ver riesgos locales y ayuda cercana",
+    "water": "Almacena agua potable: unos 2 L por persona y día",
+    "food": "Añade los alimentos no perecederos que ya tienes",
+    "contacts": "Anota contactos de emergencia, incluido uno fuera de tu zona",
+    "printCard": "Imprime una tarjeta de emergencia para la cartera"
+  },
+  "quick": {
+    "title": "Acciones rápidas",
+    "add": "Añadir artículo",
+    "scan": "Escanear artículo",
+    "guide": "Guía: {scenario}",
+    "backup": "Copia de seguridad",
+    "backupDone": "Copia descargada. Guárdala en un lugar seguro, mejor sin conexión."
+  },
+  "restart": "Repetir la configuración",
+  "search": {
+    "sub": "Tarea rápida",
+    "add": {
+      "title": "Añadir un artículo a las reservas",
+      "keywords": "nuevo reserva comida agua añadir crear"
+    },
+    "scan": {
+      "title": "Escanear un código de barras",
+      "keywords": "cámara código barras escáner ean producto"
+    },
+    "expiry": {
+      "title": "Revisar artículos que caducan",
+      "keywords": "caducidad caduca consumo preferente fecha viejo"
+    },
+    "backup": {
+      "title": "Exportar copia de seguridad (JSON)",
+      "keywords": "exportar descargar guardar copia seguridad json archivo"
+    },
+    "restore": {
+      "title": "Restaurar una copia",
+      "keywords": "importar restaurar cargar copia seguridad json archivo"
+    },
+    "emergency": {
+      "title": "Números de emergencia",
+      "keywords": "llamar teléfono 112 policía ambulancia bomberos sos"
+    },
+    "language": {
+      "title": "Cambiar idioma",
+      "keywords": "idioma español inglés alemán francés"
+    },
+    "country": {
+      "title": "Cambiar país",
+      "keywords": "país región nación autoridad oficial"
+    },
+    "location": {
+      "title": "Indicar mi ubicación",
+      "keywords": "ubicación lugar dirección ciudad gps posición"
+    },
+    "military": {
+      "title": "Instalaciones militares cercanas",
+      "keywords": "militar ejército base cuartel defensa"
+    },
+    "hospital": {
+      "title": "Hospital y refugio más cercanos",
+      "keywords": "hospital clínica refugio búnker farmacia ayuda cerca"
+    },
+    "space": {
+      "title": "Clima espacial e índice Kp",
+      "keywords": "índice kp tormenta solar geomagnética aurora sol escala g"
+    },
+    "printCard": {
+      "title": "Imprimir tarjeta de emergencia",
+      "keywords": "imprimir tarjeta cartera papel imprimible pdf"
+    },
+    "proxy": {
+      "title": "Configurar proxy CORS y claves API",
+      "keywords": "cors proxy clave api token"
+    },
+    "household": {
+      "title": "Editar hogar",
+      "keywords": "familia personas miembros niños mascotas hogar"
+    },
+    "disclaimer": {
+      "title": "Aviso legal",
+      "keywords": "aviso legal responsabilidad descargo oficial"
+    },
+    "restart": {
+      "title": "Repetir la bienvenida",
+      "keywords": "bienvenida configuración inicio empezar asistente"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "progress": "Étape {n} sur {total}",
+  "progressLabel": "Progression de la configuration",
+  "single": "Réglage rapide",
+  "language": "Langue",
+  "close": "Fermer la configuration",
+  "back": "Retour",
+  "next": "Suivant",
+  "skip": "Passer cette étape",
+  "finish": "Terminer",
+  "doneButton": "Terminé",
+  "closed": "Configuration fermée. Vous pouvez la relancer à tout moment depuis l’accueil.",
+  "done": "C’est prêt. Votre vue d’ensemble vous attend.",
+  "doneWithItems_one": "C’est prêt, {count} provision ajoutée.",
+  "doneWithItems_other": "C’est prêt, {count} provisions ajoutées.",
+  "authority": "Recommandations officielles pour {country} :",
+  "authorityNone": "pas encore de source officielle enregistrée",
+  "emergency": "numéro d’urgence {number}",
+  "steps": {
+    "region": "Région",
+    "household": "Foyer",
+    "location": "Position",
+    "supplies": "Provisions"
+  },
+  "disclaimer": {
+    "kicker": "À lire avant de commencer",
+    "title": "PREPPER est une aide à la planification, pas une autorité",
+    "lede": "Acceptez une fois pour continuer. Vous pouvez relire ce texte à tout moment dans Réglages, À propos.",
+    "fallback": "PREPPER est un projet open source indépendant. Ce n’est pas une autorité publique et il ne remplace ni les alertes officielles, ni les consignes, ni les services d’urgence. Les données et estimations peuvent être fausses ou obsolètes. Utilisation à vos risques ; suivez toujours vos autorités locales.",
+    "checkbox": "J’ai lu et j’accepte cet avertissement.",
+    "accept": "Accepter et continuer",
+    "required": "Obligatoire pour utiliser PREPPER"
+  },
+  "region": {
+    "title": "Où habitez-vous ?",
+    "lede": "Votre pays détermine les recommandations officielles et les numéros d’urgence. Il est enregistré uniquement sur cet appareil.",
+    "country": "Pays",
+    "countryHint": "Pays dont les recommandations officielles sont enregistrées. Tous les autres pays peuvent être choisis plus tard dans les réglages.",
+    "other": "Autre pays (base UE)",
+    "euName": "l’UE"
+  },
+  "household": {
+    "title": "Pour qui vous préparez-vous ?",
+    "lede": "Les besoins en eau et en nourriture dépendent du nombre de personnes et d’animaux qui vivent avec vous.",
+    "refine": "Vous pourrez ajouter noms, âges exacts, niveau d’activité et besoins particuliers plus tard dans Plan, Foyer.",
+    "groups": {
+      "adults": "Adultes",
+      "children": "Enfants",
+      "seniors": "Seniors",
+      "pets": "Animaux"
+    },
+    "hints": {
+      "adults": "De 18 à 64 ans",
+      "children": "Des bébés aux adolescents",
+      "seniors": "65 ans et plus",
+      "pets": "Chiens, chats et autres animaux"
+    },
+    "less": {
+      "adults": "Un adulte de moins",
+      "children": "Un enfant de moins",
+      "seniors": "Un senior de moins",
+      "pets": "Un animal de moins"
+    },
+    "more": {
+      "adults": "Un adulte de plus",
+      "children": "Un enfant de plus",
+      "seniors": "Un senior de plus",
+      "pets": "Un animal de plus"
+    }
+  },
+  "location": {
+    "title": "Où PREPPER doit-il regarder ?",
+    "lede": "Une position enregistrée active l’indice de risque local, les hôpitaux et abris les plus proches et les alertes à proximité. Elle reste sur cet appareil.",
+    "label": "Commune, ville ou code postal",
+    "search": "Rechercher",
+    "searching": "Recherche…",
+    "privacy": "La recherche envoie uniquement le texte saisi à OpenStreetMap Nominatim, et seulement après votre accord.",
+    "pick": "Choisissez votre lieu",
+    "or": "ou",
+    "useDevice": "Utiliser ma position actuelle",
+    "deviceHint": "Votre navigateur demande l’autorisation. La position est arrondie et ne quitte jamais cet appareil.",
+    "saved": "Position enregistrée :",
+    "savedMsg": "Position enregistrée : {place}",
+    "tooShort": "Saisissez au moins deux lettres, puis lancez la recherche.",
+    "consentData": "Le nom de lieu saisi, ainsi que votre adresse IP comme pour tout site web.",
+    "consentDenied": "Rien n’a été envoyé. Vous pouvez utiliser votre position actuelle ou passer cette étape.",
+    "noResults": "Aucun lieu trouvé. Essayez une autre orthographe ou ajoutez le pays.",
+    "locating": "Recherche de votre position…",
+    "deviceLabel": "Ma position ({lat}, {lon})",
+    "geo": {
+      "denied": "L’accès à la position a été refusé. Vous pouvez rechercher un lieu par son nom.",
+      "timeout": "La localisation a pris trop de temps. Réessayez ou recherchez un lieu par son nom.",
+      "unavailable": "Votre position n’est pas disponible pour le moment. Recherchez plutôt un lieu par son nom."
+    }
+  },
+  "supplies": {
+    "title": "Qu’avez-vous déjà ?",
+    "lede": "Touchez ce qui se trouve chez vous en ce moment. Quantités et dates de péremption se modifient plus tard.",
+    "hint": "Les valeurs caloriques sont des moyennes courantes. Vérifiez les étiquettes de vos produits.",
+    "later": "Plus tard",
+    "other": "Ajouter autre chose",
+    "presets": {
+      "water6": { "name": "Eau potable", "amount": "{volume}", "note": "Par exemple quatre bouteilles de 1,5 L" },
+      "water12": { "name": "Eau potable", "amount": "{volume}", "note": "Par exemple deux packs de six bouteilles de 1 L" },
+      "rice": { "name": "Riz ou pâtes", "amount": "{mass}", "note": "Secs, environ {kcal} kcal au total" },
+      "cans": { "name": "Plats en conserve", "amount": "{count} boîtes", "note": "Environ {each} kcal par boîte" }
+    }
+  }
+}

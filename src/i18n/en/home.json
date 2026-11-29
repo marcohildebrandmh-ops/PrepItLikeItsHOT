@@ -1,0 +1,267 @@
+{
+  "title": "Your readiness today",
+  "lede": "What you have, what is missing and what to do next, calculated on this device.",
+  "tabs": {
+    "overview": "Overview"
+  },
+  "chips": {
+    "label": "Live status",
+    "space": "Space weather {value}: {label}",
+    "spaceNone": "Space weather: no data yet",
+    "alerts_one": "{count} active alert near you",
+    "alerts_other": "{count} active alerts near you",
+    "alertsNone": "No active alerts near you",
+    "alertsNoLocation": "Alerts: set your location",
+    "alertsAbsent": "Alerts: no feed loaded",
+    "emergency": "Emergency",
+    "emergencyLabel": "Call emergency number {number}"
+  },
+  "space": {
+    "quiet": "quiet",
+    "unsettled": "unsettled",
+    "minor": "minor storm",
+    "moderate": "moderate storm",
+    "strong": "strong storm",
+    "severe": "severe storm",
+    "extreme": "extreme storm"
+  },
+  "score": {
+    "title": "Prepper Score",
+    "open": "Open the score breakdown",
+    "ringLabel": "Score",
+    "kicker": "Prepper Score",
+    "absentTitle": "Not calculated yet",
+    "absentText": "The score is calculated by the planning module, which is not part of this build. Your household and supplies are still saved.",
+    "errorText": "The score could not be calculated right now. Your data is not affected.",
+    "band": {
+      "ok": "Well prepared",
+      "watch": "Partly prepared",
+      "warning": "Clear gaps to close",
+      "critical": "Just getting started"
+    },
+    "trendUp_one": "Up {count} point",
+    "trendUp_other": "Up {count} points",
+    "trendDown_one": "Down {count} point",
+    "trendDown_other": "Down {count} points",
+    "trendUpSince_one": "Up {count} point since {date}",
+    "trendUpSince_other": "Up {count} points since {date}",
+    "trendDownSince_one": "Down {count} point since {date}",
+    "trendDownSince_other": "Down {count} points since {date}",
+    "trendFlat": "Unchanged recently",
+    "trendNone": "Trend appears after a few days",
+    "lever": "Biggest lever",
+    "points_one": "+{count} point",
+    "points_other": "+{count} points"
+  },
+  "coverage": {
+    "title": "How long you could manage",
+    "target_one": "Recommended for {country}: {count} day",
+    "target_other": "Recommended for {country}: {count} days",
+    "targetFallback": "EU baseline: {count} days. Choose your country in Settings.",
+    "emptyTitle": "Add your household to calculate needs",
+    "emptyText": "Coverage compares your supplies with what your household needs for the recommended {count} days.",
+    "absentTitle": "Coverage is not available in this build",
+    "absentText": "The calculation module is missing. As a guide, keep supplies for at least {count} days.",
+    "errorTitle": "Coverage could not be calculated",
+    "errorText": "Something went wrong while calculating. Your data is not affected; try again later.",
+    "rows": {
+      "water": "Water",
+      "food": "Food",
+      "heat": "Heat & cooking",
+      "power": "Power & light"
+    },
+    "parts": {
+      "heat": "heat {value}",
+      "cook": "cooking {value}",
+      "power": "power {value}",
+      "light": "light {value}"
+    },
+    "status": {
+      "ok": "On target",
+      "watch": "Below target",
+      "warning": "Low",
+      "critical": "Not covered",
+      "unknown": "Not tracked"
+    },
+    "aria_one": "{days} days of {count} recommended day",
+    "aria_other": "{days} days of {count} recommended days",
+    "daysUnit_one": "day",
+    "daysUnit_other": "days"
+  },
+  "strip": {
+    "label": "Household, expiry and local risk"
+  },
+  "levels": {
+    "ok": "Good",
+    "watch": "Check soon",
+    "warning": "Act soon",
+    "critical": "Act now"
+  },
+  "household": {
+    "title": "Household",
+    "add": "Add your household",
+    "empty": "Add your household to calculate needs.",
+    "people_one": "person",
+    "people_other": "people",
+    "adults_one": "{count} adult",
+    "adults_other": "{count} adults",
+    "children_one": "{count} child",
+    "children_other": "{count} children",
+    "seniors_one": "{count} senior",
+    "seniors_other": "{count} seniors",
+    "pets_one": "{count} pet",
+    "pets_other": "{count} pets"
+  },
+  "expiry": {
+    "title": "Expiring in 30 days",
+    "emptyNoItems": "Add supplies to keep track of expiry dates.",
+    "emptyNoDates": "Add expiry dates to your supplies to get reminders here.",
+    "none": "Nothing expires in the next 30 days.",
+    "next": "Next: {name}, {when}",
+    "expired_one": "{count} item already expired",
+    "expired_other": "{count} items already expired",
+    "expiredAndNext_one": "{count} already expired · next: {name}, {when}",
+    "expiredAndNext_other": "{count} already expired · next: {name}, {when}",
+    "items_one": "item",
+    "items_other": "items"
+  },
+  "risk": {
+    "title": "Local risk index",
+    "noLocation": "Set your location to see the local risk index.",
+    "absent": "The risk index is not part of this build.",
+    "pending": "Calculating for your location…",
+    "noData": "Not enough local data yet. Open the map to load it.",
+    "band": {
+      "low": "Low",
+      "moderate": "Moderate",
+      "elevated": "Elevated",
+      "high": "High"
+    },
+    "sub": "{scenario} scenario",
+    "subPlace": "{scenario} scenario · {place}"
+  },
+  "scenario": {
+    "general": "General",
+    "blackout": "Blackout",
+    "flood": "Flood",
+    "nuclear": "Nuclear",
+    "solar": "Solar storm",
+    "supply": "Supply shortage",
+    "winter": "Winter storm"
+  },
+  "nearby": {
+    "title": "Nearest help",
+    "more": "Map layers",
+    "noLocationTitle": "No location saved",
+    "noLocationText": "Save a location to see the nearest hospital, official shelter and military site, with distance and direction.",
+    "setLocation": "Set location",
+    "absentTitle": "Nearby places are not available in this build",
+    "absentText": "The infrastructure module is missing, so distances cannot be shown.",
+    "updated": "updated {age}",
+    "cached": "from cache, {age}",
+    "noData": "No data",
+    "unnamed": "Unnamed",
+    "loadHint": "Open map layers to load",
+    "kinds": {
+      "hospital": "Hospital",
+      "shelter": "Official shelter",
+      "military": "Military site"
+    },
+    "around": "Around {place}",
+    "change": "Change location"
+  },
+  "next": {
+    "title": "Do next",
+    "more": "Full breakdown",
+    "doneTitle": "Nothing urgent right now",
+    "doneText": "Review your plan from time to time and keep supplies fresh.",
+    "impact_one": "+{count} pt",
+    "impact_other": "+{count} pts",
+    "household": "Add who lives with you, including children, seniors and pets",
+    "location": "Save your location for local risks and nearby help",
+    "water": "Store drinking water: about 2 L per person per day",
+    "food": "Add non-perishable food you already have",
+    "contacts": "Write down emergency contacts, including one out of area",
+    "printCard": "Print an emergency card for your wallet"
+  },
+  "quick": {
+    "title": "Quick actions",
+    "add": "Add item",
+    "scan": "Scan item",
+    "guide": "{scenario} guide",
+    "backup": "Backup",
+    "backupDone": "Backup downloaded. Keep a copy somewhere safe, ideally offline."
+  },
+  "restart": "Restart setup",
+  "search": {
+    "sub": "Quick task",
+    "add": {
+      "title": "Add an item to inventory",
+      "keywords": "new supply stock food water add create"
+    },
+    "scan": {
+      "title": "Scan a barcode",
+      "keywords": "camera barcode scanner ean product"
+    },
+    "expiry": {
+      "title": "Check expiring items",
+      "keywords": "expiry expires best before date old due"
+    },
+    "backup": {
+      "title": "Export backup (JSON)",
+      "keywords": "export download save backup json file"
+    },
+    "restore": {
+      "title": "Restore a backup",
+      "keywords": "import restore load backup json file"
+    },
+    "emergency": {
+      "title": "Emergency numbers",
+      "keywords": "call phone 112 911 999 police ambulance fire sos"
+    },
+    "language": {
+      "title": "Change language",
+      "keywords": "language deutsch english francais espanol locale"
+    },
+    "country": {
+      "title": "Change country",
+      "keywords": "country region nation official authority"
+    },
+    "location": {
+      "title": "Set my location",
+      "keywords": "location place address city town gps position"
+    },
+    "military": {
+      "title": "Military sites nearby",
+      "keywords": "military army base barracks installation defence"
+    },
+    "hospital": {
+      "title": "Nearest hospital and shelter",
+      "keywords": "hospital clinic shelter bunker pharmacy nearby help"
+    },
+    "space": {
+      "title": "Space weather and Kp index",
+      "keywords": "kp index solar storm geomagnetic aurora sun g-scale"
+    },
+    "printCard": {
+      "title": "Print emergency card",
+      "keywords": "print card wallet paper printable pdf"
+    },
+    "proxy": {
+      "title": "Set CORS proxy and API keys",
+      "keywords": "cors proxy api key token"
+    },
+    "household": {
+      "title": "Edit household",
+      "keywords": "family people members children pets household"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "keywords": "disclaimer liability legal terms official"
+    },
+    "restart": {
+      "title": "Restart onboarding",
+      "keywords": "onboarding setup welcome start again wizard tour"
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "title": "Votre préparation aujourd’hui",
+  "lede": "Ce que vous avez, ce qui manque et quoi faire ensuite, calculé sur cet appareil.",
+  "tabs": {
+    "overview": "Vue d’ensemble"
+  },
+  "chips": {
+    "label": "État en direct",
+    "space": "Météo spatiale {value} : {label}",
+    "spaceNone": "Météo spatiale : pas encore de données",
+    "alerts_one": "{count} alerte active près de chez vous",
+    "alerts_other": "{count} alertes actives près de chez vous",
+    "alertsNone": "Aucune alerte active près de chez vous",
+    "alertsNoLocation": "Alertes : indiquez votre position",
+    "alertsAbsent": "Alertes : aucun flux chargé",
+    "emergency": "Urgences",
+    "emergencyLabel": "Appeler le numéro d’urgence {number}"
+  },
+  "space": {
+    "quiet": "calme",
+    "unsettled": "agitée",
+    "minor": "tempête faible",
+    "moderate": "tempête modérée",
+    "strong": "forte tempête",
+    "severe": "tempête sévère",
+    "extreme": "tempête extrême"
+  },
+  "score": {
+    "title": "Score de préparation",
+    "open": "Ouvrir le détail du score",
+    "ringLabel": "Score",
+    "kicker": "Score de préparation",
+    "absentTitle": "Pas encore calculé",
+    "absentText": "Le score est calculé par le module de planification, absent de cette version. Votre foyer et vos stocks restent enregistrés.",
+    "errorText": "Le score n’a pas pu être calculé pour le moment. Vos données ne sont pas concernées.",
+    "band": {
+      "ok": "Bien préparé",
+      "watch": "Partiellement préparé",
+      "warning": "Des lacunes à combler",
+      "critical": "Tout juste commencé"
+    },
+    "trendUp_one": "{count} point de plus",
+    "trendUp_other": "{count} points de plus",
+    "trendDown_one": "{count} point de moins",
+    "trendDown_other": "{count} points de moins",
+    "trendUpSince_one": "{count} point de plus depuis le {date}",
+    "trendUpSince_other": "{count} points de plus depuis le {date}",
+    "trendDownSince_one": "{count} point de moins depuis le {date}",
+    "trendDownSince_other": "{count} points de moins depuis le {date}",
+    "trendFlat": "Inchangé récemment",
+    "trendNone": "L’évolution s’affiche après quelques jours",
+    "lever": "Levier principal",
+    "points_one": "+{count} point",
+    "points_other": "+{count} points"
+  },
+  "coverage": {
+    "title": "Combien de temps vous tiendriez",
+    "target_one": "Recommandé pour {country} : {count} jour",
+    "target_other": "Recommandé pour {country} : {count} jours",
+    "targetFallback": "Base UE : {count} jours. Choisissez votre pays dans les réglages.",
+    "emptyTitle": "Ajoutez votre foyer pour calculer les besoins",
+    "emptyText": "L’autonomie compare vos stocks aux besoins de votre foyer pour les {count} jours recommandés.",
+    "absentTitle": "L’autonomie n’est pas disponible dans cette version",
+    "absentText": "Le module de calcul est absent. À titre indicatif, prévoyez des réserves pour au moins {count} jours.",
+    "errorTitle": "L’autonomie n’a pas pu être calculée",
+    "errorText": "Un problème est survenu pendant le calcul. Vos données ne sont pas concernées ; réessayez plus tard.",
+    "rows": {
+      "water": "Eau",
+      "food": "Nourriture",
+      "heat": "Chauffage et cuisson",
+      "power": "Électricité et éclairage"
+    },
+    "parts": {
+      "heat": "chauffage {value}",
+      "cook": "cuisson {value}",
+      "power": "électricité {value}",
+      "light": "éclairage {value}"
+    },
+    "status": {
+      "ok": "Objectif atteint",
+      "watch": "Sous l’objectif",
+      "warning": "Faible",
+      "critical": "Non couvert",
+      "unknown": "Non suivi"
+    },
+    "aria_one": "{days} jours sur {count} jour recommandé",
+    "aria_other": "{days} jours sur {count} jours recommandés",
+    "daysUnit_one": "jour",
+    "daysUnit_other": "jours"
+  },
+  "strip": {
+    "label": "Foyer, péremption et risque local"
+  },
+  "levels": {
+    "ok": "Bon",
+    "watch": "À vérifier",
+    "warning": "À traiter bientôt",
+    "critical": "À traiter maintenant"
+  },
+  "household": {
+    "title": "Foyer",
+    "add": "Ajouter votre foyer",
+    "empty": "Ajoutez votre foyer pour calculer les besoins.",
+    "people_one": "personne",
+    "people_other": "personnes",
+    "adults_one": "{count} adulte",
+    "adults_other": "{count} adultes",
+    "children_one": "{count} enfant",
+    "children_other": "{count} enfants",
+    "seniors_one": "{count} senior",
+    "seniors_other": "{count} seniors",
+    "pets_one": "{count} animal",
+    "pets_other": "{count} animaux"
+  },
+  "expiry": {
+    "title": "Périme dans 30 jours",
+    "emptyNoItems": "Ajoutez des provisions pour suivre les dates de péremption.",
+    "emptyNoDates": "Indiquez les dates de péremption de vos provisions pour recevoir des rappels ici.",
+    "none": "Rien ne périme dans les 30 prochains jours.",
+    "next": "Prochain : {name}, {when}",
+    "expired_one": "{count} article déjà périmé",
+    "expired_other": "{count} articles déjà périmés",
+    "expiredAndNext_one": "{count} déjà périmé · prochain : {name}, {when}",
+    "expiredAndNext_other": "{count} déjà périmés · prochain : {name}, {when}",
+    "items_one": "article",
+    "items_other": "articles"
+  },
+  "risk": {
+    "title": "Indice de risque local",
+    "noLocation": "Indiquez votre position pour voir l’indice de risque local.",
+    "absent": "L’indice de risque ne fait pas partie de cette version.",
+    "pending": "Calcul en cours pour votre position…",
+    "noData": "Pas encore assez de données locales. Ouvrez la carte pour les charger.",
+    "band": {
+      "low": "Faible",
+      "moderate": "Modéré",
+      "elevated": "Élevé",
+      "high": "Fort"
+    },
+    "sub": "Scénario {scenario}",
+    "subPlace": "Scénario {scenario} · {place}"
+  },
+  "scenario": {
+    "general": "Général",
+    "blackout": "Panne de courant",
+    "flood": "Inondation",
+    "nuclear": "Nucléaire",
+    "solar": "Tempête solaire",
+    "supply": "Pénurie",
+    "winter": "Tempête hivernale"
+  },
+  "nearby": {
+    "title": "Secours les plus proches",
+    "more": "Couches de la carte",
+    "noLocationTitle": "Aucune position enregistrée",
+    "noLocationText": "Enregistrez une position pour voir l’hôpital, l’abri officiel et le site militaire les plus proches, avec distance et direction.",
+    "setLocation": "Indiquer la position",
+    "absentTitle": "Les lieux à proximité ne sont pas disponibles dans cette version",
+    "absentText": "Le module d’infrastructures est absent, les distances ne peuvent donc pas être affichées.",
+    "updated": "mis à jour {age}",
+    "cached": "depuis le cache, {age}",
+    "noData": "Pas de données",
+    "unnamed": "Sans nom",
+    "loadHint": "Ouvrez les couches de la carte pour charger",
+    "kinds": {
+      "hospital": "Hôpital",
+      "shelter": "Abri officiel",
+      "military": "Site militaire"
+    },
+    "around": "Autour de {place}",
+    "change": "Changer de position"
+  },
+  "next": {
+    "title": "À faire ensuite",
+    "more": "Détail complet",
+    "doneTitle": "Rien d’urgent pour le moment",
+    "doneText": "Relisez votre plan de temps en temps et renouvelez vos provisions.",
+    "impact_one": "+{count} pt",
+    "impact_other": "+{count} pts",
+    "household": "Indiquez qui vit avec vous, y compris enfants, seniors et animaux",
+    "location": "Enregistrez votre position pour les risques locaux et les secours proches",
+    "water": "Stockez de l’eau potable : environ 2 L par personne et par jour",
+    "food": "Ajoutez les aliments non périssables que vous avez déjà",
+    "contacts": "Notez vos contacts d’urgence, dont un hors de la région",
+    "printCard": "Imprimez une carte d’urgence pour votre portefeuille"
+  },
+  "quick": {
+    "title": "Actions rapides",
+    "add": "Ajouter un article",
+    "scan": "Scanner un article",
+    "guide": "Guide {scenario}",
+    "backup": "Sauvegarde",
+    "backupDone": "Sauvegarde téléchargée. Conservez une copie en lieu sûr, idéalement hors ligne."
+  },
+  "restart": "Relancer la configuration",
+  "search": {
+    "sub": "Tâche rapide",
+    "add": {
+      "title": "Ajouter un article au stock",
+      "keywords": "nouveau provision stock nourriture eau ajouter créer"
+    },
+    "scan": {
+      "title": "Scanner un code-barres",
+      "keywords": "caméra code-barres scanner ean produit"
+    },
+    "expiry": {
+      "title": "Vérifier les articles qui périment",
+      "keywords": "péremption date limite dluo périmé vieux"
+    },
+    "backup": {
+      "title": "Exporter une sauvegarde (JSON)",
+      "keywords": "exporter télécharger enregistrer sauvegarde json fichier"
+    },
+    "restore": {
+      "title": "Restaurer une sauvegarde",
+      "keywords": "importer restaurer charger sauvegarde json fichier"
+    },
+    "emergency": {
+      "title": "Numéros d’urgence",
+      "keywords": "appeler téléphone 112 15 17 18 police samu pompiers sos"
+    },
+    "language": {
+      "title": "Changer de langue",
+      "keywords": "langue français anglais allemand espagnol"
+    },
+    "country": {
+      "title": "Changer de pays",
+      "keywords": "pays région nation autorité officielle"
+    },
+    "location": {
+      "title": "Indiquer ma position",
+      "keywords": "position lieu adresse ville gps localisation"
+    },
+    "military": {
+      "title": "Sites militaires à proximité",
+      "keywords": "militaire armée base caserne défense"
+    },
+    "hospital": {
+      "title": "Hôpital et abri les plus proches",
+      "keywords": "hôpital clinique abri bunker pharmacie secours proche"
+    },
+    "space": {
+      "title": "Météo spatiale et indice Kp",
+      "keywords": "indice kp tempête solaire géomagnétique aurore soleil échelle g"
+    },
+    "printCard": {
+      "title": "Imprimer la carte d’urgence",
+      "keywords": "imprimer carte portefeuille papier imprimable pdf"
+    },
+    "proxy": {
+      "title": "Définir le proxy CORS et les clés API",
+      "keywords": "cors proxy clé api jeton token"
+    },
+    "household": {
+      "title": "Modifier le foyer",
+      "keywords": "famille personnes membres enfants animaux foyer"
+    },
+    "disclaimer": {
+      "title": "Avertissement",
+      "keywords": "avertissement responsabilité mentions légales officiel"
+    },
+    "restart": {
+      "title": "Relancer l’accueil",
+      "keywords": "accueil configuration bienvenue recommencer assistant"
+    }
+  }
+}
