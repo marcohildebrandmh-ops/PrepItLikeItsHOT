@@ -659,3 +659,140 @@ Other countries were not verified. The app shows a generic warning there: photog
 | Prelog 2016, Natural Hazards Review (crime after disasters) | Exists, but its findings could not be read, so it is not cited. |
 
 Tested but not used by the app (working): Photon geocoder, Open-Meteo geocoding, ensemble, marine and historical-forecast APIs, Bright Sky weather and current weather, USGS legacy NWIS water services, MeteoAlarm JSON API (the Atom feed is used instead), GDACS search, NASA DONKI CME (the notifications endpoint is used instead), several NOAA SWPC products (Kp forecast, 1-minute Kp, 3-day forecast, GOES X-ray), Smithsonian weekly volcano RSS, NOAA NHC CurrentStorms.json (the NHC map service is used instead) and the tsunami CAP feed. They are listed in section 5 as "tested only".
+
+## 9. Knowledge articles and image credits
+
+All dates: retrieved/verified 2026-11-29. Article texts are ORIGINAL summaries (MIT, part of the app) written in en/de/fr/es from the facts in the sources below; no prose was copied. Wikipedia (CC BY-SA 4.0) and copyrighted official pages (St John Ambulance, King County, smokeybear.com) were used for facts only, so no share-alike obligation arises for the text.
+
+Licence keys: pd-us = US Government work, public domain (17 USC 105); ogl-3 = UK Open Government Licence v3.0; facts = official guidance used for facts only; cc-by-sa = Wikipedia CC BY-SA 4.0, facts only.
+
+### Articles -> sources
+
+| Article | Category | Sources (publisher: title, URL, licence) |
+|---|---|---|
+| Boil water to make it safe (`water-boil`) | water | CDC: How to Make Water Safe in an Emergency (https://www.cdc.gov/water-emergency/about/, pd-us)<br>US EPA: Emergency Disinfection of Drinking Water (https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water, pd-us) |
+| Disinfect water with household bleach (`water-bleach`) | water | CDC: How to Make Water Safe in an Emergency (https://www.cdc.gov/water-emergency/about/, pd-us)<br>US EPA: Emergency Disinfection of Drinking Water (https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water, pd-us) |
+| Store drinking water (`water-store`) | water | Ready.gov (FEMA): Water (https://www.ready.gov/water, pd-us)<br>CDC: How to Make Water Safe in an Emergency (https://www.cdc.gov/water-emergency/about/, pd-us) |
+| Build and put out a safe outdoor fire (`fire-outdoor`) | fire | Smokey Bear (USDA Forest Service): Campfire Safety (https://smokeybear.com/en/prevention-how-tos/campfire-safety, facts)<br>CDC: Carbon Monoxide Poisoning Basics (https://www.cdc.gov/carbon-monoxide/about/index.html, pd-us) |
+| Heat your home safely in an outage (`heat-indoor`) | fire | CDC: Carbon Monoxide Poisoning Basics (https://www.cdc.gov/carbon-monoxide/about/index.html, pd-us)<br>US CPSC: Carbon Monoxide Questions and Answers (https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers, pd-us)<br>Ready.gov (FEMA): Power Outages (https://www.ready.gov/power-outages, pd-us) |
+| Stay warm: layers and insulation (`stay-warm`) | shelter | US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us)<br>CDC: Safety Guidelines: During and After a Winter Storm (https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html, pd-us)<br>CDC: Preventing Hypothermia (https://www.cdc.gov/winter-weather/prevention/index.html, pd-us) |
+| Improvise a shelter outdoors (`shelter-outdoor`) | shelter | US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us)<br>US National Park Service: Outdoor Emergency Plan (https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf, pd-us) |
+| Recognise and help with hypothermia (`hypothermia`) | shelter | CDC: Preventing Hypothermia (https://www.cdc.gov/winter-weather/prevention/index.html, pd-us) |
+| Keep food safe in a power outage (`food-outage`) | food | USDA FSIS: Keep Your Food Safe During Emergencies (https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies, pd-us)<br>Ready.gov (FEMA): Power Outages (https://www.ready.gov/power-outages, pd-us) |
+| Cook without power, safely (`cook-no-power`) | food | Ready.gov (FEMA): Build A Kit (https://www.ready.gov/kit, pd-us)<br>CDC: Carbon Monoxide Poisoning Basics (https://www.cdc.gov/carbon-monoxide/about/index.html, pd-us)<br>US Fire Administration (FEMA): Cooking fire safety (https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/, pd-us) |
+| Control severe bleeding (`bleeding`) | firstaid | US Department of Homeland Security: Stop the Bleed (https://www.dhs.gov/stopthebleed, pd-us)<br>St John Ambulance: CPR (https://www.sja.org.uk/first-aid-advice/cpr/, facts) |
+| Cool and cover a burn (`burns`) | firstaid | NHS: Burns and scalds (https://www.nhs.uk/conditions/burns-and-scalds/, ogl-3) |
+| Recovery position (`recovery-position`) | firstaid | St John Ambulance: Recovery position (https://www.sja.org.uk/first-aid-advice/recovery-position/, facts) |
+| CPR: call, push, shock (`cpr`) | firstaid | St John Ambulance: CPR (https://www.sja.org.uk/first-aid-advice/cpr/, facts) |
+| Heat exhaustion and heat stroke (`heat-illness`) | firstaid | CDC: Heat-Related Illness (fact sheet) (https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf, pd-us)<br>CDC NIOSH: Heat-related Illnesses (https://www.cdc.gov/niosh/heat-stress/about/illnesses.html, pd-us) |
+| Map and compass basics (`map-compass`) | nav | US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us)<br>NOAA NCEI: Magnetic Declination (https://www.ncei.noaa.gov/products/magnetic-declination, pd-us)<br>Ready.gov (FEMA): Build A Kit (https://www.ready.gov/kit, pd-us) |
+| Find direction with the sun (`sun-direction`) | nav | US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us) |
+| If you get lost: STOP (`lost`) | nav | USDA Forest Service: If You Get Lost (https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost, pd-us)<br>US National Park Service: Outdoor Emergency Plan (https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf, pd-us) |
+| Signal for help (`signal-help`) | nav | US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us)<br>US FAA: Aeronautical Information Manual, chapter 6 section 2 (ground-air visual code) (https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html, pd-us)<br>Ready.gov (FEMA): Build A Kit (https://www.ready.gov/kit, pd-us)<br>US FCC and FEMA: FCC/FEMA Tips for Communicating During an Emergency (https://www.fcc.gov/fcc-fema-emergency-tips, pd-us) |
+| Bowline: a fixed loop (`knot-bowline`) | knots | Wikipedia: Bowline (https://en.wikipedia.org/wiki/Bowline, cc-by-sa) |
+| Clove hitch and taut-line hitch (`knot-hitches`) | knots | Wikipedia: Clove hitch (https://en.wikipedia.org/wiki/Clove_hitch, cc-by-sa)<br>Wikipedia: Taut-line hitch (https://en.wikipedia.org/wiki/Taut-line_hitch, cc-by-sa)<br>US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us) |
+| Square knot and sheet bend (`knot-bends`) | knots | Wikipedia: Reef knot (https://en.wikipedia.org/wiki/Reef_knot, cc-by-sa)<br>Wikipedia: Sheet bend (https://en.wikipedia.org/wiki/Sheet_bend, cc-by-sa) |
+| Knife, axe and saw safety (`tool-safety`) | knots | USDA Forest Service: An Ax to Grind: A Practical Ax Manual (https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm99232823/page04.htm, pd-us)<br>US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us) |
+| Make an emergency toilet (`emergency-toilet`) | hygiene | Public Health Seattle and King County: Emergency toilets (https://kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets, facts)<br>Ready.gov (FEMA): Build A Kit (https://www.ready.gov/kit, pd-us) |
+| Clean hands without running water (`clean-hands`) | hygiene | CDC: Hand Sanitizer Guidelines and Recommendations (https://www.cdc.gov/clean-hands/about/hand-sanitizer.html, pd-us)<br>CDC: How to Make Water Safe in an Emergency (https://www.cdc.gov/water-emergency/about/, pd-us) |
+| Battery and power bank care (`battery-care`) | power | US Fire Administration (FEMA): Lithium-ion battery safety (https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/, pd-us)<br>US Department of the Army: FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 (https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf, pd-us)<br>Ready.gov (FEMA): Power Outages (https://www.ready.gov/power-outages, pd-us) |
+| Safe light in a power cut (`safe-lighting`) | power | US Fire Administration (FEMA): Candle fire safety (https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle, pd-us)<br>Ready.gov (FEMA): Power Outages (https://www.ready.gov/power-outages, pd-us) |
+| Radio, alerts and staying in touch (`radio-broadcasts`) | comms | Ready.gov (FEMA): Build A Kit (https://www.ready.gov/kit, pd-us)<br>Ready.gov (FEMA): Emergency Alerts (https://www.ready.gov/alerts, pd-us)<br>US FCC and FEMA: FCC/FEMA Tips for Communicating During an Emergency (https://www.fcc.gov/fcc-fema-emergency-tips, pd-us) |
+| Pack a go-bag (`go-bag`) | planning | Ready.gov (FEMA): Build A Kit (https://www.ready.gov/kit, pd-us) |
+| Pets in emergencies (`pets`) | planning | Ready.gov (FEMA): Prepare Your Pets for Disasters (https://www.ready.gov/pets, pd-us) |
+
+### Source list
+
+| id | Publisher | Title | URL | Licence | Retrieved |
+|---|---|---|---|---|---|
+| cdc-water | CDC | How to Make Water Safe in an Emergency | https://www.cdc.gov/water-emergency/about/ | pd-us | 2026-11-29 |
+| epa-water | US EPA | Emergency Disinfection of Drinking Water | https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water | pd-us | 2026-11-29 |
+| ready-water | Ready.gov (FEMA) | Water | https://www.ready.gov/water | pd-us | 2026-11-29 |
+| ready-kit | Ready.gov (FEMA) | Build A Kit | https://www.ready.gov/kit | pd-us | 2026-11-29 |
+| ready-power | Ready.gov (FEMA) | Power Outages | https://www.ready.gov/power-outages | pd-us | 2026-11-29 |
+| ready-pets | Ready.gov (FEMA) | Prepare Your Pets for Disasters | https://www.ready.gov/pets | pd-us | 2026-11-29 |
+| ready-alerts | Ready.gov (FEMA) | Emergency Alerts | https://www.ready.gov/alerts | pd-us | 2026-11-29 |
+| cdc-co | CDC | Carbon Monoxide Poisoning Basics | https://www.cdc.gov/carbon-monoxide/about/index.html | pd-us | 2026-11-29 |
+| cpsc-co | US CPSC | Carbon Monoxide Questions and Answers | https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers | pd-us | 2026-11-29 |
+| fsis-outage | USDA FSIS | Keep Your Food Safe During Emergencies | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies | pd-us | 2026-11-29 |
+| cdc-winter | CDC | Preventing Hypothermia | https://www.cdc.gov/winter-weather/prevention/index.html | pd-us | 2026-11-29 |
+| cdc-winter-storm | CDC | Safety Guidelines: During and After a Winter Storm | https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html | pd-us | 2026-11-29 |
+| cdc-heat | CDC | Heat-Related Illness (fact sheet) | https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf | pd-us | 2026-11-29 |
+| niosh-heat | CDC NIOSH | Heat-related Illnesses | https://www.cdc.gov/niosh/heat-stress/about/illnesses.html | pd-us | 2026-11-29 |
+| fm2176 | US Department of the Army | FM 21-76 Survival (1992), chapters 5, 15, 18 and 19 | https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf | pd-us | 2026-11-29 |
+| smokey | Smokey Bear (USDA Forest Service) | Campfire Safety | https://smokeybear.com/en/prevention-how-tos/campfire-safety | facts | 2026-11-29 |
+| nhs-burns | NHS | Burns and scalds | https://www.nhs.uk/conditions/burns-and-scalds/ | ogl-3 | 2026-11-29 |
+| sja-cpr | St John Ambulance | CPR | https://www.sja.org.uk/first-aid-advice/cpr/ | facts | 2026-11-29 |
+| sja-recovery | St John Ambulance | Recovery position | https://www.sja.org.uk/first-aid-advice/recovery-position/ | facts | 2026-11-29 |
+| dhs-bleed | US Department of Homeland Security | Stop the Bleed | https://www.dhs.gov/stopthebleed | pd-us | 2026-11-29 |
+| usfs-lost | USDA Forest Service | If You Get Lost | https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost | pd-us | 2026-11-29 |
+| nps-plan | US National Park Service | Outdoor Emergency Plan | https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf | pd-us | 2026-11-29 |
+| faa-aim | US FAA | Aeronautical Information Manual, chapter 6 section 2 (ground-air visual code) | https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html | pd-us | 2026-11-29 |
+| noaa-decl | NOAA NCEI | Magnetic Declination | https://www.ncei.noaa.gov/products/magnetic-declination | pd-us | 2026-11-29 |
+| king-toilet | Public Health Seattle and King County | Emergency toilets | https://kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets | facts | 2026-11-29 |
+| cdc-sanitizer | CDC | Hand Sanitizer Guidelines and Recommendations | https://www.cdc.gov/clean-hands/about/hand-sanitizer.html | pd-us | 2026-11-29 |
+| usfa-batteries | US Fire Administration (FEMA) | Lithium-ion battery safety | https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/ | pd-us | 2026-11-29 |
+| usfa-candles | US Fire Administration (FEMA) | Candle fire safety | https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle | pd-us | 2026-11-29 |
+| usfa-cooking | US Fire Administration (FEMA) | Cooking fire safety | https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/ | pd-us | 2026-11-29 |
+| fcc-tips | US FCC and FEMA | FCC/FEMA Tips for Communicating During an Emergency | https://www.fcc.gov/fcc-fema-emergency-tips | pd-us | 2026-11-29 |
+| usfs-ax | USDA Forest Service | An Ax to Grind: A Practical Ax Manual | https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm99232823/page04.htm | pd-us | 2026-11-29 |
+| wiki-bowline | Wikipedia | Bowline | https://en.wikipedia.org/wiki/Bowline | cc-by-sa | 2026-11-29 |
+| wiki-clove | Wikipedia | Clove hitch | https://en.wikipedia.org/wiki/Clove_hitch | cc-by-sa | 2026-11-29 |
+| wiki-taut | Wikipedia | Taut-line hitch | https://en.wikipedia.org/wiki/Taut-line_hitch | cc-by-sa | 2026-11-29 |
+| wiki-reef | Wikipedia | Reef knot | https://en.wikipedia.org/wiki/Reef_knot | cc-by-sa | 2026-11-29 |
+| wiki-sheet | Wikipedia | Sheet bend | https://en.wikipedia.org/wiki/Sheet_bend | cc-by-sa | 2026-11-29 |
+
+### Images
+
+| Media id | Kind | Used in | Author | Licence | Licence URL | Source page |
+|---|---|---|---|---|---|---|
+| w-boil | svg (1159 bytes) | water-boil | drawn for the app | MIT (app) | - | - |
+| w-bleach | svg (1011 bytes) | water-bleach | drawn for the app | MIT (app) | - | - |
+| w-store | svg (884 bytes) | water-store | drawn for the app | MIT (app) | - | - |
+| fire-triangle | svg (718 bytes) | fire-outdoor | drawn for the app | MIT (app) | - | - |
+| fire-site | svg (995 bytes) | fire-outdoor | drawn for the app | MIT (app) | - | - |
+| generator | svg (1063 bytes) | heat-indoor | drawn for the app | MIT (app) | - | - |
+| layers | svg (823 bytes) | stay-warm | drawn for the app | MIT (app) | - | - |
+| lean-to | svg (765 bytes) | shelter-outdoor | drawn for the app | MIT (app) | - | - |
+| warm-core | svg (924 bytes) | hypothermia | drawn for the app | MIT (app) | - | - |
+| fridge | svg (805 bytes) | food-outage | drawn for the app | MIT (app) | - | - |
+| stove | svg (919 bytes) | cook-no-power | drawn for the app | MIT (app) | - | - |
+| pressure | svg (777 bytes) | bleeding | drawn for the app | MIT (app) | - | - |
+| cool-burn | svg (803 bytes) | burns | drawn for the app | MIT (app) | - | - |
+| recovery | svg (842 bytes) | recovery-position | drawn for the app | MIT (app) | - | - |
+| cpr | svg (1080 bytes) | cpr | drawn for the app | MIT (app) | - | - |
+| heat | svg (1034 bytes) | heat-illness | drawn for the app | MIT (app) | - | - |
+| orient | svg (1055 bytes) | map-compass | drawn for the app | MIT (app) | - | - |
+| shadow-stick | svg (1070 bytes) | sun-direction | drawn for the app | MIT (app) | - | - |
+| stop | svg (1061 bytes) | lost | drawn for the app | MIT (app) | - | - |
+| signals | svg (873 bytes) | signal-help | drawn for the app | MIT (app) | - | - |
+| knife | svg (912 bytes) | tool-safety | drawn for the app | MIT (app) | - | - |
+| toilet | svg (895 bytes) | emergency-toilet | drawn for the app | MIT (app) | - | - |
+| hands | svg (1170 bytes) | clean-hands | drawn for the app | MIT (app) | - | - |
+| battery | svg (929 bytes) | battery-care | drawn for the app | MIT (app) | - | - |
+| torch | svg (993 bytes) | safe-lighting | drawn for the app | MIT (app) | - | - |
+| radio | svg (907 bytes) | radio-broadcasts | drawn for the app | MIT (app) | - | - |
+| go-bag | svg (1166 bytes) | go-bag | drawn for the app | MIT (app) | - | - |
+| pet | svg (1125 bytes) | pets | drawn for the app | MIT (app) | - | - |
+| bowline | webp 480x320 (6708 bytes) | knot-bowline | USCG PTC Developer | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Knot-bowline-ABoK_1010-USCG.jpg |
+| taut-line | webp 480x320 (7209 bytes) | knot-hitches | USCG PTC Developer | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Hitch-taut_line-ABoK_1799-USCG.jpg |
+| square-knot | webp 480x116 (9573 bytes) | knot-bends | USCG PTC Developer | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Knot-square-ABoK_1204-USCG_(cropped).jpg |
+| clove-hitch | webp 480x320 (16749 bytes) | knot-hitches | Pierre (Paris) | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0/ | https://commons.wikimedia.org/wiki/File:N%C5%93ud_de_cabestan_bitte_d%27amarrage.jpg |
+| sheet-bend | webp 480x360 (10683 bytes) | knot-bends | Markus Bärlocher | Public domain | - | https://commons.wikimedia.org/wiki/File:Schotstek_rechts.jpg |
+| co-alarm | webp 480x320 (7614 bytes) | heat-indoor | FASTILY | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | https://commons.wikimedia.org/wiki/File:Carbon_monoxide_detector_1_2018-03-01.jpg |
+| first-aid-kit | webp 480x360 (19320 bytes) | go-bag | ABORISADEADETONA | CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | https://commons.wikimedia.org/wiki/File:First_Aid_Kit_for_Immediate_Emergency_Response_01.jpg |
+| crank-radio | webp 480x360 (24267 bytes) | radio-broadcasts | James Case | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0/ | https://commons.wikimedia.org/wiki/File:RadioShack_20-242_(10632896854).jpg |
+
+Photos: licence verified on each Commons file page via the API (extmetadata LicenseShortName/LicenseUrl/Artist) on 2026-11-29, thumbnails (500 px) downloaded from upload.wikimedia.org, resized to 480 px, WebP quality 50-60 with PIL. CC BY-SA images are used unmodified apart from scaling/re-encoding; attribution shown under each image and in the aggregated credits list.
+
+### Notes where sources differ or could not be fetched directly
+
+- Boiling at altitude: CDC says 3 minutes above 6,500 ft (~2,000 m); EPA says 3 minutes above "5,000 feet (1,000 meters)". The article states both and advises 3 minutes when in doubt.
+- Bleach dose: current CDC page gives 8 drops/gallon (2 drops/litre) for 5-9% bleach; EPA lists 6 drops/gallon for 8.25%. Both are stated.
+- Freezer hold times (48 h full / 24 h half full): fsis.usda.gov returned HTTP 403 to automated fetches; 4 h fridge, 48 h full freezer and 40 F threshold were verified on ready.gov/power-outages; 24 h half-full and refreeze rule verified via extension-service copies of the FSIS text.
+- CDC heat illness: the CDC web page could not be fetched (403/empty); signs and actions verified via the CDC fact sheet PDF (cdc.gov/natural-disasters/...Heat_Related_Illness-NEWLOGO.pdf) and county pages quoting CDC. 103 F = 39.4 C.
+- NHS first-aid pages for CPR and recovery position now redirect to St John Ambulance (not OGL); facts taken from SJA, text original. NHS burns page (OGL v3.0) used for burns.
+- Stop the Bleed (DHS) archived page gives no step list; bleeding article stays with direct pressure and recommends training for tourniquets (no distances given, to avoid unverified numbers).
+- FM 21-76 (1992, public domain) cited via a reprint PDF (sjsu.edu); facts used: shadow-tip method, COLD principles, shelter site choice, ground-to-air signal size (1 m x 6 m), whistle 1.6 km, mirror 160 km. ATP 3-50.21 on irp.fas.org was not downloadable (bot challenge).
+- Ground-air code meanings (V = require assistance, X = require medical assistance) from the ICAO code reproduced in the FAA AIM (figure is an image; meanings cross-checked with search results quoting the AIM table).
+- USFA battery page: charge between 0 and 40 C (32-105 F), stop on odor/colour/heat/shape/leak/noise, recycle. USFA candle page: 12 in (30 cm), flashlights during outages.

@@ -3,6 +3,7 @@
   "lede": "Escenarios paso a paso, las listas oficiales de tu país, las fuentes en que se basan y hojas para imprimir.",
   "tabs": {
     "scenarios": "Escenarios",
+    "knowledge": "Conocimiento",
     "checklists": "Listas",
     "sources": "Fuentes",
     "printables": "Para imprimir"

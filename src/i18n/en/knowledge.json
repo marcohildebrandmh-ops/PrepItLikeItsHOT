@@ -1,0 +1,522 @@
+{
+  "kicker": "Knowledge",
+  "title": "Practical skills that work offline",
+  "lede": "Short, illustrated how-tos for water, warmth, first aid, navigation and more. Everything is stored in the app and stays available without a connection.",
+  "disclaimer": "These summaries do not replace a first aid course, local rules or instructions from emergency services. In an emergency, call your local emergency number first.",
+  "filterLabel": "Topics",
+  "all": "All topics",
+  "count_one": "{count} article",
+  "count_other": "{count} articles",
+  "stepsLabel": "Steps",
+  "safetyLabel": "Safety",
+  "sourcesLabel": "Sources and license",
+  "retrieved": "retrieved {date}",
+  "textNote": "Text: original summary written for this app (MIT licence), based on the sources below.",
+  "photo": "Photo",
+  "illustration": "Illustration",
+  "ownIllustration": "Illustration: drawn for this app (MIT licence)",
+  "print": "Print article",
+  "related": "Related",
+  "empty": "No articles in this topic.",
+  "levels": {
+    "critical": "Danger",
+    "warning": "Warning",
+    "watch": "Note"
+  },
+  "lic": {
+    "pd-us": "Public domain (US Government work)",
+    "ogl-3": "Open Government Licence v3.0",
+    "facts": "Official guidance, used for facts only",
+    "cc-by-sa": "CC BY-SA 4.0, used for facts only",
+    "public-domain": "Public domain"
+  },
+  "credits": {
+    "title": "Knowledge sources and image credits",
+    "lede": "All article texts are original summaries. Photos come from Wikimedia Commons under the licences shown; diagrams were drawn for this app.",
+    "images": "Images",
+    "sources": "Sources",
+    "usedIn": "Used in: {list}",
+    "own": "{count} diagrams drawn for this app (MIT licence)"
+  },
+  "search": {
+    "article": "Knowledge article"
+  },
+  "cats": {
+    "water": "Water",
+    "fire": "Fire and heat",
+    "shelter": "Shelter and warmth",
+    "food": "Food and storage",
+    "firstaid": "First aid",
+    "nav": "Navigation and signaling",
+    "knots": "Knots and tools",
+    "hygiene": "Hygiene and sanitation",
+    "power": "Power and light",
+    "comms": "Communication",
+    "planning": "Go-bag and pets"
+  },
+  "a": {
+    "water-boil": {
+      "t": "Boil water to make it safe",
+      "i": "When tap water is unsafe or unavailable, boiling is the most reliable way to kill germs. It does not remove chemicals, fuel or salt.",
+      "s": {
+        "1": "If the water is cloudy, let it settle first. Then pour the clear part through a clean cloth, paper towel or coffee filter.",
+        "2": "Bring it to a rolling boil: large bubbles that keep breaking the surface even when you stir.",
+        "3": "Keep it boiling for 1 minute. At high altitude boil for 3 minutes. CDC uses 3 minutes above about 2,000 m (6,500 ft); EPA already from a lower altitude, so if in doubt, boil for 3 minutes.",
+        "4": "Let it cool with a lid on. Only add ice made from safe water.",
+        "5": "Store it in clean containers with tight lids. Pouring it back and forth between two clean containers improves the flat taste."
+      },
+      "w": {
+        "1": "Boiling does not make water safe if it contains fuel, toxic chemicals or industrial pollution. Use another source and follow your local health authority.",
+        "2": "Never drink, cook with or wash in water from radiators or the heating system."
+      }
+    },
+    "water-bleach": {
+      "t": "Disinfect water with household bleach",
+      "i": "If you cannot boil, plain unscented household chlorine bleach can disinfect clear water. The label must state the sodium hypochlorite strength. Where suitable bleach is hard to find, water purification tablets used as the pack says are an alternative.",
+      "s": {
+        "1": "Use only unscented bleach. Avoid scented, colour-safe or splash-less products and bleach with added cleaners.",
+        "2": "Clear the water first: let cloudy water settle, then pour it through a clean cloth or coffee filter.",
+        "3": "CDC dose for 5 to 9 % bleach: 2 drops per litre, or 8 drops per US gallon (3.8 litres). EPA lists 6 drops per gallon for 8.25 % bleach. If your bottle gives instructions, follow them.",
+        "4": "Double the dose if the water is cloudy, coloured or very cold.",
+        "5": "Stir and wait at least 30 minutes. The water should smell slightly of chlorine. If not, EPA advises repeating the dose and waiting another 15 minutes.",
+        "6": "Keep a clean dropper only for this job, labelled, and store bleach out of reach of children."
+      },
+      "w": {
+        "1": "Never mix bleach with other cleaning products, especially ammonia or acids: dangerous gases can form.",
+        "2": "Chlorine does not reliably kill some parasites such as Cryptosporidium and does not remove chemicals. Boiling is the better choice when possible."
+      }
+    },
+    "water-store": {
+      "t": "Store drinking water",
+      "i": "Ready.gov recommends at least 1 US gallon (about 3.8 litres) per person per day for several days, for drinking and hygiene. Recommended amounts differ by country; the Plan section shows the figure for yours.",
+      "s": {
+        "1": "Keep bought bottled water sealed in its original container, in a cool, dark place, and note the date.",
+        "2": "For water you bottle yourself, use food-grade containers with tight lids. Never reuse containers that held chemicals.",
+        "3": "Wash containers with dish soap and rinse. Then sanitise them: Ready.gov uses 1 teaspoon of unscented bleach in 1 quart (about 1 litre) of water, swirled over all inside surfaces.",
+        "4": "Fill with safe tap water, close tightly and label with the contents and date.",
+        "5": "Replace water you bottled yourself every 6 months.",
+        "6": "Store containers away from fuel, pesticides and direct sunlight, and plan extra water for pets."
+      },
+      "w": {
+        "1": "Only drink stored water from containers that are intact and still sealed. If in doubt, treat it before use."
+      }
+    },
+    "fire-outdoor": {
+      "t": "Build and put out a safe outdoor fire",
+      "i": "Fire needs heat, fuel and oxygen. Take one away and it goes out. Before you light anything, check local fire bans and the weather: no fires in dry or windy conditions.",
+      "s": {
+        "1": "Use an existing fire ring if there is one. Otherwise choose a flat spot with open sky above, at least 15 ft (about 4.5 m) from tents, bushes and low branches.",
+        "2": "Clear a circle about 10 ft (3 m) across down to bare soil and ring the fire with stones or a metal ring.",
+        "3": "Have a bucket of water and a shovel ready before you strike a match.",
+        "4": "Place tinder in the centre, lean thin kindling over it, light the tinder at its base and add larger dead wood slowly. Keep the fire small.",
+        "5": "Use only dead wood lying on the ground. Never use petrol or other flammable liquids, and never leave the fire unattended.",
+        "6": "To put it out: drown it with water until the hissing stops, stir the ashes with the shovel, drown again, then hold the back of your hand close above. If it is too hot to touch, it is too hot to leave."
+      },
+      "w": {
+        "1": "Never use fires, grills or stoves inside tents, vehicles or closed rooms. Carbon monoxide can kill.",
+        "2": "Do not rely on covering a fire with soil or sand alone. Embers can smoulder underneath and flare up later."
+      }
+    },
+    "heat-indoor": {
+      "t": "Heat your home safely in an outage",
+      "i": "Carbon monoxide (CO) is invisible and has no smell. The most dangerous mistakes in power cuts are fuel-burning devices used indoors.",
+      "s": {
+        "1": "Never heat the home with charcoal, camping stoves, portable flameless chemical heaters, a gas oven, or any stove or fireplace without a flue.",
+        "2": "Run generators only outdoors, more than 20 ft (about 6 m) from windows, doors and vents. Never in the house or garage, even with doors open.",
+        "3": "Fit battery-powered or battery-backup CO alarms near every sleeping area and on every level. Test them, and replace them as the maker says or every 5 years.",
+        "4": "Gather in one room that is easy to keep warm, close off unused rooms, cover windows at night, and use layers, hats and blankets.",
+        "5": "If heat or cold is extreme, go to a community warming or cooling place. Local authorities announce where they are.",
+        "6": "Have chimneys and gas, oil or coal appliances checked every year."
+      },
+      "w": {
+        "1": "CO poisoning feels like flu: headache, dizziness, weakness, nausea, vomiting, chest pain, confusion. If the alarm sounds or someone has symptoms, get everyone outside into fresh air at once and call the emergency number.",
+        "2": "People who are asleep or have been drinking alcohol can die from CO before they notice any symptoms."
+      }
+    },
+    "stay-warm": {
+      "t": "Stay warm: layers and insulation",
+      "i": "Several thin layers trap more warm air than one thick layer and let you adjust before you sweat. The US Army survival manual sums it up as COLD.",
+      "s": {
+        "1": "C, clean: dirt and grease crush the air pockets that keep you warm.",
+        "2": "O, avoid overheating: open your jacket or remove a layer before you start to sweat. Damp clothing loses its warmth.",
+        "3": "L, loose and in layers: a base layer, a warm middle layer and a wind- and water-resistant outer layer. Tight clothing and boots reduce circulation.",
+        "4": "D, dry: brush off snow before going indoors and change out of wet clothing quickly.",
+        "5": "Cover head, face and neck. Mittens are warmer than gloves, and cuffs should be snug at the wrist.",
+        "6": "Insulate yourself from the ground: sit and sleep on a mat, folded cardboard, a blanket or dry leaves."
+      },
+      "w": {
+        "1": "Watch for frostbite: redness or pain first, then white or grey-yellow skin that feels firm or waxy, and numbness. Do not rub it, and do not warm it with a heater, stove or heating pad. Seek medical help."
+      }
+    },
+    "shelter-outdoor": {
+      "t": "Improvise a shelter outdoors",
+      "i": "A shelter has three jobs: keep you dry, out of the wind and off the cold ground. Staying where searchers can find you usually matters more than building something elaborate.",
+      "s": {
+        "1": "Avoid hollows, ravines and dry stream beds: cold air collects in low ground and water can rush through. Look up for dead branches and loose rocks.",
+        "2": "Use what is already there: the sheltered side of a rock, dense evergreens, a fallen tree.",
+        "3": "Tarp or poncho lean-to: tie a line between two trees about waist high, hang the sheet over it and peg the lower edge down, with the back facing into the wind.",
+        "4": "Make a thick layer of insulation underneath before you lie down: leaves, pine needles, a mat or spare clothing.",
+        "5": "Keep it small. A small space is easier to keep warm with your own body heat.",
+        "6": "Make it visible from far away with bright clothing or a ground signal."
+      },
+      "w": {
+        "1": "Never use a stove, grill or fire inside a closed shelter, tent or car.",
+        "2": "If you are lost, stay put and shelter where you are rather than walking further."
+      }
+    },
+    "hypothermia": {
+      "t": "Recognise and help with hypothermia",
+      "i": "Hypothermia means the body loses heat faster than it can produce it. It can happen even above freezing when someone is wet, exhausted or cannot move.",
+      "s": {
+        "1": "Signs in adults: shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech, drowsiness. In babies: bright red, cold skin and very low energy.",
+        "2": "Call the emergency number. A body temperature below 35 °C (95 °F) needs medical care immediately.",
+        "3": "Move the person somewhere warm and dry, out of the wind, and insulate them from the ground.",
+        "4": "Remove wet clothing. Warm the centre of the body first: chest, neck, head and groin, under dry blankets and clothing.",
+        "5": "Warm drinks can help if the person is fully awake. No alcohol, and never give drinks to someone who is unconscious.",
+        "6": "Once their temperature rises, keep them dry and wrapped up, including head and neck."
+      },
+      "w": {
+        "1": "If the person is unconscious and not breathing normally, start CPR, even if they appear dead, and continue until help arrives.",
+        "2": "Handle the person gently and do not rub arms and legs."
+      }
+    },
+    "food-outage": {
+      "t": "Keep food safe in a power outage",
+      "i": "Cold food stays safe longest when the doors stay shut. These are the USDA rules of thumb.",
+      "s": {
+        "1": "Keep fridge and freezer doors closed as much as possible.",
+        "2": "A closed fridge keeps food safe for about 4 hours. A full freezer holds its temperature for about 48 hours, a half-full one for about 24 hours.",
+        "3": "Use appliance thermometers: the fridge should be at 4 °C (40 °F) or colder, the freezer at -18 °C (0 °F) or colder.",
+        "4": "Ice, frozen water bottles and a cool box extend the cold time. Keep frozen food packed together.",
+        "5": "After 4 hours without power, throw away perishable chilled food such as meat, fish, milk, eggs and leftovers.",
+        "6": "Thawed food that still has ice crystals or is at 4 °C (40 °F) or below can be refrozen or cooked."
+      },
+      "w": {
+        "1": "Never taste food to find out whether it is safe. When in doubt, throw it out.",
+        "2": "Medicines that need refrigeration: Ready.gov advises discarding them after more than a day without power unless the label says otherwise. Ask a pharmacist and plan a backup in advance."
+      }
+    },
+    "cook-no-power": {
+      "t": "Cook without power, safely",
+      "i": "Camping stoves, grills and charcoal belong outdoors. The easiest outage meals need little or no cooking.",
+      "s": {
+        "1": "Stock food you can eat cold or with just hot water: canned meals, crackers, nut butter, dried fruit, instant oats.",
+        "2": "Keep a manual can opener with your supplies.",
+        "3": "Use camping stoves, gas grills and charcoal only outdoors, away from windows, doors and anything that can burn.",
+        "4": "Cook with a lid on: it is faster and saves fuel. Cook only what you will eat, as leftovers cannot be kept cold.",
+        "5": "Store fuel canisters in a cool, ventilated place away from living areas, and check stove connections before use.",
+        "6": "Wash your hands before handling food and use safe water for cooking and washing up."
+      },
+      "w": {
+        "1": "Never use a grill, charcoal or camping stove indoors, in a garage, tent or enclosed balcony. Carbon monoxide can kill.",
+        "2": "Never leave a lit stove unattended. If a pan catches fire, cover it with a lid or baking tray to smother it. Never pour water on burning fat."
+      }
+    },
+    "bleeding": {
+      "t": "Control severe bleeding",
+      "i": "Heavy bleeding can become life-threatening within minutes. Firm, direct pressure is the most important thing you can do.",
+      "s": {
+        "1": "Check that it is safe to help. Use gloves if you have them.",
+        "2": "Call the emergency number, or ask someone else to call while you act.",
+        "3": "Find where the blood is coming from. Open or remove clothing if needed.",
+        "4": "Press firmly and directly on the wound with a clean cloth, dressing or your hands, and keep pressing without letting go to check.",
+        "5": "If blood soaks through, do not remove the cloth. Put more on top and keep pressing.",
+        "6": "Keep the person lying down and warm, and reassure them until help takes over."
+      },
+      "w": {
+        "1": "Bleeding from an arm or leg that pressure does not stop can be life-threatening. Tourniquets save lives when used correctly, so learn how to apply one in a first aid or bleeding control course.",
+        "2": "Do not remove objects stuck in a wound. Press around them instead."
+      }
+    },
+    "burns": {
+      "t": "Cool and cover a burn",
+      "i": "Cool water, applied quickly and for long enough, limits the damage. These steps follow NHS advice.",
+      "s": {
+        "1": "Hold the burn under cool running water for 20 minutes, as soon as possible. If there is no running water, use cool bottled water or a wet towel.",
+        "2": "Remove clothing or jewellery near the burn, but leave anything that is stuck to the skin.",
+        "3": "Keep the person warm while you cool the burn itself.",
+        "4": "Once cooled, lay cling film loosely over the burn. Do not wrap it around a limb.",
+        "5": "Painkillers such as paracetamol or ibuprofen can help, following the pack instructions."
+      },
+      "w": {
+        "1": "Call the emergency number for burns that are large or deep, on the face, genitals or bottom, or caused by chemicals or electricity.",
+        "2": "Do not put creams, oils or butter on a burn, do not use sticky plasters, and do not burst blisters."
+      }
+    },
+    "recovery-position": {
+      "t": "Recovery position",
+      "i": "For someone who is unresponsive but breathing normally. Lying on their side keeps the airway open and lets fluids drain from the mouth.",
+      "s": {
+        "1": "Kneel beside them and straighten their legs. Remove glasses and bulky items from their pockets.",
+        "2": "Place the arm nearest to you at a right angle to the body, elbow bent, palm up.",
+        "3": "Bring the far arm across the chest and hold the back of that hand against the cheek nearest to you.",
+        "4": "With your other hand, pull up the far knee so the foot is flat on the floor.",
+        "5": "Keeping the hand against the cheek, pull the far leg to roll them towards you onto their side. Bend the top leg to a right angle.",
+        "6": "Tilt the head back gently and lift the chin to keep the airway open. Call the emergency number if nobody has yet, and keep checking their breathing."
+      },
+      "w": {
+        "1": "If they stop breathing normally, call for help and start CPR straight away.",
+        "2": "If they stay in this position for 30 minutes, roll them onto the other side."
+      }
+    },
+    "cpr": {
+      "t": "CPR: call, push, shock",
+      "i": "When someone is unresponsive and not breathing normally, starting chest compressions at once and getting a defibrillator (AED) gives them the best chance.",
+      "s": {
+        "1": "Check that it is safe. Shake their shoulders and ask loudly whether they are all right.",
+        "2": "Shout for help and call the emergency number (112 in Europe), with the phone on speaker.",
+        "3": "Tilt the head back, lift the chin and check for normal breathing for up to 10 seconds. Occasional gasps are not normal breathing.",
+        "4": "Send someone to fetch a defibrillator. Do not leave the person yourself.",
+        "5": "Put the heel of one hand in the centre of the chest, the other hand on top. Press down 5 to 6 cm at 100 to 120 compressions per minute and let the chest rise fully.",
+        "6": "If you are trained, give 2 rescue breaths after every 30 compressions. Otherwise keep doing continuous compressions.",
+        "7": "Switch on the defibrillator as soon as it arrives and follow its voice prompts. Keep going until help takes over or the person breathes normally; swap helpers every 1 to 2 minutes."
+      },
+      "w": {
+        "1": "Do not hesitate: chest compressions done imperfectly are far better than none.",
+        "2": "Children and babies need adapted techniques. A first aid course teaches them safely."
+      }
+    },
+    "heat-illness": {
+      "t": "Heat exhaustion and heat stroke",
+      "i": "Heat exhaustion can turn into heat stroke, which is a medical emergency. Know the difference.",
+      "s": {
+        "1": "Heat exhaustion: heavy sweating, cold, pale and clammy skin, fast weak pulse, nausea or vomiting, muscle cramps, tiredness, dizziness, headache, fainting.",
+        "2": "Help: move to a cooler place, loosen clothing, put cool wet cloths on the body and sip water.",
+        "3": "Get medical help right away if they are vomiting, symptoms get worse or last longer than 1 hour.",
+        "4": "Heat stroke: body temperature of 39.4 °C (103 °F) or higher, hot red skin that is dry or damp, fast strong pulse, headache, dizziness, nausea, confusion, losing consciousness.",
+        "5": "Heat stroke: call the emergency number, move the person somewhere cooler and lower their temperature with cool cloths or a cool bath.",
+        "6": "Prevention: drink regularly, rest in the shade, check on older neighbours, and never leave anyone, including pets, in a parked car."
+      },
+      "w": {
+        "1": "Do not give someone with suspected heat stroke anything to drink.",
+        "2": "Heat stroke can cause permanent damage or death without emergency treatment."
+      }
+    },
+    "map-compass": {
+      "t": "Map and compass basics",
+      "i": "Phones and GPS fail when batteries die or the signal drops. A paper map and a simple baseplate compass work without power.",
+      "s": {
+        "1": "Carry a paper map of your area in a waterproof bag.",
+        "2": "Orient the map: lay the compass on it and turn map and compass together until north on the map points the same way as the north end of the needle.",
+        "3": "Mind the declination: the map margin shows the angle between map north and magnetic north. It differs by place and changes over the years.",
+        "4": "Take a bearing: put the compass edge on the line from you to your goal, turn the dial until its lines match map north, then turn yourself until the needle sits in the orienting arrow and walk where the travel arrow points.",
+        "5": "Pick a landmark in that direction, walk to it, and repeat.",
+        "6": "Use handrails: follow linear features such as paths, streams, fences or ridges that lead towards your goal, and note a catching feature beyond it, such as a road, that tells you that you have gone too far."
+      },
+      "w": {
+        "1": "Keep the compass away from metal, magnets, phones and vehicles: they deflect the needle.",
+        "2": "Practise in a familiar place before you need it."
+      }
+    },
+    "sun-direction": {
+      "t": "Find direction with the sun",
+      "i": "The sun rises roughly in the east and sets roughly in the west, with seasonal variation. The shadow-stick method from the US Army survival manual gives a usable east-west line.",
+      "s": {
+        "1": "Push a straight stick about 1 m long upright into level ground where it casts a clear shadow.",
+        "2": "Mark the tip of the shadow with a stone or twig. This first mark is west.",
+        "3": "Wait 10 to 15 minutes until the shadow tip has moved a few centimetres, and mark the new tip.",
+        "4": "Draw a line through both marks: that is roughly east-west.",
+        "5": "Stand with the first mark on your left and the second on your right: you are now facing roughly north.",
+        "6": "At midday the sun is due south in the northern hemisphere and due north in the southern hemisphere."
+      },
+      "w": {
+        "1": "This gives an approximate direction only. Use it as a cross-check, and prefer a map and compass when you have them."
+      }
+    },
+    "lost": {
+      "t": "If you get lost: STOP",
+      "i": "Panic is the greatest danger. The US Forest Service teaches a simple sequence: stop, think, observe, plan.",
+      "s": {
+        "1": "Stop as soon as you realise you may be lost. Stay calm, sit down, drink and eat something.",
+        "2": "Think: how did you get here? Which landmarks should you be able to see?",
+        "3": "Observe: use your map and compass if you have them. Do not walk aimlessly; if you are on a trail, stay on it.",
+        "4": "Plan: only move along a route you are sure of. Otherwise stay where you are, especially at nightfall, when injured or exhausted. Moving makes it harder for searchers to find you.",
+        "5": "Make yourself easy to find: stay in the open, wear bright colours and use a whistle.",
+        "6": "Before every trip, tell someone your destination, route, return time, vehicle and number of people."
+      },
+      "w": {
+        "1": "Teach children to hug a tree: stay in one place, keep warm, and answer when someone calls."
+      }
+    },
+    "signal-help": {
+      "t": "Signal for help",
+      "i": "Three of anything, whether whistle blasts, flashes or fires, is a widely recognised distress signal. Signals carry much farther than a voice.",
+      "s": {
+        "1": "Whistle: three blasts, pause, repeat. A whistle saves energy, and the US Army manual reports whistles heard up to 1.6 km away.",
+        "2": "Signal mirror: reflect sunlight towards an aircraft, vehicle or searchers. Hold your other hand out in a V towards the target and sweep the flash across it. Under ideal conditions pilots have reported flashes up to 160 km away.",
+        "3": "At night: flash SOS with a torch, three short, three long, three short, and repeat.",
+        "4": "Ground signals for aircraft: in an open area, lay out large shapes in contrasting material. V means you need assistance; X means you need medical assistance. The manual suggests lines at least 1 m wide and 6 m long.",
+        "5": "Make yourself big and contrasting: spread bright clothing in a geometric pattern, or stamp letters into snow.",
+        "6": "Phone: call the emergency number if you have a signal. A text message may get through when a call does not. Save battery between attempts."
+      },
+      "w": {
+        "1": "Never light signal fires in dry conditions or close to vegetation. A wildfire endangers you and your rescuers."
+      }
+    },
+    "knot-bowline": {
+      "t": "Bowline: a fixed loop",
+      "i": "The bowline ties a loop at the end of a rope that does not slip or tighten under load and is easy to untie afterwards.",
+      "s": {
+        "1": "Make a small loop in the standing part, with the part towards the end lying on top.",
+        "2": "Pass the working end up through the small loop from underneath.",
+        "3": "Take it around behind the standing part.",
+        "4": "Bring it back down through the small loop, the same way it came up.",
+        "5": "Hold the end and the big loop together and pull the standing part to tighten. Leave a long tail."
+      },
+      "w": {
+        "1": "A bowline can shake loose when it is not under load. Check it before you rely on it. Improvised knots are not for climbing or lifting people; that needs training and proper equipment."
+      }
+    },
+    "knot-hitches": {
+      "t": "Clove hitch and taut-line hitch",
+      "i": "Two hitches for tying a rope to a post or making an adjustable guyline, for example for a tarp.",
+      "s": {
+        "1": "Clove hitch: wrap the rope around the post.",
+        "2": "Cross over the first wrap and go around the post a second time.",
+        "3": "Tuck the end under the second wrap so that both ends leave between the turns in opposite directions. Pull tight.",
+        "4": "Taut-line hitch: pass the rope around a stake or tree. Inside the loop, wrap the end twice around the standing part, working towards the anchor.",
+        "5": "Make one more wrap around the standing part outside the first two, and tighten.",
+        "6": "Slide the hitch along the line to tension or slacken it. Under load it holds its place."
+      },
+      "w": {
+        "1": "A clove hitch can slip or roll when the pull changes direction. For anything important, secure it with extra half hitches or choose another knot."
+      }
+    },
+    "knot-bends": {
+      "t": "Square knot and sheet bend",
+      "i": "The square (reef) knot is for binding, such as bandages or bundles. To join two ropes, use the sheet bend.",
+      "s": {
+        "1": "Square knot: right over left and under, then left over right and under.",
+        "2": "Check: both ends of each rope lie on the same side. If not, it is a granny knot, which slips.",
+        "3": "Sheet bend: make a U-shaped bend in the thicker or stiffer rope.",
+        "4": "Pass the thinner rope up through the bend, around behind both of its legs, and tuck it under itself, not through the bend.",
+        "5": "Pull all four parts tight. For slippery rope, add a second turn (double sheet bend)."
+      },
+      "w": {
+        "1": "Never use a square knot to join two ropes that will carry a load or a person. It can slip apart, especially with ropes of different thickness. Use a sheet bend instead."
+      }
+    },
+    "tool-safety": {
+      "t": "Knife, axe and saw safety",
+      "i": "Most injuries come from dull tools, hurried work or poor footing. The US Forest Service axe manual puts it plainly: be very afraid of a dull axe.",
+      "s": {
+        "1": "Keep blades sharp. A dull blade needs more force and slips more easily.",
+        "2": "Cut away from your body and keep your other hand behind the blade. Close or sheathe the knife when you are not using it, and pass it handle first.",
+        "3": "Before chopping, clear branches and brush from the whole swing area, including overhead, and chop only well clear of other people.",
+        "4": "Stand with your feet about shoulder-width apart and start with gentle swings to judge distance. Split wood on a chopping block, not on the ground.",
+        "5": "Wear sturdy boots, gloves and eye protection. Stop when you are tired or the light is poor.",
+        "6": "Carry an axe sheathed, at its balance point with the edge pointing down, not on your shoulder. Never leave it lying in the open."
+      },
+      "w": {
+        "1": "Never try to catch a falling knife or axe. Step back and let it fall."
+      }
+    },
+    "emergency-toilet": {
+      "t": "Make an emergency toilet",
+      "i": "When water or sewers fail, a lined bucket or toilet bowl keeps waste contained and prevents illness. This method follows public health guidance.",
+      "s": {
+        "1": "If sewer lines may be damaged, do not flush. Turn off the toilet's water valve.",
+        "2": "Line the toilet bowl or a sturdy bucket with two heavy-duty plastic bin bags.",
+        "3": "Put absorbent material in the bottom and add more after each use: cat litter, sawdust or shredded paper.",
+        "4": "Keep a lid on between uses. Toilet paper goes into the bag too.",
+        "5": "At the end of each day, tie the bags securely and store them in a covered container outdoors, away from food, water, children and pets, until officials say how to dispose of them.",
+        "6": "Wash or sanitise your hands every time."
+      },
+      "w": {
+        "1": "Do not empty waste into gardens, drains or waterways, and do not bury it in towns. Follow the disposal instructions of local authorities.",
+        "2": "Keep strong bags, ties and absorbent material in your supplies now."
+      }
+    },
+    "clean-hands": {
+      "t": "Clean hands without running water",
+      "i": "Clean hands prevent many infections, especially when water is scarce and many people share a space.",
+      "s": {
+        "1": "Wash with soap and water whenever you can: wet, lather, scrub for at least 20 seconds, rinse and dry.",
+        "2": "If tap water is unsafe, use boiled, disinfected or bottled water for handwashing.",
+        "3": "Save water with a jug: one person pours a thin stream while the other washes over a bowl.",
+        "4": "Without soap and water, use hand sanitiser with at least 60 % alcohol. Rub it over all surfaces of the hands until dry.",
+        "5": "Sanitiser works poorly on visibly dirty or greasy hands. Wipe off dirt first and wash as soon as you can.",
+        "6": "Clean your hands before preparing food or eating, after using the toilet, after caring for someone sick, and after handling rubbish or animals."
+      },
+      "w": {
+        "1": "Sanitiser does not remove all germs, such as norovirus, or chemicals. Keep it out of reach of children: swallowing it is dangerous."
+      }
+    },
+    "battery-care": {
+      "t": "Battery and power bank care",
+      "i": "Power banks and spare batteries keep phones, radios and lights running. Lithium-ion batteries need some care to stay safe.",
+      "s": {
+        "1": "Top up stored power banks regularly, and keep spare batteries in their original packaging.",
+        "2": "Choose certified products and use a suitable charger from a reputable supplier.",
+        "3": "Do not charge below 0 °C (32 °F) or above 40 °C (105 °F). Charge on a hard surface and unplug a device that gets noticeably hot.",
+        "4": "Store batteries at room temperature, away from anything that can burn, out of direct sunlight and hot cars. In the cold, carry devices inside your clothing.",
+        "5": "Save power: lower screen brightness, use power-saving or flight mode, and switch off what you do not need.",
+        "6": "Do not throw lithium-ion batteries in the household rubbish. Take them to a battery collection point."
+      },
+      "w": {
+        "1": "Stop using a battery that smells, changes colour or shape, leaks, gets too hot or makes odd noises.",
+        "2": "If a battery smokes or burns, move away from it and call the emergency number."
+      }
+    },
+    "safe-lighting": {
+      "t": "Safe light in a power cut",
+      "i": "Candles are a fire risk, and USFA advises torches instead of candles during power outages.",
+      "s": {
+        "1": "Use torches and LED lanterns, not candles.",
+        "2": "Have a torch for every household member, plus spare batteries.",
+        "3": "Headlamps keep both hands free for cooking, first aid or stairs.",
+        "4": "If you do use candles, put them in stable holders, at least 30 cm (12 in) from anything that can burn, where they cannot be knocked over.",
+        "5": "Blow candles out when you leave the room or go to sleep, and do not use them in bedrooms.",
+        "6": "Battery-powered flameless candles give a similar light without the fire risk."
+      },
+      "w": {
+        "1": "Never use fuel lamps, generators or camping heaters indoors."
+      }
+    },
+    "radio-broadcasts": {
+      "t": "Radio, alerts and staying in touch",
+      "i": "When the mobile network or power fails, radio is often the most reliable source of official information.",
+      "s": {
+        "1": "Keep a battery-powered or hand-crank radio and spare batteries.",
+        "2": "Find out which stations broadcast official warnings in your area and write down their frequencies.",
+        "3": "Turn on public emergency alerts on your phone, such as cell broadcast. The Sources tab lists the warning channels for your country.",
+        "4": "Switch the radio off between bulletins to save batteries.",
+        "5": "For anything that is not an emergency, send a text message instead of calling. Keep calls short and do not redial again and again.",
+        "6": "Agree on a contact person outside your area whom everyone in the family can reach."
+      },
+      "w": {
+        "1": "Rely on official sources. Rumours spread quickly on social media; check before you pass anything on."
+      }
+    },
+    "go-bag": {
+      "t": "Pack a go-bag",
+      "i": "A go-bag holds what you need if you must leave home quickly. Keep it in a fixed place everyone knows.",
+      "s": {
+        "1": "Water and easy-to-eat food for several days, plus a manual can opener.",
+        "2": "Torch, battery or crank radio, spare batteries, phone charger and power bank.",
+        "3": "First aid kit, a supply of your regular medicines and spare glasses.",
+        "4": "Copies of important documents in a waterproof bag, some cash, and emergency contacts on paper.",
+        "5": "Warm clothes, rain gear, sturdy shoes, a blanket, a whistle, dust masks, wet wipes, bin bags and ties.",
+        "6": "Check the bag every year: replace expired items and adapt it to changes in your family."
+      },
+      "w": {
+        "1": "Pack it so you can actually carry it. Several smaller bags are better than one that is too heavy."
+      }
+    },
+    "pets": {
+      "t": "Pets in emergencies",
+      "i": "Pets depend on you. Many public shelters and hotels do not accept animals, so plan ahead.",
+      "s": {
+        "1": "Have your pet microchipped and keep the contact details current, including a contact outside your area.",
+        "2": "Pet kit: several days of food and water in waterproof containers, a bowl, medicines, collar with ID, leash or harness, and copies of records.",
+        "3": "A sturdy carrier for each pet. Practise putting them in it calmly.",
+        "4": "Find out in advance where you could go with pets: friends outside the area, pet-friendly hotels, shelters that accept animals.",
+        "5": "If you evacuate, take your pets with you. Left behind, they may be lost or injured.",
+        "6": "Keep two kits if you can: a larger one for staying at home and a lighter one for evacuation."
+      },
+      "w": {
+        "1": "Never leave animals in a parked car, even for a short time."
+      }
+    }
+  }
+}

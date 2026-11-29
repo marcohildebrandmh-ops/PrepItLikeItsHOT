@@ -57,6 +57,8 @@ Der Tab **Haltbarkeit** gruppiert Artikel in „Abgelaufen“, „In 30 Tagen“
 
 Die Ratgeber umfassen 15 Szenarien (großflächiger Stromausfall, lokaler Stromausfall, Hochwasser, Sturm oder Hurrikan, Wald- und Flächenbrand, Erdbeben, Tsunami, Vulkanasche, Pandemie, Versorgungsengpass, Chemieunfall oder Gasaustritt, Freisetzung von Radioaktivität, atomare Detonation, Sonnensturm, Stromausfall im Winter), die amtliche Checkliste deines Landes abgeglichen mit deinen Vorräten, einen Ländervergleich zu empfohlenen Tagen und Wassermengen, die Quellenliste und Druckvorlagen (Notfallkarte, Checkliste zum Ausdrucken, Familien-Notfallplan).
 
+Ratgeber > Wissen enthält 30 bebilderte Anleitungen, die auch offline funktionieren: Wasser (abkochen, desinfizieren, lagern), Feuer und sicheres Heizen in Innenräumen, warm bleiben und Notunterkunft, Lebensmittelsicherheit bei Stromausfall und Kochen ohne Strom, Erste Hilfe (Blutungen, Verbrennungen, stabile Seitenlage, Wiederbelebung, Hitzeerkrankungen, Unterkühlung), Karte und Kompass, Himmelsrichtung mit der Sonne, Verhalten bei Orientierungsverlust, Hilfe signalisieren, Knoten, sicherer Umgang mit Werkzeug, Nottoilette und Händehygiene, Akkus und sichere Beleuchtung, Notfallsender, Notgepäck und Haustiere. Die Texte sind eigene Zusammenfassungen amtlicher und frei lizenzierter Quellen (überwiegend gemeinfreie Werke von US-Behörden und NHS-Inhalte unter der Open Government Licence); die Abbildungen sind eigene SVG-Zeichnungen oder frei lizenzierte Fotos von Wikimedia Commons, jeweils mit Bildnachweis. Vollständige Liste: [SOURCES.md, Abschnitt 9](SOURCES.md#9-knowledge-articles-and-image-credits).
+
 ### Karte & Risiko
 
 ![Karte mit Orten in der Nähe](docs/img/map-layers.png)
@@ -88,7 +90,7 @@ Der Tab **Vergleich** stellt deinen Standort und einen zweiten Ort im selben Sze
 ![Einstellungen, Tab Schlüssel](docs/img/settings-keys.png)
 *Einstellungen > Schlüssel: der Hinweis, dass der Speicher zum ganzen Web-Ursprung gehört, der Hinweis, dass Schlüssel in diesem Browser bleiben, und deine eigene CORS-Proxy-Vorlage; darunter folgen NASA-FIRMS-, DONKI- und weitere Schlüssel, jeweils mit „Verbindung testen“.*
 
-Tabs der Einstellungen: Allgemein (Sprache, Land, Einheiten, Bewegung, Aktualisierung der Meldungen, Ticker), Schlüssel, KI, Quellen, Ebenen (Suchradius, Overpass-Server, eigene Ebenen), Daten (Sicherung, Wiederherstellung, Speicher, alles löschen) und Über (Haftungsausschluss, Version, Danksagungen).
+Tabs der Einstellungen: Allgemein (Sprache, Land, Design, Einheiten, Bewegung, Aktualisierung der Meldungen, Ticker), Schlüssel, KI, Quellen, Ebenen (Suchradius, Overpass-Server, eigene Ebenen), Daten (Sicherung, Wiederherstellung, Speicher, alles löschen) und Über (Haftungsausschluss, Version, Danksagungen). Beim Design hast du die Wahl zwischen Editorial (hell), Defcon (dunkel, taktisch) und Systemeinstellung.
 
 ### Installation und Smartphone-Ansicht
 
@@ -298,6 +300,7 @@ Der Code von PREPPER steht unter der MIT-Lizenz, siehe [LICENSE](LICENSE).
 | Leaflet 1.9.4 | BSD-2-Clause |
 | Lucide-Icons (lucide-static 0.468.0) | ISC |
 | @zxing/library 0.23.0, 1D-Teilmenge | Apache-2.0 |
+| Fotos im Bereich Wissen von Wikimedia Commons (Urheber in SOURCES.md Abschnitt 9 und in der App) | CC BY-SA 4.0, CC BY-SA 2.0, CC BY 2.0, CC0, gemeinfrei |
 | ts-custom-error 3.3.1 (mit ZXing gebündelt) | MIT |
 | NOAA (NWS, SWPC, NHC, Tsunami-Warnzentren), USGS | Werke der US-Regierung, gemeinfrei |
 | NASA EONET, FIRMS, DONKI | NASA Open Data (kein Urheberrecht, Nennung erbeten) |

@@ -1,0 +1,522 @@
+{
+  "kicker": "Conocimiento",
+  "title": "Saber práctico, también sin conexión",
+  "lede": "Guías breves e ilustradas sobre agua, calor, primeros auxilios, orientación y más. Todo se guarda en la aplicación y sigue disponible sin conexión.",
+  "disclaimer": "Estos resúmenes no sustituyen un curso de primeros auxilios, las normas locales ni las instrucciones de los servicios de emergencia. En una emergencia, llama primero al número de emergencias.",
+  "filterLabel": "Temas",
+  "all": "Todos los temas",
+  "count_one": "{count} artículo",
+  "count_other": "{count} artículos",
+  "stepsLabel": "Pasos",
+  "safetyLabel": "Seguridad",
+  "sourcesLabel": "Fuentes y licencia",
+  "retrieved": "consultado el {date}",
+  "textNote": "Texto: resumen original escrito para esta aplicación (licencia MIT), basado en las fuentes indicadas.",
+  "photo": "Foto",
+  "illustration": "Ilustración",
+  "ownIllustration": "Ilustración: dibujada para esta aplicación (licencia MIT)",
+  "print": "Imprimir artículo",
+  "related": "Ver también",
+  "empty": "No hay artículos en este tema.",
+  "levels": {
+    "critical": "Peligro",
+    "warning": "Aviso",
+    "watch": "Nota"
+  },
+  "lic": {
+    "pd-us": "Dominio público (obra del Gobierno de EE. UU.)",
+    "ogl-3": "Open Government Licence v3.0",
+    "facts": "Recomendación oficial, solo se usan los datos",
+    "cc-by-sa": "CC BY-SA 4.0, solo se usan los datos",
+    "public-domain": "Dominio público"
+  },
+  "credits": {
+    "title": "Fuentes y créditos de imágenes",
+    "lede": "Todos los textos son resúmenes originales. Las fotos proceden de Wikimedia Commons con las licencias indicadas; los diagramas se dibujaron para esta aplicación.",
+    "images": "Imágenes",
+    "sources": "Fuentes",
+    "usedIn": "Se usa en: {list}",
+    "own": "{count} diagramas dibujados para esta aplicación (licencia MIT)"
+  },
+  "search": {
+    "article": "Artículo de conocimiento"
+  },
+  "cats": {
+    "water": "Agua",
+    "fire": "Fuego y calor",
+    "shelter": "Refugio y abrigo",
+    "food": "Alimentos y reservas",
+    "firstaid": "Primeros auxilios",
+    "nav": "Orientación y señales",
+    "knots": "Nudos y herramientas",
+    "hygiene": "Higiene y saneamiento",
+    "power": "Energía y luz",
+    "comms": "Comunicación",
+    "planning": "Mochila de emergencia y mascotas"
+  },
+  "a": {
+    "water-boil": {
+      "t": "Hervir agua para hacerla segura",
+      "i": "Cuando el agua del grifo no es segura o falta, hervirla es la forma más fiable de matar gérmenes. No elimina sustancias químicas, combustible ni sal.",
+      "s": {
+        "1": "Si el agua está turbia, déjala reposar primero. Después vierte la parte clara a través de un paño limpio, papel de cocina o un filtro de café.",
+        "2": "Llévala a ebullición fuerte: burbujas grandes que siguen rompiendo la superficie aunque remuevas.",
+        "3": "Mantén la ebullición 1 minuto. En altura, 3 minutos: los CDC lo indican a partir de unos 2000 m y la EPA ya desde menos altitud, así que, si dudas, hierve 3 minutos.",
+        "4": "Déjala enfriar tapada. Añade solo hielo hecho con agua segura.",
+        "5": "Guárdala en recipientes limpios con tapa hermética. Pasarla de un recipiente limpio a otro mejora el sabor insípido."
+      },
+      "w": {
+        "1": "Hervir no hace segura el agua con combustible, sustancias químicas tóxicas o contaminación industrial. Usa otra fuente y sigue a las autoridades sanitarias.",
+        "2": "Nunca uses agua de radiadores ni del circuito de calefacción para beber, cocinar o lavarte."
+      }
+    },
+    "water-bleach": {
+      "t": "Desinfectar agua con lejía",
+      "i": "Si no puedes hervirla, la lejía doméstica sin perfume puede desinfectar agua clara. La etiqueta debe indicar la concentración de hipoclorito de sodio; en España busca la que indica que es apta para la desinfección de agua de bebida. Si no la encuentras, las pastillas potabilizadoras usadas según el envase son una alternativa.",
+      "s": {
+        "1": "Usa solo lejía sin perfume. Evita las perfumadas, las de ropa de color, las antisalpicaduras y las que llevan detergente.",
+        "2": "Aclara primero el agua: deja reposar el agua turbia y viértela a través de un paño limpio o un filtro de café.",
+        "3": "Dosis de los CDC para lejía del 5 al 9 %: 2 gotas por litro. La EPA indica 6 gotas por galón estadounidense (3,8 litros) para lejía del 8,25 %. Si el envase da instrucciones, síguelas.",
+        "4": "Duplica la dosis si el agua está turbia, tiene color o está muy fría.",
+        "5": "Remueve y espera al menos 30 minutos. El agua debe oler ligeramente a cloro. Si no, la EPA aconseja repetir la dosis y esperar otros 15 minutos.",
+        "6": "Ten un cuentagotas limpio solo para esto, etiquetado, y guarda la lejía fuera del alcance de los niños."
+      },
+      "w": {
+        "1": "Nunca mezcles lejía con otros productos de limpieza, sobre todo amoníaco o ácidos: pueden formarse gases peligrosos.",
+        "2": "El cloro no mata de forma fiable algunos parásitos como Cryptosporidium y no elimina sustancias químicas. Hervir es mejor cuando es posible."
+      }
+    },
+    "water-store": {
+      "t": "Almacenar agua potable",
+      "i": "Ready.gov recomienda al menos 1 galón estadounidense (unos 3,8 litros) por persona y día durante varios días, para beber y para la higiene. Las cantidades recomendadas varían según el país; la sección Plan muestra la del tuyo.",
+      "s": {
+        "1": "Guarda el agua embotellada comprada cerrada en su envase original, en un lugar fresco y oscuro, y anota la fecha.",
+        "2": "Para el agua que envases tú, usa recipientes aptos para alimentos con tapa hermética. Nunca recipientes que hayan contenido productos químicos.",
+        "3": "Lava los recipientes con lavavajillas y acláralos. Después desinféctalos: Ready.gov usa 1 cucharadita de lejía sin perfume en 1 cuarto de galón (alrededor de 1 litro) de agua, repartida por todas las superficies interiores.",
+        "4": "Llénalos con agua del grifo segura, ciérralos bien y anota el contenido y la fecha.",
+        "5": "Renueva cada 6 meses el agua que hayas envasado tú.",
+        "6": "Guarda los recipientes lejos de combustibles, pesticidas y luz solar directa, y prevé agua extra para las mascotas."
+      },
+      "w": {
+        "1": "Bebe agua almacenada solo de recipientes intactos y aún cerrados. Si dudas, trátala antes de usarla."
+      }
+    },
+    "fire-outdoor": {
+      "t": "Hacer y apagar un fuego al aire libre con seguridad",
+      "i": "El fuego necesita calor, combustible y oxígeno. Si quitas uno, se apaga. Antes de encender, consulta las prohibiciones locales y el tiempo: nada de fuego con sequía o viento.",
+      "s": {
+        "1": "Usa un hogar existente si lo hay. Si no, elige un sitio llano, a cielo abierto, a unos 4,5 m como mínimo de tiendas, arbustos y ramas bajas.",
+        "2": "Despeja un círculo de unos 3 m de diámetro hasta la tierra desnuda y rodea el fuego con piedras o un aro metálico.",
+        "3": "Ten preparados un cubo de agua y una pala antes de encender una cerilla.",
+        "4": "Pon la yesca en el centro, apoya leña fina encima, enciende la yesca por abajo y añade despacio leña muerta más gruesa. Mantén el fuego pequeño.",
+        "5": "Usa solo leña muerta del suelo. Nunca gasolina ni otros líquidos inflamables, y nunca dejes el fuego sin vigilancia.",
+        "6": "Para apagarlo: échale mucha agua hasta que deje de chisporrotear, remueve las cenizas con la pala, vuelve a echar agua y acerca el dorso de la mano por encima. Si quema al tocarlo, aún no puedes irte."
+      },
+      "w": {
+        "1": "Nunca uses fuego, barbacoa ni hornillo dentro de tiendas, vehículos o habitaciones cerradas. El monóxido de carbono puede matar.",
+        "2": "No te limites a cubrir el fuego con tierra o arena. Las brasas pueden seguir ardiendo debajo y reavivarse más tarde."
+      }
+    },
+    "heat-indoor": {
+      "t": "Calentar la casa con seguridad en un apagón",
+      "i": "El monóxido de carbono (CO) es invisible e inodoro. Los errores más peligrosos durante los apagones son los aparatos de combustión usados en interiores.",
+      "s": {
+        "1": "Nunca calientes la casa con carbón, hornillos de camping, calentadores químicos portátiles, un horno de gas ni estufas o chimeneas sin salida de humos.",
+        "2": "Usa los generadores solo al aire libre, a más de unos 6 m de ventanas, puertas y rejillas. Nunca dentro de casa ni en el garaje, aunque la puerta esté abierta.",
+        "3": "Instala detectores de CO a pilas o con batería de respaldo cerca de cada dormitorio y en cada planta. Pruébalos y cámbialos según el fabricante o cada 5 años.",
+        "4": "Reuníos en una habitación fácil de calentar, cerrad las que no uséis, tapad las ventanas por la noche y usad capas, gorros y mantas.",
+        "5": "Si el frío o el calor son extremos, acude a un espacio público climatizado. Las autoridades locales informan de dónde están.",
+        "6": "Haz revisar cada año la chimenea y los aparatos de gas, gasóleo o carbón."
+      },
+      "w": {
+        "1": "La intoxicación por CO parece una gripe: dolor de cabeza, mareo, debilidad, náuseas, vómitos, dolor en el pecho, confusión. Si suena el detector o alguien tiene síntomas, saca a todos al aire libre de inmediato y llama al número de emergencias.",
+        "2": "Quien duerme o ha bebido alcohol puede morir por CO antes de notar ningún síntoma."
+      }
+    },
+    "stay-warm": {
+      "t": "Mantener el calor: capas y aislamiento",
+      "i": "Varias capas finas retienen más aire caliente que una gruesa y permiten ajustarse antes de sudar. El manual de supervivencia del ejército de EE. UU. lo resume como COLD.",
+      "s": {
+        "1": "C, clean (limpio): la suciedad y la grasa aplastan las bolsas de aire que dan calor.",
+        "2": "O, overheating (evita sobrecalentarte): abre la chaqueta o quítate una capa antes de sudar. La ropa húmeda abriga poco.",
+        "3": "L, loose and layered (holgado y en capas): una capa base, una intermedia de abrigo y una exterior cortaviento e impermeable. La ropa y el calzado ajustados dificultan la circulación.",
+        "4": "D, dry (seco): sacúdete la nieve antes de entrar y cámbiate pronto la ropa mojada.",
+        "5": "Cubre cabeza, cara y cuello. Las manoplas abrigan más que los guantes, y los puños deben ajustarse a la muñeca.",
+        "6": "Aíslate del suelo: siéntate y duerme sobre una esterilla, cartón doblado, una manta u hojas secas."
+      },
+      "w": {
+        "1": "Vigila la congelación: primero enrojecimiento o dolor, luego piel blanca o gris amarillenta, firme o cerosa al tacto, y entumecimiento. No frotes ni calientes con estufas, radiadores o almohadillas eléctricas. Busca atención médica."
+      }
+    },
+    "shelter-outdoor": {
+      "t": "Improvisar un refugio al aire libre",
+      "i": "Un refugio tiene tres tareas: mantenerte seco, protegerte del viento y separarte del suelo frío. Quedarte donde puedan encontrarte suele importar más que construir algo complicado.",
+      "s": {
+        "1": "Evita hondonadas, barrancos y cauces secos: el aire frío se acumula abajo y el agua puede bajar de golpe. Mira arriba por si hay ramas muertas o piedras sueltas.",
+        "2": "Aprovecha lo que hay: el lado resguardado de una roca, coníferas densas, un árbol caído.",
+        "3": "Refugio de lona o poncho: ata una cuerda entre dos árboles a la altura de la cintura, cuelga la lona encima y sujeta el borde inferior al suelo, con la parte trasera hacia el viento.",
+        "4": "Antes de tumbarte, prepara una capa aislante gruesa debajo: hojas, pinocha, una esterilla o ropa de repuesto.",
+        "5": "Hazlo pequeño. Un espacio reducido se calienta mejor con tu propio calor corporal.",
+        "6": "Hazlo visible desde lejos con ropa llamativa o una señal en el suelo."
+      },
+      "w": {
+        "1": "Nunca uses hornillo, barbacoa ni fuego dentro de un refugio cerrado, una tienda o un coche.",
+        "2": "Si te has perdido, quédate donde estás y refúgiate allí en lugar de seguir caminando."
+      }
+    },
+    "hypothermia": {
+      "t": "Reconocer la hipotermia y ayudar",
+      "i": "En la hipotermia el cuerpo pierde calor más rápido de lo que lo produce. Puede ocurrir incluso por encima de cero grados si alguien está mojado, agotado o inmóvil.",
+      "s": {
+        "1": "Signos en adultos: tiritona, agotamiento, confusión, torpeza en las manos, pérdida de memoria, habla arrastrada, somnolencia. En bebés: piel roja brillante y fría y muy poca energía.",
+        "2": "Llama al número de emergencias. Una temperatura corporal por debajo de 35 °C necesita atención médica inmediata.",
+        "3": "Lleva a la persona a un lugar cálido, seco y resguardado del viento, y aíslala del suelo.",
+        "4": "Quítale la ropa mojada. Calienta primero el centro del cuerpo: pecho, cuello, cabeza e ingles, bajo mantas y ropa secas.",
+        "5": "Las bebidas calientes ayudan si la persona está bien despierta. Nada de alcohol, y nunca des de beber a alguien inconsciente.",
+        "6": "Cuando suba su temperatura, mantenla seca y abrigada, también cabeza y cuello."
+      },
+      "w": {
+        "1": "Si la persona está inconsciente y no respira con normalidad, empieza la RCP aunque parezca muerta y sigue hasta que llegue ayuda.",
+        "2": "Mueve a la persona con suavidad y no le frotes brazos ni piernas."
+      }
+    },
+    "food-outage": {
+      "t": "Mantener los alimentos seguros en un apagón",
+      "i": "Los alimentos refrigerados aguantan más si las puertas siguen cerradas. Estas son las reglas prácticas del Departamento de Agricultura de EE. UU. (USDA).",
+      "s": {
+        "1": "Abre la nevera y el congelador lo menos posible.",
+        "2": "Una nevera cerrada mantiene los alimentos seguros unas 4 horas. Un congelador lleno mantiene la temperatura unas 48 horas; medio lleno, unas 24 horas.",
+        "3": "Usa termómetros de electrodoméstico: la nevera a 4 °C o menos, el congelador a -18 °C o menos.",
+        "4": "Hielo, botellas de agua congeladas y una nevera portátil alargan el frío. Junta los congelados.",
+        "5": "Tras 4 horas sin corriente, tira los alimentos refrigerados perecederos como carne, pescado, leche, huevos y sobras.",
+        "6": "Los alimentos descongelados que aún tengan cristales de hielo o estén a 4 °C o menos pueden volver a congelarse o cocinarse."
+      },
+      "w": {
+        "1": "Nunca pruebes un alimento para saber si es seguro. Ante la duda, tíralo.",
+        "2": "Medicamentos que necesitan frío: Ready.gov aconseja desecharlos tras más de un día sin corriente, salvo que el envase diga otra cosa. Consulta en la farmacia y prepara una alternativa."
+      }
+    },
+    "cook-no-power": {
+      "t": "Cocinar sin electricidad, con seguridad",
+      "i": "Los hornillos de camping, las barbacoas y el carbón son para exteriores. Las comidas más fáciles en un apagón necesitan poca o ninguna cocción.",
+      "s": {
+        "1": "Ten alimentos que se coman fríos o solo con agua caliente: conservas, galletas saladas, crema de frutos secos, fruta seca, copos de avena instantáneos.",
+        "2": "Guarda un abrelatas manual con tus reservas.",
+        "3": "Usa hornillos, barbacoas de gas y carbón solo al aire libre, lejos de ventanas, puertas y de todo lo que pueda arder.",
+        "4": "Cocina con tapa: es más rápido y ahorra combustible. Prepara solo lo que vayas a comer, porque las sobras no se pueden enfriar.",
+        "5": "Guarda los cartuchos de combustible en un lugar fresco y ventilado, lejos de las zonas habitadas, y revisa las conexiones del hornillo antes de usarlo.",
+        "6": "Lávate las manos antes de manipular alimentos y usa agua segura para cocinar y fregar."
+      },
+      "w": {
+        "1": "Nunca uses barbacoa, carbón u hornillo de camping en interiores, en el garaje, en una tienda o en un balcón cerrado. El monóxido de carbono puede matar.",
+        "2": "No dejes nunca un hornillo encendido sin vigilancia. Si arde una sartén, ahógala con una tapa o una bandeja. Nunca eches agua sobre aceite ardiendo."
+      }
+    },
+    "bleeding": {
+      "t": "Controlar una hemorragia grave",
+      "i": "Una hemorragia abundante puede poner la vida en peligro en minutos. La presión firme y directa es lo más importante que puedes hacer.",
+      "s": {
+        "1": "Comprueba que puedes ayudar sin peligro. Ponte guantes si los tienes.",
+        "2": "Llama al número de emergencias o pide a otra persona que llame mientras actúas.",
+        "3": "Localiza de dónde sale la sangre. Abre o quita la ropa si hace falta.",
+        "4": "Presiona con firmeza y directamente sobre la herida con un paño limpio, un apósito o las manos, y mantén la presión sin soltar para mirar.",
+        "5": "Si la sangre empapa, no quites el paño. Pon más encima y sigue presionando.",
+        "6": "Mantén a la persona tumbada y abrigada, y tranquilízala hasta que llegue la ayuda."
+      },
+      "w": {
+        "1": "Una hemorragia de brazo o pierna que la presión no detiene puede ser mortal. Los torniquetes salvan vidas si se colocan bien: aprende a hacerlo en un curso de primeros auxilios.",
+        "2": "No saques objetos clavados en una herida. Presiona alrededor."
+      }
+    },
+    "burns": {
+      "t": "Enfriar y cubrir una quemadura",
+      "i": "El agua fresca, aplicada pronto y el tiempo suficiente, limita el daño. Estos pasos siguen las recomendaciones del NHS británico.",
+      "s": {
+        "1": "Pon la quemadura bajo agua corriente fresca durante 20 minutos, lo antes posible. Sin agua corriente, usa agua embotellada fresca o una toalla mojada.",
+        "2": "Quita la ropa o las joyas cercanas a la quemadura, pero deja lo que esté pegado a la piel.",
+        "3": "Mantén abrigada a la persona mientras enfrías la quemadura.",
+        "4": "Una vez enfriada, coloca film transparente suelto encima. No lo enrolles alrededor de un brazo o una pierna.",
+        "5": "Los analgésicos como el paracetamol o el ibuprofeno pueden ayudar, según el prospecto."
+      },
+      "w": {
+        "1": "Llama al número de emergencias si la quemadura es extensa o profunda, está en la cara, los genitales o las nalgas, o la han causado productos químicos o electricidad.",
+        "2": "No pongas cremas, aceites ni mantequilla, no uses tiritas adhesivas y no revientes las ampollas."
+      }
+    },
+    "recovery-position": {
+      "t": "Posición lateral de seguridad",
+      "i": "Para alguien que no responde pero respira con normalidad. De lado, la vía aérea queda libre y los líquidos pueden salir por la boca.",
+      "s": {
+        "1": "Arrodíllate a su lado y estírale las piernas. Quítale las gafas y los objetos voluminosos de los bolsillos.",
+        "2": "Coloca el brazo más cercano a ti en ángulo recto con el cuerpo, el codo doblado y la palma hacia arriba.",
+        "3": "Lleva el otro brazo sobre el pecho y apoya el dorso de esa mano contra la mejilla más cercana a ti.",
+        "4": "Con la otra mano, levanta la rodilla del lado opuesto para que el pie quede plano en el suelo.",
+        "5": "Manteniendo la mano en la mejilla, tira de esa pierna para girarla hacia ti de lado. Dobla la pierna de arriba en ángulo recto.",
+        "6": "Inclina con suavidad la cabeza hacia atrás y eleva el mentón para mantener la vía aérea abierta. Llama a emergencias si nadie lo ha hecho y sigue vigilando la respiración."
+      },
+      "w": {
+        "1": "Si deja de respirar con normalidad, pide ayuda y empieza la RCP de inmediato.",
+        "2": "Si permanece 30 minutos en esta posición, gírala hacia el otro lado."
+      }
+    },
+    "cpr": {
+      "t": "RCP: llamar, comprimir, desfibrilar",
+      "i": "Cuando alguien no responde y no respira con normalidad, empezar ya las compresiones y conseguir un desfibrilador (DEA) le da la mejor oportunidad.",
+      "s": {
+        "1": "Comprueba que es seguro. Sacúdele los hombros y pregúntale en voz alta si está bien.",
+        "2": "Pide ayuda en voz alta y llama al número de emergencias (112 en Europa), con el teléfono en altavoz.",
+        "3": "Inclina la cabeza hacia atrás, eleva el mentón y comprueba durante un máximo de 10 segundos si respira con normalidad. Las boqueadas ocasionales no son respiración normal.",
+        "4": "Manda a alguien a buscar un desfibrilador. No dejes tú a la persona.",
+        "5": "Pon el talón de una mano en el centro del pecho y la otra mano encima. Comprime de 5 a 6 cm, de 100 a 120 veces por minuto, y deja que el pecho vuelva a subir del todo.",
+        "6": "Si tienes formación, da 2 ventilaciones cada 30 compresiones. Si no, sigue con compresiones continuas.",
+        "7": "Enciende el desfibrilador en cuanto llegue y sigue sus instrucciones de voz. Continúa hasta que te releven o la persona respire con normalidad; turnaos cada 1 o 2 minutos."
+      },
+      "w": {
+        "1": "No dudes: unas compresiones imperfectas son mucho mejores que ninguna.",
+        "2": "Niños y bebés necesitan técnicas adaptadas. Un curso de primeros auxilios las enseña con seguridad."
+      }
+    },
+    "heat-illness": {
+      "t": "Agotamiento por calor y golpe de calor",
+      "i": "El agotamiento por calor puede convertirse en golpe de calor, que es una emergencia médica. Aprende a distinguirlos.",
+      "s": {
+        "1": "Agotamiento por calor: sudor abundante, piel fría, pálida y húmeda, pulso rápido y débil, náuseas o vómitos, calambres, cansancio, mareo, dolor de cabeza, desmayo.",
+        "2": "Qué hacer: ir a un lugar más fresco, aflojar la ropa, poner paños frescos y húmedos en el cuerpo y beber agua a sorbos.",
+        "3": "Busca atención médica enseguida si vomita, los síntomas empeoran o duran más de 1 hora.",
+        "4": "Golpe de calor: temperatura corporal de 39,4 °C o más, piel caliente y roja, seca o húmeda, pulso rápido y fuerte, dolor de cabeza, mareo, náuseas, confusión, pérdida de conocimiento.",
+        "5": "Golpe de calor: llama al número de emergencias, lleva a la persona a un lugar más fresco y bájale la temperatura con paños frescos o un baño fresco.",
+        "6": "Prevención: bebe con regularidad, descansa a la sombra, pregunta por tus vecinos mayores y nunca dejes a nadie, tampoco a animales, en un coche aparcado."
+      },
+      "w": {
+        "1": "No des nada de beber a alguien con sospecha de golpe de calor.",
+        "2": "Sin tratamiento urgente, un golpe de calor puede causar daños permanentes o la muerte."
+      }
+    },
+    "map-compass": {
+      "t": "Lo básico de mapa y brújula",
+      "i": "El móvil y el GPS fallan cuando se agota la batería o no hay señal. Un mapa en papel y una brújula de base sencilla funcionan sin energía.",
+      "s": {
+        "1": "Lleva un mapa en papel de tu zona en una funda impermeable.",
+        "2": "Orienta el mapa: pon la brújula encima y gira mapa y brújula juntos hasta que el norte del mapa apunte en la misma dirección que el extremo norte de la aguja.",
+        "3": "Ten en cuenta la declinación: el margen del mapa indica el ángulo entre el norte del mapa y el norte magnético. Depende del lugar y cambia con los años.",
+        "4": "Toma un rumbo: coloca el borde de la brújula en la línea entre tú y tu destino, gira el limbo hasta que sus líneas coincidan con el norte del mapa, después gira tú hasta que la aguja quede dentro de la flecha de orientación y camina hacia donde apunta la flecha de dirección.",
+        "5": "Elige una referencia en esa dirección, camina hasta ella y repite.",
+        "6": "Usa pasamanos: sigue elementos lineales como caminos, arroyos, vallas o crestas que lleven hacia tu destino, y fíjate en una línea de parada más allá, como una carretera, que te avise de que te has pasado."
+      },
+      "w": {
+        "1": "Aleja la brújula de metales, imanes, móviles y vehículos: desvían la aguja.",
+        "2": "Practica en un lugar conocido antes de necesitarlo."
+      }
+    },
+    "sun-direction": {
+      "t": "Orientarse con el sol",
+      "i": "El sol sale aproximadamente por el este y se pone aproximadamente por el oeste, con variaciones según la estación. El método del palo y la sombra del manual de supervivencia del ejército de EE. UU. da una línea este-oeste útil.",
+      "s": {
+        "1": "Clava en vertical un palo recto de aproximadamente 1 m en suelo llano, donde proyecte una sombra nítida.",
+        "2": "Marca la punta de la sombra con una piedra o una ramita. Esta primera marca es el oeste.",
+        "3": "Espera de 10 a 15 minutos, hasta que la punta de la sombra se haya movido unos centímetros, y marca la nueva posición.",
+        "4": "Traza una línea que pase por las dos marcas: es aproximadamente la línea este-oeste.",
+        "5": "Colócate con la primera marca a tu izquierda y la segunda a tu derecha: ahora miras aproximadamente al norte.",
+        "6": "A mediodía el sol está justo al sur en el hemisferio norte y justo al norte en el hemisferio sur."
+      },
+      "w": {
+        "1": "Solo da una dirección aproximada. Úsalo para comprobar y, si los tienes, prefiere mapa y brújula."
+      }
+    },
+    "lost": {
+      "t": "¿Te has perdido? STOP",
+      "i": "El pánico es el mayor peligro. El Servicio Forestal de EE. UU. enseña una secuencia sencilla: Stop, Think, Observe, Plan, es decir, parar, pensar, observar, planificar.",
+      "s": {
+        "1": "Para en cuanto te des cuenta de que puedes estar perdido. Mantén la calma, siéntate, bebe y come algo.",
+        "2": "Pensar: ¿cómo llegaste hasta aquí? ¿Qué referencias deberías ver?",
+        "3": "Observar: usa mapa y brújula si los tienes. No camines sin rumbo; si estás en un sendero, quédate en él.",
+        "4": "Planificar: muévete solo por una ruta de la que estés seguro. Si no, quédate donde estás, sobre todo al anochecer, si estás herido o agotado. Si te mueves, es más difícil encontrarte.",
+        "5": "Ponlo fácil a quien te busque: quédate en un claro, lleva colores llamativos y usa un silbato.",
+        "6": "Antes de cada salida, di a alguien tu destino, la ruta, la hora de regreso, el vehículo y cuántas personas vais."
+      },
+      "w": {
+        "1": "Enseña a los niños a abrazar un árbol: quedarse en un sitio, abrigarse y contestar cuando alguien los llame."
+      }
+    },
+    "signal-help": {
+      "t": "Hacer señales para pedir ayuda",
+      "i": "Tres de cualquier cosa, ya sean pitidos, destellos o fuegos, es una señal de socorro ampliamente reconocida. Las señales llegan mucho más lejos que la voz.",
+      "s": {
+        "1": "Silbato: tres pitidos, pausa y repetir. El silbato ahorra energía, y el manual del ejército de EE. UU. menciona silbatos oídos hasta a 1,6 km.",
+        "2": "Espejo de señales: refleja la luz del sol hacia un avión, un vehículo o los equipos de búsqueda. Extiende la otra mano en V hacia el objetivo y pasa el destello por encima. En condiciones ideales, pilotos han visto destellos a hasta 160 km.",
+        "3": "De noche: haz SOS con una linterna, tres cortos, tres largos, tres cortos, y repite.",
+        "4": "Señales en el suelo para aviones: en un terreno despejado, forma figuras grandes con material que contraste. V significa que necesitas ayuda; X, que necesitas asistencia médica. El manual recomienda trazos de al menos 1 m de ancho y 6 m de largo.",
+        "5": "Hazte grande y visible: extiende ropa llamativa en forma geométrica o marca letras en la nieve.",
+        "6": "Teléfono: llama al número de emergencias si tienes cobertura. Un SMS a veces llega cuando una llamada no entra. Ahorra batería entre intentos."
+      },
+      "w": {
+        "1": "Nunca enciendas fuegos de señales con sequía ni cerca de vegetación. Un incendio forestal te pone en peligro a ti y a quienes te rescatan."
+      }
+    },
+    "knot-bowline": {
+      "t": "As de guía: un lazo fijo",
+      "i": "El as de guía forma al final de una cuerda un lazo que no corre ni se aprieta bajo carga y que después se deshace con facilidad.",
+      "s": {
+        "1": "Haz un pequeño seno en el firme, con la parte que va hacia el chicote por encima.",
+        "2": "Pasa el chicote por el seno pequeño desde abajo.",
+        "3": "Rodea con él el firme por detrás.",
+        "4": "Vuelve a bajarlo por el seno pequeño, por el mismo camino por el que subió.",
+        "5": "Sujeta juntos el chicote y el lazo grande y tira del firme para apretar. Deja un chicote largo."
+      },
+      "w": {
+        "1": "Un as de guía puede aflojarse cuando no está en tensión. Revísalo antes de confiar en él. Los nudos improvisados no sirven para escalar ni para levantar personas; eso requiere formación y equipo adecuado."
+      }
+    },
+    "knot-hitches": {
+      "t": "Ballestrinque y nudo tensor",
+      "i": "Dos nudos para atar una cuerda a un poste o hacer un viento regulable, por ejemplo para una lona.",
+      "s": {
+        "1": "Ballestrinque: da una vuelta con la cuerda alrededor del poste.",
+        "2": "Cruza por encima de la primera vuelta y da una segunda vuelta al poste.",
+        "3": "Mete el chicote bajo la segunda vuelta, de modo que ambos extremos salgan entre las vueltas en sentidos opuestos. Aprieta.",
+        "4": "Nudo tensor: pasa la cuerda alrededor de una estaca o un árbol. Dentro del lazo, enrolla el chicote dos veces alrededor del firme, avanzando hacia el anclaje.",
+        "5": "Da una vuelta más alrededor del firme, por fuera de las dos primeras, y aprieta.",
+        "6": "Desliza el nudo por la cuerda para tensarla o aflojarla. Bajo carga se mantiene en su sitio."
+      },
+      "w": {
+        "1": "Un ballestrinque puede correrse o rodar cuando la tracción cambia de dirección. Para algo importante, asegúralo con medios cotes adicionales o elige otro nudo."
+      }
+    },
+    "knot-bends": {
+      "t": "Nudo llano y vuelta de escota",
+      "i": "El nudo llano sirve para atar, por ejemplo un vendaje o un haz. Para unir dos cuerdas, usa la vuelta de escota.",
+      "s": {
+        "1": "Nudo llano: derecha sobre izquierda y por debajo, luego izquierda sobre derecha y por debajo.",
+        "2": "Comprueba: los dos extremos de cada cuerda quedan del mismo lado. Si no, es un nudo de vaca, que se suelta.",
+        "3": "Vuelta de escota: forma un seno en U con la cuerda más gruesa o rígida.",
+        "4": "Pasa la cuerda más fina por el seno desde abajo, rodea por detrás sus dos ramales y métela por debajo de sí misma, no por el seno.",
+        "5": "Aprieta los cuatro ramales. Con cuerda resbaladiza, añade una segunda vuelta (vuelta de escota doble)."
+      },
+      "w": {
+        "1": "Nunca unas con un nudo llano dos cuerdas que vayan a soportar una carga o a una persona. Puede deshacerse, sobre todo con cuerdas de distinto grosor. Usa en su lugar una vuelta de escota."
+      }
+    },
+    "tool-safety": {
+      "t": "Cuchillo, hacha y sierra con seguridad",
+      "i": "La mayoría de las lesiones se deben a herramientas sin filo, a las prisas o a un mal apoyo. El manual del hacha del Servicio Forestal de EE. UU. lo dice claro: teme a un hacha sin filo.",
+      "s": {
+        "1": "Mantén las hojas afiladas. Una hoja roma necesita más fuerza y resbala con más facilidad.",
+        "2": "Corta alejando la hoja del cuerpo y mantén la otra mano detrás de ella. Cierra o enfunda el cuchillo cuando no lo uses y pásalo con el mango por delante.",
+        "3": "Antes de cortar, despeja ramas y matorrales en toda la zona de giro, también por encima, y trabaja solo bien lejos de otras personas.",
+        "4": "Separa los pies más o menos al ancho de los hombros y empieza con golpes suaves para calcular distancia y fuerza. Parte la leña sobre un tajo, no en el suelo.",
+        "5": "Lleva botas resistentes, guantes y protección ocular. Para cuando estés cansado o falte luz.",
+        "6": "Lleva el hacha enfundada, sujeta por su punto de equilibrio con el filo hacia abajo, no al hombro. Nunca la dejes tirada a la vista."
+      },
+      "w": {
+        "1": "Nunca intentes coger al vuelo un cuchillo o un hacha que se cae. Apártate y déjalo caer."
+      }
+    },
+    "emergency-toilet": {
+      "t": "Montar un inodoro de emergencia",
+      "i": "Cuando fallan el agua o el alcantarillado, un cubo o un inodoro forrado con bolsas contiene los residuos y evita enfermedades. Este método sigue recomendaciones de autoridades sanitarias.",
+      "s": {
+        "1": "Si las tuberías de desagüe pueden estar dañadas, no tires de la cisterna. Cierra la llave de paso del inodoro.",
+        "2": "Forra la taza del inodoro o un cubo resistente con dos bolsas de basura gruesas.",
+        "3": "Pon material absorbente en el fondo y añade más tras cada uso: arena para gatos, serrín o papel triturado.",
+        "4": "Mantén la tapa cerrada entre usos. El papel higiénico también va a la bolsa.",
+        "5": "Al final de cada día, cierra bien las bolsas y guárdalas fuera en un contenedor tapado, lejos de alimentos, agua, niños y animales, hasta que las autoridades indiquen cómo eliminarlas.",
+        "6": "Lávate o desinféctate las manos cada vez."
+      },
+      "w": {
+        "1": "No vacíes los residuos en jardines, sumideros o cursos de agua, y no los entierres en zonas urbanas. Sigue las indicaciones de las autoridades locales.",
+        "2": "Guarda ya bolsas resistentes, bridas y material absorbente en tus reservas."
+      }
+    },
+    "clean-hands": {
+      "t": "Manos limpias sin agua corriente",
+      "i": "Unas manos limpias evitan muchas infecciones, sobre todo cuando escasea el agua y mucha gente comparte un espacio.",
+      "s": {
+        "1": "Lávate con agua y jabón siempre que puedas: mojar, enjabonar, frotar al menos 20 segundos, aclarar y secar.",
+        "2": "Si el agua del grifo no es segura, usa agua hervida, desinfectada o embotellada para lavarte las manos.",
+        "3": "Ahorra agua con una jarra: una persona vierte un chorro fino mientras la otra se lava sobre un barreño.",
+        "4": "Sin agua ni jabón, usa un gel hidroalcohólico con al menos un 60 % de alcohol. Frótalo por todas las superficies de las manos hasta que se sequen.",
+        "5": "El gel funciona mal en manos visiblemente sucias o grasientas. Limpia primero la suciedad y lávate en cuanto puedas.",
+        "6": "Límpiate las manos antes de preparar comida o comer, después de ir al baño, de cuidar a alguien enfermo y de tocar basura o animales."
+      },
+      "w": {
+        "1": "El gel no elimina todos los gérmenes, como el norovirus, ni las sustancias químicas. Guárdalo fuera del alcance de los niños: tragarlo es peligroso."
+      }
+    },
+    "battery-care": {
+      "t": "Cuidar baterías y powerbanks",
+      "i": "Las baterías externas y las pilas de repuesto mantienen en marcha el móvil, la radio y las linternas. Las baterías de iones de litio necesitan algo de cuidado para seguir siendo seguras.",
+      "s": {
+        "1": "Recarga con regularidad las baterías externas guardadas y conserva las pilas de repuesto en su envase original.",
+        "2": "Elige productos certificados y usa un cargador adecuado de un proveedor fiable.",
+        "3": "No cargues por debajo de 0 °C ni por encima de 40 °C. Carga sobre una superficie dura y desenchufa un aparato que se caliente mucho.",
+        "4": "Guarda las baterías a temperatura ambiente, lejos de materiales inflamables, del sol directo y de coches calientes. Con frío, lleva los aparatos bajo la ropa.",
+        "5": "Ahorra energía: baja el brillo de la pantalla, usa el modo de ahorro o el modo avión y apaga lo que no necesites.",
+        "6": "No tires las baterías de iones de litio a la basura doméstica. Llévalas a un punto de recogida."
+      },
+      "w": {
+        "1": "Deja de usar una batería que huela, cambie de color o de forma, gotee, se caliente demasiado o haga ruidos extraños.",
+        "2": "Si una batería echa humo o arde, aléjate y llama al número de emergencias."
+      }
+    },
+    "safe-lighting": {
+      "t": "Luz segura en un apagón",
+      "i": "Las velas suponen riesgo de incendio, y la administración de bomberos de EE. UU. (USFA) aconseja linternas en lugar de velas durante los apagones.",
+      "s": {
+        "1": "Usa linternas y farolillos LED en lugar de velas.",
+        "2": "Ten una linterna para cada persona del hogar, más pilas de repuesto.",
+        "3": "Las linternas frontales dejan las dos manos libres para cocinar, dar primeros auxilios o bajar escaleras.",
+        "4": "Si usas velas: en portavelas estables, a al menos 30 cm de todo lo que pueda arder, donde no puedan volcarse.",
+        "5": "Apaga las velas al salir de la habitación o al irte a dormir, y no las uses en dormitorios.",
+        "6": "Las velas LED a pilas dan una luz parecida sin riesgo de incendio."
+      },
+      "w": {
+        "1": "Nunca uses lámparas de combustible, generadores ni estufas de camping en interiores."
+      }
+    },
+    "radio-broadcasts": {
+      "t": "Radio, alertas y mantenerse en contacto",
+      "i": "Cuando falla la red móvil o la electricidad, la radio suele ser la fuente más fiable de información oficial.",
+      "s": {
+        "1": "Ten una radio a pilas o de manivela y pilas de repuesto.",
+        "2": "Averigua qué emisoras difunden avisos oficiales en tu zona y anota sus frecuencias.",
+        "3": "Activa las alertas públicas en el móvil, como ES-Alert. La pestaña Fuentes muestra los canales de aviso de tu país.",
+        "4": "Apaga la radio entre boletines para ahorrar pilas.",
+        "5": "Para lo que no sea una emergencia, envía un SMS en lugar de llamar. Haz llamadas breves y no remarques una y otra vez.",
+        "6": "Acordad una persona de contacto fuera de vuestra zona a la que pueda llamar o escribir toda la familia."
+      },
+      "w": {
+        "1": "Confía en las fuentes oficiales. Los bulos corren rápido en las redes sociales; comprueba antes de compartir."
+      }
+    },
+    "go-bag": {
+      "t": "Preparar una mochila de emergencia",
+      "i": "La mochila de emergencia lleva lo que necesitas si tienes que salir de casa deprisa. Guárdala en un sitio fijo que todos conozcan.",
+      "s": {
+        "1": "Agua y comida fácil de comer para varios días, más un abrelatas manual.",
+        "2": "Linterna, radio a pilas o de manivela, pilas de repuesto, cargador del móvil y batería externa.",
+        "3": "Botiquín, una reserva de tus medicamentos habituales y gafas de repuesto.",
+        "4": "Copias de documentos importantes en una funda impermeable, algo de dinero en efectivo y contactos de emergencia en papel.",
+        "5": "Ropa de abrigo, chubasquero, calzado resistente, una manta, un silbato, mascarillas, toallitas húmedas, bolsas de basura y bridas.",
+        "6": "Revisa la mochila cada año: cambia lo caducado y adáptala a los cambios de la familia."
+      },
+      "w": {
+        "1": "Prepárala para poder llevarla de verdad. Varias bolsas pequeñas son mejor que una demasiado pesada."
+      }
+    },
+    "pets": {
+      "t": "Mascotas en emergencias",
+      "i": "Tus mascotas dependen de ti. Muchos albergues y hoteles no admiten animales, así que planifica con antelación.",
+      "s": {
+        "1": "Ponle microchip a tu mascota y mantén los datos de contacto al día, incluido un contacto fuera de tu zona.",
+        "2": "Kit para la mascota: comida y agua para varios días en recipientes impermeables, un cuenco, medicamentos, collar con placa, correa o arnés y copias de su documentación.",
+        "3": "Un transportín resistente por animal. Practica para que entre con calma.",
+        "4": "Averigua con antelación adónde podrías ir con animales: amigos fuera de la zona, hoteles que los admitan, albergues que acepten mascotas.",
+        "5": "Si evacúas, llévate a tus mascotas. Si se quedan atrás, pueden perderse o herirse.",
+        "6": "Si puedes, prepara dos kits: uno más grande para quedarte en casa y otro ligero para evacuar."
+      },
+      "w": {
+        "1": "Nunca dejes a un animal en un coche aparcado, ni siquiera un momento."
+      }
+    }
+  }
+}

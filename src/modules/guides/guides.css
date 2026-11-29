@@ -127,7 +127,7 @@
 
 /* Intro */
 
-.g-phase-legend { list-style: none; border-top: 1px solid var(--ink); }
+.g-phase-legend { list-style: none; border-top: 1px solid var(--rule, var(--ink)); }
 
 .g-phase-legend li {
   display: grid;
@@ -162,7 +162,7 @@
 
 /* Scenario article */
 
-.g-head { padding-bottom: var(--s-5); border-bottom: 1px solid var(--ink); }
+.g-head { padding-bottom: var(--s-5); border-bottom: 1px solid var(--rule, var(--ink)); }
 
 .g-kicker { align-items: center; gap: var(--s-2); }
 
@@ -341,7 +341,7 @@
 .g-related, .g-kitlist, .g-basis {
   margin-top: var(--s-6);
   padding-top: var(--s-4);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule, var(--ink));
 }
 
 .g-basis .g-src-list { margin-top: var(--s-3); }
@@ -390,7 +390,7 @@
 
 .g-kit-empty { margin-top: var(--s-4); }
 
-.g-kit { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--ink); }
+.g-kit { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--rule, var(--ink)); }
 
 .g-kit-row {
   display: grid;
@@ -416,7 +416,7 @@
 
 .g-days { margin-top: var(--s-4); }
 
-.g-table-wrap { margin-top: var(--s-4); overflow-x: auto; border-top: 1px solid var(--ink); }
+.g-table-wrap { margin-top: var(--s-4); overflow-x: auto; border-top: 1px solid var(--rule, var(--ink)); }
 
 .g-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
 
@@ -528,7 +528,7 @@
 
 .g-community-item .g-source-meta { margin-top: var(--s-2); }
 
-.g-findings { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--ink); counter-reset: finding; }
+.g-findings { list-style: none; margin-top: var(--s-4); border-top: 1px solid var(--rule, var(--ink)); counter-reset: finding; }
 
 .g-finding { padding: var(--s-4) 0 0; border-bottom: 1px solid var(--line); }
 
@@ -588,8 +588,8 @@
   max-width: 720px;
   margin: 0 auto;
   padding: var(--s-6);
-  background: #FFFFFF;
-  color: #000000;
+  background: var(--print-paper, var(--surface));
+  color: var(--print-ink, var(--ink));
   box-shadow: var(--shadow-1);
   font-size: 0.9rem;
   -webkit-print-color-adjust: exact;
@@ -597,7 +597,9 @@
   line-height: 1.4;
 }
 
-.g-sheet-head { padding-bottom: var(--s-3); border-bottom: 2px solid #000000; }
+.g-sheet :is(h1, h2, h3, h4, h5, h6) { color: var(--print-ink, var(--ink)); }
+
+.g-sheet-head { padding-bottom: var(--s-3); border-bottom: 2px solid var(--print-ink, var(--ink)); }
 
 .g-sheet-brand { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; }
 
@@ -605,9 +607,9 @@
 
 .g-sheet-sub { margin-top: 2px; font-size: 0.85rem; }
 
-.g-sheet-card .g-card { max-width: 520px; margin: 0 auto; padding: var(--s-4); border: 2px solid #000000; }
+.g-sheet-card .g-card { max-width: 520px; margin: 0 auto; padding: var(--s-4); border: 2px solid var(--print-ink, var(--ink)); }
 
-.g-card-sec { padding: var(--s-3) 0; border-bottom: 1px solid #000000; }
+.g-card-sec { padding: var(--s-3) 0; border-bottom: 1px solid var(--print-ink, var(--ink)); }
 
 .g-card-sec:last-of-type { border-bottom: 0; }
 
@@ -615,7 +617,7 @@
 
 .g-card-table { width: 100%; margin-top: 4px; border-collapse: collapse; }
 
-.g-card-table td { padding: 3px 8px 3px 0; border-bottom: 1px dotted #888888; vertical-align: top; }
+.g-card-table td { padding: 3px 8px 3px 0; border-bottom: 1px dotted color-mix(in srgb, var(--print-ink, var(--ink)) 50%, var(--print-paper, var(--surface))); vertical-align: top; }
 
 .g-card-table tr:last-child td { border-bottom: 0; }
 
@@ -627,11 +629,11 @@
 
 .g-card-fill { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; }
 
-.g-card-rel { color: #333333; }
+.g-card-rel { color: color-mix(in srgb, var(--print-ink, var(--ink)) 80%, var(--print-paper, var(--surface))); }
 
-.g-card-foot { margin-top: var(--s-3); font-size: 0.7rem; color: #333333; }
+.g-card-foot { margin-top: var(--s-3); font-size: 0.7rem; color: color-mix(in srgb, var(--print-ink, var(--ink)) 80%, var(--print-paper, var(--surface))); }
 
-.g-line { display: block; height: 1.6em; border-bottom: 1px solid #000000; }
+.g-line { display: block; height: 1.6em; border-bottom: 1px solid var(--print-ink, var(--ink)); }
 
 .g-line-inline { display: inline-block; flex: 1; height: 1em; }
 
@@ -639,7 +641,7 @@
 
 .g-field-label { font-size: 0.75rem; font-weight: 700; }
 
-.g-field-value { border-bottom: 1px solid #000000; padding-bottom: 2px; }
+.g-field-value { border-bottom: 1px solid var(--print-ink, var(--ink)); padding-bottom: 2px; }
 
 .g-box {
   display: inline-block;
@@ -647,7 +649,7 @@
   width: 12px;
   height: 12px;
   margin-top: 3px;
-  border: 1.5px solid #000000;
+  border: 1.5px solid var(--print-ink, var(--ink));
   border-radius: 2px;
 }
 
@@ -657,7 +659,7 @@
   content: "";
   position: absolute;
   inset: 2px;
-  background: #000000;
+  background: var(--print-ink, var(--ink));
 }
 
 .g-print-kit {
@@ -676,7 +678,7 @@
 
 .g-print-have { margin-left: auto; font-size: 0.7rem; font-weight: 700; }
 
-.g-print-scn { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 2px solid #000000; }
+.g-print-scn { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 2px solid var(--print-ink, var(--ink)); }
 
 .g-print-h { font-family: var(--font-display); font-size: 1.1rem; }
 
@@ -686,7 +688,7 @@
 
 .g-print-steps { list-style: none; margin-top: 2px; }
 
-.g-print-detail { color: #333333; }
+.g-print-detail { color: color-mix(in srgb, var(--print-ink, var(--ink)) 80%, var(--print-paper, var(--surface))); }
 
 .g-plan-grid {
   display: grid;
@@ -697,7 +699,7 @@
 
 .g-plan-sec { break-inside: avoid; }
 
-.g-plan-sec .g-print-h { margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid #000000; }
+.g-plan-sec .g-print-h { margin-bottom: 4px; padding-bottom: 2px; border-bottom: 1px solid var(--print-ink, var(--ink)); }
 
 .g-plan-wide { grid-column: 1 / -1; }
 
@@ -774,7 +776,7 @@
 
   .g-step, .g-phase-head { break-inside: avoid; }
 
-  .g-bar { border: 0.5pt solid #000000; background: none; }
+  .g-bar { border: 0.5pt solid var(--print-ink, var(--ink)); background: none; }
 
-  .g-bar-fill { background: #000000; }
+  .g-bar-fill { background: var(--print-ink, var(--ink)); }
 }

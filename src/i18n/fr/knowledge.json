@@ -1,0 +1,522 @@
+{
+  "kicker": "Savoir-faire",
+  "title": "Des gestes utiles, même hors ligne",
+  "lede": "Des fiches courtes et illustrées sur l’eau, la chaleur, les premiers secours, l’orientation et plus encore. Tout est enregistré dans l’application et reste disponible sans connexion.",
+  "disclaimer": "Ces résumés ne remplacent ni une formation aux premiers secours, ni les règles locales, ni les consignes des services de secours. En cas d’urgence, appelez d’abord le numéro d’urgence.",
+  "filterLabel": "Thèmes",
+  "all": "Tous les thèmes",
+  "count_one": "{count} fiche",
+  "count_other": "{count} fiches",
+  "stepsLabel": "Étapes",
+  "safetyLabel": "Sécurité",
+  "sourcesLabel": "Sources et licence",
+  "retrieved": "consulté le {date}",
+  "textNote": "Texte : résumé original rédigé pour cette application (licence MIT), d’après les sources ci-dessous.",
+  "photo": "Photo",
+  "illustration": "Illustration",
+  "ownIllustration": "Illustration : dessinée pour cette application (licence MIT)",
+  "print": "Imprimer la fiche",
+  "related": "Voir aussi",
+  "empty": "Aucune fiche dans ce thème.",
+  "levels": {
+    "critical": "Danger",
+    "warning": "Attention",
+    "watch": "À noter"
+  },
+  "lic": {
+    "pd-us": "Domaine public (œuvre du gouvernement américain)",
+    "ogl-3": "Open Government Licence v3.0",
+    "facts": "Recommandation officielle, faits repris uniquement",
+    "cc-by-sa": "CC BY-SA 4.0, faits repris uniquement",
+    "public-domain": "Domaine public"
+  },
+  "credits": {
+    "title": "Sources des fiches et crédits des images",
+    "lede": "Tous les textes sont des résumés originaux. Les photos proviennent de Wikimedia Commons sous les licences indiquées ; les schémas ont été dessinés pour cette application.",
+    "images": "Images",
+    "sources": "Sources",
+    "usedIn": "Utilisé dans : {list}",
+    "own": "{count} schémas dessinés pour cette application (licence MIT)"
+  },
+  "search": {
+    "article": "Fiche pratique"
+  },
+  "cats": {
+    "water": "Eau",
+    "fire": "Feu et chauffage",
+    "shelter": "Abri et chaleur",
+    "food": "Alimentation et réserves",
+    "firstaid": "Premiers secours",
+    "nav": "Orientation et signaux",
+    "knots": "Nœuds et outils",
+    "hygiene": "Hygiène et assainissement",
+    "power": "Énergie et éclairage",
+    "comms": "Communication",
+    "planning": "Sac d’urgence et animaux"
+  },
+  "a": {
+    "water-boil": {
+      "t": "Faire bouillir l’eau pour la rendre potable",
+      "i": "Quand l’eau du robinet n’est pas sûre ou manque, l’ébullition est le moyen le plus fiable de tuer les germes. Elle n’élimine ni les produits chimiques, ni le carburant, ni le sel.",
+      "s": {
+        "1": "Si l’eau est trouble, laissez-la d’abord décanter. Versez ensuite la partie claire à travers un linge propre, de l’essuie-tout ou un filtre à café.",
+        "2": "Portez-la à gros bouillons : de grosses bulles qui continuent de crever la surface même quand on remue.",
+        "3": "Maintenez l’ébullition 1 minute. En altitude, 3 minutes : les CDC l’indiquent au-dessus d’environ 2 000 m, l’EPA dès une altitude plus basse. Dans le doute, faites bouillir 3 minutes.",
+        "4": "Laissez refroidir à couvert. N’ajoutez que des glaçons faits avec de l’eau sûre.",
+        "5": "Conservez-la dans des récipients propres bien fermés. La transvaser d’un récipient propre à l’autre atténue le goût fade."
+      },
+      "w": {
+        "1": "L’ébullition ne rend pas potable une eau contenant du carburant, des produits chimiques toxiques ou une pollution industrielle. Utilisez une autre source et suivez les autorités sanitaires.",
+        "2": "N’utilisez jamais l’eau des radiateurs ou du circuit de chauffage pour boire, cuisiner ou vous laver."
+      }
+    },
+    "water-bleach": {
+      "t": "Désinfecter l’eau à l’eau de Javel",
+      "i": "Si vous ne pouvez pas faire bouillir, de l’eau de Javel ordinaire sans parfum peut désinfecter une eau claire. L’étiquette doit indiquer la teneur en hypochlorite de sodium. À défaut, des comprimés de purification utilisés selon la notice sont une alternative.",
+      "s": {
+        "1": "Utilisez uniquement une eau de Javel sans parfum. Évitez les produits parfumés, « spécial couleurs », anti-éclaboussures ou avec additifs nettoyants.",
+        "2": "Clarifiez d’abord l’eau : laissez décanter l’eau trouble, puis versez-la à travers un linge propre ou un filtre à café.",
+        "3": "Dose des CDC pour un produit à 5 à 9 % : 2 gouttes par litre. L’EPA indique 6 gouttes par gallon américain (3,8 litres) pour un produit à 8,25 %. Si le flacon donne une instruction, suivez-la.",
+        "4": "Doublez la dose si l’eau est trouble, colorée ou très froide.",
+        "5": "Mélangez et attendez au moins 30 minutes. L’eau doit sentir légèrement le chlore. Sinon, l’EPA conseille de redoser et d’attendre encore 15 minutes.",
+        "6": "Gardez un compte-gouttes propre réservé à cet usage, étiqueté, et rangez la Javel hors de portée des enfants."
+      },
+      "w": {
+        "1": "Ne mélangez jamais l’eau de Javel avec d’autres produits ménagers, surtout l’ammoniaque ou les acides : des gaz dangereux peuvent se former.",
+        "2": "Le chlore ne tue pas de façon fiable certains parasites comme Cryptosporidium et n’élimine pas les produits chimiques. L’ébullition reste préférable quand elle est possible."
+      }
+    },
+    "water-store": {
+      "t": "Stocker de l’eau potable",
+      "i": "Ready.gov recommande au moins 1 gallon américain (environ 3,8 litres) par personne et par jour pendant plusieurs jours, pour boire et pour l’hygiène. Les quantités conseillées varient selon les pays ; la section Plan indique celle de votre pays.",
+      "s": {
+        "1": "Gardez l’eau en bouteille achetée scellée dans son emballage d’origine, au frais et à l’abri de la lumière, et notez la date.",
+        "2": "Pour l’eau que vous conditionnez vous-même, utilisez des récipients alimentaires bien fermés. Jamais de récipients ayant contenu des produits chimiques.",
+        "3": "Lavez les récipients au liquide vaisselle et rincez. Puis désinfectez-les : Ready.gov utilise 1 cuillère à café d’eau de Javel sans parfum dans 1 quart (environ 1 litre) d’eau, passée sur toutes les surfaces intérieures.",
+        "4": "Remplissez avec de l’eau du robinet sûre, fermez bien et notez le contenu et la date.",
+        "5": "Renouvelez tous les 6 mois l’eau conditionnée vous-même.",
+        "6": "Stockez les récipients loin du carburant, des pesticides et du soleil direct, et prévoyez de l’eau en plus pour les animaux."
+      },
+      "w": {
+        "1": "Ne buvez l’eau stockée que si le récipient est intact et encore fermé. Dans le doute, traitez-la avant usage."
+      }
+    },
+    "fire-outdoor": {
+      "t": "Faire et éteindre un feu en plein air en sécurité",
+      "i": "Le feu a besoin de chaleur, de combustible et d’oxygène. Retirez l’un des trois et il s’éteint. Avant d’allumer, vérifiez les interdictions locales et la météo : pas de feu par temps sec ou venteux.",
+      "s": {
+        "1": "Utilisez un foyer existant s’il y en a un. Sinon, choisissez un endroit plat, à ciel ouvert, à au moins 4,5 m environ des tentes, buissons et branches basses.",
+        "2": "Dégagez un cercle d’environ 3 m de diamètre jusqu’à la terre nue et entourez le feu de pierres ou d’un anneau métallique.",
+        "3": "Préparez un seau d’eau et une pelle avant de craquer une allumette.",
+        "4": "Placez l’amadou au centre, appuyez du petit bois fin dessus, allumez l’amadou par la base et ajoutez lentement du bois mort plus gros. Gardez un petit feu.",
+        "5": "N’utilisez que du bois mort ramassé au sol. Jamais d’essence ni d’autre liquide inflammable, et ne laissez jamais le feu sans surveillance.",
+        "6": "Pour l’éteindre : noyez-le d’eau jusqu’à ce qu’il ne grésille plus, remuez les cendres à la pelle, noyez à nouveau, puis approchez le dos de la main au-dessus. Trop chaud pour toucher, trop tôt pour partir."
+      },
+      "w": {
+        "1": "N’utilisez jamais de feu, de barbecue ou de réchaud dans une tente, un véhicule ou une pièce fermée. Le monoxyde de carbone peut tuer.",
+        "2": "Ne vous contentez pas de recouvrir le feu de terre ou de sable. Les braises peuvent couver dessous et se rallumer plus tard."
+      }
+    },
+    "heat-indoor": {
+      "t": "Se chauffer sans danger pendant une coupure",
+      "i": "Le monoxyde de carbone (CO) est invisible et inodore. Les erreurs les plus dangereuses lors des coupures de courant sont les appareils à combustion utilisés à l’intérieur.",
+      "s": {
+        "1": "Ne chauffez jamais le logement avec du charbon de bois, un réchaud de camping, des chaufferettes chimiques, un four à gaz, ni un poêle ou une cheminée sans conduit.",
+        "2": "Faites tourner un groupe électrogène uniquement dehors, à plus de 6 m environ des fenêtres, portes et aérations. Jamais dans la maison ou le garage, même porte ouverte.",
+        "3": "Installez des détecteurs de CO à piles ou avec batterie de secours près de chaque chambre et à chaque niveau. Testez-les et remplacez-les selon le fabricant ou tous les 5 ans.",
+        "4": "Regroupez-vous dans une pièce facile à chauffer, fermez les pièces inutilisées, couvrez les fenêtres la nuit, portez plusieurs couches, un bonnet et utilisez des couvertures.",
+        "5": "En cas de froid ou de chaleur extrême, rendez-vous dans un lieu d’accueil chauffé ou rafraîchi. Les autorités locales indiquent où.",
+        "6": "Faites vérifier chaque année le conduit de cheminée et les appareils au gaz, au fioul ou au charbon."
+      },
+      "w": {
+        "1": "Une intoxication au CO ressemble à une grippe : maux de tête, vertiges, faiblesse, nausées, vomissements, douleur thoracique, confusion. Si le détecteur sonne ou si quelqu’un a des symptômes, faites sortir tout le monde à l’air libre immédiatement et appelez le numéro d’urgence.",
+        "2": "Une personne endormie ou ayant bu de l’alcool peut mourir du CO avant de ressentir le moindre symptôme."
+      }
+    },
+    "stay-warm": {
+      "t": "Rester au chaud : couches et isolation",
+      "i": "Plusieurs couches fines retiennent plus d’air chaud qu’une seule épaisse et permettent de s’adapter avant de transpirer. Le manuel de survie de l’armée américaine le résume par COLD.",
+      "s": {
+        "1": "C, clean (propre) : la saleté et la graisse écrasent les poches d’air qui gardent la chaleur.",
+        "2": "O, overheating (éviter la surchauffe) : ouvrez la veste ou retirez une couche avant de transpirer. Un vêtement humide isole mal.",
+        "3": "L, loose and layered (ample et en couches) : une couche de base, une couche intermédiaire chaude et une couche extérieure coupe-vent et déperlante. Des vêtements et chaussures serrés gênent la circulation.",
+        "4": "D, dry (sec) : secouez la neige avant d’entrer et changez rapidement les vêtements mouillés.",
+        "5": "Couvrez la tête, le visage et le cou. Les moufles sont plus chaudes que les gants, et les manches doivent être ajustées aux poignets.",
+        "6": "Isolez-vous du sol : asseyez-vous et dormez sur un tapis de sol, du carton plié, une couverture ou des feuilles sèches."
+      },
+      "w": {
+        "1": "Surveillez les gelures : d’abord rougeur ou douleur, puis peau blanche ou gris-jaune, ferme ou cireuse au toucher, et engourdissement. Ne frottez pas et ne réchauffez pas avec un radiateur, un poêle ou une bouillotte électrique. Consultez un médecin."
+      }
+    },
+    "shelter-outdoor": {
+      "t": "Improviser un abri en plein air",
+      "i": "Un abri doit vous garder au sec, à l’abri du vent et isolé du sol froid. Rester là où les secours peuvent vous trouver compte souvent plus qu’une construction élaborée.",
+      "s": {
+        "1": "Évitez les creux, ravins et lits de ruisseau à sec : l’air froid s’accumule en bas et l’eau peut y déferler. Regardez en l’air s’il y a des branches mortes ou des pierres instables.",
+        "2": "Servez-vous de l’existant : le côté abrité d’un rocher, des conifères denses, un arbre tombé.",
+        "3": "Appentis en bâche ou poncho : tendez une corde entre deux arbres à hauteur de taille, posez la bâche dessus et fixez le bord inférieur, le dos face au vent.",
+        "4": "Avant de vous allonger, installez une couche isolante épaisse : feuilles, aiguilles de pin, tapis de sol ou vêtements de rechange.",
+        "5": "Faites petit. Un espace réduit se réchauffe plus facilement avec votre propre chaleur.",
+        "6": "Rendez-le visible de loin avec des vêtements voyants ou un signal au sol."
+      },
+      "w": {
+        "1": "N’utilisez jamais de réchaud, de barbecue ou de feu dans un abri fermé, une tente ou une voiture.",
+        "2": "Si vous êtes perdu, restez sur place et abritez-vous là où vous êtes plutôt que de continuer à marcher."
+      }
+    },
+    "hypothermia": {
+      "t": "Reconnaître l’hypothermie et agir",
+      "i": "En hypothermie, le corps perd plus de chaleur qu’il n’en produit. Elle peut survenir même au-dessus de zéro, chez une personne mouillée, épuisée ou immobile.",
+      "s": {
+        "1": "Signes chez l’adulte : frissons, épuisement, confusion, gestes maladroits, pertes de mémoire, élocution pâteuse, somnolence. Chez le bébé : peau rouge vif et froide, très peu d’énergie.",
+        "2": "Appelez le numéro d’urgence. Une température corporelle inférieure à 35 °C nécessite des soins immédiats.",
+        "3": "Installez la personne dans un endroit chaud, sec, à l’abri du vent, et isolez-la du sol.",
+        "4": "Retirez les vêtements mouillés. Réchauffez d’abord le centre du corps : poitrine, cou, tête et aine, sous des couvertures et vêtements secs.",
+        "5": "Une boisson chaude peut aider si la personne est bien réveillée. Pas d’alcool, et jamais de boisson à une personne inconsciente.",
+        "6": "Quand sa température remonte, gardez-la au sec et emmitouflée, tête et cou compris."
+      },
+      "w": {
+        "1": "Si la personne est inconsciente et ne respire pas normalement, commencez la réanimation, même si elle semble morte, et continuez jusqu’à l’arrivée des secours.",
+        "2": "Manipulez la personne avec douceur et ne frottez pas ses bras et ses jambes."
+      }
+    },
+    "food-outage": {
+      "t": "Garder les aliments sûrs pendant une coupure",
+      "i": "Les aliments réfrigérés restent sûrs plus longtemps si les portes restent fermées. Voici les repères du ministère américain de l’Agriculture (USDA).",
+      "s": {
+        "1": "Ouvrez le moins possible le réfrigérateur et le congélateur.",
+        "2": "Un réfrigérateur fermé garde les aliments sûrs environ 4 heures. Un congélateur plein maintient sa température environ 48 heures, à moitié plein environ 24 heures.",
+        "3": "Utilisez des thermomètres d’appareil : 4 °C ou moins dans le réfrigérateur, -18 °C ou moins dans le congélateur.",
+        "4": "Glace, bouteilles d’eau congelées et glacière prolongent le froid. Serrez les produits congelés les uns contre les autres.",
+        "5": "Après 4 heures sans courant, jetez les aliments réfrigérés périssables : viande, poisson, lait, œufs et restes.",
+        "6": "Un aliment décongelé qui contient encore des cristaux de glace ou est à 4 °C ou moins peut être recongelé ou cuisiné."
+      },
+      "w": {
+        "1": "Ne goûtez jamais un aliment pour savoir s’il est encore bon. Dans le doute, jetez-le.",
+        "2": "Médicaments à conserver au froid : Ready.gov conseille de les jeter après plus d’une journée sans courant, sauf indication contraire sur l’emballage. Demandez conseil à votre pharmacien et prévoyez une solution de secours."
+      }
+    },
+    "cook-no-power": {
+      "t": "Cuisiner sans électricité, en sécurité",
+      "i": "Réchauds de camping, barbecues et charbon de bois s’utilisent dehors. Les repas les plus simples en cas de coupure demandent peu ou pas de cuisson.",
+      "s": {
+        "1": "Gardez des aliments qui se mangent froids ou avec de l’eau chaude : conserves, biscottes, purée d’oléagineux, fruits secs, flocons d’avoine instantanés.",
+        "2": "Rangez un ouvre-boîte manuel avec vos réserves.",
+        "3": "Utilisez réchauds, barbecues à gaz et charbon de bois uniquement dehors, loin des fenêtres, des portes et de tout ce qui peut brûler.",
+        "4": "Cuisinez avec un couvercle : c’est plus rapide et économise le combustible. Ne préparez que ce qui sera mangé, les restes ne pouvant pas être réfrigérés.",
+        "5": "Stockez les cartouches au frais, dans un endroit aéré à l’écart des pièces de vie, et vérifiez les raccords du réchaud avant usage.",
+        "6": "Lavez-vous les mains avant de manipuler les aliments et utilisez de l’eau sûre pour cuisiner et faire la vaisselle."
+      },
+      "w": {
+        "1": "N’utilisez jamais de barbecue, de charbon de bois ou de réchaud de camping à l’intérieur, dans un garage, une tente ou un balcon fermé. Le monoxyde de carbone peut tuer.",
+        "2": "Ne laissez jamais un réchaud allumé sans surveillance. Si une poêle prend feu, étouffez-la avec un couvercle ou une plaque. Ne versez jamais d’eau sur de la graisse en feu."
+      }
+    },
+    "bleeding": {
+      "t": "Arrêter une hémorragie",
+      "i": "Une hémorragie importante peut menacer la vie en quelques minutes. Une compression ferme et directe est le geste le plus important.",
+      "s": {
+        "1": "Vérifiez que vous pouvez intervenir sans danger. Mettez des gants si vous en avez.",
+        "2": "Appelez le numéro d’urgence ou faites appeler quelqu’un pendant que vous agissez.",
+        "3": "Repérez d’où vient le sang. Ouvrez ou retirez les vêtements si nécessaire.",
+        "4": "Appuyez fermement et directement sur la plaie avec un linge propre, une compresse ou vos mains, et maintenez sans relâcher pour regarder.",
+        "5": "Si le sang traverse, ne retirez pas le linge. Ajoutez-en par-dessus et continuez d’appuyer.",
+        "6": "Gardez la personne allongée et au chaud, et rassurez-la jusqu’à l’arrivée des secours."
+      },
+      "w": {
+        "1": "Un saignement de bras ou de jambe que la compression n’arrête pas peut être mortel. Les garrots sauvent des vies quand ils sont bien posés : apprenez à le faire lors d’une formation aux premiers secours.",
+        "2": "Ne retirez pas un objet planté dans une plaie. Appuyez plutôt autour."
+      }
+    },
+    "burns": {
+      "t": "Refroidir et couvrir une brûlure",
+      "i": "De l’eau fraîche, appliquée vite et assez longtemps, limite les dégâts. Ces étapes suivent les conseils du NHS britannique.",
+      "s": {
+        "1": "Passez la brûlure sous l’eau courante fraîche pendant 20 minutes, le plus tôt possible. Sans eau courante, utilisez de l’eau en bouteille fraîche ou une serviette mouillée.",
+        "2": "Retirez vêtements et bijoux proches de la brûlure, mais laissez ce qui colle à la peau.",
+        "3": "Gardez la personne au chaud pendant que vous refroidissez la brûlure elle-même.",
+        "4": "Une fois refroidie, posez du film alimentaire sans serrer. Ne l’enroulez pas autour d’un membre.",
+        "5": "Des antidouleurs comme le paracétamol ou l’ibuprofène peuvent aider, selon la notice."
+      },
+      "w": {
+        "1": "Appelez le numéro d’urgence pour une brûlure étendue ou profonde, au visage, aux parties génitales ou aux fesses, ou causée par un produit chimique ou l’électricité.",
+        "2": "N’appliquez ni crème, ni huile, ni beurre, n’utilisez pas de pansement adhésif et ne percez pas les cloques."
+      }
+    },
+    "recovery-position": {
+      "t": "Position latérale de sécurité",
+      "i": "Pour une personne qui ne répond pas mais respire normalement. Sur le côté, les voies respiratoires restent libres et les liquides peuvent s’écouler de la bouche.",
+      "s": {
+        "1": "Agenouillez-vous à côté d’elle et allongez ses jambes. Retirez ses lunettes et les objets encombrants de ses poches.",
+        "2": "Placez le bras le plus proche de vous à angle droit du corps, coude plié, paume vers le haut.",
+        "3": "Amenez l’autre bras sur la poitrine et maintenez le dos de cette main contre la joue tournée vers vous.",
+        "4": "De l’autre main, relevez le genou opposé pour que le pied soit à plat au sol.",
+        "5": "Tout en gardant la main contre la joue, tirez sur la jambe opposée pour la faire rouler vers vous sur le côté. Pliez la jambe du dessus à angle droit.",
+        "6": "Basculez doucement la tête en arrière et relevez le menton pour libérer les voies respiratoires. Appelez le numéro d’urgence si ce n’est pas fait et surveillez sa respiration."
+      },
+      "w": {
+        "1": "Si elle cesse de respirer normalement, appelez les secours et commencez immédiatement la réanimation.",
+        "2": "Si elle reste 30 minutes dans cette position, tournez-la sur l’autre côté."
+      }
+    },
+    "cpr": {
+      "t": "Réanimation : appeler, masser, défibriller",
+      "i": "Quand une personne ne répond pas et ne respire pas normalement, commencer tout de suite le massage cardiaque et faire venir un défibrillateur (DAE) lui donne la meilleure chance.",
+      "s": {
+        "1": "Vérifiez que la zone est sûre. Secouez ses épaules et demandez fort si elle va bien.",
+        "2": "Criez à l’aide et appelez le numéro d’urgence (112 en Europe), téléphone sur haut-parleur.",
+        "3": "Basculez la tête en arrière, relevez le menton et vérifiez la respiration pendant 10 secondes maximum. Des bâillements ou hoquets occasionnels ne sont pas une respiration normale.",
+        "4": "Envoyez quelqu’un chercher un défibrillateur. Ne quittez pas vous-même la personne.",
+        "5": "Placez le talon d’une main au centre de la poitrine, l’autre main par-dessus. Enfoncez de 5 à 6 cm, à un rythme de 100 à 120 compressions par minute, en laissant la poitrine remonter complètement.",
+        "6": "Si vous êtes formé, faites 2 insufflations toutes les 30 compressions. Sinon, continuez les compressions sans interruption.",
+        "7": "Allumez le défibrillateur dès qu’il arrive et suivez ses instructions vocales. Continuez jusqu’à la relève ou jusqu’à ce que la personne respire normalement ; relayez-vous toutes les 1 à 2 minutes."
+      },
+      "w": {
+        "1": "N’hésitez pas : un massage cardiaque imparfait vaut bien mieux que rien.",
+        "2": "Les enfants et les bébés demandent des gestes adaptés. Une formation aux premiers secours les enseigne en toute sécurité."
+      }
+    },
+    "heat-illness": {
+      "t": "Épuisement dû à la chaleur et coup de chaleur",
+      "i": "L’épuisement dû à la chaleur peut évoluer en coup de chaleur, qui est une urgence vitale. Sachez faire la différence.",
+      "s": {
+        "1": "Épuisement dû à la chaleur : forte transpiration, peau froide, pâle et moite, pouls rapide et faible, nausées ou vomissements, crampes, fatigue, vertiges, maux de tête, malaise.",
+        "2": "Que faire : aller dans un endroit plus frais, desserrer les vêtements, poser des linges frais et humides sur le corps et boire de l’eau par petites gorgées.",
+        "3": "Consultez immédiatement si la personne vomit, si les symptômes s’aggravent ou durent plus d’1 heure.",
+        "4": "Coup de chaleur : température corporelle de 39,4 °C ou plus, peau chaude et rouge, sèche ou moite, pouls rapide et fort, maux de tête, vertiges, nausées, confusion, perte de connaissance.",
+        "5": "Coup de chaleur : appelez le numéro d’urgence, mettez la personne au frais et faites baisser sa température avec des linges frais ou un bain frais.",
+        "6": "Prévention : boire régulièrement, se reposer à l’ombre, prendre des nouvelles des voisins âgés et ne jamais laisser personne, ni aucun animal, dans une voiture garée."
+      },
+      "w": {
+        "1": "Ne donnez rien à boire à une personne chez qui vous suspectez un coup de chaleur.",
+        "2": "Sans traitement d’urgence, un coup de chaleur peut laisser des séquelles ou être mortel."
+      }
+    },
+    "map-compass": {
+      "t": "Les bases de la carte et de la boussole",
+      "i": "Téléphone et GPS lâchent quand la batterie est vide ou le signal absent. Une carte papier et une simple boussole à plaquette fonctionnent sans énergie.",
+      "s": {
+        "1": "Ayez une carte papier de votre région dans une pochette étanche.",
+        "2": "Orientez la carte : posez la boussole dessus et tournez carte et boussole ensemble jusqu’à ce que le nord de la carte pointe dans la même direction que le nord de l’aiguille.",
+        "3": "Tenez compte de la déclinaison : la marge de la carte indique l’angle entre le nord de la carte et le nord magnétique. Il dépend du lieu et change au fil des ans.",
+        "4": "Prenez un azimut : placez le bord de la boussole sur la ligne entre vous et votre but, tournez le cadran jusqu’à ce que ses lignes soient alignées sur le nord de la carte, puis tournez-vous jusqu’à ce que l’aiguille soit dans la flèche d’orientation et marchez dans le sens de la flèche de direction.",
+        "5": "Choisissez un repère dans cette direction, rejoignez-le et recommencez.",
+        "6": "Utilisez des lignes directrices : suivez des éléments linéaires comme des chemins, ruisseaux, clôtures ou crêtes qui mènent vers votre but, et repérez une ligne d’arrêt au-delà, par exemple une route, qui vous signale que vous êtes allé trop loin."
+      },
+      "w": {
+        "1": "Éloignez la boussole des objets métalliques, aimants, téléphones et véhicules : ils dévient l’aiguille.",
+        "2": "Entraînez-vous dans un endroit connu avant d’en avoir besoin."
+      }
+    },
+    "sun-direction": {
+      "t": "S’orienter avec le soleil",
+      "i": "Le soleil se lève à peu près à l’est et se couche à peu près à l’ouest, avec des variations selon la saison. La méthode du bâton et de l’ombre du manuel de survie de l’armée américaine donne une ligne est-ouest utilisable.",
+      "s": {
+        "1": "Plantez verticalement un bâton droit d’environ 1 m dans un sol plat, là où il projette une ombre nette.",
+        "2": "Marquez l’extrémité de l’ombre avec une pierre ou une brindille. Cette première marque est l’ouest.",
+        "3": "Attendez 10 à 15 minutes que l’extrémité de l’ombre se soit déplacée de quelques centimètres, puis marquez la nouvelle position.",
+        "4": "Tracez une ligne passant par les deux marques : c’est approximativement l’axe est-ouest.",
+        "5": "Placez-vous avec la première marque à gauche et la seconde à droite : vous faites alors à peu près face au nord.",
+        "6": "À midi, le soleil est plein sud dans l’hémisphère Nord et plein nord dans l’hémisphère Sud."
+      },
+      "w": {
+        "1": "Cette méthode ne donne qu’une direction approximative. Servez-vous-en pour vérifier, et préférez carte et boussole si vous en avez."
+      }
+    },
+    "lost": {
+      "t": "Perdu ? STOP",
+      "i": "La panique est le plus grand danger. Le service forestier américain enseigne une séquence simple : Stop, Think, Observe, Plan, c’est-à-dire s’arrêter, réfléchir, observer, planifier.",
+      "s": {
+        "1": "Arrêtez-vous dès que vous pensez être perdu. Restez calme, asseyez-vous, buvez et mangez quelque chose.",
+        "2": "Réfléchir : comment êtes-vous arrivé ici ? Quels repères devriez-vous voir ?",
+        "3": "Observer : utilisez carte et boussole si vous en avez. Ne marchez pas au hasard ; si vous êtes sur un sentier, restez-y.",
+        "4": "Planifier : ne suivez qu’un itinéraire dont vous êtes sûr. Sinon, restez sur place, surtout à la tombée de la nuit, si vous êtes blessé ou épuisé. En bougeant, vous êtes plus difficile à retrouver.",
+        "5": "Facilitez les recherches : restez à découvert, portez des couleurs vives et utilisez un sifflet.",
+        "6": "Avant chaque sortie, indiquez à quelqu’un votre destination, votre itinéraire, l’heure de retour, le véhicule et le nombre de personnes."
+      },
+      "w": {
+        "1": "Apprenez aux enfants à « serrer un arbre » : rester au même endroit, se tenir au chaud et répondre quand on les appelle."
+      }
+    },
+    "signal-help": {
+      "t": "Signaler sa présence aux secours",
+      "i": "Trois de n’importe quoi, coups de sifflet, éclats lumineux ou feux, est un signal de détresse largement reconnu. Les signaux portent bien plus loin que la voix.",
+      "s": {
+        "1": "Sifflet : trois coups, une pause, puis recommencer. Le sifflet économise vos forces, et le manuel de l’armée américaine rapporte des sifflets entendus jusqu’à 1,6 km.",
+        "2": "Miroir de signalisation : renvoyez la lumière du soleil vers un avion, un véhicule ou des secouristes. Tendez l’autre main en V vers la cible et balayez-la avec le reflet. Dans des conditions idéales, des pilotes ont vu des éclats jusqu’à 160 km.",
+        "3": "La nuit : faites SOS avec une lampe, trois courts, trois longs, trois courts, et recommencez.",
+        "4": "Signaux au sol pour les avions : sur un terrain dégagé, disposez de grandes formes dans un matériau contrasté. V signifie que vous avez besoin d’aide ; X que vous avez besoin d’assistance médicale. Le manuel conseille des traits d’au moins 1 m de large et 6 m de long.",
+        "5": "Rendez-vous grand et visible : étalez des vêtements voyants en motif géométrique ou tracez des lettres dans la neige.",
+        "6": "Téléphone : appelez le numéro d’urgence si vous avez du réseau. Un SMS passe parfois quand un appel échoue. Économisez la batterie entre deux essais."
+      },
+      "w": {
+        "1": "N’allumez jamais de feu de signalisation par temps sec ou près de la végétation. Un incendie vous mettrait en danger, vous et les secours."
+      }
+    },
+    "knot-bowline": {
+      "t": "Nœud de chaise : une boucle fixe",
+      "i": "Le nœud de chaise forme au bout d’une corde une boucle qui ne glisse pas et ne se resserre pas sous charge, et qui se défait facilement ensuite.",
+      "s": {
+        "1": "Faites une petite boucle dans le dormant, la partie côté extrémité passant par-dessus.",
+        "2": "Passez le courant dans la petite boucle, par en dessous.",
+        "3": "Faites-le passer derrière le dormant.",
+        "4": "Redescendez-le dans la petite boucle, par le même chemin qu’à l’aller.",
+        "5": "Tenez ensemble l’extrémité et la grande boucle et tirez sur le dormant pour serrer. Laissez une longue extrémité."
+      },
+      "w": {
+        "1": "Un nœud de chaise peut se desserrer quand il n’est pas en charge. Vérifiez-le avant de vous y fier. Les nœuds improvisés ne servent pas à grimper ni à soulever des personnes : cela demande une formation et du matériel adapté."
+      }
+    },
+    "knot-hitches": {
+      "t": "Nœud de cabestan et nœud de tendeur",
+      "i": "Deux nœuds pour fixer une corde à un poteau ou faire un hauban réglable, par exemple pour une bâche.",
+      "s": {
+        "1": "Cabestan : faites un tour de corde autour du poteau.",
+        "2": "Croisez par-dessus le premier tour et faites un second tour autour du poteau.",
+        "3": "Glissez l’extrémité sous ce second tour, de sorte que les deux brins sortent entre les tours dans des directions opposées. Serrez.",
+        "4": "Nœud de tendeur : passez la corde autour d’un piquet ou d’un arbre. À l’intérieur de la boucle, enroulez l’extrémité deux fois autour du dormant, en allant vers l’ancrage.",
+        "5": "Faites encore un tour autour du dormant, à l’extérieur des deux premiers, et serrez.",
+        "6": "Faites glisser le nœud le long du hauban pour le tendre ou le détendre. Sous charge, il tient en place."
+      },
+      "w": {
+        "1": "Un cabestan peut glisser ou rouler quand la traction change de direction. Pour un usage important, sécurisez-le avec des demi-clés supplémentaires ou choisissez un autre nœud."
+      }
+    },
+    "knot-bends": {
+      "t": "Nœud plat et nœud d’écoute",
+      "i": "Le nœud plat sert à lier, par exemple un bandage ou un fagot. Pour relier deux cordes, utilisez le nœud d’écoute.",
+      "s": {
+        "1": "Nœud plat : droite sur gauche et dessous, puis gauche sur droite et dessous.",
+        "2": "Vérifiez : les deux brins de chaque corde sont du même côté. Sinon, c’est un nœud de vache, qui glisse.",
+        "3": "Nœud d’écoute : formez une ganse en U avec la corde la plus épaisse ou la plus raide.",
+        "4": "Passez la corde la plus fine dans la ganse par en dessous, faites-la passer derrière les deux brins de la ganse et glissez-la sous elle-même, pas dans la ganse.",
+        "5": "Serrez les quatre brins. Pour une corde glissante, ajoutez un second tour (nœud d’écoute double)."
+      },
+      "w": {
+        "1": "N’utilisez jamais un nœud plat pour relier deux cordes qui porteront une charge ou une personne. Il peut se défaire, surtout avec des cordes de diamètres différents. Faites plutôt un nœud d’écoute."
+      }
+    },
+    "tool-safety": {
+      "t": "Couteau, hache et scie en sécurité",
+      "i": "La plupart des blessures viennent d’outils émoussés, de la précipitation ou d’un mauvais appui. Le manuel de la hache du service forestier américain le dit clairement : méfiez-vous d’une hache émoussée.",
+      "s": {
+        "1": "Gardez les lames affûtées. Une lame émoussée demande plus de force et dérape plus facilement.",
+        "2": "Coupez en éloignant la lame du corps et gardez l’autre main derrière elle. Fermez ou rengainez le couteau quand vous ne vous en servez pas, et tendez-le manche en premier.",
+        "3": "Avant de fendre, dégagez branches et broussailles dans toute la zone de balancement, y compris au-dessus, et ne travaillez que loin des autres.",
+        "4": "Écartez les pieds à peu près de la largeur des épaules et commencez par des gestes doux pour jauger distance et force. Fendez le bois sur un billot, pas à même le sol.",
+        "5": "Portez des chaussures solides, des gants et une protection des yeux. Arrêtez quand vous êtes fatigué ou que la lumière baisse.",
+        "6": "Transportez la hache dans son étui, tenue par son point d’équilibre, tranchant vers le bas, pas sur l’épaule. Ne la laissez jamais traîner à découvert."
+      },
+      "w": {
+        "1": "N’essayez jamais de rattraper un couteau ou une hache qui tombe. Reculez et laissez-le tomber."
+      }
+    },
+    "emergency-toilet": {
+      "t": "Installer des toilettes de secours",
+      "i": "Quand l’eau ou les égouts ne fonctionnent plus, un seau ou une cuvette garnis d’un sac contiennent les déchets et évitent les maladies. Cette méthode suit les recommandations d’autorités sanitaires.",
+      "s": {
+        "1": "Si les canalisations risquent d’être endommagées, ne tirez pas la chasse. Fermez le robinet d’arrivée d’eau des toilettes.",
+        "2": "Garnissez la cuvette ou un seau solide de deux sacs poubelle résistants.",
+        "3": "Mettez une matière absorbante au fond et rajoutez-en après chaque usage : litière pour chat, sciure ou papier déchiqueté.",
+        "4": "Gardez le couvercle fermé entre deux utilisations. Le papier toilette va aussi dans le sac.",
+        "5": "Chaque soir, fermez solidement les sacs et stockez-les dehors dans un conteneur couvert, loin de la nourriture, de l’eau, des enfants et des animaux, jusqu’à ce que les autorités indiquent comment les éliminer.",
+        "6": "Lavez-vous ou désinfectez-vous les mains à chaque fois."
+      },
+      "w": {
+        "1": "Ne videz pas les déchets dans le jardin, les égouts pluviaux ou les cours d’eau, et ne les enterrez pas en ville. Suivez les consignes des autorités locales.",
+        "2": "Mettez dès maintenant des sacs résistants, des liens et de la matière absorbante dans vos réserves."
+      }
+    },
+    "clean-hands": {
+      "t": "Se laver les mains sans eau courante",
+      "i": "Des mains propres évitent beaucoup d’infections, surtout quand l’eau manque et que de nombreuses personnes partagent un même lieu.",
+      "s": {
+        "1": "Lavez-vous à l’eau et au savon dès que possible : mouiller, savonner, frotter au moins 20 secondes, rincer, sécher.",
+        "2": "Si l’eau du robinet n’est pas sûre, utilisez de l’eau bouillie, désinfectée ou en bouteille pour le lavage des mains.",
+        "3": "Économisez l’eau avec une cruche : une personne verse un mince filet pendant que l’autre se lave au-dessus d’une bassine.",
+        "4": "Sans eau ni savon, utilisez une solution hydroalcoolique à au moins 60 % d’alcool. Frottez toutes les surfaces des mains jusqu’à ce qu’elles soient sèches.",
+        "5": "La solution hydroalcoolique agit mal sur des mains visiblement sales ou grasses. Essuyez d’abord la saleté et lavez-vous dès que possible.",
+        "6": "Nettoyez-vous les mains avant de préparer à manger ou de manger, après les toilettes, après avoir soigné un malade et après avoir touché des déchets ou des animaux."
+      },
+      "w": {
+        "1": "La solution hydroalcoolique n’élimine pas tous les germes, comme le norovirus, ni les produits chimiques. Gardez-la hors de portée des enfants : l’avaler est dangereux."
+      }
+    },
+    "battery-care": {
+      "t": "Prendre soin des batteries et batteries externes",
+      "i": "Batteries externes et piles de rechange font fonctionner téléphone, radio et lampes. Les batteries lithium-ion demandent un peu d’attention pour rester sûres.",
+      "s": {
+        "1": "Rechargez régulièrement les batteries externes stockées et gardez les piles de rechange dans leur emballage d’origine.",
+        "2": "Choisissez des produits certifiés et utilisez un chargeur adapté d’un fournisseur sérieux.",
+        "3": "Ne chargez pas en dessous de 0 °C ni au-dessus de 40 °C. Chargez sur une surface dure et débranchez un appareil qui chauffe nettement.",
+        "4": "Stockez les batteries à température ambiante, loin de tout ce qui brûle, à l’abri du soleil direct et des voitures surchauffées. Par grand froid, portez les appareils sous vos vêtements.",
+        "5": "Économisez l’énergie : baissez la luminosité de l’écran, utilisez le mode économie d’énergie ou avion et éteignez ce qui ne sert pas.",
+        "6": "Ne jetez pas les batteries lithium-ion aux ordures ménagères. Déposez-les dans un point de collecte."
+      },
+      "w": {
+        "1": "Cessez d’utiliser une batterie qui sent, change de couleur ou de forme, fuit, chauffe trop ou fait des bruits inhabituels.",
+        "2": "Si une batterie fume ou brûle, éloignez-vous et appelez le numéro d’urgence."
+      }
+    },
+    "safe-lighting": {
+      "t": "S’éclairer sans danger pendant une coupure",
+      "i": "Les bougies présentent un risque d’incendie, et l’administration américaine des pompiers (USFA) recommande des lampes plutôt que des bougies en cas de coupure.",
+      "s": {
+        "1": "Utilisez des lampes torches et des lanternes LED plutôt que des bougies.",
+        "2": "Prévoyez une lampe par membre du foyer, plus des piles de rechange.",
+        "3": "Une lampe frontale garde les deux mains libres pour cuisiner, soigner ou descendre l’escalier.",
+        "4": "Si vous utilisez des bougies : dans des bougeoirs stables, à au moins 30 cm de tout ce qui peut brûler, là où on ne peut pas les renverser.",
+        "5": "Soufflez les bougies quand vous quittez la pièce ou allez dormir, et ne les utilisez pas dans les chambres.",
+        "6": "Les bougies LED à piles donnent une lumière comparable sans risque d’incendie."
+      },
+      "w": {
+        "1": "N’utilisez jamais de lampe à combustible, de groupe électrogène ou de chauffage de camping à l’intérieur."
+      }
+    },
+    "radio-broadcasts": {
+      "t": "Radio, alertes et garder le contact",
+      "i": "Quand le réseau mobile ou l’électricité tombent, la radio est souvent la source la plus fiable d’informations officielles.",
+      "s": {
+        "1": "Gardez une radio à piles ou à manivelle et des piles de rechange.",
+        "2": "Repérez les stations qui diffusent les alertes officielles dans votre région et notez leurs fréquences.",
+        "3": "Activez les alertes publiques sur votre téléphone, comme la diffusion cellulaire (FR-Alert en France). L’onglet Sources liste les canaux d’alerte de votre pays.",
+        "4": "Éteignez la radio entre deux bulletins pour économiser les piles.",
+        "5": "Pour tout ce qui n’est pas urgent, envoyez un SMS plutôt que d’appeler. Faites des appels courts et ne recomposez pas sans cesse.",
+        "6": "Convenez d’une personne de contact hors de votre région que toute la famille peut joindre."
+      },
+      "w": {
+        "1": "Fiez-vous aux sources officielles. Les rumeurs circulent vite sur les réseaux sociaux ; vérifiez avant de relayer."
+      }
+    },
+    "go-bag": {
+      "t": "Préparer un sac d’urgence",
+      "i": "Le sac d’urgence contient ce dont vous avez besoin si vous devez quitter votre domicile rapidement. Rangez-le à un endroit fixe connu de tous.",
+      "s": {
+        "1": "De l’eau et de la nourriture facile à manger pour plusieurs jours, plus un ouvre-boîte manuel.",
+        "2": "Lampe, radio à piles ou à manivelle, piles de rechange, chargeur de téléphone et batterie externe.",
+        "3": "Trousse de secours, réserve de vos médicaments habituels et lunettes de rechange.",
+        "4": "Copies des documents importants dans une pochette étanche, un peu d’argent liquide et les contacts d’urgence sur papier.",
+        "5": "Vêtements chauds, vêtements de pluie, chaussures solides, une couverture, un sifflet, des masques anti-poussière, des lingettes, des sacs poubelle et des liens.",
+        "6": "Vérifiez le sac chaque année : remplacez ce qui est périmé et adaptez-le aux changements dans la famille."
+      },
+      "w": {
+        "1": "Préparez-le pour pouvoir vraiment le porter. Plusieurs petits sacs valent mieux qu’un seul trop lourd."
+      }
+    },
+    "pets": {
+      "t": "Les animaux en situation d’urgence",
+      "i": "Vos animaux dépendent de vous. Beaucoup de centres d’hébergement et d’hôtels n’acceptent pas les animaux : anticipez.",
+      "s": {
+        "1": "Faites identifier votre animal par puce électronique et tenez les coordonnées à jour, y compris un contact hors de votre région.",
+        "2": "Kit pour l’animal : nourriture et eau pour plusieurs jours dans des contenants étanches, une gamelle, les médicaments, un collier avec médaille, une laisse ou un harnais, et des copies de ses documents.",
+        "3": "Une caisse de transport solide par animal. Entraînez-le à y entrer calmement.",
+        "4": "Repérez à l’avance où aller avec vos animaux : amis hors de la région, hôtels qui les acceptent, hébergements d’urgence qui les accueillent.",
+        "5": "En cas d’évacuation, emmenez vos animaux. Abandonnés, ils risquent de se perdre ou de se blesser.",
+        "6": "Si possible, préparez deux kits : un grand pour rester chez soi et un plus léger pour l’évacuation."
+      },
+      "w": {
+        "1": "Ne laissez jamais un animal dans une voiture garée, même peu de temps."
+      }
+    }
+  }
+}

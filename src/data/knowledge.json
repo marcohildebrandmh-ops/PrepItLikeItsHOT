@@ -1,0 +1,916 @@
+{
+  "version": 1,
+  "retrieved": "2026-11-29",
+  "categories": [
+    {
+      "id": "water",
+      "icon": "droplet"
+    },
+    {
+      "id": "fire",
+      "icon": "flame"
+    },
+    {
+      "id": "shelter",
+      "icon": "tent"
+    },
+    {
+      "id": "food",
+      "icon": "soup"
+    },
+    {
+      "id": "firstaid",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": "nav",
+      "icon": "compass"
+    },
+    {
+      "id": "knots",
+      "icon": "anchor"
+    },
+    {
+      "id": "hygiene",
+      "icon": "spray-can"
+    },
+    {
+      "id": "power",
+      "icon": "battery-charging"
+    },
+    {
+      "id": "comms",
+      "icon": "radio"
+    },
+    {
+      "id": "planning",
+      "icon": "backpack"
+    }
+  ],
+  "sources": {
+    "cdc-water": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "epa-water": {
+      "title": "Emergency Disinfection of Drinking Water",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "ready-water": {
+      "title": "Water",
+      "publisher": "Ready.gov (FEMA)",
+      "url": "https://www.ready.gov/water",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "ready-kit": {
+      "title": "Build A Kit",
+      "publisher": "Ready.gov (FEMA)",
+      "url": "https://www.ready.gov/kit",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "ready-power": {
+      "title": "Power Outages",
+      "publisher": "Ready.gov (FEMA)",
+      "url": "https://www.ready.gov/power-outages",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "ready-pets": {
+      "title": "Prepare Your Pets for Disasters",
+      "publisher": "Ready.gov (FEMA)",
+      "url": "https://www.ready.gov/pets",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "ready-alerts": {
+      "title": "Emergency Alerts",
+      "publisher": "Ready.gov (FEMA)",
+      "url": "https://www.ready.gov/alerts",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "cdc-co": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "cpsc-co": {
+      "title": "Carbon Monoxide Questions and Answers",
+      "publisher": "US CPSC",
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "fsis-outage": {
+      "title": "Keep Your Food Safe During Emergencies",
+      "publisher": "USDA FSIS",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "cdc-winter": {
+      "title": "Preventing Hypothermia",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/winter-weather/prevention/index.html",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "cdc-winter-storm": {
+      "title": "Safety Guidelines: During and After a Winter Storm",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "cdc-heat": {
+      "title": "Heat-Related Illness (fact sheet)",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "niosh-heat": {
+      "title": "Heat-related Illnesses",
+      "publisher": "CDC NIOSH",
+      "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "fm2176": {
+      "title": "FM 21-76 Survival (1992), chapters 5, 15, 18 and 19",
+      "publisher": "US Department of the Army",
+      "url": "https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "smokey": {
+      "title": "Campfire Safety",
+      "publisher": "Smokey Bear (USDA Forest Service)",
+      "url": "https://smokeybear.com/en/prevention-how-tos/campfire-safety",
+      "license": "facts",
+      "retrieved": "2026-11-29"
+    },
+    "nhs-burns": {
+      "title": "Burns and scalds",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "license": "ogl-3",
+      "retrieved": "2026-11-29"
+    },
+    "sja-cpr": {
+      "title": "CPR",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/cpr/",
+      "license": "facts",
+      "retrieved": "2026-11-29"
+    },
+    "sja-recovery": {
+      "title": "Recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "license": "facts",
+      "retrieved": "2026-11-29"
+    },
+    "dhs-bleed": {
+      "title": "Stop the Bleed",
+      "publisher": "US Department of Homeland Security",
+      "url": "https://www.dhs.gov/stopthebleed",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "usfs-lost": {
+      "title": "If You Get Lost",
+      "publisher": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "nps-plan": {
+      "title": "Outdoor Emergency Plan",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/healthandsafety/upload/NPS-Outdoor-Emergency-Plan-508c.pdf",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "faa-aim": {
+      "title": "Aeronautical Information Manual, chapter 6 section 2 (ground-air visual code)",
+      "publisher": "US FAA",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "noaa-decl": {
+      "title": "Magnetic Declination",
+      "publisher": "NOAA NCEI",
+      "url": "https://www.ncei.noaa.gov/products/magnetic-declination",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "king-toilet": {
+      "title": "Emergency toilets",
+      "publisher": "Public Health Seattle and King County",
+      "url": "https://kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets",
+      "license": "facts",
+      "retrieved": "2026-11-29"
+    },
+    "cdc-sanitizer": {
+      "title": "Hand Sanitizer Guidelines and Recommendations",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/clean-hands/about/hand-sanitizer.html",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "usfa-batteries": {
+      "title": "Lithium-ion battery safety",
+      "publisher": "US Fire Administration (FEMA)",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "usfa-candles": {
+      "title": "Candle fire safety",
+      "publisher": "US Fire Administration (FEMA)",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "usfa-cooking": {
+      "title": "Cooking fire safety",
+      "publisher": "US Fire Administration (FEMA)",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "fcc-tips": {
+      "title": "FCC/FEMA Tips for Communicating During an Emergency",
+      "publisher": "US FCC and FEMA",
+      "url": "https://www.fcc.gov/fcc-fema-emergency-tips",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "usfs-ax": {
+      "title": "An Ax to Grind: A Practical Ax Manual",
+      "publisher": "USDA Forest Service",
+      "url": "https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm99232823/page04.htm",
+      "license": "pd-us",
+      "retrieved": "2026-11-29"
+    },
+    "wiki-bowline": {
+      "title": "Bowline",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bowline",
+      "license": "cc-by-sa",
+      "retrieved": "2026-11-29"
+    },
+    "wiki-clove": {
+      "title": "Clove hitch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Clove_hitch",
+      "license": "cc-by-sa",
+      "retrieved": "2026-11-29"
+    },
+    "wiki-taut": {
+      "title": "Taut-line hitch",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Taut-line_hitch",
+      "license": "cc-by-sa",
+      "retrieved": "2026-11-29"
+    },
+    "wiki-reef": {
+      "title": "Reef knot",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Reef_knot",
+      "license": "cc-by-sa",
+      "retrieved": "2026-11-29"
+    },
+    "wiki-sheet": {
+      "title": "Sheet bend",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sheet_bend",
+      "license": "cc-by-sa",
+      "retrieved": "2026-11-29"
+    }
+  },
+  "articles": [
+    {
+      "id": "water-boil",
+      "cat": "water",
+      "icon": "cooking-pot",
+      "steps": 5,
+      "warnings": [
+        "warning",
+        "watch"
+      ],
+      "media": [
+        "w-boil"
+      ],
+      "sources": [
+        "cdc-water",
+        "epa-water"
+      ],
+      "related": [
+        "water-bleach",
+        "water-store"
+      ]
+    },
+    {
+      "id": "water-bleach",
+      "cat": "water",
+      "icon": "droplets",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "warning"
+      ],
+      "media": [
+        "w-bleach"
+      ],
+      "sources": [
+        "cdc-water",
+        "epa-water"
+      ],
+      "related": [
+        "water-boil"
+      ]
+    },
+    {
+      "id": "water-store",
+      "cat": "water",
+      "icon": "glass-water",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "w-store"
+      ],
+      "sources": [
+        "ready-water",
+        "cdc-water"
+      ],
+      "related": [
+        "water-boil",
+        "go-bag"
+      ]
+    },
+    {
+      "id": "fire-outdoor",
+      "cat": "fire",
+      "icon": "flame-kindling",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "warning"
+      ],
+      "media": [
+        "fire-triangle",
+        "fire-site"
+      ],
+      "sources": [
+        "smokey",
+        "cdc-co"
+      ],
+      "related": [
+        "shelter-outdoor",
+        "signal-help"
+      ]
+    },
+    {
+      "id": "heat-indoor",
+      "cat": "fire",
+      "icon": "heater",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "critical"
+      ],
+      "media": [
+        "generator",
+        "co-alarm"
+      ],
+      "sources": [
+        "cdc-co",
+        "cpsc-co",
+        "ready-power"
+      ],
+      "related": [
+        "stay-warm",
+        "safe-lighting"
+      ]
+    },
+    {
+      "id": "stay-warm",
+      "cat": "shelter",
+      "icon": "snowflake",
+      "steps": 6,
+      "warnings": [
+        "warning"
+      ],
+      "media": [
+        "layers"
+      ],
+      "sources": [
+        "fm2176",
+        "cdc-winter-storm",
+        "cdc-winter"
+      ],
+      "related": [
+        "hypothermia",
+        "shelter-outdoor"
+      ]
+    },
+    {
+      "id": "shelter-outdoor",
+      "cat": "shelter",
+      "icon": "tent",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "watch"
+      ],
+      "media": [
+        "lean-to"
+      ],
+      "sources": [
+        "fm2176",
+        "nps-plan"
+      ],
+      "related": [
+        "lost",
+        "stay-warm"
+      ]
+    },
+    {
+      "id": "hypothermia",
+      "cat": "shelter",
+      "icon": "thermometer-snowflake",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "watch"
+      ],
+      "media": [
+        "warm-core"
+      ],
+      "sources": [
+        "cdc-winter"
+      ],
+      "related": [
+        "cpr",
+        "stay-warm"
+      ]
+    },
+    {
+      "id": "food-outage",
+      "cat": "food",
+      "icon": "thermometer",
+      "steps": 6,
+      "warnings": [
+        "warning",
+        "watch"
+      ],
+      "media": [
+        "fridge"
+      ],
+      "sources": [
+        "fsis-outage",
+        "ready-power"
+      ],
+      "related": [
+        "cook-no-power"
+      ]
+    },
+    {
+      "id": "cook-no-power",
+      "cat": "food",
+      "icon": "cooking-pot",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "warning"
+      ],
+      "media": [
+        "stove"
+      ],
+      "sources": [
+        "ready-kit",
+        "cdc-co",
+        "usfa-cooking"
+      ],
+      "related": [
+        "food-outage",
+        "heat-indoor"
+      ]
+    },
+    {
+      "id": "bleeding",
+      "cat": "firstaid",
+      "icon": "droplet",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "warning"
+      ],
+      "media": [
+        "pressure"
+      ],
+      "sources": [
+        "dhs-bleed",
+        "sja-cpr"
+      ],
+      "related": [
+        "cpr",
+        "go-bag"
+      ]
+    },
+    {
+      "id": "burns",
+      "cat": "firstaid",
+      "icon": "flame",
+      "steps": 5,
+      "warnings": [
+        "critical",
+        "warning"
+      ],
+      "media": [
+        "cool-burn"
+      ],
+      "sources": [
+        "nhs-burns"
+      ],
+      "related": [
+        "bleeding"
+      ]
+    },
+    {
+      "id": "recovery-position",
+      "cat": "firstaid",
+      "icon": "user",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "watch"
+      ],
+      "media": [
+        "recovery"
+      ],
+      "sources": [
+        "sja-recovery"
+      ],
+      "related": [
+        "cpr"
+      ]
+    },
+    {
+      "id": "cpr",
+      "cat": "firstaid",
+      "icon": "heart-pulse",
+      "steps": 7,
+      "warnings": [
+        "watch",
+        "watch"
+      ],
+      "media": [
+        "cpr"
+      ],
+      "sources": [
+        "sja-cpr"
+      ],
+      "related": [
+        "recovery-position",
+        "hypothermia"
+      ]
+    },
+    {
+      "id": "heat-illness",
+      "cat": "firstaid",
+      "icon": "sun",
+      "steps": 6,
+      "warnings": [
+        "critical",
+        "critical"
+      ],
+      "media": [
+        "heat"
+      ],
+      "sources": [
+        "cdc-heat",
+        "niosh-heat"
+      ],
+      "related": [
+        "pets"
+      ]
+    },
+    {
+      "id": "map-compass",
+      "cat": "nav",
+      "icon": "compass",
+      "steps": 6,
+      "warnings": [
+        "watch",
+        "watch"
+      ],
+      "media": [
+        "orient"
+      ],
+      "sources": [
+        "fm2176",
+        "noaa-decl",
+        "ready-kit"
+      ],
+      "related": [
+        "sun-direction",
+        "lost"
+      ]
+    },
+    {
+      "id": "sun-direction",
+      "cat": "nav",
+      "icon": "sun-medium",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "shadow-stick"
+      ],
+      "sources": [
+        "fm2176"
+      ],
+      "related": [
+        "map-compass"
+      ]
+    },
+    {
+      "id": "lost",
+      "cat": "nav",
+      "icon": "signpost",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "stop"
+      ],
+      "sources": [
+        "usfs-lost",
+        "nps-plan"
+      ],
+      "related": [
+        "signal-help",
+        "map-compass"
+      ]
+    },
+    {
+      "id": "signal-help",
+      "cat": "nav",
+      "icon": "flag",
+      "steps": 6,
+      "warnings": [
+        "critical"
+      ],
+      "media": [
+        "signals"
+      ],
+      "sources": [
+        "fm2176",
+        "faa-aim",
+        "ready-kit",
+        "fcc-tips"
+      ],
+      "related": [
+        "lost"
+      ]
+    },
+    {
+      "id": "knot-bowline",
+      "cat": "knots",
+      "icon": "circle-dot",
+      "steps": 5,
+      "warnings": [
+        "warning"
+      ],
+      "media": [
+        "bowline"
+      ],
+      "sources": [
+        "wiki-bowline"
+      ],
+      "related": [
+        "knot-hitches",
+        "knot-bends"
+      ]
+    },
+    {
+      "id": "knot-hitches",
+      "cat": "knots",
+      "icon": "anchor",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "clove-hitch",
+        "taut-line"
+      ],
+      "sources": [
+        "wiki-clove",
+        "wiki-taut",
+        "fm2176"
+      ],
+      "related": [
+        "shelter-outdoor",
+        "knot-bowline"
+      ]
+    },
+    {
+      "id": "knot-bends",
+      "cat": "knots",
+      "icon": "link",
+      "steps": 5,
+      "warnings": [
+        "critical"
+      ],
+      "media": [
+        "square-knot",
+        "sheet-bend"
+      ],
+      "sources": [
+        "wiki-reef",
+        "wiki-sheet"
+      ],
+      "related": [
+        "knot-bowline"
+      ]
+    },
+    {
+      "id": "tool-safety",
+      "cat": "knots",
+      "icon": "axe",
+      "steps": 6,
+      "warnings": [
+        "warning"
+      ],
+      "media": [
+        "knife"
+      ],
+      "sources": [
+        "usfs-ax",
+        "fm2176"
+      ],
+      "related": [
+        "fire-outdoor"
+      ]
+    },
+    {
+      "id": "emergency-toilet",
+      "cat": "hygiene",
+      "icon": "trash-2",
+      "steps": 6,
+      "warnings": [
+        "warning",
+        "watch"
+      ],
+      "media": [
+        "toilet"
+      ],
+      "sources": [
+        "king-toilet",
+        "ready-kit"
+      ],
+      "related": [
+        "clean-hands"
+      ]
+    },
+    {
+      "id": "clean-hands",
+      "cat": "hygiene",
+      "icon": "hand-heart",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "hands"
+      ],
+      "sources": [
+        "cdc-sanitizer",
+        "cdc-water"
+      ],
+      "related": [
+        "emergency-toilet"
+      ]
+    },
+    {
+      "id": "battery-care",
+      "cat": "power",
+      "icon": "battery",
+      "steps": 6,
+      "warnings": [
+        "warning",
+        "critical"
+      ],
+      "media": [
+        "battery"
+      ],
+      "sources": [
+        "usfa-batteries",
+        "fm2176",
+        "ready-power"
+      ],
+      "related": [
+        "safe-lighting",
+        "radio-broadcasts"
+      ]
+    },
+    {
+      "id": "safe-lighting",
+      "cat": "power",
+      "icon": "flashlight",
+      "steps": 6,
+      "warnings": [
+        "critical"
+      ],
+      "media": [
+        "torch"
+      ],
+      "sources": [
+        "usfa-candles",
+        "ready-power"
+      ],
+      "related": [
+        "battery-care",
+        "heat-indoor"
+      ]
+    },
+    {
+      "id": "radio-broadcasts",
+      "cat": "comms",
+      "icon": "radio",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "radio",
+        "crank-radio"
+      ],
+      "sources": [
+        "ready-kit",
+        "ready-alerts",
+        "fcc-tips"
+      ],
+      "related": [
+        "battery-care"
+      ]
+    },
+    {
+      "id": "go-bag",
+      "cat": "planning",
+      "icon": "backpack",
+      "steps": 6,
+      "warnings": [
+        "watch"
+      ],
+      "media": [
+        "go-bag",
+        "first-aid-kit"
+      ],
+      "sources": [
+        "ready-kit"
+      ],
+      "related": [
+        "pets",
+        "water-store"
+      ]
+    },
+    {
+      "id": "pets",
+      "cat": "planning",
+      "icon": "paw-print",
+      "steps": 6,
+      "warnings": [
+        "critical"
+      ],
+      "media": [
+        "pet"
+      ],
+      "sources": [
+        "ready-pets"
+      ],
+      "related": [
+        "go-bag"
+      ]
+    }
+  ]
+}

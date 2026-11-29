@@ -284,6 +284,7 @@ P.define('section:guides', (use) => {
     ledeKey: 'guides.lede',
     tabs: [
       { id: 'scenarios', labelKey: 'guides.tabs.scenarios', icon: 'route', render: tab('scenarios') },
+      { id: 'knowledge', labelKey: 'guides.tabs.knowledge', icon: 'graduation-cap', render: tab('knowledge') },
       { id: 'checklists', labelKey: 'guides.tabs.checklists', icon: 'list-checks', render: tab('checklists') },
       { id: 'sources', labelKey: 'guides.tabs.sources', icon: 'library', render: tab('sources') },
       { id: 'printables', labelKey: 'guides.tabs.printables', icon: 'printer', render: tab('printables') },

@@ -57,6 +57,8 @@ The **Expiry** tab groups items into expired, within 30 days and within 90 days.
 
 Guides covers 15 scenarios (nationwide blackout, local power cut, flood, storm or hurricane, wildfire, earthquake, tsunami, volcanic ash, pandemic, supply disruption, chemical release, radiation release, nuclear detonation, solar storm, power cut in winter), the official kit checklist for your country matched against your inventory, a country comparison of recommended days and water, the source list, and printables (emergency card, checklist printout, family plan sheet).
 
+Guides > Knowledge holds 30 illustrated how-to articles that work offline: water (boiling, disinfecting, storing), fire and safe indoor heat, staying warm and emergency shelter, food safety in power cuts and cooking without power, first aid (bleeding, burns, recovery position, CPR, heat illness, hypothermia), map and compass, finding direction with the sun, what to do when lost, signalling for help, knots, tool safety, emergency toilets and hand hygiene, batteries and safe lighting, emergency broadcasts, go-bag and pets. Texts are original summaries of official and openly licensed sources (mostly US government public-domain works and NHS content under the Open Government Licence); illustrations are original SVG drawings or freely licensed photos from Wikimedia Commons, each with its credit. Full list: [SOURCES.md, section 9](SOURCES.md#9-knowledge-articles-and-image-credits).
+
 ### Map & Risk
 
 ![Map with nearby places](docs/img/map-layers.png)
@@ -88,7 +90,7 @@ The **Compare** tab puts your saved location and a second place side by side und
 ![Keys settings](docs/img/settings-keys.png)
 *Settings > Keys: the shared-storage notice for the web origin, the note that keys stay in this browser, and your own CORS proxy template; NASA FIRMS, DONKI and other keys follow, each with Test connection.*
 
-Settings tabs: General (language, country, units, motion, news refresh, ticker), Keys, AI, Feeds, Layers (search radius, Overpass servers, custom layers), Data (backup, restore, storage, delete everything) and About (disclaimer, version, credits).
+Settings tabs: General (language, country, design, units, motion, news refresh, ticker; design offers Editorial (light), Defcon (dark, tactical) or Follow system), Keys, AI, Feeds, Layers (search radius, Overpass servers, custom layers), Data (backup, restore, storage, delete everything) and About (disclaimer, version, credits).
 
 ### Install and phone layout
 
@@ -298,6 +300,7 @@ PREPPER's code is released under the MIT License, see [LICENSE](LICENSE).
 | Leaflet 1.9.4 | BSD-2-Clause |
 | Lucide icons (lucide-static 0.468.0) | ISC |
 | @zxing/library 0.23.0, 1D subset | Apache-2.0 |
+| Knowledge photos from Wikimedia Commons (authors listed in SOURCES.md section 9 and in the app) | CC BY-SA 4.0, CC BY-SA 2.0, CC BY 2.0, CC0, public domain |
 | ts-custom-error 3.3.1 (bundled with ZXing) | MIT |
 | NOAA (NWS, SWPC, NHC, tsunami centres), USGS | US Government work, public domain |
 | NASA EONET, FIRMS, DONKI | NASA open data (no copyright, credit requested) |

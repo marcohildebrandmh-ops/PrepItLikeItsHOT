@@ -1,0 +1,522 @@
+{
+  "kicker": "Wissen",
+  "title": "Praktisches Wissen, auch offline",
+  "lede": "Kurze, bebilderte Anleitungen zu Wasser, Wärme, Erster Hilfe, Orientierung und mehr. Alles ist in der App gespeichert und bleibt ohne Verbindung verfügbar.",
+  "disclaimer": "Diese Zusammenfassungen ersetzen keinen Erste-Hilfe-Kurs, keine örtlichen Vorschriften und keine Anweisungen der Einsatzkräfte. Im Notfall wähle zuerst die Notrufnummer.",
+  "filterLabel": "Themen",
+  "all": "Alle Themen",
+  "count_one": "{count} Artikel",
+  "count_other": "{count} Artikel",
+  "stepsLabel": "Schritte",
+  "safetyLabel": "Sicherheit",
+  "sourcesLabel": "Quellen und Lizenz",
+  "retrieved": "abgerufen am {date}",
+  "textNote": "Text: eigene Zusammenfassung für diese App (MIT-Lizenz) auf Grundlage der unten genannten Quellen.",
+  "photo": "Foto",
+  "illustration": "Illustration",
+  "ownIllustration": "Illustration: für diese App gezeichnet (MIT-Lizenz)",
+  "print": "Artikel drucken",
+  "related": "Siehe auch",
+  "empty": "Keine Artikel zu diesem Thema.",
+  "levels": {
+    "critical": "Gefahr",
+    "warning": "Warnung",
+    "watch": "Hinweis"
+  },
+  "lic": {
+    "pd-us": "Gemeinfrei (Werk der US-Regierung)",
+    "ogl-3": "Open Government Licence v3.0",
+    "facts": "Amtliche Empfehlung, nur Fakten übernommen",
+    "cc-by-sa": "CC BY-SA 4.0, nur Fakten übernommen",
+    "public-domain": "Gemeinfrei"
+  },
+  "credits": {
+    "title": "Wissensquellen und Bildnachweise",
+    "lede": "Alle Artikeltexte sind eigene Zusammenfassungen. Fotos stammen von Wikimedia Commons unter den angegebenen Lizenzen; die Diagramme wurden für diese App gezeichnet.",
+    "images": "Bilder",
+    "sources": "Quellen",
+    "usedIn": "Verwendet in: {list}",
+    "own": "{count} für diese App gezeichnete Diagramme (MIT-Lizenz)"
+  },
+  "search": {
+    "article": "Wissensartikel"
+  },
+  "cats": {
+    "water": "Wasser",
+    "fire": "Feuer und Wärme",
+    "shelter": "Unterschlupf und Kälteschutz",
+    "food": "Lebensmittel und Vorrat",
+    "firstaid": "Erste Hilfe",
+    "nav": "Orientierung und Signale",
+    "knots": "Knoten und Werkzeug",
+    "hygiene": "Hygiene und Sanitär",
+    "power": "Strom und Licht",
+    "comms": "Kommunikation",
+    "planning": "Notgepäck und Haustiere"
+  },
+  "a": {
+    "water-boil": {
+      "t": "Wasser abkochen",
+      "i": "Wenn Leitungswasser unsicher ist oder fehlt, ist Abkochen der zuverlässigste Weg, Keime abzutöten. Chemikalien, Treibstoff oder Salz entfernt es nicht.",
+      "s": {
+        "1": "Ist das Wasser trüb, lass es sich zuerst absetzen. Gieß dann den klaren Teil durch ein sauberes Tuch, Küchenpapier oder einen Kaffeefilter.",
+        "2": "Bring es zum sprudelnden Kochen: große Blasen, die auch beim Umrühren weiter aufsteigen.",
+        "3": "Lass es 1 Minute sprudelnd kochen. In großer Höhe 3 Minuten: Die CDC nennt das ab etwa 2.000 m, die EPA schon ab geringerer Höhe. Im Zweifel also 3 Minuten.",
+        "4": "Mit Deckel abkühlen lassen. Eis nur aus sicherem Wasser verwenden.",
+        "5": "In sauberen, dicht schließenden Behältern aufbewahren. Wenn du es zwischen zwei sauberen Gefäßen hin- und hergießt, schmeckt es weniger fade."
+      },
+      "w": {
+        "1": "Abkochen macht Wasser mit Treibstoff, giftigen Chemikalien oder Industrieverschmutzung nicht sicher. Nutze eine andere Quelle und folge dem Gesundheitsamt.",
+        "2": "Wasser aus Heizkörpern oder dem Heizungskreislauf nie zum Trinken, Kochen oder Waschen verwenden."
+      }
+    },
+    "water-bleach": {
+      "t": "Wasser mit Haushaltsbleiche desinfizieren",
+      "i": "Wenn du nicht abkochen kannst, desinfiziert unparfümierte Chlorbleiche klares Wasser. Auf dem Etikett muss der Gehalt an Natriumhypochlorit stehen. In Deutschland ist solche Bleiche selten; Entkeimungstabletten aus Apotheke oder Outdoorhandel, nach Packungsangabe verwendet, sind dann die Alternative.",
+      "s": {
+        "1": "Nur unparfümierte Bleiche verwenden. Keine duftenden, farbschonenden oder spritzfreien Produkte und keine Bleiche mit Reinigungszusätzen.",
+        "2": "Wasser zuerst klären: trübes Wasser absetzen lassen und durch ein sauberes Tuch oder einen Kaffeefilter gießen.",
+        "3": "Dosis laut CDC für Bleiche mit 5 bis 9 %: 2 Tropfen pro Liter. Die EPA nennt für 8,25-%-Bleiche 6 Tropfen pro US-Gallone (3,8 Liter). Steht eine Anleitung auf der Flasche, folge ihr.",
+        "4": "Bei trübem, gefärbtem oder sehr kaltem Wasser die Dosis verdoppeln.",
+        "5": "Umrühren und mindestens 30 Minuten warten. Das Wasser sollte leicht nach Chlor riechen. Wenn nicht, rät die EPA, nachzudosieren und weitere 15 Minuten zu warten.",
+        "6": "Eine saubere Pipette nur dafür verwenden und beschriften. Bleiche außer Reichweite von Kindern lagern."
+      },
+      "w": {
+        "1": "Bleiche nie mit anderen Reinigern mischen, vor allem nicht mit Ammoniak oder Säuren: Es können gefährliche Gase entstehen.",
+        "2": "Chlor tötet manche Parasiten wie Cryptosporidium nicht zuverlässig ab und entfernt keine Chemikalien. Abkochen ist besser, wenn es möglich ist."
+      }
+    },
+    "water-store": {
+      "t": "Trinkwasser lagern",
+      "i": "Ready.gov empfiehlt mindestens 1 US-Gallone (etwa 3,8 Liter) pro Person und Tag für mehrere Tage, zum Trinken und für die Hygiene. Die empfohlenen Mengen unterscheiden sich je nach Land; im Bereich Plan siehst du den Wert für deins.",
+      "s": {
+        "1": "Gekauftes Flaschenwasser verschlossen in der Originalflasche kühl und dunkel lagern und das Datum notieren.",
+        "2": "Für selbst abgefülltes Wasser lebensmittelechte Behälter mit dichtem Deckel nehmen. Nie Behälter, in denen Chemikalien waren.",
+        "3": "Behälter mit Spülmittel waschen und ausspülen. Dann desinfizieren: Ready.gov nimmt 1 Teelöffel unparfümierte Bleiche auf 1 Quart (etwa 1 Liter) Wasser und schwenkt damit alle Innenflächen.",
+        "4": "Mit sicherem Leitungswasser füllen, fest verschließen und mit Inhalt und Datum beschriften.",
+        "5": "Selbst abgefülltes Wasser alle 6 Monate erneuern.",
+        "6": "Behälter fern von Treibstoff, Pestiziden und direkter Sonne lagern und zusätzliches Wasser für Haustiere einplanen."
+      },
+      "w": {
+        "1": "Gelagertes Wasser nur aus unbeschädigten, noch verschlossenen Behältern trinken. Im Zweifel vorher aufbereiten."
+      }
+    },
+    "fire-outdoor": {
+      "t": "Ein Feuer im Freien sicher machen und löschen",
+      "i": "Feuer braucht Hitze, Brennstoff und Sauerstoff. Fehlt eins davon, geht es aus. Prüfe vor dem Anzünden örtliche Feuerverbote und das Wetter: Bei Trockenheit oder Wind kein Feuer.",
+      "s": {
+        "1": "Nutze eine vorhandene Feuerstelle, wenn es eine gibt. Sonst einen ebenen Platz mit freiem Himmel, mindestens etwa 4,5 m von Zelten, Büschen und tiefen Ästen entfernt.",
+        "2": "Einen Kreis von etwa 3 m Durchmesser bis auf den nackten Boden freiräumen und das Feuer mit Steinen oder einem Metallring einfassen.",
+        "3": "Einen Eimer Wasser und eine Schaufel bereitstellen, bevor du ein Streichholz anreißt.",
+        "4": "Zunder in die Mitte legen, dünnes Anmachholz darüber stellen, den Zunder unten anzünden und langsam dickeres Totholz nachlegen. Das Feuer klein halten.",
+        "5": "Nur totes Holz vom Boden nehmen. Nie Benzin oder andere brennbare Flüssigkeiten verwenden und das Feuer nie unbeaufsichtigt lassen.",
+        "6": "Zum Löschen: mit viel Wasser übergießen, bis es nicht mehr zischt, die Asche mit der Schaufel umrühren, erneut übergießen und dann mit dem Handrücken knapp darüber fühlen. Ist es zu heiß zum Anfassen, ist es zu heiß zum Gehen."
+      },
+      "w": {
+        "1": "Nie Feuer, Grill oder Kocher in Zelten, Fahrzeugen oder geschlossenen Räumen benutzen. Kohlenmonoxid kann töten.",
+        "2": "Verlass dich nicht darauf, ein Feuer nur mit Erde oder Sand abzudecken. Glut kann darunter weiterschwelen und später aufflammen."
+      }
+    },
+    "heat-indoor": {
+      "t": "Bei Stromausfall sicher heizen",
+      "i": "Kohlenmonoxid (CO) ist unsichtbar und geruchlos. Die gefährlichsten Fehler bei Stromausfällen sind Geräte mit Verbrennung, die drinnen benutzt werden.",
+      "s": {
+        "1": "Nie mit Holzkohle, Campingkochern, tragbaren chemischen Heizpads, dem Gasbackofen oder einem Ofen oder Kamin ohne Abzug heizen.",
+        "2": "Stromerzeuger nur im Freien betreiben, mehr als etwa 6 m von Fenstern, Türen und Lüftungen entfernt. Nie im Haus oder in der Garage, auch nicht bei offener Tür.",
+        "3": "CO-Melder mit Batterie oder Batteriepufferung in der Nähe aller Schlafräume und auf jeder Etage anbringen. Regelmäßig testen und nach Herstellerangabe oder alle 5 Jahre ersetzen.",
+        "4": "Gemeinsam in einem gut warm zu haltenden Raum bleiben, unbenutzte Räume schließen, Fenster nachts abdecken, Schichten, Mützen und Decken nutzen.",
+        "5": "Bei extremer Kälte oder Hitze eine öffentliche Wärme- oder Kühlstelle aufsuchen. Die Behörden geben bekannt, wo es sie gibt.",
+        "6": "Schornstein und Gas-, Öl- oder Kohlegeräte jedes Jahr prüfen lassen."
+      },
+      "w": {
+        "1": "Eine CO-Vergiftung fühlt sich an wie Grippe: Kopfschmerz, Schwindel, Schwäche, Übelkeit, Erbrechen, Brustschmerz, Verwirrtheit. Piept der Melder oder hat jemand Symptome, bring sofort alle nach draußen an die frische Luft und wähle den Notruf.",
+        "2": "Wer schläft oder Alkohol getrunken hat, kann an CO sterben, bevor er Symptome bemerkt."
+      }
+    },
+    "stay-warm": {
+      "t": "Warm bleiben: Schichten und Isolation",
+      "i": "Mehrere dünne Schichten halten mehr warme Luft als eine dicke und lassen sich anpassen, bevor du schwitzt. Das Survival-Handbuch der US-Armee fasst es als COLD zusammen.",
+      "s": {
+        "1": "C, clean (sauber): Schmutz und Fett drücken die Luftpolster zusammen, die warm halten.",
+        "2": "O, overheating (Überhitzen vermeiden): Jacke öffnen oder eine Schicht ablegen, bevor du schwitzt. Feuchte Kleidung wärmt schlecht.",
+        "3": "L, loose and layered (locker und in Schichten): Unterwäsche, wärmende Mittelschicht und eine wind- und wasserabweisende Außenschicht. Enge Kleidung und Schuhe behindern die Durchblutung.",
+        "4": "D, dry (trocken): Schnee vor dem Hineingehen abklopfen und nasse Kleidung schnell wechseln.",
+        "5": "Kopf, Gesicht und Hals bedecken. Fäustlinge sind wärmer als Fingerhandschuhe, Ärmel sollten am Handgelenk eng anliegen.",
+        "6": "Gegen den Boden isolieren: auf einer Matte, gefalteter Pappe, einer Decke oder trockenem Laub sitzen und schlafen."
+      },
+      "w": {
+        "1": "Achte auf Erfrierungen: zuerst Rötung oder Schmerz, dann weiße oder grau-gelbliche Haut, die fest oder wachsartig wirkt, und Taubheit. Nicht reiben und nicht mit Heizung, Ofen oder Heizkissen wärmen. Ärztliche Hilfe holen."
+      }
+    },
+    "shelter-outdoor": {
+      "t": "Einen Unterschlupf im Freien bauen",
+      "i": "Ein Unterschlupf hat drei Aufgaben: trocken halten, vor Wind schützen und vom kalten Boden trennen. Dort zu bleiben, wo Suchende dich finden, ist meist wichtiger als ein aufwendiger Bau.",
+      "s": {
+        "1": "Mulden, Schluchten und trockene Bachbetten meiden: Kalte Luft sammelt sich in Senken, und Wasser kann durchrauschen. Nach oben auf tote Äste und lose Steine achten.",
+        "2": "Nutze, was da ist: die windabgewandte Seite eines Felsens, dichte Nadelbäume, einen umgestürzten Baum.",
+        "3": "Plane oder Poncho als Pultdach: eine Leine etwa hüfthoch zwischen zwei Bäume spannen, die Plane darüberhängen und die untere Kante abspannen, die Rückseite gegen den Wind.",
+        "4": "Bevor du dich hinlegst, eine dicke Isolierschicht darunter legen: Laub, Nadeln, eine Matte oder Ersatzkleidung.",
+        "5": "Halte ihn klein. Ein kleiner Raum lässt sich mit eigener Körperwärme leichter warm halten.",
+        "6": "Mach ihn von weitem sichtbar, mit leuchtender Kleidung oder einem Bodensignal."
+      },
+      "w": {
+        "1": "Nie einen Kocher, Grill oder ein Feuer in einem geschlossenen Unterschlupf, Zelt oder Auto benutzen.",
+        "2": "Wenn du dich verlaufen hast, bleib, wo du bist, und such dort Schutz, statt weiterzugehen."
+      }
+    },
+    "hypothermia": {
+      "t": "Unterkühlung erkennen und helfen",
+      "i": "Bei einer Unterkühlung verliert der Körper mehr Wärme, als er erzeugen kann. Das kann auch über null Grad passieren, wenn jemand nass, erschöpft oder unbeweglich ist.",
+      "s": {
+        "1": "Anzeichen bei Erwachsenen: Zittern, Erschöpfung, Verwirrtheit, ungeschickte Hände, Gedächtnislücken, verwaschene Sprache, Schläfrigkeit. Bei Babys: hellrote, kalte Haut und sehr wenig Energie.",
+        "2": "Notruf wählen. Eine Körpertemperatur unter 35 °C braucht sofort ärztliche Hilfe.",
+        "3": "Die Person an einen warmen, trockenen, windgeschützten Ort bringen und vom Boden isolieren.",
+        "4": "Nasse Kleidung ausziehen. Zuerst die Körpermitte wärmen: Brust, Hals, Kopf und Leiste, unter trockenen Decken und Kleidung.",
+        "5": "Warme Getränke helfen, wenn die Person ganz wach ist. Kein Alkohol und nie Getränke an Bewusstlose geben.",
+        "6": "Wenn die Temperatur steigt, die Person trocken und eingepackt halten, auch Kopf und Hals."
+      },
+      "w": {
+        "1": "Ist die Person bewusstlos und atmet nicht normal, beginne mit der Herzdruckmassage, auch wenn sie leblos wirkt, und mach weiter, bis Hilfe kommt.",
+        "2": "Die Person behutsam bewegen und Arme und Beine nicht reiben."
+      }
+    },
+    "food-outage": {
+      "t": "Lebensmittel bei Stromausfall sicher halten",
+      "i": "Gekühlte Lebensmittel bleiben am längsten sicher, wenn die Türen zu bleiben. Das sind die Faustregeln des US-Landwirtschaftsministeriums (USDA).",
+      "s": {
+        "1": "Kühlschrank- und Gefrierschranktür so selten wie möglich öffnen.",
+        "2": "Ein geschlossener Kühlschrank hält Lebensmittel etwa 4 Stunden sicher. Ein voller Gefrierschrank hält die Temperatur etwa 48 Stunden, ein halb voller etwa 24 Stunden.",
+        "3": "Gerätethermometer nutzen: im Kühlschrank 4 °C oder kälter, im Gefrierschrank -18 °C oder kälter.",
+        "4": "Eis, gefrorene Wasserflaschen und eine Kühlbox verlängern die Kühlzeit. Gefrorenes eng zusammen lagern.",
+        "5": "Nach 4 Stunden ohne Strom verderbliche gekühlte Lebensmittel wie Fleisch, Fisch, Milch, Eier und Reste wegwerfen.",
+        "6": "Aufgetaute Lebensmittel, die noch Eiskristalle haben oder höchstens 4 °C warm sind, dürfen wieder eingefroren oder gekocht werden."
+      },
+      "w": {
+        "1": "Nie probieren, um festzustellen, ob etwas noch gut ist. Im Zweifel wegwerfen.",
+        "2": "Kühlpflichtige Medikamente: Ready.gov rät, sie nach mehr als einem Tag ohne Strom zu entsorgen, sofern die Packung nichts anderes sagt. Frag vorher in der Apotheke und plane eine Alternative."
+      }
+    },
+    "cook-no-power": {
+      "t": "Ohne Strom sicher kochen",
+      "i": "Campingkocher, Grills und Holzkohle gehören nach draußen. Am einfachsten sind Mahlzeiten, die wenig oder gar nicht gekocht werden müssen.",
+      "s": {
+        "1": "Lebensmittel vorrätig haben, die kalt oder nur mit heißem Wasser essbar sind: Konserven, Knäckebrot, Nussmus, Trockenobst, Instant-Haferflocken.",
+        "2": "Einen mechanischen Dosenöffner beim Vorrat aufbewahren.",
+        "3": "Campingkocher, Gasgrill und Holzkohle nur im Freien benutzen, weg von Fenstern, Türen und allem Brennbaren.",
+        "4": "Mit Deckel kochen: Das geht schneller und spart Brennstoff. Nur so viel kochen, wie gegessen wird, denn Reste lassen sich nicht kühlen.",
+        "5": "Brennstoffkartuschen kühl und gut belüftet abseits der Wohnräume lagern und die Anschlüsse des Kochers vor Gebrauch prüfen.",
+        "6": "Vor dem Umgang mit Lebensmitteln Hände waschen und für Kochen und Abwasch sicheres Wasser verwenden."
+      },
+      "w": {
+        "1": "Nie Grill, Holzkohle oder Campingkocher drinnen, in der Garage, im Zelt oder auf einem geschlossenen Balkon benutzen. Kohlenmonoxid kann töten.",
+        "2": "Einen brennenden Kocher nie unbeaufsichtigt lassen. Brennt eine Pfanne, mit Deckel oder Backblech ersticken. Nie Wasser auf brennendes Fett gießen."
+      }
+    },
+    "bleeding": {
+      "t": "Starke Blutungen stoppen",
+      "i": "Starke Blutungen können innerhalb von Minuten lebensbedrohlich werden. Fester, direkter Druck ist das Wichtigste, was du tun kannst.",
+      "s": {
+        "1": "Prüfe, ob du gefahrlos helfen kannst. Handschuhe tragen, wenn vorhanden.",
+        "2": "Notruf wählen oder jemand anderen anrufen lassen, während du handelst.",
+        "3": "Finde heraus, woher das Blut kommt. Kleidung wenn nötig öffnen oder entfernen.",
+        "4": "Mit einem sauberen Tuch, einer Kompresse oder den Händen fest und direkt auf die Wunde drücken und den Druck halten, ohne zum Nachsehen loszulassen.",
+        "5": "Blutet es durch, das Tuch nicht entfernen. Weiteres darauflegen und weiterdrücken.",
+        "6": "Die Person hinlegen, warm halten und beruhigen, bis Hilfe übernimmt."
+      },
+      "w": {
+        "1": "Eine Blutung an Arm oder Bein, die Druck nicht stoppt, kann lebensbedrohlich sein. Tourniquets retten Leben, wenn sie richtig angelegt werden; lerne das in einem Erste-Hilfe- oder Blutstillungskurs.",
+        "2": "Fremdkörper in einer Wunde nicht herausziehen. Stattdessen drumherum drücken."
+      }
+    },
+    "burns": {
+      "t": "Verbrennungen kühlen und abdecken",
+      "i": "Kühles Wasser, schnell und lange genug angewendet, begrenzt den Schaden. Diese Schritte folgen den Empfehlungen des britischen NHS.",
+      "s": {
+        "1": "Die Verbrennung so bald wie möglich 20 Minuten unter kühles fließendes Wasser halten. Ohne fließendes Wasser kühles Flaschenwasser oder ein nasses Handtuch nehmen.",
+        "2": "Kleidung oder Schmuck in der Nähe der Verbrennung entfernen, aber nichts, was an der Haut klebt.",
+        "3": "Die Person warm halten, während du die Verbrennung selbst kühlst.",
+        "4": "Nach dem Kühlen Frischhaltefolie locker auflegen. Nicht um einen Arm oder ein Bein wickeln.",
+        "5": "Schmerzmittel wie Paracetamol oder Ibuprofen können helfen, nach Packungsbeilage."
+      },
+      "w": {
+        "1": "Notruf wählen bei großen oder tiefen Verbrennungen, bei Verbrennungen im Gesicht, im Genital- oder Gesäßbereich und bei Verbrennungen durch Chemikalien oder Strom.",
+        "2": "Keine Cremes, Öle oder Butter auftragen, keine klebenden Pflaster verwenden und keine Blasen aufstechen."
+      }
+    },
+    "recovery-position": {
+      "t": "Stabile Seitenlage",
+      "i": "Für Menschen, die nicht ansprechbar sind, aber normal atmen. Die Seitenlage hält die Atemwege frei und lässt Flüssigkeit aus dem Mund abfließen.",
+      "s": {
+        "1": "Knie dich neben die Person und streck ihre Beine. Brille und sperrige Dinge aus den Taschen entfernen.",
+        "2": "Den Arm auf deiner Seite im rechten Winkel zum Körper legen, Ellbogen gebeugt, Handfläche nach oben.",
+        "3": "Den anderen Arm über die Brust führen und den Handrücken an die dir zugewandte Wange halten.",
+        "4": "Mit der anderen Hand das entfernte Knie hochziehen, sodass der Fuß flach auf dem Boden steht.",
+        "5": "Die Hand an der Wange halten und am entfernten Bein ziehen, um die Person zu dir auf die Seite zu drehen. Das obere Bein im rechten Winkel beugen.",
+        "6": "Den Kopf vorsichtig nach hinten neigen und das Kinn anheben, damit die Atemwege frei bleiben. Notruf wählen, falls noch nicht geschehen, und die Atmung weiter kontrollieren."
+      },
+      "w": {
+        "1": "Atmet die Person nicht mehr normal, Hilfe rufen und sofort mit der Herzdruckmassage beginnen.",
+        "2": "Liegt sie 30 Minuten so, auf die andere Seite drehen."
+      }
+    },
+    "cpr": {
+      "t": "Wiederbelebung: rufen, drücken, schocken",
+      "i": "Ist jemand nicht ansprechbar und atmet nicht normal, geben sofortige Herzdruckmassage und ein Defibrillator (AED) die beste Chance.",
+      "s": {
+        "1": "Prüfe, ob es sicher ist. Schüttle die Person an den Schultern und frag laut, ob alles in Ordnung ist.",
+        "2": "Um Hilfe rufen und den Notruf wählen (in Europa 112), Telefon auf Lautsprecher.",
+        "3": "Kopf nach hinten neigen, Kinn anheben und bis zu 10 Sekunden auf normale Atmung prüfen. Gelegentliches Schnappen ist keine normale Atmung.",
+        "4": "Jemanden losschicken, einen Defibrillator zu holen. Verlass die Person nicht selbst.",
+        "5": "Den Handballen auf die Mitte der Brust legen, die andere Hand darauf. 5 bis 6 cm tief drücken, 100 bis 120 Mal pro Minute, und den Brustkorb ganz entlasten.",
+        "6": "Wenn du es gelernt hast, nach je 30 Kompressionen 2 Beatmungen geben. Sonst ohne Pause weiterdrücken.",
+        "7": "Den Defibrillator einschalten, sobald er da ist, und seinen Sprachanweisungen folgen. Weitermachen, bis Hilfe übernimmt oder die Person normal atmet; Helfende alle 1 bis 2 Minuten wechseln."
+      },
+      "w": {
+        "1": "Zögere nicht: Eine unvollkommene Herzdruckmassage ist viel besser als keine.",
+        "2": "Bei Kindern und Babys gelten angepasste Techniken. Ein Erste-Hilfe-Kurs vermittelt sie sicher."
+      }
+    },
+    "heat-illness": {
+      "t": "Hitzeerschöpfung und Hitzschlag",
+      "i": "Eine Hitzeerschöpfung kann in einen Hitzschlag übergehen, und der ist ein Notfall. Kenne den Unterschied.",
+      "s": {
+        "1": "Hitzeerschöpfung: starkes Schwitzen, kalte, blasse, feuchte Haut, schneller schwacher Puls, Übelkeit oder Erbrechen, Muskelkrämpfe, Müdigkeit, Schwindel, Kopfschmerz, Ohnmacht.",
+        "2": "Hilfe: an einen kühleren Ort bringen, Kleidung lockern, kühle nasse Tücher auflegen und Wasser in kleinen Schlucken trinken lassen.",
+        "3": "Sofort ärztliche Hilfe holen, wenn die Person erbricht, die Beschwerden schlimmer werden oder länger als 1 Stunde anhalten.",
+        "4": "Hitzschlag: Körpertemperatur von 39,4 °C oder höher, heiße rote Haut, trocken oder feucht, schneller kräftiger Puls, Kopfschmerz, Schwindel, Übelkeit, Verwirrtheit, Bewusstlosigkeit.",
+        "5": "Hitzschlag: Notruf wählen, die Person an einen kühleren Ort bringen und mit kühlen Tüchern oder einem kühlen Bad die Temperatur senken.",
+        "6": "Vorbeugen: regelmäßig trinken, im Schatten ausruhen, nach älteren Nachbarn sehen und nie jemanden, auch keine Tiere, im geparkten Auto lassen."
+      },
+      "w": {
+        "1": "Bei Verdacht auf Hitzschlag nichts zu trinken geben.",
+        "2": "Ein Hitzschlag kann ohne Notfallbehandlung bleibende Schäden oder den Tod verursachen."
+      }
+    },
+    "map-compass": {
+      "t": "Grundlagen mit Karte und Kompass",
+      "i": "Handy und GPS fallen aus, wenn der Akku leer ist oder der Empfang fehlt. Eine Papierkarte und ein einfacher Plattenkompass funktionieren ohne Strom.",
+      "s": {
+        "1": "Eine Papierkarte deiner Gegend in einer wasserdichten Hülle dabeihaben.",
+        "2": "Karte einnorden: Kompass auf die Karte legen und beides zusammen drehen, bis Norden auf der Karte in dieselbe Richtung zeigt wie das Nordende der Nadel.",
+        "3": "Missweisung beachten: Am Kartenrand steht der Winkel zwischen Kartennord und magnetisch Nord. Er hängt vom Ort ab und ändert sich mit den Jahren.",
+        "4": "Marschzahl nehmen: Kompasskante auf die Linie von dir zum Ziel legen, Dose drehen, bis ihre Linien nach Kartennord zeigen, dann dich selbst drehen, bis die Nadel im Nordpfeil liegt, und in Richtung des Marschpfeils gehen.",
+        "5": "Einen Orientierungspunkt in dieser Richtung wählen, hingehen und wiederholen.",
+        "6": "Leitlinien nutzen: linienförmigen Merkmalen wie Wegen, Bächen, Zäunen oder Kämmen folgen, die zum Ziel führen, und dir eine Auffanglinie dahinter merken, etwa eine Straße, die zeigt, dass du zu weit bist."
+      },
+      "w": {
+        "1": "Den Kompass von Metall, Magneten, Handys und Fahrzeugen fernhalten: Sie lenken die Nadel ab.",
+        "2": "An einem bekannten Ort üben, bevor du es brauchst."
+      }
+    },
+    "sun-direction": {
+      "t": "Himmelsrichtung mit der Sonne finden",
+      "i": "Die Sonne geht ungefähr im Osten auf und im Westen unter, je nach Jahreszeit verschoben. Die Schattenstab-Methode aus dem Survival-Handbuch der US-Armee liefert eine brauchbare Ost-West-Linie.",
+      "s": {
+        "1": "Einen geraden Stock von etwa 1 m senkrecht in ebenen Boden stecken, wo er einen klaren Schatten wirft.",
+        "2": "Die Schattenspitze mit einem Stein oder Zweig markieren. Diese erste Markierung ist Westen.",
+        "3": "10 bis 15 Minuten warten, bis die Schattenspitze einige Zentimeter gewandert ist, und die neue Spitze markieren.",
+        "4": "Eine Linie durch beide Markierungen ziehen: Das ist ungefähr Ost-West.",
+        "5": "Stell dich so hin, dass die erste Markierung links und die zweite rechts liegt: Du schaust jetzt ungefähr nach Norden.",
+        "6": "Mittags steht die Sonne auf der Nordhalbkugel genau im Süden, auf der Südhalbkugel genau im Norden."
+      },
+      "w": {
+        "1": "Das ergibt nur eine ungefähre Richtung. Nutze es zur Kontrolle und greif zu Karte und Kompass, wenn du sie hast."
+      }
+    },
+    "lost": {
+      "t": "Verlaufen? STOP",
+      "i": "Panik ist die größte Gefahr. Der US Forest Service lehrt eine einfache Abfolge: Stop, Think, Observe, Plan, also anhalten, nachdenken, beobachten, planen.",
+      "s": {
+        "1": "Halte an, sobald du merkst, dass du dich verlaufen haben könntest. Bleib ruhig, setz dich, trink und iss etwas.",
+        "2": "Nachdenken: Wie bist du hierhergekommen? Welche Orientierungspunkte müsstest du sehen?",
+        "3": "Beobachten: Karte und Kompass nutzen, wenn du sie hast. Nicht ziellos laufen; bist du auf einem Weg, bleib darauf.",
+        "4": "Planen: Geh nur eine Route, bei der du sicher bist. Sonst bleib, wo du bist, besonders bei Einbruch der Nacht, bei Verletzung oder Erschöpfung. Wer weiterläuft, ist für Suchende schwerer zu finden.",
+        "5": "Mach es Suchenden leicht: im Freien bleiben, leuchtende Farben tragen und eine Pfeife benutzen.",
+        "6": "Sag vor jeder Tour jemandem Ziel, Route, Rückkehrzeit, Fahrzeug und Anzahl der Personen."
+      },
+      "w": {
+        "1": "Bring Kindern bei, einen Baum zu umarmen: an einer Stelle bleiben, sich warm halten und antworten, wenn jemand ruft."
+      }
+    },
+    "signal-help": {
+      "t": "Hilfe herbeirufen mit Signalen",
+      "i": "Drei von allem, ob Pfiffe, Lichtblitze oder Feuer, gilt weithin als Notsignal. Signale tragen viel weiter als die Stimme.",
+      "s": {
+        "1": "Pfeife: drei Pfiffe, Pause, wiederholen. Eine Pfeife spart Kraft, und das Handbuch der US-Armee berichtet von Pfeifen, die bis zu 1,6 km weit gehört wurden.",
+        "2": "Signalspiegel: Sonnenlicht auf ein Flugzeug, Fahrzeug oder Suchende lenken. Die andere Hand als V zum Ziel ausstrecken und den Lichtfleck darüber schwenken. Unter idealen Bedingungen haben Piloten Blitze aus bis zu 160 km gesehen.",
+        "3": "Nachts: mit der Taschenlampe SOS geben, drei kurz, drei lang, drei kurz, und wiederholen.",
+        "4": "Bodenzeichen für Flugzeuge: auf freier Fläche große Formen aus kontrastreichem Material auslegen. V bedeutet, dass du Hilfe brauchst; X, dass du medizinische Hilfe brauchst. Das Handbuch empfiehlt Linien von mindestens 1 m Breite und 6 m Länge.",
+        "5": "Mach dich groß und auffällig: leuchtende Kleidung in einem geometrischen Muster auslegen oder Buchstaben in den Schnee treten.",
+        "6": "Telefon: Notruf wählen, wenn du Empfang hast. Eine SMS kommt manchmal durch, wenn ein Anruf scheitert. Zwischen den Versuchen Akku sparen."
+      },
+      "w": {
+        "1": "Nie Signalfeuer bei Trockenheit oder nahe an Vegetation entzünden. Ein Waldbrand gefährdet dich und die Rettungskräfte."
+      }
+    },
+    "knot-bowline": {
+      "t": "Palstek: die feste Schlaufe",
+      "i": "Der Palstek bildet am Seilende eine Schlaufe, die sich unter Last nicht zuzieht oder verrutscht und danach leicht wieder aufgeht.",
+      "s": {
+        "1": "Im stehenden Teil eine kleine Schlinge legen, wobei der Teil zum Ende hin oben liegt.",
+        "2": "Das freie Ende von unten durch die kleine Schlinge führen.",
+        "3": "Hinter dem stehenden Teil herumführen.",
+        "4": "Auf demselben Weg, auf dem es kam, wieder nach unten durch die kleine Schlinge stecken.",
+        "5": "Ende und große Schlaufe zusammen festhalten und am stehenden Teil ziehen. Ein langes Ende überstehen lassen."
+      },
+      "w": {
+        "1": "Ein Palstek kann sich ohne Last lockern. Prüfe ihn, bevor du dich darauf verlässt. Improvisierte Knoten sind nicht zum Klettern oder zum Heben von Menschen gedacht; dafür braucht es Ausbildung und passende Ausrüstung."
+      }
+    },
+    "knot-hitches": {
+      "t": "Webeleinstek und Spannstek",
+      "i": "Zwei Knoten, um ein Seil an einem Pfosten zu befestigen oder eine verstellbare Abspannleine zu machen, etwa für eine Plane.",
+      "s": {
+        "1": "Webeleinstek: das Seil um den Pfosten legen.",
+        "2": "Über die erste Windung kreuzen und ein zweites Mal um den Pfosten gehen.",
+        "3": "Das Ende unter die zweite Windung stecken, sodass beide Enden zwischen den Windungen in entgegengesetzte Richtungen herauskommen. Festziehen.",
+        "4": "Spannstek: das Seil um einen Hering oder Baum führen. Innerhalb der Schlaufe das Ende zweimal um den stehenden Teil wickeln, in Richtung Befestigung.",
+        "5": "Eine weitere Windung um den stehenden Teil außerhalb der ersten beiden machen und festziehen.",
+        "6": "Den Knoten entlang der Leine schieben, um sie zu spannen oder zu lockern. Unter Last hält er seine Position."
+      },
+      "w": {
+        "1": "Ein Webeleinstek kann rutschen oder sich aufrollen, wenn der Zug die Richtung wechselt. Für Wichtiges mit zusätzlichen halben Schlägen sichern oder einen anderen Knoten wählen."
+      }
+    },
+    "knot-bends": {
+      "t": "Kreuzknoten und Schotstek",
+      "i": "Der Kreuzknoten ist zum Abbinden gedacht, etwa für Verbände oder Bündel. Um zwei Seile zu verbinden, nimm den Schotstek.",
+      "s": {
+        "1": "Kreuzknoten: rechts über links und darunter, dann links über rechts und darunter.",
+        "2": "Prüfen: Beide Enden jedes Seils liegen auf derselben Seite. Sonst ist es ein Altweiberknoten, und der rutscht.",
+        "3": "Schotstek: mit dem dickeren oder steiferen Seil eine U-förmige Bucht legen.",
+        "4": "Das dünnere Seil von unten durch die Bucht führen, hinter beiden Schenkeln herum und unter sich selbst stecken, nicht durch die Bucht.",
+        "5": "Alle vier Teile festziehen. Bei glattem Seil eine zweite Windung legen (doppelter Schotstek)."
+      },
+      "w": {
+        "1": "Nie zwei Seile mit einem Kreuzknoten verbinden, die eine Last oder einen Menschen tragen sollen. Er kann aufgehen, vor allem bei unterschiedlich dicken Seilen. Nimm stattdessen einen Schotstek."
+      }
+    },
+    "tool-safety": {
+      "t": "Sicher mit Messer, Axt und Säge",
+      "i": "Die meisten Verletzungen entstehen durch stumpfes Werkzeug, Hektik oder schlechten Stand. Das Axthandbuch des US Forest Service sagt es deutlich: Fürchte dich vor einer stumpfen Axt.",
+      "s": {
+        "1": "Klingen scharf halten. Eine stumpfe Klinge braucht mehr Kraft und rutscht leichter ab.",
+        "2": "Vom Körper weg schneiden und die andere Hand hinter der Klinge halten. Das Messer zuklappen oder in die Scheide stecken, wenn du es nicht benutzt, und mit dem Griff voran weitergeben.",
+        "3": "Vor dem Hacken Äste und Gestrüpp im ganzen Schwungbereich entfernen, auch oben, und nur mit großem Abstand zu anderen arbeiten.",
+        "4": "Füße etwa schulterbreit aufstellen und mit sanften Schwüngen beginnen, um Abstand und Kraft abzuschätzen. Holz auf einem Hackklotz spalten, nicht auf dem Boden.",
+        "5": "Feste Stiefel, Handschuhe und Augenschutz tragen. Aufhören, wenn du müde bist oder das Licht schlecht ist.",
+        "6": "Eine Axt mit Schutzhülle tragen, am Schwerpunkt mit der Schneide nach unten, nicht auf der Schulter. Nie offen herumliegen lassen."
+      },
+      "w": {
+        "1": "Nie versuchen, ein fallendes Messer oder eine fallende Axt aufzufangen. Tritt zurück und lass es fallen."
+      }
+    },
+    "emergency-toilet": {
+      "t": "Eine Nottoilette einrichten",
+      "i": "Fallen Wasser oder Kanalisation aus, hält ein ausgekleideter Eimer oder eine ausgekleidete Toilettenschüssel die Ausscheidungen sicher fest und beugt Krankheiten vor. Die Methode folgt Empfehlungen von Gesundheitsbehörden.",
+      "s": {
+        "1": "Wenn Abwasserleitungen beschädigt sein könnten, nicht spülen. Das Wasserventil der Toilette zudrehen.",
+        "2": "Toilettenschüssel oder einen stabilen Eimer mit zwei reißfesten Müllbeuteln auskleiden.",
+        "3": "Saugfähiges Material auf den Boden geben und nach jeder Benutzung nachstreuen: Katzenstreu, Sägespäne oder zerkleinertes Papier.",
+        "4": "Zwischen den Benutzungen den Deckel schließen. Toilettenpapier kommt mit in den Beutel.",
+        "5": "Am Ende jedes Tages die Beutel fest verschließen und draußen in einem abgedeckten Behälter lagern, weg von Lebensmitteln, Wasser, Kindern und Tieren, bis die Behörden sagen, wie sie entsorgt werden.",
+        "6": "Jedes Mal Hände waschen oder desinfizieren."
+      },
+      "w": {
+        "1": "Ausscheidungen nicht in Gärten, Gullys oder Gewässer kippen und in Ortschaften nicht vergraben. Folge den Entsorgungshinweisen der Behörden.",
+        "2": "Reißfeste Beutel, Verschlüsse und saugfähiges Material schon jetzt in den Vorrat legen."
+      }
+    },
+    "clean-hands": {
+      "t": "Saubere Hände ohne fließendes Wasser",
+      "i": "Saubere Hände verhindern viele Infektionen, besonders wenn Wasser knapp ist und viele Menschen sich einen Raum teilen.",
+      "s": {
+        "1": "Wann immer möglich mit Seife und Wasser waschen: nass machen, einseifen, mindestens 20 Sekunden reiben, abspülen, abtrocknen.",
+        "2": "Ist Leitungswasser unsicher, zum Händewaschen abgekochtes, desinfiziertes oder Flaschenwasser nehmen.",
+        "3": "Wasser sparen mit einem Krug: Eine Person gießt einen dünnen Strahl, die andere wäscht sich über einer Schüssel.",
+        "4": "Ohne Seife und Wasser ein Handdesinfektionsmittel mit mindestens 60 % Alkohol verwenden und auf allen Flächen der Hände verreiben, bis sie trocken sind.",
+        "5": "Desinfektionsmittel wirkt schlecht auf sichtbar schmutzigen oder fettigen Händen. Erst Schmutz abwischen und so bald wie möglich waschen.",
+        "6": "Hände reinigen vor dem Zubereiten von Essen und dem Essen, nach der Toilette, nach der Pflege Kranker und nach dem Umgang mit Müll oder Tieren."
+      },
+      "w": {
+        "1": "Desinfektionsmittel entfernt nicht alle Keime, etwa Noroviren, und keine Chemikalien. Außer Reichweite von Kindern aufbewahren: Verschlucken ist gefährlich."
+      }
+    },
+    "battery-care": {
+      "t": "Akkus und Powerbanks pflegen",
+      "i": "Powerbanks und Ersatzbatterien halten Handy, Radio und Lampen am Laufen. Lithium-Ionen-Akkus brauchen etwas Sorgfalt, damit sie sicher bleiben.",
+      "s": {
+        "1": "Gelagerte Powerbanks regelmäßig nachladen und Ersatzbatterien in der Originalverpackung lassen.",
+        "2": "Zertifizierte Produkte wählen und ein passendes Ladegerät von einem seriösen Anbieter verwenden.",
+        "3": "Nicht unter 0 °C oder über 40 °C laden. Auf einer harten Unterlage laden und ein Gerät abstecken, das merklich heiß wird.",
+        "4": "Akkus bei Raumtemperatur lagern, fern von Brennbarem, nicht in direkter Sonne oder im heißen Auto. Bei Kälte Geräte am Körper unter der Kleidung tragen.",
+        "5": "Strom sparen: Bildschirmhelligkeit senken, Energiespar- oder Flugmodus nutzen und alles ausschalten, was du nicht brauchst.",
+        "6": "Lithium-Ionen-Akkus nicht in den Hausmüll werfen, sondern zu einer Sammelstelle bringen."
+      },
+      "w": {
+        "1": "Einen Akku nicht weiter benutzen, wenn er riecht, Farbe oder Form ändert, ausläuft, zu heiß wird oder seltsame Geräusche macht.",
+        "2": "Raucht oder brennt ein Akku, geh weg davon und wähle den Notruf."
+      }
+    },
+    "safe-lighting": {
+      "t": "Sicheres Licht bei Stromausfall",
+      "i": "Kerzen sind ein Brandrisiko, und die US-Feuerwehrbehörde USFA rät bei Stromausfall zu Taschenlampen statt Kerzen.",
+      "s": {
+        "1": "Taschenlampen und LED-Laternen statt Kerzen verwenden.",
+        "2": "Für jede Person im Haushalt eine Taschenlampe, dazu Ersatzbatterien.",
+        "3": "Stirnlampen halten beide Hände frei, zum Kochen, für Erste Hilfe oder auf der Treppe.",
+        "4": "Wenn du doch Kerzen nutzt: in standfesten Haltern, mindestens 30 cm von allem Brennbaren, wo sie nicht umgestoßen werden können.",
+        "5": "Kerzen ausblasen, wenn du den Raum verlässt oder schlafen gehst, und nicht in Schlafzimmern benutzen.",
+        "6": "Batteriebetriebene LED-Kerzen geben ähnliches Licht ohne Brandgefahr."
+      },
+      "w": {
+        "1": "Nie Brennstofflampen, Stromerzeuger oder Campingheizer in Innenräumen benutzen."
+      }
+    },
+    "radio-broadcasts": {
+      "t": "Radio, Warnungen und in Kontakt bleiben",
+      "i": "Wenn Mobilfunk oder Strom ausfallen, ist das Radio oft die verlässlichste Quelle für amtliche Informationen.",
+      "s": {
+        "1": "Ein Radio mit Batterie oder Kurbel und Ersatzbatterien bereithalten.",
+        "2": "Herausfinden, welche Sender in deiner Gegend amtliche Warnungen senden, und die Frequenzen aufschreiben.",
+        "3": "Öffentliche Warnmeldungen auf dem Handy einschalten, etwa Cell Broadcast. Im Tab Quellen stehen die Warnkanäle deines Landes.",
+        "4": "Das Radio zwischen den Nachrichten ausschalten, um Batterien zu sparen.",
+        "5": "Für alles, was kein Notfall ist, eine SMS schreiben statt anzurufen. Gespräche kurz halten und nicht immer wieder neu wählen.",
+        "6": "Eine Kontaktperson außerhalb deiner Region vereinbaren, die alle in der Familie erreichen können."
+      },
+      "w": {
+        "1": "Verlass dich auf amtliche Quellen. Gerüchte verbreiten sich in sozialen Medien schnell; prüfe, bevor du etwas weitergibst."
+      }
+    },
+    "go-bag": {
+      "t": "Notgepäck packen",
+      "i": "Das Notgepäck enthält, was du brauchst, wenn du schnell aus dem Haus musst. Bewahre es an einem festen Platz auf, den alle kennen.",
+      "s": {
+        "1": "Wasser und leicht essbare Lebensmittel für mehrere Tage, dazu ein mechanischer Dosenöffner.",
+        "2": "Taschenlampe, Batterie- oder Kurbelradio, Ersatzbatterien, Ladekabel und Powerbank.",
+        "3": "Erste-Hilfe-Set, ein Vorrat deiner regelmäßigen Medikamente und eine Ersatzbrille.",
+        "4": "Kopien wichtiger Dokumente in einer wasserdichten Hülle, etwas Bargeld und Notfallkontakte auf Papier.",
+        "5": "Warme Kleidung, Regenschutz, feste Schuhe, eine Decke, eine Pfeife, Staubmasken, Feuchttücher, Müllbeutel und Verschlüsse.",
+        "6": "Das Gepäck jedes Jahr prüfen: Abgelaufenes ersetzen und an Veränderungen in der Familie anpassen."
+      },
+      "w": {
+        "1": "So packen, dass du es wirklich tragen kannst. Mehrere kleinere Taschen sind besser als eine zu schwere."
+      }
+    },
+    "pets": {
+      "t": "Haustiere im Notfall",
+      "i": "Haustiere sind auf dich angewiesen. Viele Notunterkünfte und Hotels nehmen keine Tiere auf, also plane vor.",
+      "s": {
+        "1": "Dein Tier chippen lassen und die Kontaktdaten aktuell halten, einschließlich eines Kontakts außerhalb deiner Region.",
+        "2": "Tier-Notset: Futter und Wasser für mehrere Tage in wasserdichten Behältern, ein Napf, Medikamente, Halsband mit Marke, Leine oder Geschirr und Kopien der Unterlagen.",
+        "3": "Eine stabile Transportbox pro Tier. Übe, das Tier ruhig hineinzusetzen.",
+        "4": "Kläre vorab, wohin du mit Tieren könntest: Freunde außerhalb der Region, tierfreundliche Hotels, Unterkünfte, die Tiere aufnehmen.",
+        "5": "Wenn du evakuierst, nimm deine Tiere mit. Zurückgelassen können sie verloren gehen oder sich verletzen.",
+        "6": "Wenn möglich zwei Sets packen: ein größeres fürs Zuhausebleiben und ein leichteres für die Evakuierung."
+      },
+      "w": {
+        "1": "Tiere nie im geparkten Auto lassen, auch nicht kurz."
+      }
+    }
+  }
+}

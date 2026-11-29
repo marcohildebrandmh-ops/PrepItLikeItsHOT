@@ -3,6 +3,7 @@
   "lede": "Step-by-step scenarios, the official kit lists for your country, the sources behind them and sheets to print.",
   "tabs": {
     "scenarios": "Scenarios",
+    "knowledge": "Knowledge",
     "checklists": "Checklists",
     "sources": "Sources",
     "printables": "Printables"
