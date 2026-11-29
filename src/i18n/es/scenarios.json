@@ -1,0 +1,629 @@
+{
+  "blackout": {
+    "title": "Apagón generalizado",
+    "summary": "Un corte de luz extenso puede durar varios días. La calefacción, internet, la red móvil e incluso el agua corriente pueden fallar, así que la radio, el efectivo y el agua almacenada son clave.",
+    "steps": {
+      "radio_ready": {
+        "title": "Ten una radio de pilas o de manivela",
+        "detail": "Las emisoras siguen emitiendo cuando la red móvil e internet no funcionan."
+      },
+      "paper_cash": {
+        "title": "Apunta los números clave y ten efectivo",
+        "detail": "Puede que no funcionen el teléfono, el pago con tarjeta ni los cajeros."
+      },
+      "check_scope": {
+        "title": "Comprueba si solo afecta a tu casa",
+        "detail": "Revisa el cuadro eléctrico y otras habitaciones, y pregunta a los vecinos si tienen luz."
+      },
+      "switch_off": {
+        "title": "Apaga los aparatos",
+        "detail": "Apaga la cocina, la plancha y otros aparatos que podrían provocar un incendio cuando vuelva la luz, y desenchufa la electrónica sensible."
+      },
+      "radio_on": {
+        "title": "Enciende una radio de pilas o de manivela",
+        "detail": "La radio sigue emitiendo cuando fallan la red móvil, internet y las aplicaciones de alerta."
+      },
+      "torches": {
+        "title": "Usa linternas, no velas",
+        "detail": "Ten una linterna para cada persona de la casa; son más seguras que las velas."
+      },
+      "fridge_closed": {
+        "title": "Mantén cerrados la nevera y el congelador",
+        "detail": "La nevera conserva el frío unas 4 horas y un congelador lleno unas 48 horas."
+      },
+      "fill_water": {
+        "title": "Llena recipientes con agua del grifo",
+        "detail": "Si el corte dura más de una hora, llena botellas y ollas mientras salga agua; el suministro puede cortarse."
+      },
+      "spare_drains": {
+        "title": "Cuida desagües e inodoro",
+        "detail": "El agua puede salir al principio y luego cortarse; evita tirar de la cadena en un corte largo, porque los desagües pueden desbordarse."
+      },
+      "no_indoor_burners": {
+        "title": "Nunca uses barbacoas, hornillos ni generadores dentro",
+        "detail": "Producen monóxido de carbono; en interiores usa solo aparatos aprobados para ello y nunca te calientes con el horno de gas."
+      },
+      "emergency_help": {
+        "title": "Sin teléfono, acude a la policía o a los bomberos",
+        "detail": "Si no puedes llamar a emergencias, ve a la comisaría, al parque de bomberos o al hospital más cercano."
+      },
+      "food_check": {
+        "title": "Tira la comida que se haya calentado",
+        "detail": "Desecha los alimentos refrigerados que hayan estado por encima de 4 °C durante 2 horas o más."
+      },
+      "meds_fridge": {
+        "title": "Revisa los medicamentos refrigerados",
+        "detail": "Si llevas más de un día sin luz, deséchalos salvo que el envase indique otra cosa, y consulta en la farmacia."
+      },
+      "power_return": {
+        "title": "Vuelve a encender los aparatos poco a poco",
+        "detail": "No enciendas todo a la vez cuando vuelva la luz, para no sobrecargar la red."
+      },
+      "restock": {
+        "title": "Repón lo que hayas usado",
+        "detail": "Sustituye lo consumido y mantén la despensa en rotación: usa primero lo más antiguo."
+      }
+    }
+  },
+  "local_outage": {
+    "title": "Corte de luz local",
+    "summary": "Se ha ido la luz en tu casa o en tu calle. Comprueba hasta dónde llega el corte, ten cuidado con aparatos y cables, y protege medicamentos y alimentos.",
+    "steps": {
+      "check_scope": {
+        "title": "Comprueba si solo afecta a tu casa",
+        "detail": "Revisa el cuadro eléctrico y otras habitaciones, y pregunta a los vecinos si tienen luz."
+      },
+      "report_outage": {
+        "title": "Avisa del corte y aléjate de cables caídos",
+        "detail": "Avisa a la distribuidora (en Reino Unido, el 105); la alta tensión puede saltar sin aviso."
+      },
+      "switch_off": {
+        "title": "Apaga los aparatos",
+        "detail": "Apaga la cocina, la plancha y otros aparatos que podrían provocar un incendio cuando vuelva la luz, y desenchufa la electrónica sensible."
+      },
+      "torches": {
+        "title": "Usa linternas, no velas",
+        "detail": "Ten una linterna para cada persona de la casa; son más seguras que las velas."
+      },
+      "medical_devices": {
+        "title": "Planifica la energía para equipos médicos",
+        "detail": "Acuerda con tu proveedor o equipo sanitario una alternativa para los equipos y para mantener fríos los medicamentos."
+      },
+      "fridge_closed": {
+        "title": "Mantén cerrados la nevera y el congelador",
+        "detail": "La nevera conserva el frío unas 4 horas y un congelador lleno unas 48 horas."
+      },
+      "go_warm_place": {
+        "title": "Si hace mucho calor o frío, ve a un lugar con luz",
+        "detail": "Los espacios públicos con electricidad pueden ayudar cuando las temperaturas son extremas."
+      },
+      "food_check": {
+        "title": "Tira la comida que se haya calentado",
+        "detail": "Desecha los alimentos refrigerados que hayan estado por encima de 4 °C durante 2 horas o más."
+      },
+      "meds_fridge": {
+        "title": "Revisa los medicamentos refrigerados",
+        "detail": "Si llevas más de un día sin luz, deséchalos salvo que el envase indique otra cosa, y consulta en la farmacia."
+      },
+      "power_return": {
+        "title": "Vuelve a encender los aparatos poco a poco",
+        "detail": "No enciendas todo a la vez cuando vuelva la luz, para no sobrecargar la red."
+      }
+    }
+  },
+  "flood": {
+    "title": "Inundación",
+    "summary": "El agua puede subir muy deprisa. Sal pronto si te lo indican, no entres en el agua y sube a plantas altas, nunca al sótano.",
+    "steps": {
+      "flood_warnings": {
+        "title": "Suscríbete a los avisos de inundación y prepara una mochila",
+        "detail": "Con medicinas, botiquín, documentos, linterna, agua y ropa impermeable."
+      },
+      "know_shutoff": {
+        "title": "Aprende a cortar el gas, la luz y el agua",
+        "detail": "Quizá tengas que hacerlo deprisa si llega un aviso de inundación."
+      },
+      "evacuate_early": {
+        "title": "Sal pronto si ordenan evacuar",
+        "detail": "Abandona las zonas bajas antes de que se corten las carreteras; si te quedas, el rescate puede ser demasiado peligroso."
+      },
+      "no_floodwater": {
+        "title": "Nunca cruces el agua a pie ni en coche",
+        "detail": "15 cm de agua en movimiento pueden derribarte y 30 cm pueden arrastrar un coche."
+      },
+      "go_up": {
+        "title": "Sube, nunca bajes al sótano",
+        "detail": "Evita sótanos, aparcamientos subterráneos y pasos inferiores; no te metas en un desván cerrado."
+      },
+      "utilities_off": {
+        "title": "Corta gas, luz y agua si es seguro",
+        "detail": "Nunca toques un interruptor si estás de pie en el agua."
+      },
+      "trapped_high": {
+        "title": "Si quedas atrapado, ve al punto más alto",
+        "detail": "Quédate en la parte más alta de un edificio sólido, por encima del agua, y llama a emergencias."
+      },
+      "self_reliant": {
+        "title": "Cuenta con apañarte un tiempo con tus vecinos",
+        "detail": "Puede que la ayuda no llegue enseguida tras una inundación."
+      },
+      "discard_flooded": {
+        "title": "Tira la comida y el agua que hayan tocado la inundación",
+        "detail": "También bebidas y agua almacenada. Lávate bien las manos tras cualquier contacto con el agua de la inundación."
+      },
+      "check_structure": {
+        "title": "Revisa el edificio antes de volver a entrar",
+        "detail": "Busca daños estructurales; los edificios antiguos pueden contener amianto."
+      },
+      "document_damage": {
+        "title": "Fotografía los daños",
+        "detail": "El nivel del agua puede subir y bajar durante semanas; marca hasta dónde llegó y guarda pruebas para el seguro."
+      }
+    }
+  },
+  "storm": {
+    "title": "Tormenta o huracán",
+    "summary": "El viento fuerte puede derribar árboles y tendidos eléctricos. Prepárate antes, refúgiate en una habitación interior y quédate dentro hasta que pase.",
+    "steps": {
+      "storm_prepare": {
+        "title": "Consulta los avisos y carga los dispositivos",
+        "detail": "Carga móviles, baterías externas y las baterías de equipos médicos, y limita los desplazamientos."
+      },
+      "secure_objects": {
+        "title": "Asegura los objetos sueltos del exterior",
+        "detail": "Cierra bien puertas y ventanas, sobre todo en el lado del viento."
+      },
+      "evacuate_order": {
+        "title": "Cumple de inmediato las órdenes de evacuación",
+        "detail": "Sal enseguida de las zonas de evacuación por huracán o marea ciclónica cuando lo ordenen."
+      },
+      "interior_room": {
+        "title": "Refúgiate en una habitación interior, lejos de las ventanas",
+        "detail": "Usa un refugio si lo hay; nunca te resguardes bajo un árbol aislado."
+      },
+      "stay_in_storm": {
+        "title": "Quédate dentro hasta que pase",
+        "detail": "No salgas a reparar daños durante la tormenta."
+      },
+      "power_lines": {
+        "title": "Aléjate de los cables eléctricos caídos",
+        "detail": "La alta tensión puede saltar sin aviso."
+      },
+      "after_hazards": {
+        "title": "Cuidado con los peligros después",
+        "detail": "Evita muros dañados, árboles afectados y cables colgando."
+      },
+      "no_wading": {
+        "title": "No camines por el agua de la inundación",
+        "detail": "Puede contener gérmenes."
+      },
+      "check_neighbours": {
+        "title": "Pregunta por tus vecinos",
+        "detail": "Comprueba que estén bien y si necesitan algo."
+      },
+      "restock": {
+        "title": "Repón lo que hayas usado",
+        "detail": "Sustituye lo consumido y mantén la despensa en rotación: usa primero lo más antiguo."
+      }
+    }
+  },
+  "wildfire": {
+    "title": "Incendio forestal",
+    "summary": "El fuego y el humo pueden avanzar rápido. Avisa del incendio, sal en cuanto te lo indiquen y protégete del humo.",
+    "steps": {
+      "report_fire": {
+        "title": "Ponte a salvo y llama a emergencias",
+        "detail": "No intentes apagar el fuego tú mismo ni vayas a la zona."
+      },
+      "evacuate_now": {
+        "title": "Evacúa en cuanto te lo indiquen",
+        "detail": "Sigue las instrucciones de las autoridades."
+      },
+      "close_up_smoke": {
+        "title": "Cierra puertas y ventanas por el humo",
+        "detail": "Si el humo llega a tu zona, quédate dentro con puertas y ventanas cerradas."
+      },
+      "trapped_home_fire": {
+        "title": "Si no puedes salir, sella las rendijas y quédate dentro",
+        "detail": "Tapa rejillas y bajos de puertas contra el humo y las brasas, y no cojas el coche."
+      },
+      "clean_air_room": {
+        "title": "Prepara una habitación con aire limpio",
+        "detail": "Usa una habitación cerrada, a ser posible con un purificador de aire portátil."
+      },
+      "mask_smoke": {
+        "title": "Protege tus vías respiratorias del humo",
+        "detail": "Usa una mascarilla N95; mientras esperas ayuda, un paño húmedo sobre nariz y boca ayuda."
+      },
+      "return_safe": {
+        "title": "Vuelve solo cuando las autoridades lo permitan",
+        "detail": "Cuidado con la ceniza caliente y los restos humeantes; fotografía los daños."
+      }
+    }
+  },
+  "earthquake": {
+    "title": "Terremoto",
+    "summary": "Protégete durante el temblor y prepárate después para réplicas, fugas y quizá días sin suministros.",
+    "steps": {
+      "secure_furniture": {
+        "title": "Sujeta muebles pesados y electrodomésticos",
+        "detail": "Fija estanterías, nevera, calentador y televisor; pon lo pesado en los estantes bajos."
+      },
+      "drop_cover": {
+        "title": "Agáchate, cúbrete y sujétate",
+        "detail": "No te muevas hasta que pare el temblor; si estás dentro, quédate dentro y evita los marcos de las puertas."
+      },
+      "bed_car": {
+        "title": "En la cama o en el coche, protégete donde estés",
+        "detail": "En la cama, ponte boca abajo y cúbrete cabeza y cuello con la almohada; en el coche, detente y pon el freno de mano."
+      },
+      "outdoors_clear": {
+        "title": "Si estás fuera, quédate fuera y apártate",
+        "detail": "Aléjate de edificios, árboles, farolas y tendidos eléctricos."
+      },
+      "coast_high": {
+        "title": "En la costa, ve a una zona alta",
+        "detail": "Nada más parar el temblor, aléjate de la costa o sube: puede llegar un tsunami."
+      },
+      "aftershocks": {
+        "title": "Cuenta con réplicas",
+        "detail": "Tras el terremoto principal pueden venir más sacudidas."
+      },
+      "gas_water_leaks": {
+        "title": "Atento a fugas de gas y agua",
+        "detail": "Las tuberías dañadas son un peligro después de un terremoto."
+      },
+      "life_without_utilities": {
+        "title": "Prepárate para seguir en casa sin suministros",
+        "detail": "Si tu casa es segura, quizá vivas en ella días o semanas sin luz, agua ni gas (estimación de Tokio)."
+      },
+      "restock": {
+        "title": "Repón lo que hayas usado",
+        "detail": "Sustituye lo consumido y mantén la despensa en rotación: usa primero lo más antiguo."
+      }
+    }
+  },
+  "tsunami": {
+    "title": "Tsunami",
+    "summary": "Un terremoto fuerte en la costa o un mar que se retira de golpe ya son señales de alerta. Ve de inmediato a una zona alta o hacia el interior y quédate allí hasta que las autoridades lo permitan.",
+    "steps": {
+      "natural_signs": {
+        "title": "Toma las señales naturales como un aviso",
+        "detail": "Un terremoto fuerte, el mar que se retira o sube de golpe, o un rugido fuerte desde el océano."
+      },
+      "high_ground": {
+        "title": "Ve de inmediato a una zona alta o hacia el interior",
+        "detail": "Al menos 10 m sobre el nivel del mar o a 1 km de la costa (recomendación de NSW); en EE. UU.: 30 m de altura o 1,6 km tierra adentro."
+      },
+      "leave_water": {
+        "title": "Sal del agua y aléjate de la orilla",
+        "detail": "Ante un aviso marítimo, abandona playas, puertos, estuarios y plataformas rocosas."
+      },
+      "no_car": {
+        "title": "Deja el coche",
+        "detail": "La guía oficial francesa desaconseja usar el coche; corta gas, luz y agua si puedes."
+      },
+      "stay_refuge": {
+        "title": "Quédate en alto hasta que lo permitan las autoridades",
+        "detail": "Sigue los avisos locales sobre zonas que evitar y lugares de refugio."
+      }
+    }
+  },
+  "volcanic_ash": {
+    "title": "Ceniza volcánica",
+    "summary": "La ceniza en el aire es un peligro para la respiración y la conducción. Quédate dentro, sella la casa y usa mascarilla si tienes que salir.",
+    "steps": {
+      "seal_house_ash": {
+        "title": "Quédate dentro y sella la casa",
+        "detail": "Cierra puertas y ventanas y tapa las rejillas hasta que las autoridades digan que es seguro."
+      },
+      "damp_cloth": {
+        "title": "Cúbrete nariz y boca",
+        "detail": "Con ceniza o emisiones de gas, usa un paño húmedo y prepárate para evacuar si lo ordenan."
+      },
+      "mask_out": {
+        "title": "Usa una mascarilla N95 si tienes que salir",
+        "detail": "Elige una mascarilla certificada que ajuste bien."
+      },
+      "avoid_driving_ash": {
+        "title": "No conduzcas con mucha ceniza",
+        "detail": "Evita la carretera mientras caiga ceniza en abundancia."
+      },
+      "no_roof": {
+        "title": "No subas al tejado a quitar la ceniza",
+        "detail": "Espera indicaciones antes de limpiar el tejado."
+      },
+      "evacuate_early_adv": {
+        "title": "Evacúa pronto si te lo aconsejan",
+        "detail": "Sigue las órdenes de evacuación o de refugio de las autoridades."
+      }
+    }
+  },
+  "pandemic": {
+    "title": "Pandemia",
+    "summary": "Un brote se desarrolla en semanas, no en minutos. Lo importante: provisiones para quedarse en casa, buena higiene y cuidar a las personas de mayor riesgo.",
+    "steps": {
+      "stock_weeks": {
+        "title": "Reúne provisiones para quedarte en casa días o semanas",
+        "detail": "Compra poco a poco: comida, agua, productos de limpieza y medicamentos con receta."
+      },
+      "meds_supply": {
+        "title": "Ten suficientes medicamentos habituales",
+        "detail": "Suecia recomienda tener en casa un mes de los tratamientos de larga duración."
+      },
+      "hand_hygiene": {
+        "title": "Lávate las manos a menudo",
+        "detail": "Con jabón durante al menos 20 segundos o con un desinfectante de al menos un 60 % de alcohol."
+      },
+      "stay_home_sick": {
+        "title": "Quédate en casa si estás enfermo",
+        "detail": "Sal solo para recibir atención médica y vacúnate cuando te lo ofrezcan."
+      },
+      "ventilate_mask": {
+        "title": "Ventila, usa pañuelos desechables y mascarilla",
+        "detail": "Consejo oficial francés para la COVID-19 y la gripe: ventila a menudo, usa pañuelos de un solo uso y lleva mascarilla."
+      },
+      "protect_vulnerable": {
+        "title": "Cuida de las personas de mayor riesgo",
+        "detail": "Mayores, bebés y niños pequeños, embarazadas y personas con las defensas bajas."
+      }
+    }
+  },
+  "supply": {
+    "title": "Desabastecimiento",
+    "summary": "Una pandemia, un ciberataque, la sequía o un apagón largo pueden cortar el suministro. Una despensa rotativa y algo de efectivo te permiten superar los estantes vacíos con calma.",
+    "steps": {
+      "rolling_stock": {
+        "title": "Crea una despensa rotativa",
+        "detail": "Compra uno o dos productos de más cada vez, consume primero lo más antiguo y repónlo."
+      },
+      "no_cook_food": {
+        "title": "Elige alimentos que no necesiten nevera",
+        "detail": "Que requieran poca o ninguna cocción ni agua, y piensa en alergias, niños pequeños y mascotas."
+      },
+      "cash_week": {
+        "title": "Ten efectivo para una semana",
+        "detail": "El pago con tarjeta puede fallar; calcula lo que cuesta una semana de compras básicas."
+      },
+      "week_no_shop": {
+        "title": "Planifica una semana sin ir a la compra",
+        "detail": "Tras pocos días de problemas, los estantes pueden quedarse vacíos."
+      },
+      "bridge_gap": {
+        "title": "Usa tu despensa para salvar el bache",
+        "detail": "Según la guía suiza, las reservas de emergencia sirven para superar una escasez temporal, no una crisis larga."
+      },
+      "restock": {
+        "title": "Repón lo que hayas usado",
+        "detail": "Sustituye lo consumido y mantén la despensa en rotación: usa primero lo más antiguo."
+      }
+    }
+  },
+  "chemical": {
+    "title": "Accidente químico",
+    "summary": "Tras un accidente industrial o una fuga de gas, lo habitual es entrar en un edificio, sellarlo y estar atento a las instrucciones. Sal solo si te lo indican o si el gas está dentro.",
+    "steps": {
+      "go_in_chem": {
+        "title": "Entra, quédate dentro, mantente informado",
+        "detail": "Cierra puertas y ventanas, apaga la ventilación y sigue la información oficial."
+      },
+      "interior_seal": {
+        "title": "Refúgiate en una habitación interior",
+        "detail": "Séllala con plástico y cinta americana si las autoridades lo aconsejan."
+      },
+      "upper_floor": {
+        "title": "Sube a plantas altas si el gas está fuera",
+        "detail": "La mayoría de los gases pesan más que el aire y se acumulan abajo."
+      },
+      "leave_if_inside": {
+        "title": "Sal del edificio si el gas está dentro",
+        "detail": "Si la fuga está en el edificio donde te encuentras, sal al aire libre."
+      },
+      "car_shelter": {
+        "title": "¿Sin edificio cerca? Métete en un coche",
+        "detail": "Cierra las ventanillas y apaga la ventilación y el aire acondicionado."
+      },
+      "decon_chem": {
+        "title": "Si te has expuesto: aléjate, quítate la ropa, límpiate",
+        "detail": "Sal de la zona, quítate la ropa exterior sin pasarla por la cabeza, retira la sustancia de la piel y enjuaga piel y ojos con agua."
+      },
+      "no_flames": {
+        "title": "Evita llamas y chispas",
+        "detail": "Respira a través de un paño húmedo si hace falta."
+      },
+      "evacuate_now": {
+        "title": "Evacúa en cuanto te lo indiquen",
+        "detail": "Sigue las instrucciones de las autoridades."
+      }
+    }
+  },
+  "radiological": {
+    "title": "Emergencia radiológica",
+    "summary": "Un accidente en una central nuclear u otra liberación de material radiactivo. Refúgiate en el interior, sella la habitación y sigue la información oficial; pastillas de yodo solo cuando lo indiquen.",
+    "steps": {
+      "go_in_rad": {
+        "title": "Entra, quédate dentro, mantente informado",
+        "detail": "Cierra puertas y ventanas, aléjate de las paredes exteriores y apaga ventiladores y ventilación."
+      },
+      "deep_shelter": {
+        "title": "Refúgiate lo más adentro posible",
+        "detail": "Una habitación interior o un sótano; los muros gruesos y la tierra protegen más."
+      },
+      "seal_radio": {
+        "title": "Sella las rendijas y deja la radio encendida",
+        "detail": "Cierra rejillas, apaga la ventilación mecánica y evita llamadas innecesarias."
+      },
+      "stay_days_rad": {
+        "title": "Cuenta con pasar uno o dos días dentro",
+        "detail": "No salgas sin instrucciones oficiales."
+      },
+      "iodine_official": {
+        "title": "Toma yodo (yoduro potásico) solo cuando lo indiquen",
+        "detail": "Solo protege la tiroides frente al yodo radiactivo, no frente a otras sustancias radiactivas."
+      },
+      "airtight_food": {
+        "title": "Guarda comida y bebida en recipientes herméticos",
+        "detail": "Tápalos o envuélvelos mientras estés refugiado."
+      },
+      "no_touch_outside": {
+        "title": "No toques objetos del exterior",
+        "detail": "Por ejemplo, vehículos que estaban a la intemperie."
+      },
+      "self_decon": {
+        "title": "Prepárate para descontaminarte",
+        "detail": "Las autoridades pueden pedírtelo; sigue sus instrucciones."
+      }
+    }
+  },
+  "nuclear_detonation": {
+    "title": "Detonación nuclear",
+    "summary": "Entra, quédate dentro y mantente informado. La lluvia radiactiva pierde la mayor parte de su intensidad en horas o días, así que refugiarse pronto y no moverse salva vidas.",
+    "steps": {
+      "take_cover_out": {
+        "title": "Si estás fuera, protégete de la onda expansiva",
+        "detail": "Túmbate boca abajo para proteger la piel expuesta y luego entra en el edificio más cercano."
+      },
+      "get_inside": {
+        "title": "Entra, quédate dentro, mantente informado",
+        "detail": "Métete en el edificio sólido más cercano y sigue la información oficial."
+      },
+      "best_spot": {
+        "title": "Elige el lugar más protegido",
+        "detail": "Un sótano o el centro de un edificio grande de ladrillo u hormigón, con paredes entre tú y el exterior; evita los pisos altos, el tejado y las ventanas."
+      },
+      "outer_clothes": {
+        "title": "Quítate la capa exterior de ropa",
+        "detail": "Así puedes eliminar hasta el 90 % del material radiactivo."
+      },
+      "wash_self": {
+        "title": "Dúchate o límpiate",
+        "detail": "Lávate con agua y jabón, o limpia la piel expuesta con un paño húmedo; no uses gel desinfectante ni toallitas de limpieza."
+      },
+      "stay_24h": {
+        "title": "Quédate a cubierto al menos 24 horas",
+        "detail": "Sal antes solo si hay un peligro inmediato o si lo indican las autoridades."
+      },
+      "decay_7_10": {
+        "title": "La lluvia radiactiva disminuye rápido",
+        "detail": "La radiación baja unas diez veces cada vez que el tiempo transcurrido se multiplica por siete (regla 7-10): en un ejemplo de 10 kt, a un 20 % a las 3 horas, un 10 % a las 8 horas y un 1 % a las 48 horas."
+      },
+      "iodine_official": {
+        "title": "Toma yodo (yoduro potásico) solo cuando lo indiquen",
+        "detail": "Solo protege la tiroides frente al yodo radiactivo, no frente a otras sustancias radiactivas."
+      },
+      "pets_inside": {
+        "title": "Mete a las mascotas en casa",
+        "detail": "Cepilla y lava a las que estuvieron fuera."
+      },
+      "move_on_orders": {
+        "title": "Desplázate solo cuando lo indiquen",
+        "detail": "Sigue las instrucciones oficiales sobre cuándo y adónde ir."
+      }
+    }
+  },
+  "solar_storm": {
+    "title": "Tormenta solar",
+    "summary": "El clima espacial severo puede alterar la red eléctrica, el GPS, la radio y los satélites. Suele haber algo de aviso; prepárate como para un apagón largo.",
+    "note": "Una eyección de masa coronal suele tardar de 3 a 4 días en llegar a la Tierra, y una tormenta geomagnética puede preverse con una media hora de antelación. Las fuentes oficiales usadas aquí no indican qué sistemas seguirán funcionando con seguridad, así que planifica como para un apagón largo.",
+    "steps": {
+      "long_outage_kit": {
+        "title": "Prepárate como para un apagón largo",
+        "detail": "Kit de emergencia, plan de comunicación familiar, pilas y cargadores de repuesto."
+      },
+      "paper_contacts": {
+        "title": "Ten contactos y números clave en papel",
+        "detail": "El móvil y la agenda pueden quedar inservibles en un corte largo de luz o de red."
+      },
+      "paper_map": {
+        "title": "Ten un mapa en papel de tu zona",
+        "detail": "El GPS del móvil puede perder precisión con un clima espacial intenso."
+      },
+      "radio_ss": {
+        "title": "Ten una radio de pilas o de manivela",
+        "detail": "La radio puede seguir emitiendo cuando fallan la red móvil e internet, aunque la recepción puede verse afectada."
+      },
+      "store_water": {
+        "title": "Guarda agua potable en casa",
+        "detail": "El agua corriente puede fallar en un apagón largo; Suecia calcula de 3 a 5 litros por adulto y día para beber, cocinar e higiene básica."
+      },
+      "car_garage": {
+        "title": "Mantén el depósito al menos a la mitad",
+        "detail": "Y aprende a abrir a mano una puerta de garaje eléctrica."
+      },
+      "low_power": {
+        "title": "Reduce el consumo eléctrico",
+        "detail": "Desenchufa aparatos si las autoridades lo piden."
+      },
+      "follow_alerts": {
+        "title": "Sigue los avisos oficiales",
+        "detail": "Llama solo si es necesario."
+      },
+      "expect_disruption": {
+        "title": "Cuenta con fallos de GPS, radio y electricidad",
+        "detail": "Una tormenta fuerte puede alterar la red eléctrica, la precisión del GPS, la radio de onda corta y los satélites; también la señalización ferroviaria y el tráfico aéreo."
+      },
+      "food_check": {
+        "title": "Tira la comida que se haya calentado",
+        "detail": "Desecha los alimentos refrigerados que hayan estado por encima de 4 °C durante 2 horas o más."
+      },
+      "long_cut_ready": {
+        "title": "Prepárate para un corte más largo",
+        "detail": "Los transformadores dañados pueden provocar apagones largos en las zonas afectadas."
+      }
+    }
+  },
+  "winter_outage": {
+    "title": "Corte de luz en invierno",
+    "summary": "Sin calefacción, la casa se enfría rápido. Mantén una habitación caliente, vístete por capas, caliéntate de forma segura y ten claro cuándo irte a otro sitio.",
+    "steps": {
+      "winter_gear": {
+        "title": "Ten ropa de abrigo, mantas y sacos de dormir",
+        "detail": "Además de velas, cerillas y linternas con pilas de repuesto."
+      },
+      "where_to_stay": {
+        "title": "Acuerda dónde podrías quedarte",
+        "detail": "Habla con vecinos, familia o amigos por si no puedes mantener la casa caliente."
+      },
+      "insulate": {
+        "title": "Aísla y sella tu casa",
+        "detail": "Lleva también un kit de invierno en el coche."
+      },
+      "co_alarm": {
+        "title": "Instala un detector de monóxido de carbono",
+        "detail": "De pilas o con batería de respaldo, cerca de cada dormitorio y en cada planta; revisa las pilas dos veces al año."
+      },
+      "one_room": {
+        "title": "Reuníos en una sola habitación",
+        "detail": "Cierra las puertas de las habitaciones que no uses y las cortinas; tapa las ventanas con mantas y el suelo con alfombras."
+      },
+      "no_indoor_burners": {
+        "title": "Nunca uses barbacoas, hornillos ni generadores dentro",
+        "detail": "Producen monóxido de carbono; en interiores usa solo aparatos aprobados para ello y nunca te calientes con el horno de gas."
+      },
+      "layers": {
+        "title": "Vístete por capas, con lana junto a la piel",
+        "detail": "Añade gorro y guantes, y usa sacos de dormir."
+      },
+      "warm_area": {
+        "title": "Mantén una zona caliente",
+        "detail": "Intenta llegar a 18 °C en la habitación principal; por debajo de 15 °C, tapa las corrientes de aire y dormid juntos bajo las mismas mantas."
+      },
+      "ventilate_safe": {
+        "title": "Ventila con regularidad",
+        "detail": "No dejes estufas ni velas encendidas mientras duermes y aleja las velas de las cortinas."
+      },
+      "hypothermia": {
+        "title": "Vigila la hipotermia y la congelación",
+        "detail": "Escalofríos, confusión, habla torpe y somnolencia; piel entumecida, pálida o cerosa. Mayores y bebés corren más riesgo."
+      },
+      "frozen_pipes": {
+        "title": "Protege las tuberías de la congelación",
+        "detail": "Nunca descongeles una tubería con llama; cierra el agua y llama a un fontanero."
+      },
+      "move_warm": {
+        "title": "Vete a un sitio caliente si no puedes mantener el calor",
+        "detail": "Ve a casa de vecinos, familia o amigos, como habíais acordado."
+      }
+    }
+  }
+}

@@ -1,0 +1,629 @@
+{
+  "blackout": {
+    "title": "Nationwide blackout",
+    "summary": "A wide-area power cut can last several days. Heating, internet, mobile networks and even mains water may stop, so radio, cash and stored water matter.",
+    "steps": {
+      "radio_ready": {
+        "title": "Keep a battery or crank radio",
+        "detail": "Radio stations keep broadcasting when mobile networks and the internet are down."
+      },
+      "paper_cash": {
+        "title": "Write key numbers on paper and keep cash",
+        "detail": "Phones, card payments and cash machines may not work."
+      },
+      "check_scope": {
+        "title": "Check if it is only your home",
+        "detail": "Look at the fuse board and other rooms, and ask neighbours whether they have power."
+      },
+      "switch_off": {
+        "title": "Switch off appliances",
+        "detail": "Turn off the stove, iron and similar devices that could start a fire when power returns, and unplug sensitive electronics."
+      },
+      "radio_on": {
+        "title": "Turn on a battery or crank radio",
+        "detail": "Radio keeps broadcasting when mobile networks, the internet and warning apps fail."
+      },
+      "torches": {
+        "title": "Use torches, not candles",
+        "detail": "Keep a flashlight for each household member; torches are safer than candles."
+      },
+      "fridge_closed": {
+        "title": "Keep fridge and freezer closed",
+        "detail": "A fridge stays cold for about 4 hours, a full freezer for about 48 hours."
+      },
+      "fill_water": {
+        "title": "Fill containers with tap water",
+        "detail": "If the outage lasts over an hour, fill bottles and pots while water still runs; mains water can stop."
+      },
+      "spare_drains": {
+        "title": "Go easy on drains and toilet",
+        "detail": "Water may run at first and then stop; avoid flushing during a long outage, as drains can back up."
+      },
+      "no_indoor_burners": {
+        "title": "Never use grills, camp stoves or generators indoors",
+        "detail": "They produce carbon monoxide; indoors, use only devices approved for indoor use and never heat with a gas oven."
+      },
+      "emergency_help": {
+        "title": "If phones fail, go to a police or fire station",
+        "detail": "When emergency numbers cannot be reached, go to the nearest police station, fire station or hospital."
+      },
+      "food_check": {
+        "title": "Throw out food that got too warm",
+        "detail": "Discard refrigerated food that has been above 4 °C (40 °F) for 2 hours or more."
+      },
+      "meds_fridge": {
+        "title": "Check refrigerated medicines",
+        "detail": "If the power has been out for more than a day, discard them unless the label says otherwise, and ask a pharmacist."
+      },
+      "power_return": {
+        "title": "Switch appliances back on gradually",
+        "detail": "Do not turn everything on at once when power returns, to avoid overloading the grid."
+      },
+      "restock": {
+        "title": "Restock what you used",
+        "detail": "Replace supplies and keep them rotating: use the oldest first."
+      }
+    }
+  },
+  "local_outage": {
+    "title": "Local power cut",
+    "summary": "The power is out in your home or street. Find out how far it reaches, stay safe around appliances and lines, and protect medicines and food.",
+    "steps": {
+      "check_scope": {
+        "title": "Check if it is only your home",
+        "detail": "Look at the fuse board and other rooms, and ask neighbours whether they have power."
+      },
+      "report_outage": {
+        "title": "Report the cut and keep clear of fallen lines",
+        "detail": "Tell your network operator (in Great Britain: 105); high-voltage electricity can jump gaps without warning."
+      },
+      "switch_off": {
+        "title": "Switch off appliances",
+        "detail": "Turn off the stove, iron and similar devices that could start a fire when power returns, and unplug sensitive electronics."
+      },
+      "torches": {
+        "title": "Use torches, not candles",
+        "detail": "Keep a flashlight for each household member; torches are safer than candles."
+      },
+      "medical_devices": {
+        "title": "Plan power for medical devices",
+        "detail": "Agree backup power and cooling for medicines with your provider or care team."
+      },
+      "fridge_closed": {
+        "title": "Keep fridge and freezer closed",
+        "detail": "A fridge stays cold for about 4 hours, a full freezer for about 48 hours."
+      },
+      "go_warm_place": {
+        "title": "Go somewhere with power if it gets very hot or cold",
+        "detail": "Community places with power can help when temperatures are extreme."
+      },
+      "food_check": {
+        "title": "Throw out food that got too warm",
+        "detail": "Discard refrigerated food that has been above 4 °C (40 °F) for 2 hours or more."
+      },
+      "meds_fridge": {
+        "title": "Check refrigerated medicines",
+        "detail": "If the power has been out for more than a day, discard them unless the label says otherwise, and ask a pharmacist."
+      },
+      "power_return": {
+        "title": "Switch appliances back on gradually",
+        "detail": "Do not turn everything on at once when power returns, to avoid overloading the grid."
+      }
+    }
+  },
+  "flood": {
+    "title": "Flood",
+    "summary": "Floods can rise fast. Leave early when told to, keep out of flood water and move up, never down into basements.",
+    "steps": {
+      "flood_warnings": {
+        "title": "Sign up for flood warnings and pack a grab bag",
+        "detail": "Include medicines, first aid, documents, a torch, water and waterproof clothing."
+      },
+      "know_shutoff": {
+        "title": "Learn how to turn off gas, power and water",
+        "detail": "You may need to do it quickly when a flood warning comes."
+      },
+      "evacuate_early": {
+        "title": "Leave early if told to evacuate",
+        "detail": "Get out of low-lying areas before roads close; if you stay, rescue may be too dangerous."
+      },
+      "no_floodwater": {
+        "title": "Never walk or drive through flood water",
+        "detail": "15 cm (six inches) of moving water can knock you down, 30 cm (one foot) can sweep a car away."
+      },
+      "go_up": {
+        "title": "Go up, never down into the basement",
+        "detail": "Avoid basements, underground car parks and underpasses; do not climb into a closed attic."
+      },
+      "utilities_off": {
+        "title": "Turn off gas, electricity and water if safe",
+        "detail": "Never touch an electrical switch while standing in water."
+      },
+      "trapped_high": {
+        "title": "If trapped, get to the highest point",
+        "detail": "Stay on the highest part of a sturdy building, above the water, and call the emergency number."
+      },
+      "self_reliant": {
+        "title": "Expect to manage with your neighbours for a while",
+        "detail": "Help may not arrive at once after a flood."
+      },
+      "discard_flooded": {
+        "title": "Throw out food and water that touched flood water",
+        "detail": "This includes drinks and stored water. Wash your hands thoroughly after any contact with flood water."
+      },
+      "check_structure": {
+        "title": "Check the building before going back in",
+        "detail": "Look for structural damage; older buildings may contain asbestos."
+      },
+      "document_damage": {
+        "title": "Photograph the damage",
+        "detail": "Water levels can rise and fall for weeks; note water marks and keep records for insurers."
+      }
+    }
+  },
+  "storm": {
+    "title": "Storm or hurricane",
+    "summary": "Severe wind can bring down trees and power lines. Prepare before it arrives, shelter in an interior room and stay inside until it has passed.",
+    "steps": {
+      "storm_prepare": {
+        "title": "Check warnings and charge devices",
+        "detail": "Charge phones, power banks and batteries for medical devices, and limit travel."
+      },
+      "secure_objects": {
+        "title": "Secure loose objects outside",
+        "detail": "Close and fasten doors and windows, especially on the side facing the wind."
+      },
+      "evacuate_order": {
+        "title": "Follow evacuation orders at once",
+        "detail": "Leave immediately if you are in a hurricane or storm-surge evacuation zone and are told to go."
+      },
+      "interior_room": {
+        "title": "Shelter in an interior room away from windows",
+        "detail": "Use a storm shelter if there is one; never shelter under an isolated tree."
+      },
+      "stay_in_storm": {
+        "title": "Stay indoors until it has passed",
+        "detail": "Do not go out to repair damage during the storm."
+      },
+      "power_lines": {
+        "title": "Keep far away from fallen power lines",
+        "detail": "High-voltage electricity can jump gaps without warning."
+      },
+      "after_hazards": {
+        "title": "Watch for hazards afterwards",
+        "detail": "Avoid weakened walls, damaged trees and hanging cables."
+      },
+      "no_wading": {
+        "title": "Do not wade through flood water",
+        "detail": "It can carry germs."
+      },
+      "check_neighbours": {
+        "title": "Check on your neighbours",
+        "detail": "See whether they are safe and need anything."
+      },
+      "restock": {
+        "title": "Restock what you used",
+        "detail": "Replace supplies and keep them rotating: use the oldest first."
+      }
+    }
+  },
+  "wildfire": {
+    "title": "Wildfire",
+    "summary": "Wildfires and their smoke can move quickly. Report a fire, leave as soon as you are told to and protect yourself from smoke.",
+    "steps": {
+      "report_fire": {
+        "title": "Move to safety and call the emergency number",
+        "detail": "Do not try to fight the fire yourself or travel to the area."
+      },
+      "evacuate_now": {
+        "title": "Evacuate immediately when told to",
+        "detail": "Follow the instructions of the authorities."
+      },
+      "close_up_smoke": {
+        "title": "Keep windows and doors closed against smoke",
+        "detail": "If smoke reaches your area, stay inside with windows and doors shut."
+      },
+      "trapped_home_fire": {
+        "title": "If you cannot leave, seal gaps and stay inside",
+        "detail": "Block vents and door gaps against smoke and embers, and do not take the car."
+      },
+      "clean_air_room": {
+        "title": "Set up a clean-air room",
+        "detail": "Use one closed room, ideally with a portable air cleaner."
+      },
+      "mask_smoke": {
+        "title": "Protect your airways from smoke",
+        "detail": "Wear an N95 mask; while waiting for help, a damp cloth over nose and mouth helps."
+      },
+      "return_safe": {
+        "title": "Return only when authorities say it is safe",
+        "detail": "Watch for hot ash and smouldering debris, and photograph damage."
+      }
+    }
+  },
+  "earthquake": {
+    "title": "Earthquake",
+    "summary": "Protect yourself during the shaking, then deal with aftershocks, leaks and possibly days without utilities.",
+    "steps": {
+      "secure_furniture": {
+        "title": "Secure heavy furniture and appliances",
+        "detail": "Fix bookcases, fridges, water heaters and TVs; keep heavy items on low shelves."
+      },
+      "drop_cover": {
+        "title": "Drop, Cover, Hold On",
+        "detail": "Stay put until the shaking stops; if you are inside, stay inside and keep away from doorways."
+      },
+      "bed_car": {
+        "title": "In bed or in a car, protect yourself where you are",
+        "detail": "In bed, lie face down and cover head and neck with a pillow; in a car, pull over and set the parking brake."
+      },
+      "outdoors_clear": {
+        "title": "Outdoors, stay outside and clear of hazards",
+        "detail": "Keep away from buildings, trees, streetlights and power lines."
+      },
+      "coast_high": {
+        "title": "On the coast, head for high ground",
+        "detail": "Move inland or uphill right after the shaking stops; a tsunami may follow."
+      },
+      "aftershocks": {
+        "title": "Expect aftershocks",
+        "detail": "Further shaking can follow the main quake."
+      },
+      "gas_water_leaks": {
+        "title": "Watch for gas and water leaks",
+        "detail": "Damaged gas and water lines are a hazard after a quake."
+      },
+      "life_without_utilities": {
+        "title": "Prepare to stay at home without utilities",
+        "detail": "If your home is safe, you may live there for days or weeks without power, water or gas (Tokyo damage estimate)."
+      },
+      "restock": {
+        "title": "Restock what you used",
+        "detail": "Replace supplies and keep them rotating: use the oldest first."
+      }
+    }
+  },
+  "tsunami": {
+    "title": "Tsunami",
+    "summary": "A strong quake near the coast or the sea suddenly pulling back are warnings in themselves. Move to high ground or inland at once and stay there until officials say it is safe.",
+    "steps": {
+      "natural_signs": {
+        "title": "Treat natural signs as a warning",
+        "detail": "A strong earthquake, the sea suddenly drawing back or rising, or a loud roar from the ocean."
+      },
+      "high_ground": {
+        "title": "Go to high ground or inland at once",
+        "detail": "At least 10 m above sea level or 1 km from the shore (NSW guidance); US guidance says 30 m (100 ft) or 1.6 km (1 mile) inland."
+      },
+      "leave_water": {
+        "title": "Get out of the water and away from the shore",
+        "detail": "On a marine warning, leave beaches, harbours, estuaries and rock platforms."
+      },
+      "no_car": {
+        "title": "Leave the car behind",
+        "detail": "French guidance advises against using the car; switch off home utilities if you can."
+      },
+      "stay_refuge": {
+        "title": "Stay on high ground until officials allow return",
+        "detail": "Follow local alerts on areas to avoid and on shelter locations."
+      }
+    }
+  },
+  "volcanic_ash": {
+    "title": "Volcanic ash",
+    "summary": "Ash in the air is a hazard for breathing and driving. Stay indoors, seal the house and wear a mask if you must go out.",
+    "steps": {
+      "seal_house_ash": {
+        "title": "Stay indoors and seal the house",
+        "detail": "Close doors and windows and cover vents until authorities say it is safe."
+      },
+      "damp_cloth": {
+        "title": "Cover nose and mouth",
+        "detail": "With ash or gas emissions, use a damp cloth and be ready to leave if ordered."
+      },
+      "mask_out": {
+        "title": "Wear an N95 mask if you must go out",
+        "detail": "Choose a well-fitting certified mask."
+      },
+      "avoid_driving_ash": {
+        "title": "Avoid driving in heavy ash",
+        "detail": "Stay off the roads while ash is falling heavily."
+      },
+      "no_roof": {
+        "title": "Do not climb onto the roof to clear ash",
+        "detail": "Wait for guidance before ash is removed from the roof."
+      },
+      "evacuate_early_adv": {
+        "title": "Evacuate early if advised",
+        "detail": "Follow evacuation or shelter orders from the authorities."
+      }
+    }
+  },
+  "pandemic": {
+    "title": "Pandemic",
+    "summary": "An outbreak unfolds over weeks, not minutes. Supplies for staying at home, good hygiene and care for people at higher risk are what count.",
+    "steps": {
+      "stock_weeks": {
+        "title": "Gather supplies to stay home for days or weeks",
+        "detail": "Buy gradually: food, water, cleaning supplies and prescriptions."
+      },
+      "meds_supply": {
+        "title": "Keep enough regular medicines",
+        "detail": "Sweden recommends a month's supply of long-term prescriptions at home."
+      },
+      "hand_hygiene": {
+        "title": "Wash your hands often",
+        "detail": "Use soap for at least 20 seconds, or a sanitiser with at least 60% alcohol."
+      },
+      "stay_home_sick": {
+        "title": "Stay home when you are sick",
+        "detail": "Go out only for medical care, and get vaccinated when it is offered."
+      },
+      "ventilate_mask": {
+        "title": "Ventilate, use tissues once and wear a mask",
+        "detail": "French official advice for COVID-19 and flu: air rooms regularly, use single-use tissues and wear a mask."
+      },
+      "protect_vulnerable": {
+        "title": "Look out for people at higher risk",
+        "detail": "Older adults, babies and young children, pregnant people and anyone with a weakened immune system."
+      }
+    }
+  },
+  "supply": {
+    "title": "Supply disruption",
+    "summary": "Pandemics, cyberattacks, drought or a long blackout can interrupt deliveries. A rolling stock and some cash let you bridge empty shelves calmly.",
+    "steps": {
+      "rolling_stock": {
+        "title": "Build a rolling stock",
+        "detail": "Buy one or two extra items each time you shop, use the oldest first and replace them."
+      },
+      "no_cook_food": {
+        "title": "Choose food that keeps without a fridge",
+        "detail": "Pick items that need little or no cooking or water, and think of allergies, small children and pets."
+      },
+      "cash_week": {
+        "title": "Keep cash for a week",
+        "detail": "Card payments may fail; work out what a week of essential purchases costs."
+      },
+      "week_no_shop": {
+        "title": "Plan to manage a week without shopping",
+        "detail": "After just a few days of disruption, shelves may be empty."
+      },
+      "bridge_gap": {
+        "title": "Use your stock to bridge the gap",
+        "detail": "Swiss guidance sees emergency supplies as a bridge over a temporary shortage, not a long crisis."
+      },
+      "restock": {
+        "title": "Restock what you used",
+        "detail": "Replace supplies and keep them rotating: use the oldest first."
+      }
+    }
+  },
+  "chemical": {
+    "title": "Chemical release",
+    "summary": "After an industrial accident or gas release, the usual advice is to go indoors, seal up and listen for instructions. Leave only if told to or if the gas is inside.",
+    "steps": {
+      "go_in_chem": {
+        "title": "Go in, stay in, tune in",
+        "detail": "Close windows and doors, switch off ventilation and follow official updates."
+      },
+      "interior_seal": {
+        "title": "Shelter in an interior room",
+        "detail": "Seal it with plastic sheeting and duct tape if officials advise you to."
+      },
+      "upper_floor": {
+        "title": "Go upstairs if gas is released outdoors",
+        "detail": "Most gases are heavier than air and collect low down."
+      },
+      "leave_if_inside": {
+        "title": "Leave the building if the gas is inside",
+        "detail": "If the release is inside the building you are in, get out into fresh air."
+      },
+      "car_shelter": {
+        "title": "No building nearby? Use a car",
+        "detail": "Close the windows and switch off ventilation and air conditioning."
+      },
+      "decon_chem": {
+        "title": "If exposed: remove, remove, remove",
+        "detail": "Move away, take off outer clothing without pulling it over your head, brush the substance off your skin, then rinse skin and eyes with water."
+      },
+      "no_flames": {
+        "title": "Avoid flames and sparks",
+        "detail": "Breathe through a damp cloth if needed."
+      },
+      "evacuate_now": {
+        "title": "Evacuate immediately when told to",
+        "detail": "Follow the instructions of the authorities."
+      }
+    }
+  },
+  "radiological": {
+    "title": "Radiation release",
+    "summary": "An accident at a nuclear power plant or another release of radioactive material. Shelter indoors, seal the room and follow official updates; take iodine tablets only on instruction.",
+    "steps": {
+      "go_in_rad": {
+        "title": "Go in, stay in, tune in",
+        "detail": "Close doors and windows, keep away from outer walls and switch off fans and ventilation."
+      },
+      "deep_shelter": {
+        "title": "Shelter as deep inside as possible",
+        "detail": "An interior room or basement; thick walls and earth give more protection."
+      },
+      "seal_radio": {
+        "title": "Seal gaps and keep the radio on",
+        "detail": "Close vents, switch off mechanical ventilation and avoid unnecessary phone calls."
+      },
+      "stay_days_rad": {
+        "title": "Expect to stay inside for one to two days",
+        "detail": "Do not leave without official instructions."
+      },
+      "iodine_official": {
+        "title": "Take iodine (potassium iodide) only when told to",
+        "detail": "It protects only the thyroid against radioactive iodine, not against other radioactive material."
+      },
+      "airtight_food": {
+        "title": "Keep food and drinks in airtight containers",
+        "detail": "Cover or pack them while you shelter."
+      },
+      "no_touch_outside": {
+        "title": "Do not touch objects outside",
+        "detail": "For example vehicles that were in the open."
+      },
+      "self_decon": {
+        "title": "Be ready to decontaminate yourself",
+        "detail": "Officials may ask you to; follow their instructions."
+      }
+    }
+  },
+  "nuclear_detonation": {
+    "title": "Nuclear detonation",
+    "summary": "Get inside, stay inside, stay tuned. Fallout loses most of its strength within hours to days, so sheltering early and staying put saves lives.",
+    "steps": {
+      "take_cover_out": {
+        "title": "If you are outside, take cover from the blast",
+        "detail": "Lie face down to protect exposed skin, then get into the nearest building."
+      },
+      "get_inside": {
+        "title": "Get inside, stay inside, stay tuned",
+        "detail": "Go into the nearest sturdy building and follow official updates."
+      },
+      "best_spot": {
+        "title": "Choose the most protective spot",
+        "detail": "A basement or the centre of a large brick or concrete building, with walls between you and the outside; avoid top floors, the roof and windows."
+      },
+      "outer_clothes": {
+        "title": "Take off your outer layer of clothing",
+        "detail": "This can remove up to 90% of radioactive material."
+      },
+      "wash_self": {
+        "title": "Shower or wipe yourself clean",
+        "detail": "Wash with soap and water, or wipe exposed skin with a damp cloth; do not use hand sanitiser or household cleaning wipes."
+      },
+      "stay_24h": {
+        "title": "Stay sheltered for at least 24 hours",
+        "detail": "Leave earlier only if there is an immediate threat or officials tell you to."
+      },
+      "decay_7_10": {
+        "title": "Know that fallout fades quickly",
+        "detail": "Radiation drops about tenfold for every sevenfold increase in time (7-10 rule): in a 10 kt example, to about 20% after 3 hours, 10% after 8 hours and 1% after 48 hours."
+      },
+      "iodine_official": {
+        "title": "Take iodine (potassium iodide) only when told to",
+        "detail": "It protects only the thyroid against radioactive iodine, not against other radioactive material."
+      },
+      "pets_inside": {
+        "title": "Bring pets inside",
+        "detail": "Brush and wash pets that were outside."
+      },
+      "move_on_orders": {
+        "title": "Move only when officials say so",
+        "detail": "Follow official instructions on when and where to go."
+      }
+    }
+  },
+  "solar_storm": {
+    "title": "Solar storm",
+    "summary": "Severe space weather can disrupt power grids, GPS, radio and satellites. There is usually some warning; prepare as you would for a long power cut.",
+    "note": "A coronal mass ejection usually takes 3 to 4 days to reach Earth, and a geomagnetic storm can be predicted about half an hour ahead. The official sources used here do not list systems that are sure to keep working, so plan as for a long power cut.",
+    "steps": {
+      "long_outage_kit": {
+        "title": "Prepare as for a long power cut",
+        "detail": "Emergency kit, family communication plan, extra batteries and chargers."
+      },
+      "paper_contacts": {
+        "title": "Keep contacts and key numbers on paper",
+        "detail": "Phones and stored contacts may be unusable during long power or network outages."
+      },
+      "paper_map": {
+        "title": "Keep a paper map of your area",
+        "detail": "GPS on phones can become less accurate during strong space weather."
+      },
+      "radio_ss": {
+        "title": "Have a battery or crank radio",
+        "detail": "Broadcast radio can keep running when mobile networks and the internet fail, though reception may be affected."
+      },
+      "store_water": {
+        "title": "Store drinking water at home",
+        "detail": "Mains water can fail in a long power cut; Sweden plans 3 to 5 litres per adult per day for drinking, cooking and basic hygiene."
+      },
+      "car_garage": {
+        "title": "Keep the car tank at least half full",
+        "detail": "And learn how to open an electric garage door by hand."
+      },
+      "low_power": {
+        "title": "Keep electricity use low",
+        "detail": "Unplug appliances if officials ask you to."
+      },
+      "follow_alerts": {
+        "title": "Follow official alerts",
+        "detail": "Avoid phone calls unless they are necessary."
+      },
+      "expect_disruption": {
+        "title": "Expect disruption to GPS, radio and power",
+        "detail": "Strong storms can disturb power grids, GPS accuracy, HF radio and satellites; train signalling and air traffic may be affected too."
+      },
+      "food_check": {
+        "title": "Throw out food that got too warm",
+        "detail": "Discard refrigerated food that has been above 4 °C (40 °F) for 2 hours or more."
+      },
+      "long_cut_ready": {
+        "title": "Be ready for a longer outage",
+        "detail": "Damaged transformers can mean long power cuts in affected areas."
+      }
+    }
+  },
+  "winter_outage": {
+    "title": "Power cut in winter",
+    "summary": "Without heating, homes cool down quickly. Keep one room warm, dress in layers, heat safely and know when to move somewhere warmer.",
+    "steps": {
+      "winter_gear": {
+        "title": "Keep warm clothes, blankets and sleeping bags",
+        "detail": "Add candles, matches and torches with spare batteries."
+      },
+      "where_to_stay": {
+        "title": "Agree where you could stay",
+        "detail": "Arrange with neighbours, family or friends in case you cannot keep your home warm."
+      },
+      "insulate": {
+        "title": "Seal and insulate your home",
+        "detail": "Keep a winter kit in the car as well."
+      },
+      "co_alarm": {
+        "title": "Fit a carbon monoxide alarm",
+        "detail": "Battery or battery-backup alarms near every sleeping area and on every level; check the batteries twice a year."
+      },
+      "one_room": {
+        "title": "Gather in one room",
+        "detail": "Close doors to unused rooms and draw the curtains; cover windows with blankets and floors with rugs."
+      },
+      "no_indoor_burners": {
+        "title": "Never use grills, camp stoves or generators indoors",
+        "detail": "They produce carbon monoxide; indoors, use only devices approved for indoor use and never heat with a gas oven."
+      },
+      "layers": {
+        "title": "Dress in layers, wool closest to the skin",
+        "detail": "Add a hat and gloves, and use sleeping bags."
+      },
+      "warm_area": {
+        "title": "Keep one area warm",
+        "detail": "Aim for 18 °C in the main room if you can; below 15 °C, seal draughts and sleep close together under shared blankets."
+      },
+      "ventilate_safe": {
+        "title": "Ventilate regularly",
+        "detail": "Never leave stoves or candles burning while you sleep, and keep candles away from curtains."
+      },
+      "hypothermia": {
+        "title": "Watch for hypothermia and frostbite",
+        "detail": "Shivering, confusion, slurred speech and drowsiness; numb, pale or waxy skin. Older adults and babies are most at risk."
+      },
+      "frozen_pipes": {
+        "title": "Protect pipes from freezing",
+        "detail": "Never thaw frozen pipes with an open flame; turn off the water and call a plumber."
+      },
+      "move_warm": {
+        "title": "Move somewhere warm if you cannot keep warm",
+        "detail": "Stay with neighbours, family or friends as agreed."
+      }
+    }
+  }
+}

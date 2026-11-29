@@ -1,0 +1,1398 @@
+{
+  "version": "2026-11-29",
+  "phases": [
+    "min10",
+    "h24",
+    "h72",
+    "w2"
+  ],
+  "scenarios": [
+    {
+      "id": "blackout",
+      "icon": "zap-off",
+      "hazardGroup": "power",
+      "sources": [
+        "gb3"
+      ],
+      "prepare": [
+        "radio_ready",
+        "paper_cash"
+      ],
+      "phases": {
+        "min10": [
+          "check_scope",
+          "switch_off",
+          "radio_on",
+          "torches"
+        ],
+        "h24": [
+          "fridge_closed",
+          "fill_water",
+          "spare_drains",
+          "no_indoor_burners",
+          "emergency_help"
+        ],
+        "h72": [
+          "food_check",
+          "meds_fridge"
+        ],
+        "w2": [
+          "power_return",
+          "restock"
+        ]
+      },
+      "steps": {
+        "radio_ready": {
+          "sources": [
+            "de2"
+          ]
+        },
+        "paper_cash": {
+          "sources": [
+            "gb3",
+            "de2"
+          ]
+        },
+        "check_scope": {
+          "sources": [
+            "fi4"
+          ]
+        },
+        "switch_off": {
+          "sources": [
+            "fi4",
+            "gb3"
+          ]
+        },
+        "radio_on": {
+          "sources": [
+            "de2",
+            "se11"
+          ]
+        },
+        "torches": {
+          "sources": [
+            "us4",
+            "gb3"
+          ]
+        },
+        "fridge_closed": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "fill_water": {
+          "sources": [
+            "se11",
+            "gb3"
+          ]
+        },
+        "spare_drains": {
+          "sources": [
+            "fi4"
+          ]
+        },
+        "no_indoor_burners": {
+          "sources": [
+            "intl5",
+            "intl4",
+            "de2"
+          ]
+        },
+        "emergency_help": {
+          "sources": [
+            "de2",
+            "se11"
+          ]
+        },
+        "food_check": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "meds_fridge": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "power_return": {
+          "sources": [
+            "se11"
+          ]
+        },
+        "restock": {
+          "sources": [
+            "de1"
+          ]
+        }
+      },
+      "related": [
+        "local_outage",
+        "winter_outage",
+        "solar_storm",
+        "supply"
+      ],
+      "kit": [
+        "water",
+        "food_nonperishable",
+        "can_opener",
+        "radio_battery_or_crank",
+        "flashlight",
+        "spare_batteries",
+        "power_bank",
+        "cash",
+        "contact_list_paper",
+        "cooking_heat_source",
+        "warm_clothing",
+        "blankets_sleeping_bags",
+        "co_detector"
+      ]
+    },
+    {
+      "id": "local_outage",
+      "icon": "lightbulb-off",
+      "hazardGroup": "power",
+      "sources": [
+        "fi4"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "check_scope",
+          "report_outage",
+          "switch_off",
+          "torches"
+        ],
+        "h24": [
+          "medical_devices",
+          "fridge_closed",
+          "go_warm_place"
+        ],
+        "h72": [
+          "food_check",
+          "meds_fridge"
+        ],
+        "w2": [
+          "power_return"
+        ]
+      },
+      "steps": {
+        "check_scope": {
+          "sources": [
+            "fi4"
+          ]
+        },
+        "report_outage": {
+          "sources": [
+            "gb3"
+          ]
+        },
+        "switch_off": {
+          "sources": [
+            "fi4",
+            "gb3"
+          ]
+        },
+        "torches": {
+          "sources": [
+            "us4",
+            "gb3"
+          ]
+        },
+        "medical_devices": {
+          "sources": [
+            "us4",
+            "gb3"
+          ]
+        },
+        "fridge_closed": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "go_warm_place": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "food_check": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "meds_fridge": {
+          "sources": [
+            "us4"
+          ]
+        },
+        "power_return": {
+          "sources": [
+            "se11"
+          ]
+        }
+      },
+      "related": [
+        "blackout",
+        "winter_outage",
+        "storm"
+      ],
+      "kit": [
+        "flashlight",
+        "spare_batteries",
+        "power_bank",
+        "phone_charger",
+        "radio_battery_or_crank",
+        "prescription_meds"
+      ]
+    },
+    {
+      "id": "flood",
+      "icon": "waves",
+      "hazardGroup": "weather",
+      "sources": [
+        "au3",
+        "de2"
+      ],
+      "prepare": [
+        "flood_warnings",
+        "know_shutoff"
+      ],
+      "phases": {
+        "min10": [
+          "evacuate_early",
+          "no_floodwater",
+          "go_up",
+          "utilities_off",
+          "trapped_high"
+        ],
+        "h24": [
+          "self_reliant"
+        ],
+        "h72": [
+          "discard_flooded",
+          "check_structure"
+        ],
+        "w2": [
+          "document_damage"
+        ]
+      },
+      "steps": {
+        "flood_warnings": {
+          "sources": [
+            "gb5"
+          ]
+        },
+        "know_shutoff": {
+          "sources": [
+            "gb5"
+          ]
+        },
+        "evacuate_early": {
+          "sources": [
+            "au3",
+            "us12"
+          ]
+        },
+        "no_floodwater": {
+          "sources": [
+            "us12",
+            "gb5"
+          ]
+        },
+        "go_up": {
+          "sources": [
+            "de2",
+            "us12",
+            "au3"
+          ]
+        },
+        "utilities_off": {
+          "sources": [
+            "gb5"
+          ]
+        },
+        "trapped_high": {
+          "sources": [
+            "au3"
+          ]
+        },
+        "self_reliant": {
+          "sources": [
+            "au3"
+          ]
+        },
+        "discard_flooded": {
+          "sources": [
+            "au3"
+          ]
+        },
+        "check_structure": {
+          "sources": [
+            "au3"
+          ]
+        },
+        "document_damage": {
+          "sources": [
+            "gb5"
+          ]
+        }
+      },
+      "related": [
+        "storm",
+        "tsunami",
+        "local_outage"
+      ],
+      "kit": [
+        "water",
+        "documents_copies",
+        "prescription_meds",
+        "first_aid_kit",
+        "flashlight",
+        "power_bank",
+        "whistle",
+        "radio_battery_or_crank"
+      ]
+    },
+    {
+      "id": "storm",
+      "icon": "wind",
+      "hazardGroup": "weather",
+      "sources": [
+        "gb6",
+        "us13"
+      ],
+      "prepare": [
+        "storm_prepare",
+        "secure_objects"
+      ],
+      "phases": {
+        "min10": [
+          "evacuate_order",
+          "interior_room"
+        ],
+        "h24": [
+          "stay_in_storm",
+          "power_lines"
+        ],
+        "h72": [
+          "after_hazards",
+          "no_wading",
+          "check_neighbours"
+        ],
+        "w2": [
+          "restock"
+        ]
+      },
+      "steps": {
+        "storm_prepare": {
+          "sources": [
+            "gb6"
+          ]
+        },
+        "secure_objects": {
+          "sources": [
+            "gb6"
+          ]
+        },
+        "evacuate_order": {
+          "sources": [
+            "us13"
+          ]
+        },
+        "interior_room": {
+          "sources": [
+            "us13",
+            "fr1"
+          ]
+        },
+        "stay_in_storm": {
+          "sources": [
+            "gb6"
+          ]
+        },
+        "power_lines": {
+          "sources": [
+            "gb6"
+          ]
+        },
+        "after_hazards": {
+          "sources": [
+            "gb6"
+          ]
+        },
+        "no_wading": {
+          "sources": [
+            "us13"
+          ]
+        },
+        "check_neighbours": {
+          "sources": [
+            "gb6"
+          ]
+        },
+        "restock": {
+          "sources": [
+            "de1"
+          ]
+        }
+      },
+      "related": [
+        "flood",
+        "local_outage",
+        "blackout"
+      ],
+      "kit": [
+        "flashlight",
+        "power_bank",
+        "spare_batteries",
+        "radio_battery_or_crank",
+        "first_aid_kit",
+        "water",
+        "food_nonperishable",
+        "duct_tape_plastic_sheeting",
+        "tools_multitool"
+      ]
+    },
+    {
+      "id": "wildfire",
+      "icon": "flame",
+      "hazardGroup": "weather",
+      "sources": [
+        "gb7",
+        "us14"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "report_fire",
+          "evacuate_now",
+          "close_up_smoke",
+          "trapped_home_fire"
+        ],
+        "h24": [
+          "clean_air_room",
+          "mask_smoke"
+        ],
+        "h72": [
+          "return_safe"
+        ],
+        "w2": []
+      },
+      "steps": {
+        "report_fire": {
+          "sources": [
+            "gb7"
+          ]
+        },
+        "evacuate_now": {
+          "sources": [
+            "us14"
+          ]
+        },
+        "close_up_smoke": {
+          "sources": [
+            "gb7",
+            "us14"
+          ]
+        },
+        "trapped_home_fire": {
+          "sources": [
+            "fr1"
+          ]
+        },
+        "clean_air_room": {
+          "sources": [
+            "us14"
+          ]
+        },
+        "mask_smoke": {
+          "sources": [
+            "us14",
+            "fr1"
+          ]
+        },
+        "return_safe": {
+          "sources": [
+            "us14"
+          ]
+        }
+      },
+      "related": [
+        "volcanic_ash",
+        "storm"
+      ],
+      "kit": [
+        "dust_masks",
+        "documents_copies",
+        "prescription_meds",
+        "water",
+        "key_spare",
+        "fuel_reserve",
+        "phone_charger"
+      ]
+    },
+    {
+      "id": "earthquake",
+      "icon": "activity",
+      "hazardGroup": "geo",
+      "sources": [
+        "us10",
+        "jp2"
+      ],
+      "prepare": [
+        "secure_furniture"
+      ],
+      "phases": {
+        "min10": [
+          "drop_cover",
+          "bed_car",
+          "outdoors_clear",
+          "coast_high"
+        ],
+        "h24": [
+          "aftershocks",
+          "gas_water_leaks"
+        ],
+        "h72": [
+          "life_without_utilities"
+        ],
+        "w2": [
+          "restock"
+        ]
+      },
+      "steps": {
+        "secure_furniture": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "drop_cover": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "bed_car": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "outdoors_clear": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "coast_high": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "aftershocks": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "gas_water_leaks": {
+          "sources": [
+            "us10"
+          ]
+        },
+        "life_without_utilities": {
+          "sources": [
+            "jp2"
+          ]
+        },
+        "restock": {
+          "sources": [
+            "de1"
+          ]
+        }
+      },
+      "related": [
+        "tsunami",
+        "local_outage",
+        "supply"
+      ],
+      "kit": [
+        "water",
+        "food_nonperishable",
+        "first_aid_kit",
+        "flashlight",
+        "whistle",
+        "tools_multitool",
+        "spare_glasses",
+        "warm_clothing"
+      ]
+    },
+    {
+      "id": "tsunami",
+      "icon": "waves",
+      "hazardGroup": "geo",
+      "sources": [
+        "au4",
+        "us11"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "natural_signs",
+          "high_ground",
+          "leave_water",
+          "no_car"
+        ],
+        "h24": [
+          "stay_refuge"
+        ],
+        "h72": [],
+        "w2": []
+      },
+      "steps": {
+        "natural_signs": {
+          "sources": [
+            "au4",
+            "us11"
+          ]
+        },
+        "high_ground": {
+          "sources": [
+            "au4",
+            "us11"
+          ]
+        },
+        "leave_water": {
+          "sources": [
+            "au4"
+          ]
+        },
+        "no_car": {
+          "sources": [
+            "fr1"
+          ]
+        },
+        "stay_refuge": {
+          "sources": [
+            "fr1",
+            "us11"
+          ]
+        }
+      },
+      "related": [
+        "earthquake",
+        "flood"
+      ],
+      "kit": [
+        "documents_copies",
+        "water",
+        "flashlight",
+        "whistle",
+        "prescription_meds",
+        "phone_charger"
+      ]
+    },
+    {
+      "id": "volcanic_ash",
+      "icon": "mountain",
+      "hazardGroup": "geo",
+      "sources": [
+        "us15"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "seal_house_ash",
+          "damp_cloth"
+        ],
+        "h24": [
+          "mask_out",
+          "avoid_driving_ash"
+        ],
+        "h72": [
+          "no_roof",
+          "evacuate_early_adv"
+        ],
+        "w2": []
+      },
+      "steps": {
+        "seal_house_ash": {
+          "sources": [
+            "us15"
+          ]
+        },
+        "damp_cloth": {
+          "sources": [
+            "fr1"
+          ]
+        },
+        "mask_out": {
+          "sources": [
+            "us15"
+          ]
+        },
+        "avoid_driving_ash": {
+          "sources": [
+            "us15"
+          ]
+        },
+        "no_roof": {
+          "sources": [
+            "us15"
+          ]
+        },
+        "evacuate_early_adv": {
+          "sources": [
+            "us15"
+          ]
+        }
+      },
+      "related": [
+        "wildfire",
+        "earthquake"
+      ],
+      "kit": [
+        "dust_masks",
+        "duct_tape_plastic_sheeting",
+        "water",
+        "food_nonperishable",
+        "radio_battery_or_crank"
+      ]
+    },
+    {
+      "id": "pandemic",
+      "icon": "biohazard",
+      "hazardGroup": "health",
+      "sources": [
+        "us17",
+        "gb11"
+      ],
+      "prepare": [
+        "stock_weeks",
+        "meds_supply"
+      ],
+      "phases": {
+        "min10": [],
+        "h24": [
+          "hand_hygiene",
+          "stay_home_sick"
+        ],
+        "h72": [
+          "ventilate_mask"
+        ],
+        "w2": [
+          "protect_vulnerable"
+        ]
+      },
+      "steps": {
+        "stock_weeks": {
+          "sources": [
+            "us17"
+          ]
+        },
+        "meds_supply": {
+          "sources": [
+            "se6",
+            "us17"
+          ]
+        },
+        "hand_hygiene": {
+          "sources": [
+            "us17",
+            "gb11"
+          ]
+        },
+        "stay_home_sick": {
+          "sources": [
+            "us17"
+          ]
+        },
+        "ventilate_mask": {
+          "sources": [
+            "fr1"
+          ]
+        },
+        "protect_vulnerable": {
+          "sources": [
+            "gb11"
+          ]
+        }
+      },
+      "related": [
+        "supply"
+      ],
+      "kit": [
+        "food_nonperishable",
+        "water",
+        "prescription_meds",
+        "hygiene",
+        "first_aid_kit",
+        "dust_masks",
+        "toilet_paper"
+      ]
+    },
+    {
+      "id": "supply",
+      "icon": "shopping-cart",
+      "hazardGroup": "supply",
+      "sources": [
+        "de1"
+      ],
+      "prepare": [
+        "rolling_stock",
+        "no_cook_food"
+      ],
+      "phases": {
+        "min10": [],
+        "h24": [
+          "cash_week"
+        ],
+        "h72": [
+          "week_no_shop"
+        ],
+        "w2": [
+          "bridge_gap",
+          "restock"
+        ]
+      },
+      "steps": {
+        "rolling_stock": {
+          "sources": [
+            "de1"
+          ]
+        },
+        "no_cook_food": {
+          "sources": [
+            "de1"
+          ]
+        },
+        "cash_week": {
+          "sources": [
+            "se5"
+          ]
+        },
+        "week_no_shop": {
+          "sources": [
+            "se5"
+          ]
+        },
+        "bridge_gap": {
+          "sources": [
+            "ch1"
+          ]
+        },
+        "restock": {
+          "sources": [
+            "de1"
+          ]
+        }
+      },
+      "related": [
+        "pandemic",
+        "blackout"
+      ],
+      "kit": [
+        "food_nonperishable",
+        "water",
+        "cash",
+        "can_opener",
+        "cooking_heat_source",
+        "hygiene",
+        "toilet_paper",
+        "prescription_meds",
+        "pet_supplies",
+        "baby_supplies"
+      ]
+    },
+    {
+      "id": "chemical",
+      "icon": "flask-conical",
+      "hazardGroup": "hazmat",
+      "sources": [
+        "gb4",
+        "de2"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "go_in_chem",
+          "interior_seal",
+          "upper_floor",
+          "leave_if_inside",
+          "car_shelter",
+          "decon_chem"
+        ],
+        "h24": [
+          "no_flames",
+          "evacuate_now"
+        ],
+        "h72": [],
+        "w2": []
+      },
+      "steps": {
+        "go_in_chem": {
+          "sources": [
+            "gb4",
+            "us16"
+          ]
+        },
+        "interior_seal": {
+          "sources": [
+            "us16"
+          ]
+        },
+        "upper_floor": {
+          "sources": [
+            "de2"
+          ]
+        },
+        "leave_if_inside": {
+          "sources": [
+            "de2"
+          ]
+        },
+        "car_shelter": {
+          "sources": [
+            "de2"
+          ]
+        },
+        "decon_chem": {
+          "sources": [
+            "gb4",
+            "us16"
+          ]
+        },
+        "no_flames": {
+          "sources": [
+            "fr1"
+          ]
+        },
+        "evacuate_now": {
+          "sources": [
+            "us16"
+          ]
+        }
+      },
+      "related": [
+        "radiological",
+        "wildfire"
+      ],
+      "kit": [
+        "duct_tape_plastic_sheeting",
+        "radio_battery_or_crank",
+        "water",
+        "food_nonperishable",
+        "first_aid_kit"
+      ]
+    },
+    {
+      "id": "radiological",
+      "icon": "radiation",
+      "hazardGroup": "hazmat",
+      "sources": [
+        "gb4",
+        "fi5"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "go_in_rad",
+          "deep_shelter",
+          "seal_radio"
+        ],
+        "h24": [
+          "stay_days_rad",
+          "iodine_official",
+          "airtight_food",
+          "no_touch_outside"
+        ],
+        "h72": [
+          "self_decon"
+        ],
+        "w2": []
+      },
+      "steps": {
+        "go_in_rad": {
+          "sources": [
+            "gb4"
+          ]
+        },
+        "deep_shelter": {
+          "sources": [
+            "de2"
+          ]
+        },
+        "seal_radio": {
+          "sources": [
+            "fi5"
+          ]
+        },
+        "stay_days_rad": {
+          "sources": [
+            "gb4",
+            "fi5"
+          ]
+        },
+        "iodine_official": {
+          "sources": [
+            "fi5",
+            "fr1",
+            "intl3"
+          ]
+        },
+        "airtight_food": {
+          "sources": [
+            "fi5"
+          ]
+        },
+        "no_touch_outside": {
+          "sources": [
+            "fr1"
+          ]
+        },
+        "self_decon": {
+          "sources": [
+            "gb4"
+          ]
+        }
+      },
+      "related": [
+        "nuclear_detonation",
+        "chemical"
+      ],
+      "kit": [
+        "iodine_tablets",
+        "duct_tape_plastic_sheeting",
+        "radio_battery_or_crank",
+        "water",
+        "food_nonperishable"
+      ]
+    },
+    {
+      "id": "nuclear_detonation",
+      "icon": "radiation",
+      "hazardGroup": "hazmat",
+      "sources": [
+        "us5",
+        "intl2"
+      ],
+      "prepare": [],
+      "phases": {
+        "min10": [
+          "take_cover_out",
+          "get_inside",
+          "best_spot",
+          "outer_clothes",
+          "wash_self"
+        ],
+        "h24": [
+          "stay_24h",
+          "decay_7_10",
+          "iodine_official",
+          "pets_inside"
+        ],
+        "h72": [
+          "move_on_orders"
+        ],
+        "w2": []
+      },
+      "steps": {
+        "take_cover_out": {
+          "sources": [
+            "us19"
+          ]
+        },
+        "get_inside": {
+          "sources": [
+            "us5"
+          ]
+        },
+        "best_spot": {
+          "sources": [
+            "us5",
+            "de2"
+          ]
+        },
+        "outer_clothes": {
+          "sources": [
+            "us5"
+          ]
+        },
+        "wash_self": {
+          "sources": [
+            "us5"
+          ]
+        },
+        "stay_24h": {
+          "sources": [
+            "us5"
+          ]
+        },
+        "decay_7_10": {
+          "sources": [
+            "intl2"
+          ]
+        },
+        "iodine_official": {
+          "sources": [
+            "intl3"
+          ]
+        },
+        "pets_inside": {
+          "sources": [
+            "us5"
+          ]
+        },
+        "move_on_orders": {
+          "sources": [
+            "us5"
+          ]
+        }
+      },
+      "related": [
+        "radiological",
+        "blackout"
+      ],
+      "kit": [
+        "radio_battery_or_crank",
+        "spare_batteries",
+        "water",
+        "food_nonperishable",
+        "first_aid_kit",
+        "hygiene",
+        "flashlight"
+      ]
+    },
+    {
+      "id": "solar_storm",
+      "icon": "sun",
+      "hazardGroup": "space",
+      "sources": [
+        "se10",
+        "us6"
+      ],
+      "prepare": [
+        "long_outage_kit",
+        "paper_contacts",
+        "paper_map",
+        "radio_ss",
+        "store_water",
+        "car_garage"
+      ],
+      "phases": {
+        "min10": [
+          "low_power",
+          "follow_alerts"
+        ],
+        "h24": [
+          "expect_disruption"
+        ],
+        "h72": [
+          "food_check"
+        ],
+        "w2": [
+          "long_cut_ready"
+        ]
+      },
+      "steps": {
+        "long_outage_kit": {
+          "sources": [
+            "us6"
+          ]
+        },
+        "paper_contacts": {
+          "sources": [
+            "gb3",
+            "us6"
+          ]
+        },
+        "paper_map": {
+          "sources": [
+            "gb12",
+            "intl6",
+            "au1"
+          ]
+        },
+        "radio_ss": {
+          "sources": [
+            "de2",
+            "gb12"
+          ]
+        },
+        "store_water": {
+          "sources": [
+            "gb3",
+            "se3"
+          ]
+        },
+        "car_garage": {
+          "sources": [
+            "us6"
+          ]
+        },
+        "low_power": {
+          "sources": [
+            "us6"
+          ]
+        },
+        "follow_alerts": {
+          "sources": [
+            "us6"
+          ]
+        },
+        "expect_disruption": {
+          "sources": [
+            "se10",
+            "intl6",
+            "gb12"
+          ]
+        },
+        "food_check": {
+          "sources": [
+            "us6"
+          ]
+        },
+        "long_cut_ready": {
+          "sources": [
+            "se10"
+          ]
+        }
+      },
+      "related": [
+        "blackout",
+        "supply"
+      ],
+      "kit": [
+        "radio_battery_or_crank",
+        "spare_batteries",
+        "power_bank",
+        "contact_list_paper",
+        "local_map_paper",
+        "water",
+        "cash",
+        "fuel_reserve",
+        "food_nonperishable"
+      ],
+      "note": {
+        "sources": [
+          "se10"
+        ]
+      }
+    },
+    {
+      "id": "winter_outage",
+      "icon": "snowflake",
+      "hazardGroup": "power",
+      "sources": [
+        "se4",
+        "no4"
+      ],
+      "prepare": [
+        "winter_gear",
+        "where_to_stay",
+        "insulate",
+        "co_alarm"
+      ],
+      "phases": {
+        "min10": [
+          "one_room",
+          "no_indoor_burners"
+        ],
+        "h24": [
+          "layers",
+          "warm_area",
+          "ventilate_safe"
+        ],
+        "h72": [
+          "hypothermia",
+          "frozen_pipes"
+        ],
+        "w2": [
+          "move_warm"
+        ]
+      },
+      "steps": {
+        "winter_gear": {
+          "sources": [
+            "no4",
+            "se4"
+          ]
+        },
+        "where_to_stay": {
+          "sources": [
+            "no4"
+          ]
+        },
+        "insulate": {
+          "sources": [
+            "us18"
+          ]
+        },
+        "co_alarm": {
+          "sources": [
+            "intl4",
+            "de2",
+            "gb8"
+          ]
+        },
+        "one_room": {
+          "sources": [
+            "se4",
+            "gb3"
+          ]
+        },
+        "no_indoor_burners": {
+          "sources": [
+            "intl5",
+            "intl4",
+            "de2"
+          ]
+        },
+        "layers": {
+          "sources": [
+            "se4"
+          ]
+        },
+        "warm_area": {
+          "sources": [
+            "fi4",
+            "gb8"
+          ]
+        },
+        "ventilate_safe": {
+          "sources": [
+            "se4"
+          ]
+        },
+        "hypothermia": {
+          "sources": [
+            "us18",
+            "gb8"
+          ]
+        },
+        "frozen_pipes": {
+          "sources": [
+            "se4"
+          ]
+        },
+        "move_warm": {
+          "sources": [
+            "no4"
+          ]
+        }
+      },
+      "related": [
+        "blackout",
+        "local_outage"
+      ],
+      "kit": [
+        "warm_clothing",
+        "blankets_sleeping_bags",
+        "candles_matches",
+        "flashlight",
+        "spare_batteries",
+        "co_detector",
+        "smoke_alarm",
+        "fire_extinguisher",
+        "cooking_heat_source",
+        "fuel_reserve"
+      ]
+    }
+  ]
+}
