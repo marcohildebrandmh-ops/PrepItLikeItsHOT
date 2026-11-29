@@ -1,0 +1,114 @@
+{
+  "brandLabel": "PREPPER, ir al inicio",
+  "navLabel": "Navegación principal",
+  "skip": "Saltar al contenido",
+  "nav": {
+    "home": "Inicio",
+    "plan": "Plan",
+    "inventory": "Reservas",
+    "map": "Mapa y riesgos",
+    "guides": "Guías",
+    "news": "Noticias"
+  },
+  "navShort": {
+    "home": "Inicio",
+    "plan": "Plan",
+    "inventory": "Reservas",
+    "map": "Mapa",
+    "guides": "Guías",
+    "news": "Noticias"
+  },
+  "sections": {
+    "home": {
+      "title": "Tu preparación de un vistazo",
+      "lede": "Lo que tienes, lo que falta y qué hacer a continuación, calculado en este dispositivo."
+    },
+    "plan": {
+      "title": "El plan de tu hogar",
+      "lede": "Para quién te preparas, cómo de listo estás y cómo se mantiene en contacto tu familia."
+    },
+    "inventory": {
+      "title": "Provisiones y reservas",
+      "lede": "Controla agua, alimentos, energía y medicinas, con fechas de caducidad y calefacción."
+    },
+    "map": {
+      "title": "Mapa y riesgos locales",
+      "lede": "Peligros, infraestructuras y capas en directo en tu zona, con sus fuentes."
+    },
+    "guides": {
+      "title": "Guías y listas de control",
+      "lede": "Escenarios paso a paso, listas imprimibles y las fuentes oficiales en que se basan."
+    },
+    "news": {
+      "title": "Noticias y avisos",
+      "lede": "Fuentes seleccionadas sobre tiempo, clima espacial, seguridad, salud y energía. Los avisos oficiales tienen prioridad."
+    },
+    "settings": {
+      "title": "Ajustes",
+      "lede": "Idioma, región, datos y privacidad."
+    }
+  },
+  "header": {
+    "search": "Buscar e ir (Ctrl+K)",
+    "searchShort": "Buscar",
+    "emergencyLabel": "Números de emergencia, emergencia general {number}",
+    "language": "Idioma",
+    "settings": "Ajustes",
+    "toggleNav": "Expandir o contraer la navegación",
+    "offline": "Sin conexión"
+  },
+  "langNames": {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "note": "Proyecto independiente de código abierto. No es una autoridad oficial. En una emergencia, sigue a tus autoridades locales.",
+    "disclaimer": "Aviso legal",
+    "credits": "Créditos y licencias",
+    "version": "Versión {version} · compilación {build}"
+  },
+  "palette": {
+    "label": "Buscar en PREPPER",
+    "placeholder": "Buscar secciones, pestañas, guías…",
+    "results": "Resultados",
+    "empty": "Sin resultados. Prueba con una palabra más corta o distinta.",
+    "section": "Sección",
+    "hintMove": "para moverte",
+    "hintOpen": "para abrir",
+    "hintClose": "para cerrar"
+  },
+  "missing": {
+    "title": "No disponible en esta versión",
+    "text": "El módulo {section} aún no está incluido en esta versión de PREPPER. Todo lo demás sigue funcionando sin conexión."
+  },
+  "renderError": {
+    "title": "No se pudo mostrar esta vista",
+    "text": "Algo falló al mostrar esta página. Tus datos guardados no se ven afectados. Recarga la página o prueba otra pestaña."
+  },
+  "emergency": {
+    "title": "Números de emergencia",
+    "forCountry": "Números para {country}. Toca un número para llamar.",
+    "noCountry": "Ningún país seleccionado. El 112 funciona en la UE y en la mayoría de los móviles del mundo.",
+    "note": "Comprueba los números locales con antelación. PREPPER no es un servicio de emergencias.",
+    "setCountry": "Elige tu país en Ajustes",
+    "kinds": {
+      "general": "Emergencia general",
+      "police": "Policía",
+      "fire": "Bomberos",
+      "ambulance": "Ambulancia",
+      "medical": "Urgencia médica",
+      "medicalNonEmergency": "Atención médica no urgente",
+      "poison": "Información toxicológica",
+      "coastGuard": "Salvamento marítimo",
+      "mountain": "Rescate de montaña",
+      "crisis": "Línea de crisis",
+      "mentalHealth": "Apoyo psicológico",
+      "nonEmergency": "No urgente",
+      "children": "Infancia y juventud",
+      "women": "Violencia contra la mujer",
+      "deaf": "Para personas sordas (SMS/texto)"
+    }
+  }
+}

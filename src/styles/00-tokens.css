@@ -1,0 +1,76 @@
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-2: #EFECE4;
+  --ink: #15130F;
+  --ink-2: #4A463F;
+  --ink-3: #77726A;
+  --line: #DCD7CC;
+  --line-strong: #C9C2B4;
+
+  --accent: #D9411E;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #FBE7E0;
+  --accent-strong: #B23412;
+  --accent-text: #B23412;
+
+  --ok: #2F7A4C;
+  --ok-soft: #E4F1E8;
+  --ok-text: #276640;
+  --watch: #9A6A00;
+  --watch-soft: #FAF1DA;
+  --watch-text: #7A5400;
+  --warning: #C2410C;
+  --warning-soft: #FCEBE1;
+  --warning-text: #A3360A;
+  --critical: #9F1D1D;
+  --critical-soft: #F7E1E1;
+  --critical-text: #9F1D1D;
+  --unknown: #6B6760;
+  --unknown-soft: #ECEAE6;
+  --unknown-text: #5A5650;
+
+  --font-display: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, serif;
+  --font-sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: clamp(2.125rem, 1.35rem + 3vw, 3.375rem);
+  --fs-figure: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+
+  --r-1: 6px;
+  --r-2: 12px;
+  --r-3: 20px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --tap: 44px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 600ms;
+
+  --head-h: 64px;
+  --rail-w: 248px;
+  --rail-w-collapsed: 80px;
+  --tabbar-h: 64px;
+  --content-w: 1040px;
+  --measure: 66ch;
+  --gutter: var(--s-7);
+
+  --shadow-1: 0 1px 2px rgba(21, 19, 15, .06);
+  --shadow-2: 0 12px 32px -12px rgba(21, 19, 15, .28), 0 2px 6px rgba(21, 19, 15, .06);
+  --backdrop: rgba(21, 19, 15, .42);
+}

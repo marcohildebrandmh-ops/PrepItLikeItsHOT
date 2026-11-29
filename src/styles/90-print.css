@@ -1,0 +1,49 @@
+@media print {
+  @page { margin: 16mm 14mm; }
+
+  html, body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+
+  .masthead { position: static; border-top: 0; border-bottom: 1pt solid #000000; min-height: 0; padding: 0 0 6pt; }
+
+  .masthead-tools,
+  .rail,
+  .rail-toggle,
+  .skip-link,
+  .alert-slot,
+  .ticker-slot,
+  .tablist-scroll,
+  .toasts,
+  .foot-links,
+  .btn,
+  .actions-row,
+  .palette,
+  .modal { display: none !important; }
+
+  .app { display: block; }
+
+  .main { max-width: none; padding: 12pt 0 0; }
+
+  .site-foot { margin: 12pt 0 0; padding: 6pt 0 0; border-top: 0.5pt solid #000000; color: #000000; }
+
+  .page-head { border-bottom: 1pt solid #000000; padding-bottom: 8pt; }
+
+  .panel { padding-top: 12pt; }
+
+  .acc-panel[hidden] { display: block !important; }
+
+  .acc-chevron { display: none; }
+
+  .block, .kpi, .acc, .credit, .facts > div, tr { break-inside: avoid; }
+
+  h1, h2, h3, h4 { break-after: avoid; }
+
+  a { color: #000000; text-decoration: underline; }
+
+  a.ext[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; word-break: break-all; }
+
+  .status { border: 0.5pt solid currentColor; background: none !important; }
+
+  .how { background: none; border: 0.5pt solid #000000; }
+
+  * { box-shadow: none !important; animation: none !important; transition: none !important; }
+}

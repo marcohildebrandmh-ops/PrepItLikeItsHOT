@@ -1,0 +1,114 @@
+{
+  "brandLabel": "PREPPER, aller à l’accueil",
+  "navLabel": "Navigation principale",
+  "skip": "Aller au contenu",
+  "nav": {
+    "home": "Accueil",
+    "plan": "Plan",
+    "inventory": "Stocks",
+    "map": "Carte et risques",
+    "guides": "Guides",
+    "news": "Actualités"
+  },
+  "navShort": {
+    "home": "Accueil",
+    "plan": "Plan",
+    "inventory": "Stocks",
+    "map": "Carte",
+    "guides": "Guides",
+    "news": "Infos"
+  },
+  "sections": {
+    "home": {
+      "title": "Votre préparation en un coup d’œil",
+      "lede": "Ce que vous avez, ce qui manque et la prochaine étape, calculés sur cet appareil."
+    },
+    "plan": {
+      "title": "Le plan de votre foyer",
+      "lede": "Pour qui vous vous préparez, où vous en êtes et comment votre famille reste en contact."
+    },
+    "inventory": {
+      "title": "Réserves et stocks",
+      "lede": "Suivez l’eau, la nourriture, l’énergie et les médicaments, avec dates de péremption et chauffage."
+    },
+    "map": {
+      "title": "Carte et risques locaux",
+      "lede": "Dangers, infrastructures et couches en direct autour de vous, avec leurs sources."
+    },
+    "guides": {
+      "title": "Guides et listes de contrôle",
+      "lede": "Scénarios pas à pas, listes imprimables et les sources officielles qui les fondent."
+    },
+    "news": {
+      "title": "Actualités et alertes",
+      "lede": "Flux choisis sur la météo, la météo spatiale, la sécurité, la santé et l’énergie. Les alertes officielles priment."
+    },
+    "settings": {
+      "title": "Réglages",
+      "lede": "Langue, région, données et confidentialité."
+    }
+  },
+  "header": {
+    "search": "Rechercher et accéder (Ctrl+K)",
+    "searchShort": "Rechercher",
+    "emergencyLabel": "Numéros d’urgence, urgence générale {number}",
+    "language": "Langue",
+    "settings": "Réglages",
+    "toggleNav": "Déplier ou replier la navigation",
+    "offline": "Hors ligne"
+  },
+  "langNames": {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "note": "Projet open source indépendant. Pas une autorité officielle. En cas d’urgence, suivez les consignes de vos autorités locales.",
+    "disclaimer": "Avertissement",
+    "credits": "Crédits et licences",
+    "version": "Version {version} · build {build}"
+  },
+  "palette": {
+    "label": "Rechercher dans PREPPER",
+    "placeholder": "Rechercher sections, onglets, guides…",
+    "results": "Résultats",
+    "empty": "Aucun résultat. Essayez un mot plus court ou différent.",
+    "section": "Section",
+    "hintMove": "pour naviguer",
+    "hintOpen": "pour ouvrir",
+    "hintClose": "pour fermer"
+  },
+  "missing": {
+    "title": "Non disponible dans cette version",
+    "text": "Le module {section} n’est pas encore inclus dans cette version de PREPPER. Le reste fonctionne toujours hors ligne."
+  },
+  "renderError": {
+    "title": "Cette vue n’a pas pu s’afficher",
+    "text": "Une erreur est survenue lors de l’affichage. Vos données enregistrées ne sont pas affectées. Rechargez la page ou essayez un autre onglet."
+  },
+  "emergency": {
+    "title": "Numéros d’urgence",
+    "forCountry": "Numéros pour : {country}. Touchez un numéro pour appeler.",
+    "noCountry": "Aucun pays choisi. Le 112 fonctionne dans l’UE et sur la plupart des mobiles dans le monde.",
+    "note": "Vérifiez les numéros locaux à l’avance. PREPPER n’est pas un service d’urgence.",
+    "setCountry": "Choisir votre pays dans les Réglages",
+    "kinds": {
+      "general": "Urgence générale",
+      "police": "Police",
+      "fire": "Pompiers",
+      "ambulance": "Ambulance",
+      "medical": "Urgence médicale",
+      "medicalNonEmergency": "Permanence médicale",
+      "poison": "Centre antipoison",
+      "coastGuard": "Garde-côtes",
+      "mountain": "Secours en montagne",
+      "crisis": "Ligne de crise",
+      "mentalHealth": "Soutien psychologique",
+      "nonEmergency": "Hors urgence",
+      "children": "Enfants et jeunes",
+      "women": "Violences faites aux femmes",
+      "deaf": "Pour personnes sourdes (SMS/texte)"
+    }
+  }
+}

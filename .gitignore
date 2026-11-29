@@ -1,0 +1,61 @@
+# Dependencies (package-lock.json is intentionally not committed)
+node_modules
+package-lock.json
+
+# Secrets and local config
+.env*
+*.key
+*.pem
+secrets*
+*.local.*
+
+# Editor / tool state
+.claude/
+.vscode/
+.idea/
+
+# Worktrees and scratch space
+worktrees/
+tmp/
+temp/
+scratch/
+*.tmp
+*.bak
+*.orig
+*.swp
+
+# Build output
+out/
+dist/
+build/
+coverage/
+.cache/
+cache/
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.trace.zip
+traces/
+videos/
+*.webm
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Working notes and raw data that never belong in the repo
+transcripts/
+prompts/
+sessions/
+notes/
+raw/
+responses/
+TASKBOARD*
+ARCHITECTURE*

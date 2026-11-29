@@ -1,0 +1,127 @@
+.main { view-transition-name: page; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+
+::view-transition-old(page) { animation: vt-out var(--dur-1) var(--ease) both; }
+
+::view-transition-new(page) { animation: vt-in var(--dur-2) var(--ease) both; }
+
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes sheet-up {
+  from { opacity: .4; transform: translateY(24px); }
+}
+
+@keyframes reveal {
+  from { opacity: .3; transform: translateY(14px); }
+}
+
+.btn,
+.nav-link,
+.nav-icon,
+.tab,
+.search-trigger,
+.sos-trigger,
+.icon-link,
+.lang,
+.palette-opt,
+.input,
+.select,
+.textarea {
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+
+.btn:active,
+.sos-trigger:active,
+.icon-link:active,
+.kpi-link:active { transform: scale(.98); }
+
+.nav-link:active .nav-icon { transform: scale(.92); }
+
+.tablist.is-ready .tabs-indicator {
+  transition: transform var(--dur-2) var(--ease), width var(--dur-2) var(--ease);
+}
+
+.acc-chevron,
+.acc-icon,
+.kpi-go { transition: transform var(--dur-2) var(--ease), color var(--dur-1) var(--ease); }
+
+.modal[open],
+.palette[open] { animation: fade-up var(--dur-2) var(--ease); }
+
+.modal[open]::backdrop,
+.palette[open]::backdrop { animation: fade-in var(--dur-2) var(--ease); }
+
+.toast { animation: fade-up var(--dur-2) var(--ease); }
+
+.toast.is-leaving { opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+
+.page-head > * { animation: fade-up var(--dur-3) var(--ease) both; }
+.page-head > :nth-child(2) { animation-delay: 40ms; }
+.page-head > :nth-child(3) { animation-delay: 80ms; }
+
+@media (max-width: 559.98px) {
+  .modal[open] { animation: sheet-up var(--dur-2) var(--ease); }
+}
+
+@supports (animation-timeline: view()) {
+  .panel .block,
+  .panel .kpi,
+  .panel .acc,
+  .panel .empty,
+  .panel .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after,
+  html:not([data-motion="full"]) ::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html:not([data-motion="full"])::view-transition-group(*),
+  html:not([data-motion="full"])::view-transition-old(*),
+  html:not([data-motion="full"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after,
+html[data-motion="reduce"] ::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="reduce"]::view-transition-group(*),
+html[data-motion="reduce"]::view-transition-old(*),
+html[data-motion="reduce"]::view-transition-new(*) {
+  animation: none !important;
+}

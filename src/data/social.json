@@ -1,0 +1,218 @@
+{
+  "version": "2026-11-29",
+  "findings": [
+    {
+      "id": "looting-myth",
+      "claim": {
+        "en": "After disasters, widespread looting, panic and lawlessness are much rarer than news coverage and public opinion suggest; most survivors stay calm and act sensibly.",
+        "de": "Nach Katastrophen sind flächendeckende Plünderungen, Panik und Gesetzlosigkeit viel seltener, als Berichterstattung und öffentliche Meinung vermuten lassen; die meisten Betroffenen bleiben ruhig und handeln vernünftig.",
+        "fr": "Après une catastrophe, les pillages massifs, la panique et le chaos sont bien plus rares que ne le laissent croire les médias et l'opinion publique ; la plupart des sinistrés restent calmes et agissent de manière raisonnée.",
+        "es": "Tras un desastre, los saqueos generalizados, el pánico y el caos son mucho menos frecuentes de lo que sugieren los medios y la opinión pública; la mayoría de los afectados mantiene la calma y actúa con sensatez."
+      },
+      "strength": "strong",
+      "appUse": "Baseline assumption of the social sub-score: do not imply that looting or violence is likely. Never use fear of other people as a motivator in copy. Applies mainly to natural and technological disasters in societies with functioning institutions.",
+      "citations": [
+        { "authors": "Quarantelli, E. L.; Dynes, R. R.", "year": 1977, "title": "Response to Social Crisis and Disaster", "venue": "Annual Review of Sociology 3:23-49", "doi": "10.1146/annurev.so.03.080177.000323", "url": "https://doi.org/10.1146/annurev.so.03.080177.000323", "peerReviewed": true },
+        { "authors": "Quarantelli, E. L.", "year": 2008, "title": "Conventional Beliefs and Counterintuitive Realities", "venue": "Social Research: An International Quarterly 75(3):873-904", "doi": "10.1353/sor.2008.0003", "url": "https://doi.org/10.1353/sor.2008.0003", "peerReviewed": true },
+        { "authors": "Tierney, K.; Bevc, C.; Kuligowski, E.", "year": 2006, "title": "Metaphors Matter: Disaster Myths, Media Frames, and Their Consequences in Hurricane Katrina", "venue": "The ANNALS of the American Academy of Political and Social Science 604(1):57-81", "doi": "10.1177/0002716205285589", "url": "https://doi.org/10.1177/0002716205285589", "peerReviewed": true },
+        { "authors": "Fischer, H. W.", "year": 2008, "title": "Response to Disaster: Fact Versus Fiction and Its Perpetuation (3rd ed.)", "venue": "University Press of America (book)", "doi": "10.5040/9780761892151", "url": "https://doi.org/10.5040/9780761892151", "peerReviewed": false },
+        { "authors": "Nogami, T.; Yoshida, F.", "year": 2014, "title": "Disaster myths after the Great East Japan Disaster and the effects of information sources on belief in such myths", "venue": "Disasters 38(s2)", "doi": "10.1111/disa.12073", "url": "https://doi.org/10.1111/disa.12073", "peerReviewed": true },
+        { "authors": "Clarke, L.", "year": 2002, "title": "Panic: Myth or Reality?", "venue": "Contexts 1(3):21-26", "doi": "10.1525/ctx.2002.1.3.21", "url": "https://doi.org/10.1525/ctx.2002.1.3.21", "peerReviewed": true }
+      ]
+    },
+    {
+      "id": "looting-conditions",
+      "claim": {
+        "en": "Looting does occur in some catastrophes, mostly where deep inequality, existing crime and weak or distrusted policing come together, and it has mainly targeted shops rather than private homes.",
+        "de": "Plünderungen kommen bei manchen Großkatastrophen durchaus vor, vor allem dort, wo große soziale Ungleichheit, bestehende Kriminalität und eine schwache oder misstraute Polizei zusammentreffen; betroffen waren dabei überwiegend Geschäfte, nicht Privatwohnungen.",
+        "fr": "Des pillages surviennent bien lors de certaines catastrophes majeures, surtout là où se cumulent fortes inégalités, criminalité préexistante et police défaillante ou peu fiable ; ils visent alors surtout des commerces plutôt que des logements.",
+        "es": "En algunas catástrofes sí se producen saqueos, sobre todo donde coinciden una gran desigualdad, delincuencia previa y una policía débil o desacreditada; en esos casos se han dirigido principalmente contra comercios, no contra viviendas."
+      },
+      "strength": "moderate",
+      "appUse": "Optional context only, never a score driver. If the topic is shown, frame it as rare and context-dependent, and pair it with the message that private citizens should not take the law into their own hands. Evidence is largely case studies (St. Croix after Hurricane Hugo, New Orleans after Katrina).",
+      "citations": [
+        { "authors": "Quarantelli, E. L.", "year": 2007, "title": "The Myth and the Realities: Keeping the 'Looting' Myth in Perspective", "venue": "Natural Hazards Observer 31(4) (practitioner newsletter, not peer-reviewed)", "doi": null, "url": "https://hazards.colorado.edu/uploads/observer/2007/mar07/mar07.pdf", "peerReviewed": false },
+        { "authors": "Frailing, K.", "year": 2007, "title": "The Myth of a Disaster Myth: Potential Looting Should Be Part of Disaster Plans", "venue": "Natural Hazards Observer 31(4) (practitioner newsletter, not peer-reviewed)", "doi": null, "url": "https://hazards.colorado.edu/uploads/observer/2007/mar07/mar07.pdf", "peerReviewed": false },
+        { "authors": "Rodríguez, H.; Trainor, J.; Quarantelli, E. L.", "year": 2006, "title": "Rising to the Challenges of a Catastrophe: The Emergent and Prosocial Behavior following Hurricane Katrina", "venue": "The ANNALS of the American Academy of Political and Social Science 604(1):82-101", "doi": "10.1177/0002716205284677", "url": "https://doi.org/10.1177/0002716205284677", "peerReviewed": true }
+      ]
+    },
+    {
+      "id": "prosocial-emergence",
+      "claim": {
+        "en": "In emergencies people mostly help one another: shared danger creates a sense of 'us' that drives mutual aid, even among strangers, and selfish behaviour is uncommon.",
+        "de": "In Notlagen helfen sich Menschen überwiegend gegenseitig: Die gemeinsame Gefahr erzeugt ein Wir-Gefühl, das gegenseitige Hilfe auch unter Fremden antreibt; egoistisches Verhalten ist selten.",
+        "fr": "En situation d'urgence, les gens s'entraident le plus souvent : le danger partagé crée un sentiment de « nous » qui pousse à l'entraide, même entre inconnus, et les comportements égoïstes restent rares.",
+        "es": "En una emergencia, la gente suele ayudarse: el peligro compartido genera un sentimiento de «nosotros» que impulsa la ayuda mutua, incluso entre desconocidos, y las conductas egoístas son poco habituales."
+      },
+      "strength": "strong",
+      "appUse": "Justifies making cohesion the largest weight in the social sub-score and framing neighbours as a resource, not a threat. Suggest concrete cooperative actions (agree a check-in with neighbours, share skills and tools).",
+      "citations": [
+        { "authors": "Drury, J.; Cocking, C.; Reicher, S.", "year": 2009, "title": "Everyone for themselves? A comparative study of crowd solidarity among emergency survivors", "venue": "British Journal of Social Psychology 48(3):487-506", "doi": "10.1348/014466608X357893", "url": "https://doi.org/10.1348/014466608X357893", "peerReviewed": true },
+        { "authors": "Drury, J.; Cocking, C.; Reicher, S.", "year": 2009, "title": "The Nature of Collective Resilience: Survivor Reactions to the 2005 London Bombings", "venue": "International Journal of Mass Emergencies & Disasters 27(1):66-95", "doi": "10.1177/028072700902700104", "url": "https://doi.org/10.1177/028072700902700104", "peerReviewed": true },
+        { "authors": "Drury, J.", "year": 2018, "title": "The role of social identity processes in mass emergency behaviour: An integrative review", "venue": "European Review of Social Psychology 29(1):38-81", "doi": "10.1080/10463283.2018.1471948", "url": "https://doi.org/10.1080/10463283.2018.1471948", "peerReviewed": true },
+        { "authors": "Rodríguez, H.; Trainor, J.; Quarantelli, E. L.", "year": 2006, "title": "Rising to the Challenges of a Catastrophe: The Emergent and Prosocial Behavior following Hurricane Katrina", "venue": "The ANNALS of the American Academy of Political and Social Science 604(1):82-101", "doi": "10.1177/0002716205284677", "url": "https://doi.org/10.1177/0002716205284677", "peerReviewed": true },
+        { "authors": "Solnit, R.", "year": 2009, "title": "A Paradise Built in Hell: The Extraordinary Communities That Arise in Disaster", "venue": "Viking (non-fiction book, not peer-reviewed), ISBN 978-0-670-02107-9", "doi": null, "url": "https://openlibrary.org/works/OL24215594W", "peerReviewed": false }
+      ]
+    },
+    {
+      "id": "social-capital-recovery",
+      "claim": {
+        "en": "Communities with stronger social ties and mutual trust tend to have fewer deaths and recover faster after disasters.",
+        "de": "Gemeinschaften mit engeren sozialen Bindungen und gegenseitigem Vertrauen haben bei Katastrophen tendenziell weniger Todesopfer und erholen sich schneller.",
+        "fr": "Les communautés aux liens sociaux plus solides et à la confiance mutuelle plus forte comptent en général moins de victimes et se relèvent plus vite après une catastrophe.",
+        "es": "Las comunidades con lazos sociales más fuertes y mayor confianza mutua tienden a sufrir menos víctimas y a recuperarse antes tras un desastre."
+      },
+      "strength": "moderate",
+      "appUse": "Supports the cohesion weight: reward knowing neighbours, local group membership and agreed mutual-help arrangements. Evidence is observational and uses proxies for social capital (correlation, not proven cause), and close-knit groups can also exclude outsiders, so keep the wording modest.",
+      "citations": [
+        { "authors": "Aldrich, D. P.", "year": 2012, "title": "Building Resilience: Social Capital in Post-Disaster Recovery", "venue": "University of Chicago Press (academic monograph)", "doi": "10.7208/chicago/9780226012896.001.0001", "url": "https://doi.org/10.7208/chicago/9780226012896.001.0001", "peerReviewed": false },
+        { "authors": "Aldrich, D. P.; Meyer, M. A.", "year": 2015, "title": "Social Capital and Community Resilience", "venue": "American Behavioral Scientist 59(2):254-269 (online first 2014)", "doi": "10.1177/0002764214550299", "url": "https://doi.org/10.1177/0002764214550299", "peerReviewed": true },
+        { "authors": "Aldrich, D. P.; Sawada, Y.", "year": 2015, "title": "The physical and social determinants of mortality in the 3.11 tsunami", "venue": "Social Science & Medicine 124:66-75", "doi": "10.1016/j.socscimed.2014.11.025", "url": "https://doi.org/10.1016/j.socscimed.2014.11.025", "peerReviewed": true }
+      ]
+    },
+    {
+      "id": "isolation-mortality",
+      "claim": {
+        "en": "Social isolation raises the risk of dying in disasters such as heat waves: in Chicago in 1995, living alone and not leaving home daily increased risk, while friends nearby and group activities were protective.",
+        "de": "Soziale Isolation erhöht das Sterberisiko bei Katastrophen wie Hitzewellen: In Chicago 1995 stieg das Risiko für Alleinlebende und Menschen, die nicht täglich das Haus verließen, während Freunde in der Nähe und Gruppenaktivitäten schützten.",
+        "fr": "L'isolement social augmente le risque de décès lors de catastrophes comme les canicules : à Chicago en 1995, vivre seul et ne pas sortir chaque jour accroissait le risque, tandis qu'avoir des amis à proximité et des activités collectives protégeait.",
+        "es": "El aislamiento social aumenta el riesgo de morir en desastres como las olas de calor: en Chicago en 1995, vivir solo y no salir de casa a diario elevaba el riesgo, mientras que tener amistades cerca y actividades en grupo protegía."
+      },
+      "strength": "moderate",
+      "appUse": "Add a check-in item ('someone will check on me / I check on someone') with high weight inside cohesion. Flag households with members living alone, bedridden or unable to self-care for a buddy arrangement. Evidence comes from one well-designed case-control study plus a sociological monograph, specific to heat.",
+      "citations": [
+        { "authors": "Semenza, J. C.; Rubin, C. H.; Falter, K. H.; Selanikio, J. D.; Flanders, W. D.; Howe, H. L.; Wilhelm, J. L.", "year": 1996, "title": "Heat-Related Deaths during the July 1995 Heat Wave in Chicago", "venue": "New England Journal of Medicine 335(2):84-90", "doi": "10.1056/NEJM199607113350203", "url": "https://doi.org/10.1056/NEJM199607113350203", "peerReviewed": true },
+        { "authors": "Klinenberg, E.", "year": 2002, "title": "Heat Wave: A Social Autopsy of Disaster in Chicago", "venue": "University of Chicago Press (academic monograph)", "doi": "10.7208/chicago/9780226026718.001.0001", "url": "https://doi.org/10.7208/chicago/9780226026718.001.0001", "peerReviewed": false }
+      ]
+    },
+    {
+      "id": "urban-rural-mixed",
+      "claim": {
+        "en": "Neither cities nor rural areas are simply safer: resilience depends on local conditions, with urban resilience relying more on economic resources and rural resilience more on community ties.",
+        "de": "Weder Städte noch ländliche Regionen sind pauschal sicherer: Resilienz hängt von den örtlichen Bedingungen ab; in Städten stützt sie sich stärker auf wirtschaftliche Ressourcen, auf dem Land stärker auf den Zusammenhalt der Gemeinschaft.",
+        "fr": "Ni la ville ni la campagne ne sont simplement plus sûres : la résilience dépend du contexte local ; en ville, elle repose davantage sur les ressources économiques, à la campagne davantage sur les liens communautaires.",
+        "es": "Ni las ciudades ni el medio rural son, sin más, más seguros: la resiliencia depende de las condiciones locales; en las ciudades se apoya más en los recursos económicos y en el medio rural, más en los lazos comunitarios."
+      },
+      "strength": "mixed",
+      "appUse": "Do not apply a blanket urban or rural bonus or penalty. Ask about concrete local factors instead (distance to help, neighbours known, transport). The indicators are US county-level and not validated for individual households or for Europe.",
+      "citations": [
+        { "authors": "Cutter, S. L.; Boruff, B. J.; Shirley, W. L.", "year": 2003, "title": "Social Vulnerability to Environmental Hazards", "venue": "Social Science Quarterly 84(2):242-261", "doi": "10.1111/1540-6237.8402002", "url": "https://doi.org/10.1111/1540-6237.8402002", "peerReviewed": true },
+        { "authors": "Cutter, S. L.; Burton, C. G.; Emrich, C. T.", "year": 2010, "title": "Disaster Resilience Indicators for Benchmarking Baseline Conditions", "venue": "Journal of Homeland Security and Emergency Management 7(1)", "doi": "10.2202/1547-7355.1732", "url": "https://doi.org/10.2202/1547-7355.1732", "peerReviewed": true },
+        { "authors": "Cutter, S. L.; Ash, K. D.; Emrich, C. T.", "year": 2014, "title": "The geographies of community disaster resilience", "venue": "Global Environmental Change 29:65-77", "doi": "10.1016/j.gloenvcha.2014.08.005", "url": "https://doi.org/10.1016/j.gloenvcha.2014.08.005", "peerReviewed": true },
+        { "authors": "Cutter, S. L.; Ash, K. D.; Emrich, C. T.", "year": 2016, "title": "Urban-Rural Differences in Disaster Resilience", "venue": "Annals of the American Association of Geographers 106(6):1236-1252", "doi": "10.1080/24694452.2016.1194740", "url": "https://doi.org/10.1080/24694452.2016.1194740", "peerReviewed": true }
+      ]
+    },
+    {
+      "id": "crime-after-disasters-mixed",
+      "claim": {
+        "en": "Overall reported crime often stays flat or falls after natural disasters, but some offences, notably domestic violence and burglary of evacuated or damaged homes, can rise in particular events.",
+        "de": "Die insgesamt gemeldete Kriminalität bleibt nach Naturkatastrophen oft gleich oder sinkt, doch einzelne Delikte, vor allem häusliche Gewalt und Einbrüche in evakuierte oder beschädigte Häuser, können bei bestimmten Ereignissen zunehmen.",
+        "fr": "La criminalité déclarée reste souvent stable ou diminue après une catastrophe naturelle, mais certaines infractions, notamment les violences conjugales et les cambriolages de logements évacués ou endommagés, peuvent augmenter lors de certains événements.",
+        "es": "La delincuencia denunciada suele mantenerse o bajar tras un desastre natural, pero algunos delitos, sobre todo la violencia doméstica y los robos en viviendas evacuadas o dañadas, pueden aumentar en determinados episodios."
+      },
+      "strength": "mixed",
+      "appUse": "Supports two benign actions: lock up and secure the home when evacuating, and include a domestic-violence helpline and a safe contact in the plan. Results vary by hazard type, place and time window; do not present crime as a general disaster risk.",
+      "citations": [
+        { "authors": "Zahran, S.; O'Connor Shelley, T.; Peek, L.; Brody, S. D.", "year": 2009, "title": "Natural Disasters and Social Order: Modeling Crime Outcomes in Florida", "venue": "International Journal of Mass Emergencies & Disasters 27(1):26-52", "doi": "10.1177/028072700902700102", "url": "https://doi.org/10.1177/028072700902700102", "peerReviewed": true },
+        { "authors": "Leitner, M.; Helbich, M.", "year": 2011, "title": "The Impact of Hurricanes on Crime: A Spatio-Temporal Analysis in the City of Houston, Texas", "venue": "Cartography and Geographic Information Science 38(2):213-221", "doi": "10.1559/15230406382213", "url": "https://doi.org/10.1559/15230406382213", "peerReviewed": true },
+        { "authors": "Frailing, K.; Zawisza, T.; Harper, D. W.", "year": 2020, "title": "Whirlwinds and Break-Ins: Evidence Linking a New Orleans Tornado to Residential Burglary", "venue": "Journal of Crime and Justice 44(1):119-130", "doi": "10.1080/0735648x.2020.1782249", "url": "https://doi.org/10.1080/0735648x.2020.1782249", "peerReviewed": true },
+        { "authors": "Delos Santos, C.; Boyle, E.; Jevtić, P.; Gall, M.", "year": 2025, "title": "Effects of Natural Hazards on Spatio-Temporal Patterns of (Violent) Crime in the United States", "venue": "American Journal of Criminal Justice 50(4):585-615", "doi": "10.1007/s12103-025-09805-y", "url": "https://doi.org/10.1007/s12103-025-09805-y", "peerReviewed": true }
+      ]
+    },
+    {
+      "id": "self-protection-weak",
+      "claim": {
+        "en": "There is no good evidence that arming a household makes it safer in a disaster; during the 2020 pandemic, surges in gun buying were not linked to less violence and may have added to domestic-violence shootings.",
+        "de": "Es gibt keine belastbaren Belege dafür, dass Bewaffnung einen Haushalt in einer Katastrophe sicherer macht; in der Pandemie 2020 gingen Waffenkäufe nicht mit weniger Gewalt einher und trugen möglicherweise zu mehr Schusswaffenverletzungen durch häusliche Gewalt bei.",
+        "fr": "Rien ne prouve sérieusement qu'armer un foyer le rende plus sûr en cas de catastrophe ; pendant la pandémie de 2020, la hausse des achats d'armes n'a pas réduit la violence et a pu contribuer à davantage de blessures par arme à feu dans un contexte de violences conjugales.",
+        "es": "No hay pruebas sólidas de que armar un hogar lo haga más seguro en un desastre; durante la pandemia de 2020, el aumento de compras de armas no se tradujo en menos violencia y pudo contribuir a más heridos por arma de fuego en casos de violencia doméstica."
+      },
+      "strength": "weak",
+      "appUse": "Keep the self-protection factor minor (at most 10% of the social sub-score) and limit it to non-violent basics (locks, lighting, securing the home before evacuating, knowing emergency numbers). The app must not give weapon advice. The only direct study is from the pandemic, not a natural disaster, and its estimates were sensitive to model choice.",
+      "citations": [
+        { "authors": "Schleimer, J. P.; McCort, C. D.; Shev, A. B.; Pear, V. A.; Tomsich, E.; De Biasi, A.; Buggs, S.; Laqueur, H. S.; Wintemute, G. J.", "year": 2021, "title": "Firearm purchasing and firearm violence during the coronavirus pandemic in the United States: a cross-sectional study", "venue": "Injury Epidemiology 8(1)", "doi": "10.1186/s40621-021-00339-5", "url": "https://doi.org/10.1186/s40621-021-00339-5", "peerReviewed": true },
+        { "authors": "Frailing, K.", "year": 2007, "title": "The Myth of a Disaster Myth: Potential Looting Should Be Part of Disaster Plans", "venue": "Natural Hazards Observer 31(4) (practitioner newsletter, not peer-reviewed)", "doi": null, "url": "https://hazards.colorado.edu/uploads/observer/2007/mar07/mar07.pdf", "peerReviewed": false }
+      ]
+    },
+    {
+      "id": "myths-cause-harm",
+      "claim": {
+        "en": "Exaggerated fear of looting and panic can itself cause harm, for example when people stay behind to guard property or when responders shift from rescue to policing.",
+        "de": "Übertriebene Angst vor Plünderungen und Panik kann selbst Schaden anrichten, etwa wenn Menschen zurückbleiben, um ihr Eigentum zu bewachen, oder wenn Einsatzkräfte von der Rettung auf Ordnungsaufgaben umschwenken.",
+        "fr": "La peur exagérée des pillages et de la panique peut elle-même faire des dégâts, par exemple quand des habitants restent sur place pour protéger leurs biens ou quand les secours passent du sauvetage au maintien de l'ordre.",
+        "es": "El miedo exagerado a los saqueos y al pánico puede causar daño por sí mismo, por ejemplo cuando la gente se queda para vigilar sus bienes o cuando los equipos de emergencia pasan del rescate a tareas de orden público."
+      },
+      "strength": "moderate",
+      "appUse": "Copy rule: always prioritise following evacuation orders over protecting property. Avoid sensational language about crime in all languages.",
+      "citations": [
+        { "authors": "Tierney, K.; Bevc, C.; Kuligowski, E.", "year": 2006, "title": "Metaphors Matter: Disaster Myths, Media Frames, and Their Consequences in Hurricane Katrina", "venue": "The ANNALS of the American Academy of Political and Social Science 604(1):57-81", "doi": "10.1177/0002716205285589", "url": "https://doi.org/10.1177/0002716205285589", "peerReviewed": true },
+        { "authors": "Fischer, H. W.", "year": 2008, "title": "Response to Disaster: Fact Versus Fiction and Its Perpetuation (3rd ed.)", "venue": "University Press of America (book)", "doi": "10.5040/9780761892151", "url": "https://doi.org/10.5040/9780761892151", "peerReviewed": false }
+      ]
+    },
+    {
+      "id": "preparedness-behaviour",
+      "claim": {
+        "en": "Whether households prepare depends on prior disaster experience, trust in authorities, dependants and demographics, and many people intend to prepare but have not started.",
+        "de": "Ob Haushalte vorsorgen, hängt von früheren Katastrophenerfahrungen, Vertrauen in Behörden, zu versorgenden Angehörigen und demografischen Merkmalen ab; viele Menschen haben es vor, aber noch nicht damit begonnen.",
+        "fr": "La préparation des foyers dépend de l'expérience passée de catastrophes, de la confiance dans les autorités, des personnes à charge et de facteurs démographiques ; beaucoup de gens ont l'intention de se préparer mais n'ont pas encore commencé.",
+        "es": "Que un hogar se prepare depende de experiencias previas con desastres, de la confianza en las autoridades, de las personas a cargo y de factores demográficos; mucha gente tiene intención de prepararse, pero aún no ha empezado."
+      },
+      "strength": "moderate",
+      "appUse": "Design for small first steps and progress rather than shame. Tailor prompts for households with dependants. FEMA survey figures are self-reported, US-only and not peer-reviewed.",
+      "citations": [
+        { "authors": "Kohn, S.; Lipkowitz Eaton, J.; Feroz, S.; Bainbridge, A. A.; Hoolachan, J.; Barnett, D. J.", "year": 2012, "title": "Personal Disaster Preparedness: An Integrative Review of the Literature", "venue": "Disaster Medicine and Public Health Preparedness 6(3):217-231", "doi": "10.1001/dmp.2012.47", "url": "https://doi.org/10.1001/dmp.2012.47", "peerReviewed": true },
+        { "authors": "FEMA (U.S. Federal Emergency Management Agency)", "year": 2023, "title": "National Household Survey on Disaster Preparedness (annual since 2013; OpenFEMA data set)", "venue": "Government survey (grey literature)", "doi": null, "url": "https://www.fema.gov/about/openfema/data-sets/national-household-survey", "peerReviewed": false }
+      ]
+    }
+  ],
+  "caveats": [
+    {
+      "id": "most-people-help",
+      "en": "Research consistently finds that after disasters most people help each other; widespread looting is much rarer than news coverage suggests.",
+      "de": "Studien zeigen immer wieder: Nach Katastrophen helfen sich die meisten Menschen gegenseitig; flächendeckende Plünderungen sind viel seltener, als Medienberichte vermuten lassen.",
+      "fr": "Les études le montrent de façon constante : après une catastrophe, la plupart des gens s'entraident ; les pillages massifs sont bien plus rares que ne le laissent penser les médias.",
+      "es": "Los estudios coinciden: tras un desastre, la mayoría de la gente se ayuda; los saqueos generalizados son mucho menos frecuentes de lo que sugieren las noticias."
+    },
+    {
+      "id": "looting-context",
+      "en": "Where looting has happened, it was tied to specific local conditions and mostly targeted shops, not homes.",
+      "de": "Wo es zu Plünderungen kam, hing das mit besonderen örtlichen Umständen zusammen und betraf überwiegend Geschäfte, nicht Wohnungen.",
+      "fr": "Là où des pillages ont eu lieu, ils étaient liés à des conditions locales particulières et visaient surtout des commerces, pas des logements.",
+      "es": "Donde ha habido saqueos, se debieron a circunstancias locales concretas y afectaron sobre todo a comercios, no a viviendas."
+    },
+    {
+      "id": "specific-crimes",
+      "en": "Some offences, such as domestic violence and burglary of evacuated homes, can increase after certain disasters: keep a safe contact and a helpline number in your plan, and lock up when you leave.",
+      "de": "Manche Delikte, etwa häusliche Gewalt und Einbrüche in evakuierte Wohnungen, können nach bestimmten Katastrophen zunehmen: Halten Sie eine Vertrauensperson und eine Hilfetelefonnummer in Ihrem Plan bereit und schließen Sie ab, wenn Sie gehen.",
+      "fr": "Certaines infractions, comme les violences conjugales et les cambriolages de logements évacués, peuvent augmenter après certaines catastrophes : prévoyez dans votre plan une personne de confiance et un numéro d'écoute, et fermez à clé en partant.",
+      "es": "Algunos delitos, como la violencia doméstica y los robos en viviendas evacuadas, pueden aumentar tras ciertos desastres: incluye en tu plan una persona de confianza y un teléfono de ayuda, y cierra con llave al salir."
+    },
+    {
+      "id": "evacuate-over-property",
+      "en": "Never stay behind to guard property when the authorities order an evacuation.",
+      "de": "Bleiben Sie niemals zurück, um Ihr Eigentum zu bewachen, wenn die Behörden eine Evakuierung anordnen.",
+      "fr": "Ne restez jamais sur place pour surveiller vos biens lorsque les autorités ordonnent une évacuation.",
+      "es": "Nunca te quedes para vigilar tus bienes cuando las autoridades ordenen una evacuación."
+    },
+    {
+      "id": "no-weapons",
+      "en": "This app does not give advice on weapons; there is no good evidence that arming a household improves safety in a disaster.",
+      "de": "Diese App gibt keine Ratschläge zu Waffen; es gibt keine belastbaren Belege dafür, dass Bewaffnung einen Haushalt in einer Katastrophe sicherer macht.",
+      "fr": "Cette application ne donne aucun conseil sur les armes ; rien ne prouve sérieusement qu'armer un foyer améliore sa sécurité en cas de catastrophe.",
+      "es": "Esta aplicación no da consejos sobre armas; no hay pruebas sólidas de que armar un hogar mejore su seguridad en un desastre."
+    },
+    {
+      "id": "score-is-rough",
+      "en": "This score is a rough planning aid based on population-level research, not a prediction for your street or neighbourhood.",
+      "de": "Dieser Wert ist eine grobe Planungshilfe auf Grundlage von Bevölkerungsstudien, keine Vorhersage für Ihre Straße oder Ihr Viertel.",
+      "fr": "Ce score est une aide approximative à la planification, fondée sur des études à l'échelle de populations, et non une prévision pour votre rue ou votre quartier.",
+      "es": "Esta puntuación es una ayuda orientativa basada en estudios de población, no una predicción para tu calle o tu barrio."
+    }
+  ],
+  "summary": {
+    "en": "The best-supported finding is that people overwhelmingly cooperate in disasters, and that knowing and relying on neighbours is one of the most protective things a household can do. Social isolation, especially among older, ill or housebound people, is a well-documented risk, so check-in arrangements matter. Widespread looting is rare and context-dependent, although some specific offences such as domestic violence and burglary of evacuated homes can rise in particular events. There is no good evidence that arming a household improves disaster safety, so self-protection should stay a minor, non-violent part of planning, and following evacuation orders always comes before protecting property.",
+    "de": "Am besten belegt ist, dass Menschen in Katastrophen ganz überwiegend zusammenarbeiten und dass es zu den wirksamsten Schutzfaktoren eines Haushalts gehört, seine Nachbarn zu kennen und sich auf sie verlassen zu können. Soziale Isolation, besonders bei älteren, kranken oder ans Haus gebundenen Menschen, ist ein gut dokumentiertes Risiko; deshalb sind feste Absprachen zum gegenseitigen Nachsehen wichtig. Flächendeckende Plünderungen sind selten und hängen vom Kontext ab, auch wenn einzelne Delikte wie häusliche Gewalt und Einbrüche in evakuierte Wohnungen bei bestimmten Ereignissen zunehmen können. Es gibt keine belastbaren Belege dafür, dass Bewaffnung die Sicherheit in Katastrophen verbessert; Selbstschutz sollte daher ein kleiner, gewaltfreier Teil der Vorsorge bleiben, und eine Evakuierungsanordnung geht immer vor dem Schutz von Eigentum.",
+    "fr": "Le résultat le mieux établi est que les gens coopèrent très majoritairement en cas de catastrophe, et que connaître ses voisins et pouvoir compter sur eux figure parmi les meilleures protections d'un foyer. L'isolement social, surtout chez les personnes âgées, malades ou ne sortant plus de chez elles, est un risque bien documenté ; il est donc important de convenir de qui prend des nouvelles de qui. Les pillages massifs sont rares et dépendent du contexte, même si certaines infractions comme les violences conjugales et les cambriolages de logements évacués peuvent augmenter lors de certains événements. Rien ne prouve sérieusement qu'armer un foyer améliore sa sécurité en cas de catastrophe : l'autoprotection doit rester un volet mineur et non violent de la préparation, et suivre les ordres d'évacuation passe toujours avant la protection des biens.",
+    "es": "El hallazgo mejor respaldado es que, en un desastre, la gente coopera de forma abrumadora, y que conocer a los vecinos y poder contar con ellos es una de las mejores protecciones de un hogar. El aislamiento social, sobre todo en personas mayores, enfermas o que no salen de casa, es un riesgo bien documentado, por lo que conviene acordar quién se interesa por quién. Los saqueos generalizados son raros y dependen del contexto, aunque algunos delitos concretos, como la violencia doméstica y los robos en viviendas evacuadas, pueden aumentar en determinados episodios. No hay pruebas sólidas de que armar un hogar mejore la seguridad ante un desastre, así que la autoprotección debe ser una parte menor y no violenta de la preparación, y seguir las órdenes de evacuación siempre va antes que proteger los bienes."
+  }
+}

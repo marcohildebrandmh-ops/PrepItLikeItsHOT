@@ -1,0 +1,13 @@
+{
+  "name": "prepper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "playwright test",
+    "serve": "npx http-server -p 8080 -c-1 ."
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

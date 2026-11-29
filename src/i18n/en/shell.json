@@ -1,0 +1,114 @@
+{
+  "brandLabel": "PREPPER, go to home",
+  "navLabel": "Main navigation",
+  "skip": "Skip to content",
+  "nav": {
+    "home": "Home",
+    "plan": "Plan",
+    "inventory": "Inventory",
+    "map": "Map & Risk",
+    "guides": "Guides",
+    "news": "News"
+  },
+  "navShort": {
+    "home": "Home",
+    "plan": "Plan",
+    "inventory": "Stock",
+    "map": "Map",
+    "guides": "Guides",
+    "news": "News"
+  },
+  "sections": {
+    "home": {
+      "title": "Your readiness at a glance",
+      "lede": "What you have, what is missing and what to do next, calculated on this device."
+    },
+    "plan": {
+      "title": "Plan for your household",
+      "lede": "Who you prepare for, how ready you are, and how your family stays in touch."
+    },
+    "inventory": {
+      "title": "Supplies and stock",
+      "lede": "Track water, food, energy and medicine, with expiry dates and heating."
+    },
+    "map": {
+      "title": "Map and local risk",
+      "lede": "Hazards, infrastructure and live layers around your location, with sources."
+    },
+    "guides": {
+      "title": "Guides and checklists",
+      "lede": "Step-by-step scenarios, printable checklists and the official sources behind them."
+    },
+    "news": {
+      "title": "News and warnings",
+      "lede": "Selected feeds on weather, space weather, security, health and energy. Official warnings take precedence."
+    },
+    "settings": {
+      "title": "Settings",
+      "lede": "Language, region, data and privacy."
+    }
+  },
+  "header": {
+    "search": "Search and jump (Ctrl+K)",
+    "searchShort": "Search",
+    "emergencyLabel": "Emergency numbers, general emergency {number}",
+    "language": "Language",
+    "settings": "Settings",
+    "toggleNav": "Expand or collapse navigation",
+    "offline": "Offline"
+  },
+  "langNames": {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "note": "Independent open-source project. Not an official authority. In an emergency, follow your local authorities.",
+    "disclaimer": "Disclaimer",
+    "credits": "Credits and licenses",
+    "version": "Version {version} · build {build}"
+  },
+  "palette": {
+    "label": "Search PREPPER",
+    "placeholder": "Search sections, tabs, guides…",
+    "results": "Results",
+    "empty": "Nothing found. Try a shorter or different word.",
+    "section": "Section",
+    "hintMove": "to move",
+    "hintOpen": "to open",
+    "hintClose": "to close"
+  },
+  "missing": {
+    "title": "Not available in this build",
+    "text": "The {section} module is not included in this build of PREPPER yet. Everything else keeps working offline."
+  },
+  "renderError": {
+    "title": "This view could not be shown",
+    "text": "Something went wrong while drawing this page. Your saved data is not affected. Reload the page or try another tab."
+  },
+  "emergency": {
+    "title": "Emergency numbers",
+    "forCountry": "Numbers for {country}. Tap a number to call.",
+    "noCountry": "No country selected. 112 works in the EU and on most mobile phones worldwide.",
+    "note": "Verify local numbers in advance. PREPPER is not an emergency service.",
+    "setCountry": "Choose your country in Settings",
+    "kinds": {
+      "general": "General emergency",
+      "police": "Police",
+      "fire": "Fire service",
+      "ambulance": "Ambulance",
+      "medical": "Medical emergency",
+      "medicalNonEmergency": "Medical on-call service",
+      "poison": "Poison control",
+      "coastGuard": "Coast guard",
+      "mountain": "Mountain rescue",
+      "crisis": "Crisis line",
+      "mentalHealth": "Mental health support",
+      "nonEmergency": "Non-emergency",
+      "children": "Children and youth",
+      "women": "Violence against women",
+      "deaf": "For deaf people (SMS/text)"
+    }
+  }
+}

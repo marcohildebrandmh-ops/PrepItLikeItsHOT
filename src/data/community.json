@@ -1,0 +1,166 @@
+{
+  "version": "2026-11-29",
+  "note": "Non-government sources only. Never merge these with official (government) guidance; official guidance takes precedence wherever they differ.",
+  "lists": [
+    {
+      "id": "arc-survival-kit-en",
+      "name": "American Red Cross: Survival Kit Supplies",
+      "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html",
+      "type": "ngo",
+      "lang": "en",
+      "adds": {
+        "en": "Two clear tiers (3-day supply to take along, 2-week supply at home), copies of key documents, current photos of family members, and tailoring the kit to the risks most likely where you live.",
+        "de": "Zwei klare Stufen (3-Tage-Vorrat zum Mitnehmen, 2-Wochen-Vorrat für zu Hause), Kopien wichtiger Dokumente, aktuelle Fotos der Familienmitglieder und die Anpassung des Vorrats an die örtlich wahrscheinlichsten Gefahren.",
+        "fr": "Deux niveaux clairs (3 jours de réserves à emporter, 2 semaines à domicile), copies des documents importants, photos récentes des membres de la famille et adaptation du kit aux risques les plus probables là où vous vivez.",
+        "es": "Dos niveles claros (suministros para 3 días para llevar y para 2 semanas en casa), copias de documentos importantes, fotos recientes de los familiares y adaptación del kit a los riesgos más probables donde vives."
+      },
+      "caution": {
+        "en": "Non-governmental organisation, not a government agency. US-centric (gallons, NOAA weather radio, US emergency numbers); check your national official guidance.",
+        "de": "Nichtregierungsorganisation, keine Behörde. Auf die USA zugeschnitten (Gallonen, NOAA-Wetterradio, US-Notrufnummern); bitte die offiziellen Empfehlungen Ihres Landes prüfen.",
+        "fr": "Organisation non gouvernementale, pas une autorité publique. Centrée sur les États-Unis (gallons, radio météo NOAA, numéros d'urgence américains) ; vérifiez les consignes officielles de votre pays.",
+        "es": "Organización no gubernamental, no una autoridad pública. Pensada para EE. UU. (galones, radio meteorológica NOAA, números de emergencia estadounidenses); consulta las recomendaciones oficiales de tu país."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "arc-be-ready-factsheet-es",
+      "name": "Cruz Roja Americana: Esté preparado de acuerdo con la Cruz Roja (hoja informativa)",
+      "url": "https://www.redcross.org/content/dam/redcross/get-help/pdfs/142108-Espanol-Be-Red-Cross-Ready-Factsheet-FINAL.pdf",
+      "type": "ngo",
+      "lang": "es",
+      "adds": {
+        "en": "One-page Spanish checklist that goes beyond supplies: at least one household member trained in CPR/AED, a practised family plan, and taking steps to help your community prepare.",
+        "de": "Einseitige spanische Checkliste, die über Vorräte hinausgeht: mindestens ein Haushaltsmitglied mit Ausbildung in Herz-Lungen-Wiederbelebung/AED, ein geübter Familienplan und eigene Beiträge zur Vorsorge in der Nachbarschaft.",
+        "fr": "Liste de contrôle d'une page en espagnol qui va au-delà des provisions : au moins un membre du foyer formé à la RCP et au défibrillateur, un plan familial répété et des actions pour aider son quartier à se préparer.",
+        "es": "Lista de una página que va más allá de los suministros: al menos una persona del hogar formada en RCP/DEA, un plan familiar practicado y medidas para ayudar a la comunidad a prepararse."
+      },
+      "caution": {
+        "en": "NGO material written for Spanish speakers in the US, not for Spain or Latin America; quantities and phone numbers differ. Check national civil protection guidance.",
+        "de": "NGO-Material für Spanischsprachige in den USA, nicht für Spanien oder Lateinamerika; Mengenangaben und Rufnummern weichen ab. Bitte die nationalen Katastrophenschutz-Empfehlungen prüfen.",
+        "fr": "Document d'ONG destiné aux hispanophones des États-Unis, pas à l'Espagne ni à l'Amérique latine ; quantités et numéros diffèrent. Vérifiez les consignes de la protection civile nationale.",
+        "es": "Material de una ONG para hispanohablantes en EE. UU., no para España ni Latinoamérica; las cantidades y los teléfonos son distintos. Consulta las recomendaciones de protección civil de tu país."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "croix-rouge-sac-urgence-fr",
+      "name": "Croix-Rouge française : Sac d'urgence et trousse de secours",
+      "url": "https://www.croix-rouge.fr/sac-durgence-et-trousse-de-secours-croix-rouge-francaise",
+      "type": "ngo",
+      "lang": "fr",
+      "adds": {
+        "en": "Lists what to add to any emergency bag (usual medication, document copies, cash, spare keys, hygiene items, notepad), plus guides for car, workplace and hiking kits and links to first-aid training.",
+        "de": "Nennt, was in jede Notfalltasche gehört (gewohnte Medikamente, Dokumentenkopien, Bargeld, Ersatzschlüssel, Hygieneartikel, Notizblock), dazu Anleitungen für Auto-, Arbeitsplatz- und Wanderset sowie Links zu Erste-Hilfe-Kursen.",
+        "fr": "Indique ce qu'il faut ajouter à tout sac d'urgence (traitements habituels, copies de documents, espèces, clés de rechange, hygiène, bloc-notes), ainsi que des guides pour les kits voiture, travail et randonnée et des liens vers les formations aux premiers secours.",
+        "es": "Indica qué añadir a cualquier mochila de emergencia (medicación habitual, copias de documentos, efectivo, llaves de repuesto, higiene, libreta), además de guías para kits de coche, trabajo y senderismo y enlaces a cursos de primeros auxilios."
+      },
+      "caution": {
+        "en": "Primarily a sales page for paid kits (Catakit). Buying a commercial kit is not necessary; a self-assembled kit following official French guidance works just as well.",
+        "de": "In erster Linie eine Verkaufsseite für kostenpflichtige Sets (Catakit). Ein gekauftes Set ist nicht nötig; ein selbst zusammengestelltes nach den offiziellen französischen Empfehlungen erfüllt denselben Zweck.",
+        "fr": "Il s'agit d'abord d'une page de vente de kits payants (Catakit). Acheter un kit n'est pas nécessaire : un kit constitué soi-même selon les consignes officielles françaises fait tout aussi bien l'affaire.",
+        "es": "Es ante todo una página de venta de kits de pago (Catakit). No hace falta comprar uno; un kit preparado por tu cuenta según las recomendaciones oficiales francesas cumple la misma función."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "que-choisir-kit-survie-fr",
+      "name": "UFC-Que Choisir : Kit de survie, pas besoin de dépenser des centaines d'euros",
+      "url": "https://www.quechoisir.org/actualite-kit-de-survie-pas-besoin-de-depenser-des-centaines-d-euros-n166408/",
+      "type": "ngo",
+      "lang": "fr",
+      "adds": {
+        "en": "Consumer-association view on cost: a do-it-yourself 72-hour kit instead of expensive commercial kits, with extras such as a child's comfort toy, pet supplies, a backup drive of documents, and storing the kit somewhere easy to reach rather than the attic or cellar.",
+        "de": "Sicht eines Verbraucherverbands auf die Kosten: ein selbst gepacktes 72-Stunden-Set statt teurer Fertigsets, mit Ergänzungen wie einem Kuscheltier für Kinder, Tierbedarf, einer Sicherungskopie wichtiger Dokumente und einem gut erreichbaren Lagerort statt Dachboden oder Keller.",
+        "fr": "Le regard d'une association de consommateurs sur le coût : un kit 72 heures fait maison plutôt qu'un kit commercial onéreux, avec des compléments comme le doudou de l'enfant, de quoi nourrir les animaux, une copie de sauvegarde des documents et un rangement facile d'accès plutôt qu'au grenier ou à la cave.",
+        "es": "La visión de una asociación de consumidores sobre el coste: un kit de 72 horas hecho en casa en lugar de kits comerciales caros, con extras como el peluche del niño, comida para mascotas, una copia de seguridad de los documentos y guardarlo en un lugar accesible, no en el desván ni en el sótano."
+      },
+      "caution": {
+        "en": "News article from May 2025, not a maintained checklist; it also covers private bunkers, which households do not need. Cross-check against current official French guidance.",
+        "de": "Zeitungsartikel vom Mai 2025, keine gepflegte Checkliste; er behandelt auch private Bunker, die Haushalte nicht brauchen. Bitte mit den aktuellen offiziellen französischen Empfehlungen abgleichen.",
+        "fr": "Article d'actualité de mai 2025, pas une liste tenue à jour ; il évoque aussi les bunkers privés, dont les foyers n'ont pas besoin. À recouper avec les consignes officielles françaises en vigueur.",
+        "es": "Artículo de prensa de mayo de 2025, no una lista que se actualice; también trata los búnkeres privados, que los hogares no necesitan. Contrástalo con las recomendaciones oficiales francesas vigentes."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "johanniter-fuer-alle-faelle-de",
+      "name": "Johanniter-Unfall-Hilfe: Für alle Fälle – Was Sie für den Katastrophenfall zu Hause haben sollten",
+      "url": "https://acht.johanniter.de/wp-content/uploads/2025/05/P250072_Katschutz_Broschuere_250520.pdf",
+      "type": "ngo",
+      "lang": "de",
+      "adds": {
+        "en": "Printable tick-box checklists with quantities for a 10-day stock per person (based on the federal BBK list), plus hygiene, home first-aid and grab-bag lists from an aid organisation that also offers first-aid courses and volunteer roles.",
+        "de": "Ausdruckbare Abhaklisten mit Mengenangaben für einen 10-Tage-Vorrat pro Person (auf Basis der BBK-Liste), dazu Listen für Hygiene, Hausapotheke und Notgepäck von einer Hilfsorganisation, die auch Erste-Hilfe-Kurse und Ehrenamt anbietet.",
+        "fr": "Listes à cocher imprimables avec quantités pour 10 jours de réserves par personne (d'après la liste fédérale du BBK), ainsi que des listes hygiène, pharmacie et sac d'évacuation, proposées par une organisation de secours qui offre aussi des formations aux premiers secours et du bénévolat.",
+        "es": "Listas imprimibles para marcar, con cantidades para una reserva de 10 días por persona (basadas en la lista federal del BBK), más listas de higiene, botiquín y mochila de evacuación, de una organización de ayuda que también ofrece cursos de primeros auxilios y voluntariado."
+      },
+      "caution": {
+        "en": "Regional brochure hosted by one local association (the link may change); content largely mirrors the official BBK guide, which takes precedence.",
+        "de": "Regionale Broschüre eines Ortsverbands (der Link kann sich ändern); der Inhalt folgt weitgehend dem offiziellen BBK-Ratgeber, der Vorrang hat.",
+        "fr": "Brochure régionale hébergée par une antenne locale (le lien peut changer) ; le contenu reprend largement le guide officiel du BBK, qui fait référence.",
+        "es": "Folleto regional alojado por una delegación local (el enlace puede cambiar); el contenido sigue en gran parte la guía oficial del BBK, que es la que prevalece."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "reddit-preppers-wiki-en",
+      "name": "r/preppers wiki (Reddit community)",
+      "url": "https://www.reddit.com/r/preppers/wiki/index/",
+      "type": "community",
+      "lang": "en",
+      "adds": {
+        "en": "Crowd-sourced FAQ and a 'starting out' path that recommends a balanced, gradual approach tailored to your situation, plus many practical tips from long-time members.",
+        "de": "Von der Community erstellte FAQ und ein Einstiegspfad, der ein ausgewogenes, schrittweises und auf die eigene Lage zugeschnittenes Vorgehen empfiehlt, dazu viele praktische Tipps erfahrener Mitglieder.",
+        "fr": "FAQ collaborative et parcours « débutant » qui recommande une approche équilibrée, progressive et adaptée à sa situation, avec de nombreux conseils pratiques de membres expérimentés.",
+        "es": "Preguntas frecuentes colaborativas y una ruta para principiantes que recomienda un enfoque equilibrado, gradual y adaptado a cada situación, con muchos consejos prácticos de miembros veteranos."
+      },
+      "caution": {
+        "en": "Anonymous, unvetted and US-heavy; quality varies widely. Some threads cover weapons and extreme scenarios, which this app does not relay. Reddit may require a login.",
+        "de": "Anonym, ungeprüft und stark US-lastig; die Qualität schwankt stark. Manche Beiträge behandeln Waffen und Extremszenarien, die diese App nicht weitergibt. Reddit verlangt unter Umständen eine Anmeldung.",
+        "fr": "Contenu anonyme, non vérifié et très centré sur les États-Unis ; qualité très variable. Certains fils traitent d'armes et de scénarios extrêmes, que cette application ne relaie pas. Reddit peut exiger une connexion.",
+        "es": "Contenido anónimo, sin verificar y muy centrado en EE. UU.; la calidad varía mucho. Algunos hilos tratan de armas y escenarios extremos, que esta aplicación no difunde. Reddit puede pedir iniciar sesión."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "reddit-europreppers-wiki-en",
+      "name": "r/EuroPreppers wiki (Reddit community)",
+      "url": "https://www.reddit.com/r/EuroPreppers/wiki/index/",
+      "type": "community",
+      "lang": "en",
+      "adds": {
+        "en": "European context: metric units, EU-style 72-hour messaging, a starter guide, and member-collected links to each country's official preparedness pages.",
+        "de": "Europäischer Kontext: metrische Einheiten, 72-Stunden-Empfehlungen im EU-Stil, ein Einsteigerleitfaden und von Mitgliedern gesammelte Links zu den offiziellen Vorsorgeseiten der einzelnen Länder.",
+        "fr": "Contexte européen : unités métriques, messages « 72 heures » à l'européenne, un guide pour débuter et des liens, réunis par les membres, vers les pages officielles de préparation de chaque pays.",
+        "es": "Contexto europeo: unidades métricas, mensajes de 72 horas al estilo de la UE, una guía de inicio y enlaces, reunidos por los miembros, a las páginas oficiales de preparación de cada país."
+      },
+      "caution": {
+        "en": "Volunteer-moderated and still being built; check every country link against the national authority's own site. Reddit may require a login.",
+        "de": "Von Freiwilligen moderiert und noch im Aufbau; jeden Länderlink bitte mit der Website der zuständigen nationalen Behörde abgleichen. Reddit verlangt unter Umständen eine Anmeldung.",
+        "fr": "Modéré par des bénévoles et encore en construction ; vérifiez chaque lien national sur le site de l'autorité compétente. Reddit peut exiger une connexion.",
+        "es": "Moderado por voluntarios y aún en construcción; comprueba cada enlace nacional en la web de la autoridad competente. Reddit puede pedir iniciar sesión."
+      },
+      "retrieved": "2026-11-29"
+    },
+    {
+      "id": "practical-doomsday-en",
+      "name": "Michał Zalewski: Practical Doomsday (book page with free sample chapters, plus his older free guide)",
+      "url": "https://lcamtuf.coredump.cx/prep/",
+      "type": "community",
+      "lang": "en",
+      "adds": {
+        "en": "Risk-based thinking that puts common, everyday hardships (job loss, house fires, illness) and financial resilience such as an emergency fund ahead of apocalyptic scenarios.",
+        "de": "Risikobasiertes Denken, das häufige Alltagsnotlagen (Jobverlust, Wohnungsbrand, Krankheit) und finanzielle Widerstandskraft wie einen Notgroschen vor Weltuntergangsszenarien stellt.",
+        "fr": "Une approche fondée sur les risques, qui place les difficultés courantes (perte d'emploi, incendie domestique, maladie) et la résilience financière, comme une épargne de précaution, avant les scénarios apocalyptiques.",
+        "es": "Un enfoque basado en riesgos que antepone los problemas cotidianos frecuentes (pérdida de empleo, incendio en casa, enfermedad) y la solidez financiera, como un fondo de emergencia, a los escenarios apocalípticos."
+      },
+      "caution": {
+        "en": "Commercial book (No Starch Press, 2022); only parts are free. US-centric, and it includes chapters on physical confrontation and firearms that this app does not relay.",
+        "de": "Kommerzielles Buch (No Starch Press, 2022); nur Teile sind frei zugänglich. US-zentriert und mit Kapiteln über körperliche Auseinandersetzungen und Schusswaffen, die diese App nicht weitergibt.",
+        "fr": "Livre commercial (No Starch Press, 2022) dont seule une partie est gratuite. Centré sur les États-Unis, il contient des chapitres sur les affrontements physiques et les armes à feu, que cette application ne relaie pas.",
+        "es": "Libro comercial (No Starch Press, 2022); solo una parte es gratuita. Centrado en EE. UU. e incluye capítulos sobre enfrentamientos físicos y armas de fuego, que esta aplicación no difunde."
+      },
+      "retrieved": "2026-11-29"
+    }
+  ]
+}

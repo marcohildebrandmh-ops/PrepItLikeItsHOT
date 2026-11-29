@@ -1,0 +1,114 @@
+{
+  "brandLabel": "PREPPER, zur Startseite",
+  "navLabel": "Hauptnavigation",
+  "skip": "Zum Inhalt springen",
+  "nav": {
+    "home": "Übersicht",
+    "plan": "Plan",
+    "inventory": "Vorräte",
+    "map": "Karte & Risiko",
+    "guides": "Ratgeber",
+    "news": "Meldungen"
+  },
+  "navShort": {
+    "home": "Start",
+    "plan": "Plan",
+    "inventory": "Vorrat",
+    "map": "Karte",
+    "guides": "Ratgeber",
+    "news": "Meldungen"
+  },
+  "sections": {
+    "home": {
+      "title": "Deine Vorsorge auf einen Blick",
+      "lede": "Was du hast, was fehlt und was als Nächstes zu tun ist, berechnet auf diesem Gerät."
+    },
+    "plan": {
+      "title": "Plan für deinen Haushalt",
+      "lede": "Für wen du vorsorgst, wie gut du vorbereitet bist und wie deine Familie in Kontakt bleibt."
+    },
+    "inventory": {
+      "title": "Vorräte und Bestand",
+      "lede": "Wasser, Lebensmittel, Energie und Medikamente im Blick, mit Ablaufdaten und Heizung."
+    },
+    "map": {
+      "title": "Karte und lokales Risiko",
+      "lede": "Gefahren, Infrastruktur und Live-Ebenen rund um deinen Standort, mit Quellen."
+    },
+    "guides": {
+      "title": "Ratgeber und Checklisten",
+      "lede": "Szenarien Schritt für Schritt, druckbare Checklisten und die offiziellen Quellen dahinter."
+    },
+    "news": {
+      "title": "Meldungen und Warnungen",
+      "lede": "Ausgewählte Quellen zu Wetter, Weltraumwetter, Sicherheit, Gesundheit und Energie. Amtliche Warnungen haben Vorrang."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "lede": "Sprache, Region, Daten und Datenschutz."
+    }
+  },
+  "header": {
+    "search": "Suchen und springen (Strg+K)",
+    "searchShort": "Suchen",
+    "emergencyLabel": "Notrufnummern, allgemeiner Notruf {number}",
+    "language": "Sprache",
+    "settings": "Einstellungen",
+    "toggleNav": "Navigation ein- oder ausklappen",
+    "offline": "Offline"
+  },
+  "langNames": {
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "note": "Unabhängiges Open-Source-Projekt. Keine Behörde. Im Notfall gelten die Anweisungen deiner örtlichen Behörden.",
+    "disclaimer": "Haftungsausschluss",
+    "credits": "Danksagungen und Lizenzen",
+    "version": "Version {version} · Build {build}"
+  },
+  "palette": {
+    "label": "PREPPER durchsuchen",
+    "placeholder": "Bereiche, Tabs, Ratgeber suchen …",
+    "results": "Ergebnisse",
+    "empty": "Nichts gefunden. Versuche ein kürzeres oder anderes Wort.",
+    "section": "Bereich",
+    "hintMove": "zum Bewegen",
+    "hintOpen": "zum Öffnen",
+    "hintClose": "zum Schließen"
+  },
+  "missing": {
+    "title": "In dieser Version nicht verfügbar",
+    "text": "Das Modul {section} ist in dieser PREPPER-Version noch nicht enthalten. Alles andere funktioniert weiterhin offline."
+  },
+  "renderError": {
+    "title": "Diese Ansicht konnte nicht angezeigt werden",
+    "text": "Beim Anzeigen dieser Seite ist ein Fehler aufgetreten. Deine gespeicherten Daten sind nicht betroffen. Lade die Seite neu oder wähle einen anderen Tab."
+  },
+  "emergency": {
+    "title": "Notrufnummern",
+    "forCountry": "Nummern für {country}. Zum Anrufen auf eine Nummer tippen.",
+    "noCountry": "Kein Land ausgewählt. Die 112 funktioniert in der EU und auf den meisten Mobiltelefonen weltweit.",
+    "note": "Prüfe die örtlichen Nummern vorab. PREPPER ist kein Notdienst.",
+    "setCountry": "Land in den Einstellungen wählen",
+    "kinds": {
+      "general": "Allgemeiner Notruf",
+      "police": "Polizei",
+      "fire": "Feuerwehr",
+      "ambulance": "Rettungsdienst",
+      "medical": "Medizinischer Notfall",
+      "medicalNonEmergency": "Ärztlicher Bereitschaftsdienst",
+      "poison": "Giftnotruf",
+      "coastGuard": "Küstenwache",
+      "mountain": "Bergrettung",
+      "crisis": "Krisentelefon",
+      "mentalHealth": "Seelische Unterstützung",
+      "nonEmergency": "Kein Notfall",
+      "children": "Kinder und Jugendliche",
+      "women": "Gewalt gegen Frauen",
+      "deaf": "Für Gehörlose (SMS/Text)"
+    }
+  }
+}
