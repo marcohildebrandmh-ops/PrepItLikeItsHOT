@@ -71,9 +71,18 @@ P.define('i18n', (use) => {
     return current;
   }
 
+  // Numbers follow the UI language; the country only refines the region where it commonly uses that language.
+  const REGIONS = {
+    en: { def: 'GB', ok: ['US', 'GB', 'CA', 'AU', 'IE', 'NZ'] },
+    de: { def: 'DE', ok: ['DE', 'AT', 'CH'] },
+    fr: { def: 'FR', ok: ['FR', 'CH', 'BE', 'CA'] },
+    es: { def: 'ES', ok: ['ES'] },
+  };
+
   function locale() {
-    const country = use('store').get().settings.country;
-    const tag = country ? `${current}-${country}` : current;
+    const country = String(use('store').get().settings.country || '').toUpperCase();
+    const reg = REGIONS[current] || REGIONS.en;
+    const tag = `${current}-${reg.ok.includes(country) ? country : reg.def}`;
     try {
       return Intl.getCanonicalLocales(tag)[0];
     } catch {

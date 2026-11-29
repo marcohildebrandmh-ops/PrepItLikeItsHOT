@@ -30,7 +30,8 @@
     "none": "Aucun lieu trouvé pour « {q} ». Essayez une ville voisine ou un code postal.",
     "results_one": "{count} lieu trouvé",
     "results_other": "{count} lieux trouvés",
-    "attribution": "Recherche par Nominatim, données © contributeurs OpenStreetMap."
+    "attribution": "Recherche par Nominatim, données © contributeurs OpenStreetMap.",
+    "compareHint": "Recherchez un lieu ou touchez la carte, puis choisissez « Définir pour comparer »."
   },
   "geo": {
     "dataSent": "Le texte recherché, ou le point choisi (arrondi à environ 1 km) lorsque son nom est recherché, et votre adresse IP."

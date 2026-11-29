@@ -86,7 +86,7 @@
     "consentDenied": "Rien n’a été envoyé. Vous pouvez utiliser votre position actuelle ou passer cette étape.",
     "noResults": "Aucun lieu trouvé. Essayez une autre orthographe ou ajoutez le pays.",
     "locating": "Recherche de votre position…",
-    "deviceLabel": "Ma position ({lat}, {lon})",
+    "deviceLabel": "Ma position ({coords})",
     "geo": {
       "denied": "L’accès à la position a été refusé. Vous pouvez rechercher un lieu par son nom.",
       "timeout": "La localisation a pris trop de temps. Réessayez ou recherchez un lieu par son nom.",

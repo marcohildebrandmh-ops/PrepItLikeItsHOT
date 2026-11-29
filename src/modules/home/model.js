@@ -41,6 +41,8 @@ P.define('home', (use) => {
   function tipText(tip) {
     if (!tip) return '';
     if (typeof tip.text === 'string') return tip.text;
+    const eng = mod('engine');
+    if (tip.key && eng && typeof eng.tipText === 'function') return eng.tipText(tip);
     if (tip.key && i18n.has(tip.key)) return t(tip.key, tip.params);
     if (tip.labelKey && i18n.has(tip.labelKey)) return t(tip.labelKey, tip.params);
     return String(tip.key || '');
@@ -116,6 +118,12 @@ P.define('home', (use) => {
     const key = JSON.stringify([loc.lat, loc.lon, opts]);
     let out;
     try {
+      if (typeof m.latest === 'function' || typeof m.cached === 'function') {
+        out = m.latest?.() || m.cached?.(Number(loc.lat), Number(loc.lon), opts.scenario) || null;
+        return out && out.band
+          ? { state: 'ok', band: out.band, level: BAND_LEVEL[out.band] || 'unknown', completeness: num(out.completeness), raw: out, label: loc.label || '' }
+          : { state: 'empty' };
+      }
       out = m.compute(Number(loc.lat), Number(loc.lon), opts);
     } catch (err) {
       console.warn('home: resilience.compute() failed', err);

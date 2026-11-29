@@ -179,9 +179,11 @@ P.define('ai', (use) => {
 
   function engineCtx(state) {
     const loc = state.location?.saved;
+    if (P.has('engine') && typeof use('engine').context === 'function') return use('engine').context(state);
     if (!loc || !P.has('resilience')) return { resilience: null };
     try {
-      return { resilience: use('resilience').compute(loc.lat, loc.lon, { scenario: state.resilience?.scenario, sliders: state.resilience?.sliders }) };
+      const r = use('resilience');
+      return { resilience: r.latest?.() || r.cached?.(loc.lat, loc.lon, state.resilience?.scenario) || null };
     } catch {
       return { resilience: null };
     }

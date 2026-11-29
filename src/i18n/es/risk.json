@@ -374,7 +374,7 @@
     "noMap": "El mapa no se muestra (necesita su permiso para cargar las teselas o no está disponible). Los anillos de abajo están dibujados a escala sin mapa.",
     "placeCenter": "Situar en el centro del mapa",
     "clear": "Quitar",
-    "gzSet": "Punto cero hipotético: {lat}, {lon}",
+    "gzSet": "Punto cero hipotético: {coords}",
     "gzNone": "Aún no hay punto cero.",
     "yield": "Potencia",
     "custom": "Personalizada",

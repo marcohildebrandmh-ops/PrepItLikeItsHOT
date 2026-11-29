@@ -1,5 +1,6 @@
 P.define('risk-result', (use) => {
-  const { h, fmtNumber, fmtAge } = use('util');
+  const util = use('util');
+  const { h, fmtNumber, fmtAge } = util;
   const ui = use('ui');
   const t = (k, p) => use('i18n').t(k, p);
   const c = () => use('risk-common');
@@ -118,7 +119,7 @@ P.define('risk-result', (use) => {
   function printSummary(result, loc) {
     const cm = c();
     return h('div', { class: 'risk-print-only' },
-      h('p', null, h('strong', null, t('risk.print.title')), ' ', loc ? `${loc.label || ''} (${cm.fmtCoord(loc.lat)}, ${cm.fmtCoord(loc.lon)})` : ''),
+      h('p', null, h('strong', null, t('risk.print.title')), ' ', loc ? `${loc.label || ''} (${util.fmtCoords(loc.lat, loc.lon)})` : ''),
       h('p', null, t('risk.notPrediction')),
       h('table', { class: 'risk-table' },
         h('thead', null, h('tr', null, h('th', null, t('risk.method.subScore')), h('th', null, t('risk.print.band')), h('th', null, t('risk.coverage.label')), h('th', null, t('risk.print.factors')))),

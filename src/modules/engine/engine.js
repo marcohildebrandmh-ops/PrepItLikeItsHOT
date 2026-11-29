@@ -587,7 +587,7 @@ P.define('engine', (use) => {
     if (waterGap > 0.05) {
       const liters = Math.ceil(waterGap);
       out.push({
-        id: 'water-gap', sub: 'water', key: 'engine.tips.water', params: { liters, days: rec }, href: HREF.items,
+        id: 'water-gap', sub: 'water', key: 'engine.tips.water', params: { liters, days: rec }, href: `${HREF.items}/water`,
         prefill: { category: 'water', quantity: liters, unit: 'l', nameKey: 'engine.kit.water' },
         apply: (d) => pushItem(d, { category: 'water', name: 'Water', quantity: liters, unit: 'l' }),
       });
@@ -596,7 +596,7 @@ P.define('engine', (use) => {
     if (kcalGap > 1) {
       const kcal = Math.ceil(kcalGap / 100) * 100;
       out.push({
-        id: 'food-gap', sub: 'food', key: 'engine.tips.food', params: { kcal, days: r1(kcal / n.kcalPerDay) }, href: HREF.items,
+        id: 'food-gap', sub: 'food', key: 'engine.tips.food', params: { kcal, days: r1(kcal / n.kcalPerDay) }, href: `${HREF.items}/food`,
         prefill: { category: 'food', quantity: 1, unit: 'pcs', kcalPerUnit: kcal, nameKey: 'engine.kit.food_nonperishable' },
         apply: (d) => pushItem(d, { category: 'food', name: 'Long-life food', quantity: 1, unit: 'pcs', kcalPerUnit: kcal }),
       });
@@ -605,7 +605,7 @@ P.define('engine', (use) => {
     if (whGap > 1) {
       const wh = Math.ceil(whGap / 10) * 10;
       out.push({
-        id: 'power-gap', sub: 'power', key: 'engine.tips.power', params: { wh, days: rec }, href: HREF.items,
+        id: 'power-gap', sub: 'power', key: 'engine.tips.power', params: { wh, days: rec }, href: `${HREF.items}/power`,
         prefill: { category: 'power', quantity: 1, unit: 'pcs', whPerUnit: wh, nameKey: 'engine.kit.power_bank' },
         apply: (d) => pushItem(d, { category: 'power', name: 'Power bank', quantity: 1, unit: 'pcs', whPerUnit: wh }),
       });
@@ -792,7 +792,7 @@ P.define('engine', (use) => {
       score: {
         total: s.total,
         subs: s.subs.filter((x) => x.id !== 'selfProtection').map((x) => ({ id: x.id, included: x.included, ratio: x.ratio == null ? null : Math.round(x.ratio * 100) / 100, status: x.status, sharePct: r1(x.share * 100) })),
-        topTips: s.tips.filter((t) => t.impact != null).slice(0, 5).map((t) => ({ id: t.id, sub: t.sub, impact: t.impact, params: t.params })),
+        topTips: s.tips.filter((t) => t.impact != null).slice(0, 5).map((t) => ({ id: t.id, sub: t.sub, impact: t.impact, text: tipText(t), params: t.params })),
       },
       plan: {
         meetingPoints: (plan.meetingPoints || []).filter((p) => p && (p.label || p.address)).map((p) => p.kind),
@@ -831,7 +831,9 @@ P.define('engine', (use) => {
     const loc = state?.location?.saved;
     if (loc && has('resilience')) {
       try {
-        const res = P.use('resilience').compute(loc.lat, loc.lon, { scenario: state.resilience?.scenario, sliders: state.resilience?.sliders });
+        const r = P.use('resilience');
+        const res = (typeof r.latest === 'function' ? r.latest() : null)
+          || (typeof r.cached === 'function' ? r.cached(loc.lat, loc.lon, state.resilience?.scenario) : null);
         if (res && typeof res.then !== 'function' && res.band) ctx.resilience = res;
       } catch {
         ctx.resilience = null;

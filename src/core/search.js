@@ -148,6 +148,12 @@ P.define('search', (use) => {
       } else if (e.key === 'Enter') {
         e.preventDefault();
         choose(active);
+      } else if (e.key === 'Escape') {
+        // A search input clears itself on the first Esc; a single Esc closes the palette instead.
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+        if (opener && document.contains(opener)) opener.focus();
       }
     });
     dlg.addEventListener('cancel', (e) => {

@@ -75,7 +75,8 @@
     "military": {
       "label": "Military sites",
       "note": "Publicly mapped military sites from OpenStreetMap for situational awareness. Not shelters; do not enter. Incomplete and unverified."
-    }
+    },
+    "capped": "{kind}: the map shows the nearest {shown} of {total}; the list has all of them."
   },
   "status": {
     "noData": "Not loaded",

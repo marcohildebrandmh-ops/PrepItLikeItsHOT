@@ -374,7 +374,7 @@
     "noMap": "La carte n'est pas affichée (elle a besoin de votre accord pour charger les tuiles, ou elle est indisponible). Les cercles ci-dessous sont dessinés à l'échelle sans carte.",
     "placeCenter": "Placer au centre de la carte",
     "clear": "Effacer",
-    "gzSet": "Point zéro hypothétique : {lat}, {lon}",
+    "gzSet": "Point zéro hypothétique : {coords}",
     "gzNone": "Aucun point zéro placé.",
     "yield": "Puissance",
     "custom": "Personnalisée",

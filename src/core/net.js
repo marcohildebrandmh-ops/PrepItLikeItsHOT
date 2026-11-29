@@ -29,7 +29,7 @@ P.define('net', (use) => {
         body: opts.body,
         signal: ctrl.signal,
         credentials: 'omit',
-        referrerPolicy: 'no-referrer',
+        referrerPolicy: opts.referrerPolicy || 'no-referrer',
         cache: opts.cache || 'default',
       });
       if (res.status === 429) return { error: makeError('ratelimit', { status: 429 }) };

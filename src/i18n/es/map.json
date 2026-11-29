@@ -30,7 +30,8 @@
     "none": "No se encontraron lugares para «{q}». Prueba con una localidad cercana o un código postal.",
     "results_one": "{count} lugar encontrado",
     "results_other": "{count} lugares encontrados",
-    "attribution": "Búsqueda con Nominatim, datos © colaboradores de OpenStreetMap."
+    "attribution": "Búsqueda con Nominatim, datos © colaboradores de OpenStreetMap.",
+    "compareHint": "Busca un lugar o toca el mapa y elige «Usar para comparar»."
   },
   "geo": {
     "dataSent": "El texto que buscas, o el punto elegido (redondeado a aproximadamente 1 km) al consultar su nombre, y tu dirección IP."

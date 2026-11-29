@@ -75,7 +75,8 @@
     "military": {
       "label": "Sites militaires",
       "note": "Sites militaires cartographiés publiquement dans OpenStreetMap, pour la connaissance de la situation. Ce ne sont pas des abris ; n'y entrez pas. Incomplet et non vérifié."
-    }
+    },
+    "capped": "{kind} : la carte affiche les {shown} plus proches sur {total} ; la liste les contient tous."
   },
   "status": {
     "noData": "Non chargé",

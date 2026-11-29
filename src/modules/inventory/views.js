@@ -150,9 +150,11 @@ P.define('inventory.views', (use) => {
   function parseParam(param) {
     const out = { cat: '', loc: '' };
     if (!param) return out;
+    const isCat = (id) => inv().categories.some((c) => c.id === id);
+    if (isCat(String(param))) return { ...out, cat: String(param) };
     const [kind, ...rest] = String(param).split(':');
     const v = rest.join(':');
-    if (kind === 'cat' && inv().categories.some((c) => c.id === v)) out.cat = v;
+    if (kind === 'cat' && isCat(v)) out.cat = v;
     if (kind === 'loc') out.loc = v;
     return out;
   }

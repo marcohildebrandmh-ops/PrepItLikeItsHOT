@@ -75,7 +75,8 @@
     "military": {
       "label": "Militärische Standorte",
       "note": "Öffentlich kartierte militärische Standorte aus OpenStreetMap zur Lageeinschätzung. Keine Schutzräume; nicht betreten. Unvollständig und ungeprüft."
-    }
+    },
+    "capped": "{kind}: Die Karte zeigt die nächsten {shown} von {total}; die Liste enthält alle."
   },
   "status": {
     "noData": "Nicht geladen",

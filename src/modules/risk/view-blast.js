@@ -326,7 +326,7 @@ P.define('risk-view:blast', (use) => {
       const facilities = nearbyView();
       howView(r);
       gzLine.textContent = mem.gz
-        ? t('risk.blast.gzSet', { lat: cm.fmtCoord(mem.gz[0]), lon: cm.fmtCoord(mem.gz[1]) })
+        ? t('risk.blast.gzSet', { coords: util.fmtCoords(mem.gz[0], mem.gz[1]) })
         : t('risk.blast.gzNone');
       if (!ready) return;
       if (map) drawMap(r, facilities, animate);
@@ -367,7 +367,8 @@ P.define('risk-view:blast', (use) => {
 
     (async () => {
       let created = null;
-      if (P.has('map')) {
+      // Only reuse a tile consent given on the Map tab; asking here would leave a dialog open after leaving the tab.
+      if (P.has('map') && use('map').hasTileConsent?.() !== false) {
         const saved = store.get().location?.saved;
         const view = mem.gz ? { center: mem.gz, zoom: 9 } : saved ? { center: [saved.lat, saved.lon], zoom: 9 } : WORLD;
         try {

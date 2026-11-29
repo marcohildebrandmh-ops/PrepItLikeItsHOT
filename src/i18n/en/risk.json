@@ -374,7 +374,7 @@
     "noMap": "The map is not shown (it needs your permission to load tiles, or is unavailable). The rings below are drawn to scale without a map.",
     "placeCenter": "Place at map centre",
     "clear": "Clear",
-    "gzSet": "Hypothetical ground zero: {lat}, {lon}",
+    "gzSet": "Hypothetical ground zero: {coords}",
     "gzNone": "No ground zero placed yet.",
     "yield": "Yield",
     "custom": "Custom",

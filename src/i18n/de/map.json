@@ -30,7 +30,8 @@
     "none": "Keine Orte für „{q}“ gefunden. Versuche einen Nachbarort oder eine Postleitzahl.",
     "results_one": "{count} Ort gefunden",
     "results_other": "{count} Orte gefunden",
-    "attribution": "Suche über Nominatim, Daten © OpenStreetMap-Mitwirkende."
+    "attribution": "Suche über Nominatim, Daten © OpenStreetMap-Mitwirkende.",
+    "compareHint": "Suche einen Ort oder tippe auf die Karte und wähle dann „Als Vergleichsort“."
   },
   "geo": {
     "dataSent": "Dein Suchbegriff oder der gewählte Punkt (auf etwa 1 km gerundet), wenn sein Ortsname nachgeschlagen wird, und deine IP-Adresse."

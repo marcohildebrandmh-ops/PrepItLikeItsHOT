@@ -30,7 +30,8 @@
     "none": "No places found for \"{q}\". Try a nearby town or a postcode.",
     "results_one": "{count} place found",
     "results_other": "{count} places found",
-    "attribution": "Search by Nominatim, data © OpenStreetMap contributors."
+    "attribution": "Search by Nominatim, data © OpenStreetMap contributors.",
+    "compareHint": "Search for a place or tap the map, then choose \"Set as comparison\"."
   },
   "geo": {
     "dataSent": "The text you search for, or the point you picked (rounded to about 1 km) when looking up its place name, and your IP address."

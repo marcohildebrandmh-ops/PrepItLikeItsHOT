@@ -7,6 +7,28 @@ function unwrap(data) {
   return data;
 }
 
+// The map keeps at most this many markers per kind (nearest first); the lists stay complete.
+const MAP_CAP = 150;
+
+function capByKind(use, items, from) {
+  const { haversine } = use('util');
+  const byKind = new Map();
+  for (const it of items || []) {
+    if (!byKind.has(it.k)) byKind.set(it.k, []);
+    byKind.get(it.k).push(it);
+  }
+  const shown = [];
+  const capped = [];
+  for (const [k, list] of byKind) {
+    if (list.length > MAP_CAP && from) {
+      list.sort((a, b) => haversine(from.lat, from.lon, a.la, a.lo) - haversine(from.lat, from.lon, b.la, b.lo));
+    }
+    if (list.length > MAP_CAP) capped.push({ k, shown: MAP_CAP, total: list.length });
+    shown.push(...list.slice(0, MAP_CAP));
+  }
+  return { shown, capped };
+}
+
 function pin(use, L, iconName, cls) {
   const ui = use('ui');
   const { h } = use('util');
@@ -53,7 +75,7 @@ P.define('layer:infra', (use) => {
       const kinds = {};
       const from = infra().savedLocation();
       for (const k of infra().KINDS) kinds[k.id] = L.featureGroup().addTo(group);
-      for (const it of d?.items || []) {
+      for (const it of capByKind(use, d?.items, from || d?.center).shown) {
         const k = infra().kind(it.k);
         if (!k) continue;
         const label = it.n || t(`infra.kinds.${it.k}`);
@@ -66,6 +88,14 @@ P.define('layer:infra', (use) => {
       group.kinds = kinds;
       group.getAttribution = () => ATTRIBUTION;
       return group;
+    },
+    summary(data) {
+      const d = unwrap(data);
+      const { capped } = capByKind(use, d?.items, infra().savedLocation() || d?.center);
+      if (!capped.length) return null;
+      const { fmtNumber } = use('util');
+      return capped.map((c) => use('util').h('p', { class: 'meta-line' },
+        t('infra.layer.capped', { kind: t(`infra.kinds.${c.k}`), shown: fmtNumber(c.shown), total: fmtNumber(c.total) })));
     },
     list(data, from) {
       const d = unwrap(data);

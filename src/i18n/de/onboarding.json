@@ -86,7 +86,7 @@
     "consentDenied": "Es wurde nichts gesendet. Du kannst deine aktuelle Position verwenden oder diesen Schritt überspringen.",
     "noResults": "Keine Orte gefunden. Versuche eine andere Schreibweise oder ergänze das Land.",
     "locating": "Position wird ermittelt…",
-    "deviceLabel": "Meine Position ({lat}, {lon})",
+    "deviceLabel": "Meine Position ({coords})",
     "geo": {
       "denied": "Die Standortfreigabe wurde abgelehnt. Du kannst stattdessen nach einem Ort suchen.",
       "timeout": "Die Ortung hat zu lange gedauert. Versuche es erneut oder suche nach einem Ort.",

@@ -147,7 +147,7 @@ P.define('ui', (use) => {
       if (built) return;
       built = true;
       const content = typeof body === 'function' ? body() : body;
-      if (content != null) inner.append(...(Array.isArray(content) ? content : [content]));
+      if (content != null) inner.append(...(Array.isArray(content) ? content.flat(Infinity) : [content]).filter((c) => c != null && c !== false && c !== true));
     }
 
     function toggle(force) {
@@ -254,19 +254,35 @@ P.define('ui', (use) => {
     return r;
   }
 
+  const liveToasts = new Map();
+
   function toast(msg, level = 'ok', { timeout = 4200, action } = {}) {
     const lvl = LEVELS.includes(level) ? level : 'unknown';
+    const dedupeKey = typeof msg === 'string' && !action ? `${lvl}|${msg}` : null;
+    const existing = dedupeKey ? liveToasts.get(dedupeKey) : null;
+    if (existing) {
+      existing.restart();
+      return existing.dismiss;
+    }
+    let timer = null;
     const el = h('div', { class: ['toast', `toast-${lvl}`] },
       icon(STATUS_ICON[lvl], { size: 18 }),
       h('span', { class: 'toast-msg' }, msg),
       action ? button({ label: action.label, variant: 'ghost', size: 'sm', onClick: () => { action.onClick(); dismiss(); } }) : null,
       button({ icon: 'x', label: t('common.actions.dismiss'), variant: 'ghost', iconOnly: true, size: 'sm', onClick: () => dismiss() }));
     function dismiss() {
+      clearTimeout(timer);
+      if (dedupeKey && liveToasts.get(dedupeKey)?.dismiss === dismiss) liveToasts.delete(dedupeKey);
       el.classList.add('is-leaving');
       setTimeout(() => el.remove(), motionOK() ? 200 : 0);
     }
+    function restart() {
+      clearTimeout(timer);
+      if (timeout) timer = setTimeout(dismiss, timeout);
+    }
     toastRegion().appendChild(el);
-    if (timeout) setTimeout(dismiss, timeout);
+    if (dedupeKey) liveToasts.set(dedupeKey, { dismiss, restart });
+    restart();
     return dismiss;
   }
 

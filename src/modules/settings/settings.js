@@ -199,6 +199,7 @@ P.define('section:settings', (use) => {
       file,
       h('div', { class: 'actions-row' }, ui.button({ icon: 'upload', label: t('settings.data.importButton'), onClick: () => file.click() })));
 
+    const hasPwa = P.has('pwa') && typeof use('pwa').renderPanel === 'function';
     const persistStatus = h('p', { class: 'meta-line', 'aria-live': 'polite' }, t('settings.data.persistUnknown'));
     const estimate = h('p', { class: 'meta-line' }, t('settings.data.estimateUnknown'));
     const cacheCount = store.cache.list().length;
@@ -209,7 +210,7 @@ P.define('section:settings', (use) => {
         h('div', null, h('dt', null, t('settings.data.cacheLabel')), h('dd', null, h('p', { class: 'meta-line' }, t('settings.data.cacheCount', { count: cacheCount })))),
         h('div', null, h('dt', null, t('settings.data.engineLabel')), h('dd', null, h('p', { class: 'meta-line' }, t(`settings.data.engine.${store.mode()}`))))),
       h('div', { class: 'actions-row' },
-        ui.button({
+        hasPwa ? null : ui.button({
           icon: 'lock', label: t('settings.data.persistButton'),
           onClick: async () => {
             if (!navigator.storage?.persist) {
@@ -261,7 +262,20 @@ P.define('section:settings', (use) => {
         },
       })));
 
-    el.append(exportBlock, importBlock, storageBlock, resetBlock);
+    let pwaCleanup = null;
+    const pwaSlot = hasPwa ? h('div', { class: 'settings-pwa' }) : null;
+    el.append(...[exportBlock, importBlock, pwaSlot, storageBlock, resetBlock].filter(Boolean));
+    if (pwaSlot) {
+      try {
+        pwaCleanup = use('pwa').renderPanel(pwaSlot);
+      } catch (err) {
+        console.error('settings: pwa panel failed', err);
+        pwaSlot.remove();
+      }
+    }
+    return () => {
+      if (typeof pwaCleanup === 'function') pwaCleanup();
+    };
   }
 
   function renderAbout(el, param) {

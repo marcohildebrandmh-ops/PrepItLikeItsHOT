@@ -75,7 +75,8 @@
     "military": {
       "label": "Instalaciones militares",
       "note": "Instalaciones militares cartografiadas públicamente en OpenStreetMap, para conocer la situación. No son refugios; no entres. Incompleto y sin verificar."
-    }
+    },
+    "capped": "{kind}: el mapa muestra los {shown} más cercanos de {total}; la lista los incluye todos."
   },
   "status": {
     "noData": "Sin cargar",

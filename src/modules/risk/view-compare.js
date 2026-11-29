@@ -52,7 +52,7 @@ P.define('risk-view:compare', (use) => {
           onSaved();
         },
       })),
-      h('p', { class: 'hint' }, t('risk.compare.mapHint'), ' ', h('a', { href: '#/map/map', class: 'link' }, t('risk.compare.mapLink'))));
+      h('p', { class: 'hint' }, t('risk.compare.mapHint'), ' ', h('a', { href: '#/map/map/compare', class: 'link' }, t('risk.compare.mapLink'))));
     return form;
   }
 

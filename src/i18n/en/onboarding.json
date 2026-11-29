@@ -86,7 +86,7 @@
     "consentDenied": "Nothing was sent. You can use your current position or skip this step.",
     "noResults": "No places found. Try another spelling or add the country name.",
     "locating": "Finding your position…",
-    "deviceLabel": "My position ({lat}, {lon})",
+    "deviceLabel": "My position ({coords})",
     "geo": {
       "denied": "Location permission was denied. You can search by place name instead.",
       "timeout": "Finding your position took too long. Try again or search by place name.",

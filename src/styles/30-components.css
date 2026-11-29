@@ -367,11 +367,15 @@
   background: var(--surface);
 }
 
+.empty-body { min-width: 0; }
+
 .empty-title { font-size: var(--fs-lg); }
 
 .empty-text { margin-top: var(--s-2); max-width: 56ch; color: var(--ink-2); }
 
 .empty-action { margin-top: var(--s-4); }
+
+.empty-action .btn { max-width: 100%; white-space: normal; text-align: left; }
 
 /* Fields */
 

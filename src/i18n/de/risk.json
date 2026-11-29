@@ -374,7 +374,7 @@
     "noMap": "Die Karte wird nicht angezeigt (sie braucht Ihre Erlaubnis zum Laden der Kacheln oder ist nicht verfügbar). Die Ringe unten sind maßstabsgetreu ohne Karte gezeichnet.",
     "placeCenter": "In der Kartenmitte setzen",
     "clear": "Entfernen",
-    "gzSet": "Hypothetischer Nullpunkt: {lat}, {lon}",
+    "gzSet": "Hypothetischer Nullpunkt: {coords}",
     "gzNone": "Noch kein Nullpunkt gesetzt.",
     "yield": "Sprengkraft",
     "custom": "Eigene",

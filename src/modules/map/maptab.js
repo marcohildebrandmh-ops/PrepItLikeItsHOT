@@ -14,7 +14,7 @@ P.define('map-tab', (use) => {
   const LIST_LIMIT = 12;
 
   // A slash keeps the pair readable in locales that use a decimal comma.
-  const fmtCoord = (lat, lon) => `${util.fmtNumber(lat, { maximumFractionDigits: 2 })} / ${util.fmtNumber(lon, { maximumFractionDigits: 2 })}`;
+  const fmtCoord = (lat, lon) => util.fmtCoords(lat, lon);
 
   function drawerOpen() {
     try {
@@ -471,6 +471,10 @@ P.define('map-tab', (use) => {
     }, 60000);
 
     if (param === 'layers') toggleDrawer(true);
+    if (param === 'compare') {
+      results.appendChild(h('p', { class: 'hint' }, ui.icon('scale', { size: 16 }), ' ', t('map.search.compareHint')));
+      input.focus({ preventScroll: true });
+    }
 
     return () => {
       disposed = true;

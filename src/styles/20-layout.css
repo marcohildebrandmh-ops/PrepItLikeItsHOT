@@ -384,6 +384,10 @@
   .lang-icon { display: none; }
   .offline-pill span { display: none; }
   .offline-pill { padding: 0 var(--s-2); }
+  /* the status line under the header already says so on phones */
+  .app:has(.pwa-offline) .offline-pill { display: none; }
+  .brand { min-width: 0; overflow: hidden; }
+  .masthead-tools { flex: none; }
 
   .rail {
     position: fixed;
@@ -458,4 +462,15 @@
 
 @media (min-width: 1440px) {
   :root { --rail-w: 272px; }
+}
+
+/* Narrow phones: keep every header control visible */
+
+@media (max-width: 419.98px) {
+  .masthead { gap: var(--s-1); padding-left: max(var(--s-3), env(safe-area-inset-left)); padding-right: max(var(--s-2), env(safe-area-inset-right)); }
+  .brand-word { font-size: 1.125rem; letter-spacing: 0.06em; }
+  .sos-trigger { padding: 0 10px 0 8px; gap: 4px; }
+  .sos-trigger-num { font-size: 1.0625rem; }
+  .lang { gap: 0; padding: 0 6px; }
+  .lang-chevron { display: none; }
 }

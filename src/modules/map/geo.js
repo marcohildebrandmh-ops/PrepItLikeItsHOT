@@ -8,6 +8,8 @@ P.define('map-geo', (use) => {
   const events = use('events');
   const t = (k, p) => use('i18n').t(k, p);
   const CONSENT = 'nominatim';
+  // Nominatim's usage policy asks clients to identify themselves; the origin-only Referer does that.
+  const REFERRER = 'strict-origin-when-cross-origin';
   const PRIVACY = 'https://osmfoundation.org/wiki/Privacy_Policy';
   const memo = new Map();
   let lastAt = 0;
@@ -53,7 +55,7 @@ P.define('map-geo', (use) => {
     if (memo.has(key)) return memo.get(key);
     const tpl = api('nominatim_search')?.urlTemplate || 'https://nominatim.openstreetmap.org/search?q={query}&format=jsonv2&limit=5';
     const url = `${tpl.replace('{query}', encodeURIComponent(query))}&addressdetails=1&accept-language=${use('i18n').lang()}`;
-    const r = await throttled(() => use('net').fetchJSON(url, { layerId: CONSENT, timeout: 15000 }));
+    const r = await throttled(() => use('net').fetchJSON(url, { layerId: CONSENT, timeout: 15000, referrerPolicy: REFERRER }));
     if (!r.ok) return { ok: false, error: r.error };
     const items = (Array.isArray(r.data) ? r.data : []).map((x) => ({
       lat: Number(x.lat), lon: Number(x.lon),
@@ -75,7 +77,7 @@ P.define('map-geo', (use) => {
     if (memo.has(key)) return memo.get(key);
     const tpl = api('nominatim_reverse')?.urlTemplate || 'https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lon}&format=jsonv2&zoom=10';
     const url = `${tpl.replace('{lat}', la).replace('{lon}', lo)}&accept-language=${use('i18n').lang()}`;
-    const r = await throttled(() => use('net').fetchJSON(url, { layerId: CONSENT, timeout: 15000 }));
+    const r = await throttled(() => use('net').fetchJSON(url, { layerId: CONSENT, timeout: 15000, referrerPolicy: REFERRER }));
     if (!r.ok || !r.data || r.data.error) return { ok: false, error: r.error || { kind: 'http' } };
     const out = {
       ok: true,
@@ -103,7 +105,7 @@ P.define('map-geo', (use) => {
   function save({ lat, lon, label, countryCode }) {
     const loc = {
       lat: roundCoord(lat), lon: roundCoord(lon),
-      label: util.stripText(label || '', 140) || `${roundCoord(lat)}, ${roundCoord(lon)}`,
+      label: util.stripText(label || '', 140) || util.fmtCoords(lat, lon),
       countryCode: countryCode || null,
       setAt: new Date().toISOString(),
     };
@@ -115,7 +117,7 @@ P.define('map-geo', (use) => {
   }
 
   function setCompare({ lat, lon, label }) {
-    const loc = { lat: roundCoord(lat), lon: roundCoord(lon), label: util.stripText(label || '', 140) || `${roundCoord(lat)}, ${roundCoord(lon)}` };
+    const loc = { lat: roundCoord(lat), lon: roundCoord(lon), label: util.stripText(label || '', 140) || util.fmtCoords(lat, lon) };
     store.update((s) => {
       s.location.compare = loc;
     });

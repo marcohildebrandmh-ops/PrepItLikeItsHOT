@@ -165,7 +165,7 @@ P.define('onboarding', (use) => {
     if (wait > 0) await sleep(wait);
     lastQueryAt = Date.now();
     const url = `${NOMINATIM}?format=jsonv2&q=${encodeURIComponent(q)}&limit=5&addressdetails=1&accept-language=${encodeURIComponent(i18n.lang())}`;
-    const res = await net().fetchJSON(url, { timeout: 12000 });
+    const res = await net().fetchJSON(url, { timeout: 12000, layerId: 'nominatim', referrerPolicy: 'strict-origin-when-cross-origin' });
     if (!res.ok) return { error: res.error };
     const list = Array.isArray(res.data) ? res.data : [];
     return {
@@ -578,7 +578,7 @@ P.define('onboarding', (use) => {
       if (!session || session.draft !== d) return;
       const lat = util.round(pos.coords.latitude, 4);
       const lon = util.round(pos.coords.longitude, 4);
-      const label = t('onboarding.location.deviceLabel', { lat: util.fmtNumber(lat, { maximumFractionDigits: 3 }), lon: util.fmtNumber(lon, { maximumFractionDigits: 3 }) });
+      const label = t('onboarding.location.deviceLabel', { coords: util.fmtCoords(lat, lon, 3) });
       saveLocation({ lat, lon, label, countryCode: store.get().settings.country || null });
       d.results = null;
       d.message = { level: 'ok', text: t('onboarding.location.savedMsg', { place: label }) };

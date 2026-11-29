@@ -211,7 +211,6 @@
 .risk-sub .acc-badge .status { font-size: var(--fs-xs); }
 
 .risk-sub-body > * + *,
-.risk-how > * + * { margin-top: var(--s-4); }
 
 .risk-sub-lede { max-width: var(--measure); color: var(--ink-2); }
 

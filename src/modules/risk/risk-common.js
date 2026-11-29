@@ -131,17 +131,8 @@ P.define('risk-common', (use) => {
     return pts.map(([x, y]) => `${fmtNumber(x)} → ${fmtIndex(y)}`).join(' · ');
   }
 
-  // Same markup as ui.howCalculated, but never passes empty sections (null) to the accordion body.
-  function how({ id, title, formula = [], inputs = [], sources = [] } = {}) {
-    return ui.accordion({
-      id, title: title || t('common.howCalculated'), icon: 'scale', cls: 'how', level: 4,
-      body: () => h('div', { class: 'risk-how' },
-        formula.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.formula')), h('ol', { class: 'how-formula' }, formula.map((f) => h('li', null, f)))) : null,
-        inputs.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.inputs')),
-          h('table', { class: 'how-inputs' }, h('tbody', null, inputs.map(([k, v]) => h('tr', null, h('th', { scope: 'row' }, k), h('td', null, v)))))) : null,
-        sources.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.sources')),
-          h('ul', { class: 'how-sources' }, sources.map((src) => h('li', null, ui.externalLink(src.url, src.title))))) : null),
-    });
+  function how(opts) {
+    return ui.howCalculated(opts);
   }
 
   function download(prefix, obj) {
@@ -163,16 +154,12 @@ P.define('risk-common', (use) => {
     };
   }
 
-  function fmtCoord(v) {
-    return fmtNumber(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
-
   function locationLine(loc) {
     if (!loc) return null;
     return h('span', { class: 'risk-loc' },
       ui.icon('map-pin', { size: 16 }),
       h('span', { class: 'risk-loc-label' }, loc.label || t('risk.location.unnamed')),
-      h('span', { class: 'risk-loc-coords mono' }, `${fmtCoord(loc.lat)}, ${fmtCoord(loc.lon)}`));
+      h('span', { class: 'risk-loc-coords mono' }, util.fmtCoords(loc.lat, loc.lon)));
   }
 
   function errorNotes(errors = []) {
@@ -187,6 +174,6 @@ P.define('risk-common', (use) => {
   return {
     SUB_ICONS, SCENARIO_ICONS, bandStatus, bandLabel, bandChip, fmtIndex, factorValue, effectEl, rangeBar,
     coverage, note, how, scenarioPicker, setScenario, weightTable, curveText, download, exportEnvelope, locationLine,
-    fmtCoord, errorNotes,
+    errorNotes,
   };
 });

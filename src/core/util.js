@@ -204,6 +204,13 @@ P.define('util', (use) => {
     return unitFmt(kg, 'kilogram', kg < 10 ? 1 : 0);
   }
 
+  function fmtCoords(lat, lon, digits = 2) {
+    const la = Number(lat);
+    const lo = Number(lon);
+    if (lat == null || lon == null || !Number.isFinite(la) || !Number.isFinite(lo)) return '–';
+    return `${la.toFixed(digits)}, ${lo.toFixed(digits)}`;
+  }
+
   function stripText(s, max = 240) {
     const text = String(s ?? '').replace(/\s+/g, ' ').trim();
     if (text.length <= max) return text;
@@ -213,6 +220,6 @@ P.define('util', (use) => {
   return {
     h, clear, uid, debounce, haversine, bearing, compass, compassLabel, clamp, round,
     daysUntil, todayISO, parseDate, sanitizeUrl, fmtNumber, fmtDate, fmtAge,
-    fmtDistance, fmtVolume, fmtMass, stripText,
+    fmtDistance, fmtVolume, fmtMass, fmtCoords, stripText,
   };
 });
