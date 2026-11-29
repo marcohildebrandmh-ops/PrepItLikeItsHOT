@@ -1,0 +1,210 @@
+{
+  "mirrors": {
+    "title": "Overpass servers (OpenStreetMap queries)",
+    "lede": "The infrastructure and military layers query OpenStreetMap through a public Overpass server. Servers are tried in the order shown; if one fails or is busy, the next enabled one is used. Each server asks for your permission before its first request.",
+    "preferred": "Try first",
+    "preferredHint": "The server PREPPER contacts first. Only enabled servers are listed.",
+    "terms": "Terms",
+    "consented": "Permission given on {date}.",
+    "notConsented": "No permission given yet; you will be asked before the first request.",
+    "revoke": "Withdraw permission",
+    "privacy": "Every query tells the server which area you are interested in (centre rounded to about 1 km). Results are stored on this device so the lists keep working offline.",
+    "main": {
+      "operator": "FOSSGIS e.V., Germany"
+    },
+    "coffee": {
+      "operator": "private.coffee, community-run"
+    },
+    "vk": {
+      "operator": "VK / Mail.ru, Russia",
+      "note": "Operated by VK (Mail.ru) in Russia. It was the most reliable server in our tests, but the area you query would be sent to a company in Russia. Off unless you turn it on.",
+      "confirmTitle": "Use the server operated in Russia?",
+      "confirmYes": "Turn on"
+    }
+  },
+  "errors": {
+    "nomirror": "No Overpass server is enabled. Turn one on under Settings > Layers.",
+    "overpass": "The Overpass server stopped the query (timeout or overload). Try again later or pick a smaller radius.",
+    "nolocation": "Save a location first."
+  },
+  "consent": {
+    "dataSent": "The area you query: a circle around your saved location (centre rounded to about 1 km) and the kinds of places requested. No name, account or other personal data."
+  },
+  "kinds": {
+    "hospital": "Hospital",
+    "pharmacy": "Pharmacy",
+    "fire": "Fire station",
+    "police": "Police",
+    "shelter": "Civil-protection point",
+    "fuel": "Fuel station",
+    "supermarket": "Supermarket",
+    "water": "Water point",
+    "military": "Military site",
+    "nuclear": "Nuclear power plant",
+    "dam": "Dam",
+    "substation": "High-voltage substation",
+    "airport": "Airport",
+    "port": "Port",
+    "rail": "Railway station",
+    "chemical": "Chemical industry"
+  },
+  "sub": {
+    "assembly": "Assembly point",
+    "helpPoint": "Disaster help point",
+    "publicShelter": "Public shelter",
+    "spring": "Spring (untreated)",
+    "well": "Well (untreated)",
+    "emergencyWater": "Emergency drinking water",
+    "tap": "Drinking water"
+  },
+  "unnamed": "Unnamed site",
+  "operator": "Operator: {operator}",
+  "fromHome": "{distance} {dir} of your saved location",
+  "dirLabel": "{distance}, direction {dir}",
+  "showOnMap": "Show on map",
+  "via": "via {mirror}",
+  "fetchedAgo": "fetched {age}",
+  "radius": "Radius",
+  "load": "Load list",
+  "showAll": "Show all {count}",
+  "layer": {
+    "infra": {
+      "label": "Infrastructure",
+      "note": "Hospitals, pharmacies, emergency services, civil-protection points, water, fuel, food shops and critical infrastructure from OpenStreetMap. Unverified: call ahead in an emergency."
+    },
+    "military": {
+      "label": "Military sites",
+      "note": "Publicly mapped military sites from OpenStreetMap for situational awareness. Not shelters; do not enter. Incomplete and unverified."
+    }
+  },
+  "status": {
+    "noData": "Not loaded",
+    "count_one": "{count} place",
+    "count_other": "{count} places",
+    "sites_one": "{count} site",
+    "sites_other": "{count} sites"
+  },
+  "notes": {
+    "label": "Important notes",
+    "notShelter": "Military sites are not shelters. Entering them is prohibited and dangerous unless officials explicitly direct you there. Official shelters, hospitals and civil-protection points are separate layers.",
+    "incomplete": "OpenStreetMap is incomplete and unverified; the absence of a site does not mean there is none; presence is not a statement about threat.",
+    "photo": "Rules on photographing military sites differ by country."
+  },
+  "legal": {
+    "generic": "Photographing or filming military installations is a criminal offence in many countries. Follow local signs and never fly drones near them.",
+    "partial": "(partially verified)",
+    "source": "Legal text",
+    "DE": "Under § 109g StGB, making or passing on images or descriptions of military installations is an offence if it endangers national security or the troops. Do not photograph sites or fly drones near them, and check the current wording of the law.",
+    "US": "18 U.S.C. § 795 makes it unlawful to photograph, sketch or map designated vital military installations or equipment without the commanding officer's permission; § 797 covers publishing such images.",
+    "GB": "Under the National Security Act 2023 (s. 4), inspecting a prohibited place, including photographing it or using a drone, for a purpose prejudicial to the UK's safety or interests is an offence carrying up to 14 years.",
+    "CH": "Art. 329 of the Swiss Criminal Code makes it an offence to enter military restricted areas without authorisation, to depict military installations or objects, or to publish such images.",
+    "PL": "Under Art. 616a of the Homeland Defence Act, photographing or filming facilities marked with a no-photography sign is prohibited without a permit; penalties include arrest or a fine and confiscation of the camera, phone or drone.",
+    "FR": "No general ban on photographing from public space was found, but entering protected defence zones without authorisation is an offence (Code pénal art. 413-7), aerial photography is banned over designated zones, and on-site no-photography signs apply.",
+    "ES": "Military installations are surrounded by security zones with restrictions under military authority (Ley 8/1975, RD 689/1978). No explicit photography clause was found, but on-site no-photography signs and the rules on classified defence information apply."
+  },
+  "military": {
+    "kicker": "Situational awareness",
+    "title": "Publicly mapped military sites",
+    "purpose": "For planning only: which publicly mapped military sites lie near your saved location, to plan evacuation routes, inform the strategic-target proximity part of the resilience index and give context to the blast estimator. Only name, type and operator (where mapped) are shown.",
+    "listLabel": "Military sites, nearest first",
+    "count_one": "{count} site within {radius}",
+    "count_other": "{count} sites within {radius}",
+    "emptyTitle": "No publicly mapped sites within {radius}",
+    "emptyText": "This does not mean there are none: OpenStreetMap is incomplete and some sites are deliberately not mapped.",
+    "customSource": "Your source: {source}",
+    "types": {
+      "base": "Military base",
+      "barracks": "Barracks",
+      "airfield": "Military airfield",
+      "naval_base": "Naval base",
+      "range": "Firing range",
+      "training_area": "Training area",
+      "area": "Military area"
+    }
+  },
+  "wikidata": {
+    "toggle": "Show encyclopedic context (Wikidata)",
+    "hint": "Adds entries from Wikidata for your country. Only the country is sent, not your coordinates.",
+    "label": "Historic/encyclopedic context, may include closed sites.",
+    "title": "Encyclopedic context",
+    "entry": "Wikidata entry",
+    "none": "No Wikidata entries within {radius}.",
+    "notLoaded": "Not loaded yet. Switch the option off and on again to retry.",
+    "noCountry": "Set your country in Settings to use this option; it is available for a list of European countries, the US, Canada and Australia.",
+    "provider": "Wikidata Query Service (Wikimedia Foundation)",
+    "dataSent": "Your country (for example Germany) and the type of entries requested. No coordinates.",
+    "attribution": "Data from Wikidata (CC0)"
+  },
+  "byo": {
+    "title": "Your own sources",
+    "source_one": "{label}: {count} entry within the radius",
+    "source_other": "{label}: {count} entries within the radius",
+    "load": "Load your source"
+  },
+  "noLocation": {
+    "title": "No saved location",
+    "text": "Save your home location on the map to list nearby places by distance and direction.",
+    "action": "Set location"
+  },
+  "state": {
+    "loading": "Loading from OpenStreetMap…",
+    "offline": "Offline. Showing the list saved {age}.",
+    "staleError": "Showing the list saved {age}. Update failed: {error}",
+    "offlineReady": "list available offline, fetched {age}",
+    "offlineEmpty": "You are offline and nothing has been saved for this radius yet.",
+    "idle": "Nothing loaded yet. Loading sends the area around your saved location to an Overpass server; you will be asked first."
+  },
+  "civil": {
+    "kicker": "Nearby",
+    "title": "Nearest essential places",
+    "lede": "The nearest hospital, pharmacy, civil-protection point, water and other essentials from OpenStreetMap, with distance and direction from your saved location. Lists are saved for offline use.",
+    "essentials": "Essentials",
+    "strategic": "Critical infrastructure",
+    "noneWithin": "None mapped within {radius}",
+    "within_one": "{count} within {radius}",
+    "within_other": "{count} within {radius}",
+    "count_one": "{count} place loaded",
+    "count_other": "{count} places loaded",
+    "shelterTags": "Civil-protection points use only OpenStreetMap tags for designated points: emergency=assembly_point, emergency=disaster_help_point and amenity=shelter with shelter_type=bomb_shelter. Bus and weather shelters and historic bunkers are excluded; follow official instructions on which shelters are open.",
+    "waterNote": "Water points include taps, wells and springs; treat water from wells and springs as untreated unless it is signposted as drinking water."
+  },
+  "search": {
+    "notLoaded": "Not loaded yet. Open the layer list to load nearby places.",
+    "titles": {
+      "hospital": "Nearest hospital",
+      "pharmacy": "Nearest pharmacy",
+      "fire": "Nearest fire station",
+      "police": "Nearest police station",
+      "shelter": "Nearest civil-protection point",
+      "fuel": "Nearest fuel station",
+      "supermarket": "Nearest supermarket",
+      "water": "Nearest water point",
+      "military": "Nearest military site",
+      "nuclear": "Nearest nuclear power plant",
+      "dam": "Nearest dam",
+      "substation": "Nearest high-voltage substation",
+      "airport": "Nearest airport",
+      "port": "Nearest port",
+      "rail": "Nearest railway station",
+      "chemical": "Nearest chemical plant"
+    },
+    "keywords": {
+      "hospital": "hospital clinic emergency room doctor medical",
+      "pharmacy": "pharmacy chemist drugstore medicine",
+      "fire": "fire station brigade firefighters",
+      "police": "police station cops",
+      "shelter": "shelter assembly point bunker civil protection emergency",
+      "fuel": "fuel petrol gas station diesel",
+      "supermarket": "supermarket food shop grocery store",
+      "water": "water drinking well spring tap pump",
+      "military": "military base barracks army airfield",
+      "nuclear": "nuclear power plant reactor atomic",
+      "dam": "dam reservoir",
+      "substation": "substation power grid electricity",
+      "airport": "airport airfield aerodrome flights",
+      "port": "port harbour harbor shipping",
+      "rail": "railway train station rail",
+      "chemical": "chemical plant industry factory"
+    }
+  }
+}

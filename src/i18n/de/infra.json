@@ -1,0 +1,210 @@
+{
+  "mirrors": {
+    "title": "Overpass-Server (OpenStreetMap-Abfragen)",
+    "lede": "Die Ebenen Infrastruktur und Militär fragen OpenStreetMap über einen öffentlichen Overpass-Server ab. Die Server werden in der angezeigten Reihenfolge versucht; fällt einer aus oder ist überlastet, wird der nächste aktivierte genutzt. Vor der ersten Anfrage fragt jeder Server um Ihre Erlaubnis.",
+    "preferred": "Zuerst versuchen",
+    "preferredHint": "Der Server, den PREPPER zuerst kontaktiert. Es werden nur aktivierte Server angezeigt.",
+    "terms": "Nutzungsbedingungen",
+    "consented": "Erlaubnis erteilt am {date}.",
+    "notConsented": "Noch keine Erlaubnis erteilt; Sie werden vor der ersten Anfrage gefragt.",
+    "revoke": "Erlaubnis widerrufen",
+    "privacy": "Jede Abfrage teilt dem Server mit, für welches Gebiet Sie sich interessieren (Mittelpunkt auf etwa 1 km gerundet). Ergebnisse werden auf diesem Gerät gespeichert, damit die Listen auch offline funktionieren.",
+    "main": {
+      "operator": "FOSSGIS e.V., Deutschland"
+    },
+    "coffee": {
+      "operator": "private.coffee, Community-Projekt"
+    },
+    "vk": {
+      "operator": "VK / Mail.ru, Russland",
+      "note": "Betrieben von VK (Mail.ru) in Russland. In unseren Tests war dieser Server am zuverlässigsten, aber das abgefragte Gebiet würde an ein Unternehmen in Russland gesendet. Ausgeschaltet, solange Sie ihn nicht einschalten.",
+      "confirmTitle": "Den in Russland betriebenen Server verwenden?",
+      "confirmYes": "Einschalten"
+    }
+  },
+  "errors": {
+    "nomirror": "Kein Overpass-Server ist aktiviert. Schalten Sie unter Einstellungen > Ebenen einen ein.",
+    "overpass": "Der Overpass-Server hat die Abfrage abgebrochen (Zeitüberschreitung oder Überlastung). Versuchen Sie es später erneut oder wählen Sie einen kleineren Radius.",
+    "nolocation": "Speichern Sie zuerst einen Standort."
+  },
+  "consent": {
+    "dataSent": "Das abgefragte Gebiet: ein Kreis um Ihren gespeicherten Standort (Mittelpunkt auf etwa 1 km gerundet) und die gesuchten Arten von Orten. Kein Name, kein Konto, keine sonstigen persönlichen Daten."
+  },
+  "kinds": {
+    "hospital": "Krankenhaus",
+    "pharmacy": "Apotheke",
+    "fire": "Feuerwache",
+    "police": "Polizei",
+    "shelter": "Bevölkerungsschutz-Punkt",
+    "fuel": "Tankstelle",
+    "supermarket": "Supermarkt",
+    "water": "Wasserstelle",
+    "military": "Militärischer Standort",
+    "nuclear": "Kernkraftwerk",
+    "dam": "Staudamm",
+    "substation": "Umspannwerk (Hochspannung)",
+    "airport": "Flughafen",
+    "port": "Hafen",
+    "rail": "Bahnhof",
+    "chemical": "Chemieindustrie"
+  },
+  "sub": {
+    "assembly": "Sammelplatz",
+    "helpPoint": "Notfalltreffpunkt",
+    "publicShelter": "Öffentlicher Schutzraum",
+    "spring": "Quelle (unbehandelt)",
+    "well": "Brunnen (unbehandelt)",
+    "emergencyWater": "Notfall-Trinkwasser",
+    "tap": "Trinkwasser"
+  },
+  "unnamed": "Unbenannter Standort",
+  "operator": "Betreiber: {operator}",
+  "fromHome": "{distance} {dir} Ihres gespeicherten Standorts",
+  "dirLabel": "{distance}, Richtung {dir}",
+  "showOnMap": "Auf der Karte zeigen",
+  "via": "über {mirror}",
+  "fetchedAgo": "abgerufen {age}",
+  "radius": "Radius",
+  "load": "Liste laden",
+  "showAll": "Alle {count} anzeigen",
+  "layer": {
+    "infra": {
+      "label": "Infrastruktur",
+      "note": "Krankenhäuser, Apotheken, Rettungsdienste, Bevölkerungsschutz-Punkte, Wasser, Tankstellen, Lebensmittelläden und kritische Infrastruktur aus OpenStreetMap. Ungeprüft: Rufen Sie im Notfall vorher an."
+    },
+    "military": {
+      "label": "Militärische Standorte",
+      "note": "Öffentlich kartierte militärische Standorte aus OpenStreetMap zur Lageeinschätzung. Keine Schutzräume; nicht betreten. Unvollständig und ungeprüft."
+    }
+  },
+  "status": {
+    "noData": "Nicht geladen",
+    "count_one": "{count} Ort",
+    "count_other": "{count} Orte",
+    "sites_one": "{count} Standort",
+    "sites_other": "{count} Standorte"
+  },
+  "notes": {
+    "label": "Wichtige Hinweise",
+    "notShelter": "Militärische Standorte sind keine Schutzräume. Das Betreten ist verboten und gefährlich, sofern Behörden Sie nicht ausdrücklich dorthin leiten. Offizielle Schutzräume, Krankenhäuser und Bevölkerungsschutz-Punkte sind eigene Ebenen.",
+    "incomplete": "OpenStreetMap ist unvollständig und ungeprüft; fehlt ein Standort, heißt das nicht, dass es keinen gibt; ein eingetragener Standort ist keine Aussage über eine Bedrohung.",
+    "photo": "Die Regeln zum Fotografieren militärischer Anlagen unterscheiden sich von Land zu Land."
+  },
+  "legal": {
+    "generic": "Das Fotografieren oder Filmen militärischer Anlagen ist in vielen Ländern strafbar. Beachten Sie Schilder vor Ort und lassen Sie keine Drohnen in ihrer Nähe fliegen.",
+    "partial": "(teilweise geprüft)",
+    "source": "Gesetzestext",
+    "DE": "Nach § 109g StGB ist es strafbar, Abbildungen oder Beschreibungen militärischer Anlagen anzufertigen oder weiterzugeben, wenn dadurch die Sicherheit der Bundesrepublik oder die Schlagkraft der Truppe gefährdet wird. Fotografieren Sie keine Anlagen, fliegen Sie keine Drohnen in ihrer Nähe und prüfen Sie die aktuelle Fassung des Gesetzes.",
+    "US": "Nach 18 U.S.C. § 795 ist es verboten, ausgewiesene wichtige militärische Anlagen oder Ausrüstung ohne Erlaubnis des Kommandanten zu fotografieren, zu skizzieren oder zu kartieren; § 797 betrifft die Veröffentlichung solcher Bilder.",
+    "GB": "Nach dem National Security Act 2023 (s. 4) ist es strafbar, einen „prohibited place“ zu einem für die Sicherheit oder Interessen des Vereinigten Königreichs schädlichen Zweck zu inspizieren, auch durch Fotografieren oder mit einer Drohne; bis zu 14 Jahre Haft.",
+    "CH": "Nach Art. 329 StGB ist es strafbar, militärische Sperrgebiete unberechtigt zu betreten, militärische Anlagen oder Gegenstände abzubilden oder solche Abbildungen zu veröffentlichen.",
+    "PL": "Nach Art. 616a des Gesetzes über die Verteidigung des Vaterlandes ist das Fotografieren oder Filmen von Objekten mit Fotografierverbotsschild ohne Genehmigung verboten; es drohen Arrest oder Geldstrafe und die Einziehung von Kamera, Telefon oder Drohne.",
+    "FR": "Ein allgemeines Fotografierverbot vom öffentlichen Raum aus wurde nicht gefunden, aber das unbefugte Betreten geschützter Verteidigungszonen ist strafbar (Code pénal Art. 413-7), Luftaufnahmen über ausgewiesenen Zonen sind verboten, und Fotografierverbotsschilder vor Ort gelten.",
+    "ES": "Militärische Anlagen sind von Sicherheitszonen mit Beschränkungen unter militärischer Aufsicht umgeben (Ley 8/1975, RD 689/1978). Eine ausdrückliche Fotografierklausel wurde nicht gefunden, aber Fotografierverbotsschilder vor Ort und die Regeln zu geheimen Verteidigungsinformationen gelten."
+  },
+  "military": {
+    "kicker": "Lageeinschätzung",
+    "title": "Öffentlich kartierte militärische Standorte",
+    "purpose": "Nur zur Planung: welche öffentlich kartierten militärischen Standorte in der Nähe Ihres gespeicherten Standorts liegen, um Evakuierungswege zu planen, den Teilwert „Nähe zu strategischen Zielen“ im Resilienz-Index zu stützen und dem Druckwellen-Rechner Kontext zu geben. Angezeigt werden nur Name, Art und Betreiber (soweit eingetragen).",
+    "listLabel": "Militärische Standorte, nächste zuerst",
+    "count_one": "{count} Standort im Umkreis von {radius}",
+    "count_other": "{count} Standorte im Umkreis von {radius}",
+    "emptyTitle": "Keine öffentlich kartierten Standorte im Umkreis von {radius}",
+    "emptyText": "Das heißt nicht, dass es keine gibt: OpenStreetMap ist unvollständig, und manche Standorte werden bewusst nicht eingetragen.",
+    "customSource": "Ihre Quelle: {source}",
+    "types": {
+      "base": "Militärstützpunkt",
+      "barracks": "Kaserne",
+      "airfield": "Militärflugplatz",
+      "naval_base": "Marinestützpunkt",
+      "range": "Schießplatz",
+      "training_area": "Truppenübungsplatz",
+      "area": "Militärisches Gelände"
+    }
+  },
+  "wikidata": {
+    "toggle": "Enzyklopädischen Kontext anzeigen (Wikidata)",
+    "hint": "Ergänzt Einträge aus Wikidata für Ihr Land. Gesendet wird nur das Land, nicht Ihre Koordinaten.",
+    "label": "Historischer/enzyklopädischer Kontext, kann geschlossene Standorte enthalten.",
+    "title": "Enzyklopädischer Kontext",
+    "entry": "Wikidata-Eintrag",
+    "none": "Keine Wikidata-Einträge im Umkreis von {radius}.",
+    "notLoaded": "Noch nicht geladen. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen.",
+    "noCountry": "Legen Sie in den Einstellungen Ihr Land fest, um diese Option zu nutzen; sie ist für eine Reihe europäischer Länder, die USA, Kanada und Australien verfügbar.",
+    "provider": "Wikidata Query Service (Wikimedia Foundation)",
+    "dataSent": "Ihr Land (zum Beispiel Deutschland) und die Art der gesuchten Einträge. Keine Koordinaten.",
+    "attribution": "Daten von Wikidata (CC0)"
+  },
+  "byo": {
+    "title": "Eigene Quellen",
+    "source_one": "{label}: {count} Eintrag im Radius",
+    "source_other": "{label}: {count} Einträge im Radius",
+    "load": "Eigene Quelle laden"
+  },
+  "noLocation": {
+    "title": "Kein gespeicherter Standort",
+    "text": "Speichern Sie Ihren Wohnort auf der Karte, um Orte in der Nähe nach Entfernung und Richtung aufzulisten.",
+    "action": "Standort festlegen"
+  },
+  "state": {
+    "loading": "Wird aus OpenStreetMap geladen …",
+    "offline": "Offline. Angezeigt wird die gespeicherte Liste (abgerufen {age}).",
+    "staleError": "Angezeigt wird die gespeicherte Liste (abgerufen {age}). Aktualisierung fehlgeschlagen: {error}",
+    "offlineReady": "Liste offline verfügbar, abgerufen {age}",
+    "offlineEmpty": "Sie sind offline, und für diesen Radius ist noch nichts gespeichert.",
+    "idle": "Noch nichts geladen. Beim Laden wird das Gebiet um Ihren gespeicherten Standort an einen Overpass-Server gesendet; Sie werden vorher gefragt."
+  },
+  "civil": {
+    "kicker": "In der Nähe",
+    "title": "Nächstgelegene wichtige Orte",
+    "lede": "Das nächste Krankenhaus, die nächste Apotheke, der nächste Bevölkerungsschutz-Punkt, Wasser und weitere wichtige Orte aus OpenStreetMap, mit Entfernung und Richtung von Ihrem gespeicherten Standort. Die Listen werden für die Offline-Nutzung gespeichert.",
+    "essentials": "Grundversorgung",
+    "strategic": "Kritische Infrastruktur",
+    "noneWithin": "Keine im Umkreis von {radius} eingetragen",
+    "within_one": "{count} im Umkreis von {radius}",
+    "within_other": "{count} im Umkreis von {radius}",
+    "count_one": "{count} Ort geladen",
+    "count_other": "{count} Orte geladen",
+    "shelterTags": "Bevölkerungsschutz-Punkte nutzen nur OpenStreetMap-Tags für ausgewiesene Punkte: emergency=assembly_point, emergency=disaster_help_point und amenity=shelter mit shelter_type=bomb_shelter. Bus- und Wetterunterstände sowie historische Bunker sind ausgeschlossen; folgen Sie den behördlichen Angaben, welche Schutzräume geöffnet sind.",
+    "waterNote": "Wasserstellen umfassen Zapfstellen, Brunnen und Quellen; behandeln Sie Wasser aus Brunnen und Quellen als unbehandelt, sofern es nicht als Trinkwasser ausgeschildert ist."
+  },
+  "search": {
+    "notLoaded": "Noch nicht geladen. Öffnen Sie die Ebenenliste, um Orte in der Nähe zu laden.",
+    "titles": {
+      "hospital": "Nächstes Krankenhaus",
+      "pharmacy": "Nächste Apotheke",
+      "fire": "Nächste Feuerwache",
+      "police": "Nächste Polizeidienststelle",
+      "shelter": "Nächster Bevölkerungsschutz-Punkt",
+      "fuel": "Nächste Tankstelle",
+      "supermarket": "Nächster Supermarkt",
+      "water": "Nächste Wasserstelle",
+      "military": "Nächster militärischer Standort",
+      "nuclear": "Nächstes Kernkraftwerk",
+      "dam": "Nächster Staudamm",
+      "substation": "Nächstes Umspannwerk",
+      "airport": "Nächster Flughafen",
+      "port": "Nächster Hafen",
+      "rail": "Nächster Bahnhof",
+      "chemical": "Nächstes Chemiewerk"
+    },
+    "keywords": {
+      "hospital": "krankenhaus klinik notaufnahme arzt spital",
+      "pharmacy": "apotheke medikamente",
+      "fire": "feuerwehr feuerwache",
+      "police": "polizei wache",
+      "shelter": "schutzraum sammelplatz bunker bevölkerungsschutz notfalltreffpunkt",
+      "fuel": "tankstelle benzin diesel sprit",
+      "supermarket": "supermarkt lebensmittel einkaufen laden",
+      "water": "wasser trinkwasser brunnen quelle pumpe",
+      "military": "militär kaserne bundeswehr stützpunkt flugplatz",
+      "nuclear": "kernkraftwerk atomkraftwerk akw reaktor",
+      "dam": "staudamm talsperre stausee",
+      "substation": "umspannwerk strom netz",
+      "airport": "flughafen flugplatz",
+      "port": "hafen schifffahrt",
+      "rail": "bahnhof zug bahn",
+      "chemical": "chemie chemiewerk industrie fabrik"
+    }
+  }
+}

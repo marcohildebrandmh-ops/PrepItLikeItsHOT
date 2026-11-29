@@ -1,0 +1,210 @@
+{
+  "mirrors": {
+    "title": "Serveurs Overpass (requêtes OpenStreetMap)",
+    "lede": "Les couches Infrastructures et Sites militaires interrogent OpenStreetMap via un serveur Overpass public. Les serveurs sont essayés dans l'ordre indiqué ; si l'un échoue ou est saturé, le suivant activé est utilisé. Chaque serveur demande votre autorisation avant sa première requête.",
+    "preferred": "Essayer en premier",
+    "preferredHint": "Le serveur que PREPPER contacte en premier. Seuls les serveurs activés sont proposés.",
+    "terms": "Conditions",
+    "consented": "Autorisation donnée le {date}.",
+    "notConsented": "Aucune autorisation pour l'instant ; elle vous sera demandée avant la première requête.",
+    "revoke": "Retirer l'autorisation",
+    "privacy": "Chaque requête indique au serveur la zone qui vous intéresse (centre arrondi à environ 1 km). Les résultats sont enregistrés sur cet appareil pour que les listes fonctionnent hors ligne.",
+    "main": {
+      "operator": "FOSSGIS e.V., Allemagne"
+    },
+    "coffee": {
+      "operator": "private.coffee, projet communautaire"
+    },
+    "vk": {
+      "operator": "VK / Mail.ru, Russie",
+      "note": "Exploité par VK (Mail.ru) en Russie. C'était le serveur le plus fiable lors de nos tests, mais la zone interrogée serait envoyée à une entreprise russe. Désactivé tant que vous ne l'activez pas.",
+      "confirmTitle": "Utiliser le serveur exploité en Russie ?",
+      "confirmYes": "Activer"
+    }
+  },
+  "errors": {
+    "nomirror": "Aucun serveur Overpass n'est activé. Activez-en un dans Réglages > Couches.",
+    "overpass": "Le serveur Overpass a interrompu la requête (délai dépassé ou surcharge). Réessayez plus tard ou choisissez un rayon plus petit.",
+    "nolocation": "Enregistrez d'abord un lieu."
+  },
+  "consent": {
+    "dataSent": "La zone interrogée : un cercle autour de votre lieu enregistré (centre arrondi à environ 1 km) et les types de lieux recherchés. Aucun nom, compte ni autre donnée personnelle."
+  },
+  "kinds": {
+    "hospital": "Hôpital",
+    "pharmacy": "Pharmacie",
+    "fire": "Caserne de pompiers",
+    "police": "Police",
+    "shelter": "Point de protection civile",
+    "fuel": "Station-service",
+    "supermarket": "Supermarché",
+    "water": "Point d'eau",
+    "military": "Site militaire",
+    "nuclear": "Centrale nucléaire",
+    "dam": "Barrage",
+    "substation": "Poste électrique haute tension",
+    "airport": "Aéroport",
+    "port": "Port",
+    "rail": "Gare ferroviaire",
+    "chemical": "Industrie chimique"
+  },
+  "sub": {
+    "assembly": "Point de rassemblement",
+    "helpPoint": "Point d'aide en cas de catastrophe",
+    "publicShelter": "Abri public",
+    "spring": "Source (eau non traitée)",
+    "well": "Puits (eau non traitée)",
+    "emergencyWater": "Eau potable de secours",
+    "tap": "Eau potable"
+  },
+  "unnamed": "Site sans nom",
+  "operator": "Exploitant : {operator}",
+  "fromHome": "{distance} {dir} de votre lieu enregistré",
+  "dirLabel": "{distance}, direction {dir}",
+  "showOnMap": "Afficher sur la carte",
+  "via": "via {mirror}",
+  "fetchedAgo": "récupéré {age}",
+  "radius": "Rayon",
+  "load": "Charger la liste",
+  "showAll": "Tout afficher ({count})",
+  "layer": {
+    "infra": {
+      "label": "Infrastructures",
+      "note": "Hôpitaux, pharmacies, services de secours, points de protection civile, eau, carburant, magasins d'alimentation et infrastructures critiques issus d'OpenStreetMap. Non vérifié : appelez avant de vous déplacer en cas d'urgence."
+    },
+    "military": {
+      "label": "Sites militaires",
+      "note": "Sites militaires cartographiés publiquement dans OpenStreetMap, pour la connaissance de la situation. Ce ne sont pas des abris ; n'y entrez pas. Incomplet et non vérifié."
+    }
+  },
+  "status": {
+    "noData": "Non chargé",
+    "count_one": "{count} lieu",
+    "count_other": "{count} lieux",
+    "sites_one": "{count} site",
+    "sites_other": "{count} sites"
+  },
+  "notes": {
+    "label": "Remarques importantes",
+    "notShelter": "Les sites militaires ne sont pas des abris. Y entrer est interdit et dangereux, sauf si les autorités vous y dirigent explicitement. Les abris officiels, les hôpitaux et les points de protection civile sont des couches distinctes.",
+    "incomplete": "OpenStreetMap est incomplet et non vérifié ; l'absence d'un site ne signifie pas qu'il n'y en a pas ; sa présence n'est pas une indication de menace.",
+    "photo": "Les règles sur la photographie des sites militaires varient selon les pays."
+  },
+  "legal": {
+    "generic": "Photographier ou filmer des installations militaires est une infraction pénale dans de nombreux pays. Respectez les panneaux sur place et ne faites jamais voler de drone à proximité.",
+    "partial": "(partiellement vérifié)",
+    "source": "Texte de loi",
+    "DE": "Selon le § 109g du code pénal allemand (StGB), réaliser ou transmettre des images ou descriptions d'installations militaires est une infraction si cela met en danger la sécurité nationale ou les troupes. Ne photographiez pas les sites, ne faites pas voler de drone à proximité et vérifiez la version en vigueur de la loi.",
+    "US": "Le 18 U.S.C. § 795 interdit de photographier, dessiner ou cartographier des installations ou équipements militaires vitaux désignés sans l'autorisation du commandant ; le § 797 vise la publication de telles images.",
+    "GB": "Selon le National Security Act 2023 (art. 4), inspecter un « prohibited place », y compris en le photographiant ou avec un drone, dans un but préjudiciable à la sécurité ou aux intérêts du Royaume-Uni est une infraction passible de 14 ans d'emprisonnement.",
+    "CH": "L'art. 329 du Code pénal suisse punit le fait de pénétrer sans autorisation dans des zones militaires interdites, de représenter des installations ou objets militaires ou de publier de telles images.",
+    "PL": "Selon l'art. 616a de la loi sur la défense de la patrie, photographier ou filmer des installations signalées par un panneau d'interdiction est interdit sans autorisation ; les sanctions comprennent l'arrêt ou une amende et la confiscation de l'appareil photo, du téléphone ou du drone.",
+    "FR": "Aucune interdiction générale de photographier depuis l'espace public n'a été trouvée, mais pénétrer sans autorisation dans une zone protégée de défense est une infraction (Code pénal art. 413-7), la prise de vue aérienne est interdite au-dessus de zones désignées et les panneaux d'interdiction sur place s'appliquent.",
+    "ES": "Les installations militaires sont entourées de zones de sécurité soumises à des restrictions sous autorité militaire (Ley 8/1975, RD 689/1978). Aucune clause explicite sur la photographie n'a été trouvée, mais les panneaux d'interdiction sur place et les règles sur les informations de défense classifiées s'appliquent."
+  },
+  "military": {
+    "kicker": "Connaissance de la situation",
+    "title": "Sites militaires cartographiés publiquement",
+    "purpose": "Uniquement pour la planification : quels sites militaires cartographiés publiquement se trouvent près de votre lieu enregistré, afin de planifier des itinéraires d'évacuation, d'alimenter le sous-score « proximité de cibles stratégiques » de l'indice de résilience et de donner du contexte au calculateur d'effets de souffle. Seuls le nom, le type et l'exploitant (s'il est renseigné) sont affichés.",
+    "listLabel": "Sites militaires, du plus proche au plus éloigné",
+    "count_one": "{count} site dans un rayon de {radius}",
+    "count_other": "{count} sites dans un rayon de {radius}",
+    "emptyTitle": "Aucun site cartographié publiquement dans un rayon de {radius}",
+    "emptyText": "Cela ne veut pas dire qu'il n'y en a pas : OpenStreetMap est incomplet et certains sites ne sont volontairement pas cartographiés.",
+    "customSource": "Votre source : {source}",
+    "types": {
+      "base": "Base militaire",
+      "barracks": "Caserne",
+      "airfield": "Aérodrome militaire",
+      "naval_base": "Base navale",
+      "range": "Champ de tir",
+      "training_area": "Terrain d'entraînement",
+      "area": "Zone militaire"
+    }
+  },
+  "wikidata": {
+    "toggle": "Afficher le contexte encyclopédique (Wikidata)",
+    "hint": "Ajoute des entrées Wikidata pour votre pays. Seul le pays est envoyé, pas vos coordonnées.",
+    "label": "Contexte historique/encyclopédique, peut inclure des sites fermés.",
+    "title": "Contexte encyclopédique",
+    "entry": "Entrée Wikidata",
+    "none": "Aucune entrée Wikidata dans un rayon de {radius}.",
+    "notLoaded": "Pas encore chargé. Désactivez puis réactivez l'option pour réessayer.",
+    "noCountry": "Indiquez votre pays dans les Réglages pour utiliser cette option ; elle est disponible pour plusieurs pays européens, les États-Unis, le Canada et l'Australie.",
+    "provider": "Wikidata Query Service (Wikimedia Foundation)",
+    "dataSent": "Votre pays (par exemple la France) et le type d'entrées recherchées. Aucune coordonnée.",
+    "attribution": "Données Wikidata (CC0)"
+  },
+  "byo": {
+    "title": "Vos propres sources",
+    "source_one": "{label} : {count} entrée dans le rayon",
+    "source_other": "{label} : {count} entrées dans le rayon",
+    "load": "Charger votre source"
+  },
+  "noLocation": {
+    "title": "Aucun lieu enregistré",
+    "text": "Enregistrez votre domicile sur la carte pour lister les lieux proches par distance et direction.",
+    "action": "Définir le lieu"
+  },
+  "state": {
+    "loading": "Chargement depuis OpenStreetMap…",
+    "offline": "Hors ligne. Affichage de la liste enregistrée {age}.",
+    "staleError": "Affichage de la liste enregistrée {age}. Échec de la mise à jour : {error}",
+    "offlineReady": "liste disponible hors ligne, récupérée {age}",
+    "offlineEmpty": "Vous êtes hors ligne et rien n'a encore été enregistré pour ce rayon.",
+    "idle": "Rien n'est encore chargé. Le chargement envoie la zone autour de votre lieu enregistré à un serveur Overpass ; votre accord vous sera demandé."
+  },
+  "civil": {
+    "kicker": "À proximité",
+    "title": "Lieux essentiels les plus proches",
+    "lede": "L'hôpital, la pharmacie, le point de protection civile, le point d'eau et les autres lieux essentiels les plus proches selon OpenStreetMap, avec distance et direction depuis votre lieu enregistré. Les listes sont conservées pour un usage hors ligne.",
+    "essentials": "Essentiels",
+    "strategic": "Infrastructures critiques",
+    "noneWithin": "Aucun cartographié dans un rayon de {radius}",
+    "within_one": "{count} dans un rayon de {radius}",
+    "within_other": "{count} dans un rayon de {radius}",
+    "count_one": "{count} lieu chargé",
+    "count_other": "{count} lieux chargés",
+    "shelterTags": "Les points de protection civile reposent uniquement sur les tags OpenStreetMap des points désignés : emergency=assembly_point, emergency=disaster_help_point et amenity=shelter avec shelter_type=bomb_shelter. Les abribus, abris météo et bunkers historiques sont exclus ; suivez les consignes officielles sur les abris ouverts.",
+    "waterNote": "Les points d'eau incluent robinets, puits et sources ; considérez l'eau des puits et des sources comme non traitée, sauf si elle est signalée comme potable."
+  },
+  "search": {
+    "notLoaded": "Pas encore chargé. Ouvrez la liste des couches pour charger les lieux proches.",
+    "titles": {
+      "hospital": "Hôpital le plus proche",
+      "pharmacy": "Pharmacie la plus proche",
+      "fire": "Caserne de pompiers la plus proche",
+      "police": "Poste de police le plus proche",
+      "shelter": "Point de protection civile le plus proche",
+      "fuel": "Station-service la plus proche",
+      "supermarket": "Supermarché le plus proche",
+      "water": "Point d'eau le plus proche",
+      "military": "Site militaire le plus proche",
+      "nuclear": "Centrale nucléaire la plus proche",
+      "dam": "Barrage le plus proche",
+      "substation": "Poste électrique le plus proche",
+      "airport": "Aéroport le plus proche",
+      "port": "Port le plus proche",
+      "rail": "Gare la plus proche",
+      "chemical": "Usine chimique la plus proche"
+    },
+    "keywords": {
+      "hospital": "hôpital clinique urgences médecin",
+      "pharmacy": "pharmacie médicaments",
+      "fire": "pompiers caserne",
+      "police": "police gendarmerie commissariat",
+      "shelter": "abri point de rassemblement bunker protection civile",
+      "fuel": "station-service essence carburant gazole",
+      "supermarket": "supermarché alimentation courses magasin épicerie",
+      "water": "eau potable puits source fontaine pompe",
+      "military": "militaire caserne base armée aérodrome",
+      "nuclear": "centrale nucléaire réacteur atomique",
+      "dam": "barrage retenue",
+      "substation": "poste électrique réseau électricité",
+      "airport": "aéroport aérodrome vols",
+      "port": "port maritime",
+      "rail": "gare train chemin de fer",
+      "chemical": "chimie usine chimique industrie"
+    }
+  }
+}
