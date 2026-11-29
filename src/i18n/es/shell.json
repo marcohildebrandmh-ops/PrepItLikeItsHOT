@@ -51,7 +51,7 @@
   "header": {
     "search": "Buscar e ir (Ctrl+K)",
     "searchShort": "Buscar",
-    "emergencyLabel": "Números de emergencia, emergencia general {number}",
+    "emergencyLabel": "{number}, números de emergencia",
     "language": "Idioma",
     "settings": "Ajustes",
     "toggleNav": "Expandir o contraer la navegación",
@@ -77,7 +77,61 @@
     "section": "Sección",
     "hintMove": "para moverte",
     "hintOpen": "para abrir",
-    "hintClose": "para cerrar"
+    "hintClose": "para cerrar",
+    "settings": {
+      "units": {
+        "title": "Unidades (métricas o imperiales)",
+        "keywords": "unidades métrico imperial litros galones kilos libras kilómetros millas"
+      },
+      "language": {
+        "title": "Idioma",
+        "keywords": "idioma español inglés alemán francés"
+      },
+      "country": {
+        "title": "País y números de emergencia",
+        "keywords": "país región emergencia recomendaciones oficiales"
+      },
+      "motion": {
+        "title": "Movimiento y animaciones",
+        "keywords": "movimiento animación reducir transiciones"
+      },
+      "ticker": {
+        "title": "Teletipo de noticias",
+        "keywords": "teletipo titulares noticias actualización"
+      },
+      "proxy": {
+        "title": "Proxy CORS",
+        "keywords": "cors proxy bloqueado proveedor"
+      },
+      "keys": {
+        "title": "Claves de API",
+        "keywords": "api claves token nasa firms donki"
+      },
+      "ai": {
+        "title": "Ajustes del análisis con IA",
+        "keywords": "ia inteligencia artificial proveedor modelo endpoint ocultación"
+      },
+      "feeds": {
+        "title": "Fuentes de noticias",
+        "keywords": "fuentes rss feed personalizado"
+      },
+      "layers": {
+        "title": "Capas del mapa",
+        "keywords": "capas mapa wms teselas geojson capa personalizada"
+      },
+      "export": {
+        "title": "Exportar una copia de seguridad",
+        "keywords": "copia de seguridad exportar descargar guardar json"
+      },
+      "import": {
+        "title": "Restaurar una copia de seguridad",
+        "keywords": "importar restaurar copia fichero archivo"
+      },
+      "reset": {
+        "title": "Borrar todos los datos",
+        "keywords": "restablecer borrar eliminar todos los datos"
+      }
+    }
   },
   "missing": {
     "title": "No disponible en esta versión",
@@ -89,7 +143,7 @@
   },
   "emergency": {
     "title": "Números de emergencia",
-    "forCountry": "Números para {country}. Toca un número para llamar.",
+    "forCountry": "{country}: toca un número para llamar.",
     "noCountry": "Ningún país seleccionado. El 112 funciona en la UE y en la mayoría de los móviles del mundo.",
     "note": "Comprueba los números locales con antelación. PREPPER no es un servicio de emergencias.",
     "setCountry": "Elige tu país en Ajustes",
@@ -108,7 +162,10 @@
       "nonEmergency": "No urgente",
       "children": "Infancia y juventud",
       "women": "Violencia contra la mujer",
-      "deaf": "Para personas sordas (SMS/texto)"
+      "deaf": "Para personas sordas (SMS/texto)",
+      "alt": "También funciona (móvil)",
+      "sms": "SMS (personas sordas o con discapacidad auditiva)",
+      "other": "Otro número"
     }
   }
 }

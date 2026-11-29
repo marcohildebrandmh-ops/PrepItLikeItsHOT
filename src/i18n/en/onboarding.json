@@ -13,7 +13,7 @@
   "done": "You are set up. Your overview is ready.",
   "doneWithItems_one": "You are set up, with {count} supply added.",
   "doneWithItems_other": "You are set up, with {count} supplies added.",
-  "authority": "Official guidance for {country}:",
+  "authority": "Official guidance ({country}):",
   "authorityNone": "no official source on file yet",
   "emergency": "emergency number {number}",
   "steps": {
@@ -100,10 +100,27 @@
     "later": "Later",
     "other": "Add something else",
     "presets": {
-      "water6": { "name": "Drinking water", "amount": "{volume}", "note": "For example four 1.5 L bottles" },
-      "water12": { "name": "Drinking water", "amount": "{volume}", "note": "For example two 6-packs of 1 L bottles" },
-      "rice": { "name": "Rice or pasta", "amount": "{mass}", "note": "Dry, about {kcal} kcal in total" },
-      "cans": { "name": "Canned meals", "amount": "{count} cans", "note": "About {each} kcal per can" }
+      "water6": {
+        "name": "Drinking water",
+        "amount": "{volume}",
+        "note": "For example four 1.5 L bottles"
+      },
+      "water12": {
+        "name": "Drinking water",
+        "amount": "{volume}",
+        "note": "For example two 6-packs of 1 L bottles"
+      },
+      "rice": {
+        "name": "Rice or pasta",
+        "amount": "{mass}",
+        "note": "Dry, about {kcal} kcal in total"
+      },
+      "cans": {
+        "name": "Canned meals",
+        "amount": "{count} cans",
+        "note": "About {each} kcal per can"
+      }
     }
-  }
+  },
+  "emergencySplit": "police {police}, fire and ambulance {fire}"
 }

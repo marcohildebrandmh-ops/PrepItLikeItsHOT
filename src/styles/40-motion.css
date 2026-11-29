@@ -28,7 +28,7 @@
 }
 
 @keyframes reveal {
-  from { opacity: .3; transform: translateY(14px); }
+  from { opacity: .85; transform: translateY(8px); }
 }
 
 .btn,

@@ -27,7 +27,8 @@
       "installed": "Auf diesem Gerät installiert",
       "available": "Kann auf diesem Gerät installiert werden",
       "ios": "Installieren über Teilen und Zum Home-Bildschirm",
-      "unsupported": "Über das Browsermenü installieren oder als Lesezeichen speichern"
+      "unsupported": "Über das Browsermenü installieren oder als Lesezeichen speichern",
+      "installing": "Installiert – öffne die App über den Startbildschirm oder die App-Liste"
     },
     "installButton": "App installieren",
     "installDone": "PREPPER wurde installiert.",

@@ -13,7 +13,7 @@
   "done": "Alles eingerichtet. Deine Übersicht ist bereit.",
   "doneWithItems_one": "Alles eingerichtet, {count} Vorrat hinzugefügt.",
   "doneWithItems_other": "Alles eingerichtet, {count} Vorräte hinzugefügt.",
-  "authority": "Offizielle Empfehlungen für {country}:",
+  "authority": "Offizielle Empfehlungen ({country}):",
   "authorityNone": "noch keine offizielle Quelle hinterlegt",
   "emergency": "Notruf {number}",
   "steps": {
@@ -100,10 +100,27 @@
     "later": "Später",
     "other": "Etwas anderes hinzufügen",
     "presets": {
-      "water6": { "name": "Trinkwasser", "amount": "{volume}", "note": "Zum Beispiel vier 1,5-Liter-Flaschen" },
-      "water12": { "name": "Trinkwasser", "amount": "{volume}", "note": "Zum Beispiel zwei Sechserpacks mit 1-Liter-Flaschen" },
-      "rice": { "name": "Reis oder Nudeln", "amount": "{mass}", "note": "Trocken, insgesamt etwa {kcal} kcal" },
-      "cans": { "name": "Konservengerichte", "amount": "{count} Dosen", "note": "Etwa {each} kcal pro Dose" }
+      "water6": {
+        "name": "Trinkwasser",
+        "amount": "{volume}",
+        "note": "Zum Beispiel vier 1,5-Liter-Flaschen"
+      },
+      "water12": {
+        "name": "Trinkwasser",
+        "amount": "{volume}",
+        "note": "Zum Beispiel zwei Sechserpacks mit 1-Liter-Flaschen"
+      },
+      "rice": {
+        "name": "Reis oder Nudeln",
+        "amount": "{mass}",
+        "note": "Trocken, insgesamt etwa {kcal} kcal"
+      },
+      "cans": {
+        "name": "Konservengerichte",
+        "amount": "{count} Dosen",
+        "note": "Etwa {each} kcal pro Dose"
+      }
     }
-  }
+  },
+  "emergencySplit": "Polizei {police}, Feuerwehr und Rettungsdienst {fire}"
 }

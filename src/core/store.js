@@ -245,14 +245,72 @@ P.define('store', (use) => {
     return arrays.every((a) => a === undefined || Array.isArray(a));
   }
 
-  async function importData(obj) {
+  const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+  function scrub(v) {
+    if (Array.isArray(v)) return v.map(scrub);
+    if (!isObj(v)) return v;
+    const out = {};
+    for (const [k, x] of Object.entries(v)) if (!BAD_KEYS.has(k)) out[k] = scrub(x);
+    return out;
+  }
+
+  function prepareImport(obj) {
     if (!isObj(obj)) throw new Error('common.importErrors.notJson');
     if (obj.app !== 'prepper' || !isObj(obj.data)) throw new Error('common.importErrors.notPrepper');
     const version = Number.isInteger(obj.schemaVersion) ? obj.schemaVersion : obj.data.schemaVersion;
     if (Number.isInteger(version) && version > SCHEMA_VERSION) throw new Error('common.importErrors.newer');
-    const incoming = { ...obj.data, schemaVersion: Number.isInteger(version) ? version : 0 };
+    const incoming = { ...scrub(obj.data), schemaVersion: Number.isInteger(version) ? version : 0 };
     if (!validateShape(incoming)) throw new Error('common.importErrors.invalid');
-    const migrated = normalize(migrate(incoming));
+    return normalize(migrate(incoming));
+  }
+
+  function hostOf(u) {
+    if (typeof u !== 'string' || !u.trim()) return null;
+    try {
+      return new URL(u.trim()).host || null;
+    } catch {
+      return null;
+    }
+  }
+
+  /* Hosts a backup would make the app contact, for the import confirmation. */
+  function inspectImport(obj) {
+    const s = prepareImport(obj);
+    const hosts = [];
+    const add = (kind, url, label) => {
+      const host = hostOf(url);
+      if (host && !hosts.some((x) => x.kind === kind && x.host === host)) hosts.push({ kind, host, label: label ? String(label).slice(0, 80) : null });
+    };
+    add('ai', s.ai?.endpoint);
+    if (isObj(s.ai?.vision)) add('ai', s.ai.vision.endpoint);
+    for (const f of Array.isArray(s.news?.customFeeds) ? s.news.customFeeds : []) add('feed', f?.url, f?.label);
+    for (const l of Array.isArray(s.byo?.customLayers) ? s.byo.customLayers : []) add('layer', l?.url, l?.label);
+    const cur = state.ai || {};
+    const aiDiffers = ['provider', 'endpoint', 'model'].some((k) => String(s.ai?.[k] ?? '') !== String(cur[k] ?? ''))
+      || JSON.stringify(s.ai?.vision ?? null) !== JSON.stringify(cur.vision ?? null);
+    return { hosts, aiDiffers, aiHosts: hosts.filter((x) => x.kind === 'ai').map((x) => x.host) };
+  }
+
+  /* Privacy-relevant settings never come back from a file: consent is asked again, redaction
+     is fully on, self-protection stays out of AI and exports, and the AI endpoint, provider and
+     model stay as they are unless the user explicitly restores them. */
+  async function importData(obj, { restoreAi = false } = {}) {
+    const migrated = prepareImport(obj);
+    const def = defaults();
+    migrated.consent = {};
+    migrated.ai = isObj(migrated.ai) ? migrated.ai : def.ai;
+    migrated.ai.redact = { ...def.ai.redact };
+    migrated.selfProtection.includeInAI = false;
+    migrated.selfProtection.includeInExport = false;
+    if (!restoreAi) {
+      const cur = state.ai || def.ai;
+      migrated.ai.provider = cur.provider ?? def.ai.provider;
+      migrated.ai.endpoint = cur.endpoint ?? '';
+      migrated.ai.model = cur.model ?? '';
+      if (cur.vision !== undefined) migrated.ai.vision = clone(cur.vision);
+      else delete migrated.ai.vision;
+    }
     migrated.updatedAt = new Date().toISOString();
     const changed = Object.keys(migrated);
     state = migrated;
@@ -320,7 +378,7 @@ P.define('store', (use) => {
 
   return {
     SCHEMA_VERSION, migrations, defaults, ready, get, update, reset, migrate,
-    exportData, importData, cache, keys, flush: persistNow,
+    exportData, importData, inspectImport, cache, keys, flush: persistNow,
     mode: () => mode,
   };
 });

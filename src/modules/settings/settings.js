@@ -13,15 +13,33 @@ P.define('section:settings', (use) => {
     + 'SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC '
     + 'VE VG VI VN VU WF WS XK YE YT ZA ZM ZW').split(' ');
 
+  /* Attribution strings are the wording each licence or provider asks for; they stay in their
+     original language. */
   const CREDITS = [
-    { name: 'OpenStreetMap contributors', license: 'ODbL 1.0', what: 'osm', url: 'https://www.openstreetmap.org/copyright' },
-    { name: 'Open Food Facts', license: 'ODbL 1.0', what: 'off', url: 'https://world.openfoodfacts.org/terms-of-use' },
-    { name: 'Leaflet', license: 'BSD-2-Clause', what: 'leaflet', url: 'https://leafletjs.com/' },
-    { name: 'Lucide', license: 'ISC', what: 'lucide', url: 'https://lucide.dev/license' },
-    { name: 'NOAA / USGS / NASA', licenseKey: 'publicDomain', what: 'gov', url: 'https://www.usa.gov/government-works' },
-    { name: 'Open-Meteo', license: 'CC BY 4.0', what: 'meteo', url: 'https://open-meteo.com/en/license' },
-    { name: 'GBIF / iNaturalist', licenseKey: 'perRecord', what: 'bio', url: 'https://www.gbif.org/terms' },
-    { nameKey: 'settings.about.newsProviders', licenseKey: 'providerTerms', what: 'news', url: null },
+    { name: 'OpenStreetMap contributors', license: 'ODbL 1.0', what: 'osm', url: 'https://www.openstreetmap.org/copyright', attribution: '© OpenStreetMap contributors' },
+    { name: 'Open Food Facts', license: 'ODbL 1.0', what: 'off', url: 'https://world.openfoodfacts.org/terms-of-use', attribution: 'Product data from Open Food Facts, available under the Open Database License (ODbL)' },
+    { name: 'Open-Meteo', license: 'CC BY 4.0', what: 'meteo', url: 'https://open-meteo.com/en/license', attribution: 'Weather data by Open-Meteo.com (CC BY 4.0). Contains modified Copernicus Atmosphere Monitoring Service information, Copernicus Emergency Management Service GloFAS data and Copernicus DEM GLO-90' },
+    { name: 'Deutscher Wetterdienst via Bright Sky', license: 'CC BY 4.0', what: 'dwd', url: 'https://brightsky.dev/', attribution: 'Quelle: Deutscher Wetterdienst (via Bright Sky)' },
+    { name: 'Environment Agency (England)', license: 'OGL v3.0', what: 'ea', url: 'https://environment.data.gov.uk/flood-monitoring/doc/reference', attribution: 'Contains public sector information licensed under the Open Government Licence v3.0. This uses Environment Agency flood and river level data from the real-time data API (Beta)' },
+    { name: 'Bundesamt für Strahlenschutz (BfS)', license: 'dl-de/by-2-0', what: 'bfs', url: 'https://www.govdata.de/dl-de/by-2-0', attribution: 'Datenquelle: Bundesamt für Strahlenschutz (BfS), ODL-Messnetz, Datenlizenz Deutschland – Namensnennung – Version 2.0' },
+    { name: 'PEGELONLINE (WSV)', license: 'DL-DE Zero 2.0', what: 'pegel', url: 'https://www.pegelonline.wsv.de/', attribution: 'Datenquelle: Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), PEGELONLINE' },
+    { name: "Hub'Eau (eaufrance)", license: 'Licence Ouverte / Etalab 2.0', what: 'hubeau', url: 'https://hubeau.eaufrance.fr/', attribution: "Source : Hub'Eau (eaufrance), données Vigicrues / SCHAPI" },
+    { name: 'Smithsonian Global Volcanism Program', licenseKey: 'citation', what: 'gvp', url: 'https://volcano.si.edu/', attribution: 'Global Volcanism Program, Smithsonian Institution. Volcanoes of the World (v. 5)' },
+    { name: 'EFFIS / Copernicus EMS', licenseKey: 'attribution', what: 'effis', url: 'https://effis.jrc.ec.europa.eu/', attribution: '© European Union, Copernicus Emergency Management Service – EFFIS' },
+    { name: 'GDACS', licenseKey: 'disclaimer', what: 'gdacs', url: 'https://www.gdacs.org/About/termofuse.aspx', attribution: 'Source: GDACS (Global Disaster Alert and Coordination System), European Commission JRC and UN OCHA' },
+    { name: 'MeteoAlarm (EUMETNET)', licenseKey: 'providerTerms', what: 'meteoalarm', url: 'https://www.meteoalarm.org/', attribution: 'Source: MeteoAlarm (EUMETNET) and the national meteorological services' },
+    { name: 'BBK Warn-App NINA', licenseKey: 'official', what: 'nina', url: 'https://warnung.bund.de/', attribution: 'Quelle: Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK), Warn-App NINA' },
+    { name: 'NASA (EONET, FIRMS, DONKI)', licenseKey: 'nasa', what: 'nasa', url: 'https://www.earthdata.nasa.gov/engage/open-data-services-software-policies', attribution: 'Source: NASA Earth Observatory EONET; NASA FIRMS (LANCE) VIIRS/MODIS active fire data; NASA CCMC DONKI' },
+    { name: 'NOAA (NWS, NHC, SWPC, Tsunami Warning Centers)', licenseKey: 'publicDomain', what: 'noaa', url: 'https://www.weather.gov/disclaimer', attribution: 'Source: NOAA National Weather Service, National Hurricane Center, Space Weather Prediction Center and Tsunami Warning Centers' },
+    { name: 'U.S. Geological Survey', licenseKey: 'publicDomain', what: 'usgs', url: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits', attribution: 'Source: U.S. Geological Survey' },
+    { name: 'Safecast', license: 'CC0 1.0', what: 'safecast', url: 'https://safecast.org/data/', attribution: 'Data: Safecast (CC0)' },
+    { name: 'Wikidata', license: 'CC0 1.0', what: 'wikidata', url: 'https://www.wikidata.org/wiki/Wikidata:Licensing', attribution: 'Data from Wikidata (CC0)' },
+    { name: 'GBIF', licenseKey: 'perRecord', what: 'gbif', url: 'https://www.gbif.org/terms', attribution: 'GBIF.org occurrence data; datasets cited per record' },
+    { name: 'iNaturalist', licenseKey: 'perRecord', what: 'inat', url: 'https://www.inaturalist.org/pages/terms', attribution: 'Observations from iNaturalist.org; observers credited per licence' },
+    { name: 'Leaflet', license: 'BSD-2-Clause', what: 'leaflet', url: 'https://github.com/Leaflet/Leaflet/blob/main/LICENSE', attribution: '© 2010–2023 Volodymyr Agafonkin, © 2010–2011 CloudMade' },
+    { name: 'Lucide', license: 'ISC', what: 'lucide', url: 'https://lucide.dev/license', attribution: '© Lucide Contributors; portions © Cole Bemis (Feather, MIT)' },
+    { name: 'ZXing (zxing-js)', license: 'Apache-2.0', what: 'zxing', url: 'https://github.com/zxing-js/library', attribution: '© 2008 ZXing authors; TypeScript port © zxing-js contributors' },
+    { nameKey: 'settings.about.newsProviders', licenseKey: 'headlines', what: 'news', url: null, attribution: 'BBC News · DW (Deutsche Welle) · franceinfo (France Télévisions) · Radio France · RTVE Noticias · NPR · tagesschau.de (ARD) · ReliefWeb (UN OCHA) · World Health Organization · ECDC · FEMA · ECHO / ERCC · Copernicus EMS · Contains Met Office data © Crown copyright · The GDELT Project' },
   ];
 
   const saved = () => ui.toast(t('settings.saved'), 'ok', { timeout: 1800 });
@@ -78,7 +96,20 @@ P.define('section:settings', (use) => {
     return groups;
   }
 
-  function renderGeneral(el) {
+  /* Deep links from the search palette (#/settings/<tab>/<param>) focus one control. */
+  function focusParam(el, param, ids) {
+    const id = param && ids[param];
+    if (!id) return;
+    requestAnimationFrame(() => {
+      const target = el.querySelector(`#${id}`);
+      if (!target) return;
+      const row = target.closest('.form-row, .block') || target;
+      row.scrollIntoView({ block: 'center', behavior: ui.motionOK() ? 'smooth' : 'auto' });
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  function renderGeneral(el, param) {
     const s = store.get().settings;
     const langOptions = [{ value: '', label: t('settings.general.langAuto', { lang: t(`shell.langNames.${i18n.detect()}`) }) },
       ...i18n.langs.map((l) => ({ value: l, label: t(`shell.langNames.${l}`) }))];
@@ -118,13 +149,30 @@ P.define('section:settings', (use) => {
               'aria-describedby': 'settings-ticker-hint',
               on: { change: (e) => setSetting('tickerEnabled', e.currentTarget.checked) },
             })))));
+    focusParam(el, param, { language: 'settings-lang', country: 'settings-country', units: 'settings-units', motion: 'settings-motion', ticker: 'settings-ticker' });
+  }
+
+  /* Browser storage is shared by every page on the same origin, not only this app. */
+  function originNote() {
+    return h('aside', { class: 'origin-note' },
+      ui.icon('shield', { size: 18, cls: 'origin-note-icon' }),
+      h('div', null,
+        h('p', { class: 'origin-note-title' }, t('settings.keys.originTitle')),
+        h('p', null, t('settings.keys.originText', { origin: location.origin }))));
   }
 
   function hook(tab) {
     return (el) => {
-      if (P.has(`settings:${tab}`)) return P.use(`settings:${tab}`).render(el);
-      el.appendChild(ui.empty({ icon: TAB_ICONS[tab], title: t('settings.hook.title'), text: t(`settings.hook.${tab}`) }));
-      return null;
+      if (!P.has(`settings:${tab}`)) {
+        el.appendChild(ui.empty({ icon: TAB_ICONS[tab], title: t('settings.hook.title'), text: t(`settings.hook.${tab}`) }));
+        return null;
+      }
+      if (tab !== 'keys' && tab !== 'ai') return P.use(`settings:${tab}`).render(el);
+      /* the hook may redraw its own container, so the note lives next to it */
+      const inner = h('div', { class: 'settings-hook' });
+      if (tab === 'keys') el.append(originNote(), inner);
+      else el.append(inner, originNote());
+      return P.use(`settings:${tab}`).render(inner);
     };
   }
 
@@ -147,7 +195,48 @@ P.define('section:settings', (use) => {
     return fmtNumber(n, { style: 'unit', unit: 'byte' });
   }
 
-  function renderData(el) {
+  const MAX_IMPORT_BYTES = 5 * 1000 * 1000;
+
+  /* Import confirmation: names every external host the backup would contact and lets the user
+     opt in to restoring the AI connection. Resolves to { restoreAi } or null. */
+  function confirmImport(fileName, info) {
+    return new Promise((resolve) => {
+      let ok = false;
+      let restoreAi = false;
+      const kinds = { ai: 'settings.data.importHostAi', feed: 'settings.data.importHostFeed', layer: 'settings.data.importHostLayer' };
+      const hosts = info.hosts.length
+        ? h('div', { class: 'import-hosts' },
+          h('p', null, t('settings.data.importHostsIntro')),
+          h('ul', { class: 'import-host-list' }, info.hosts.map((x) => h('li', null,
+            h('span', { class: 'mono' }, x.host), ' ',
+            h('span', { class: 'meta-line' }, t(kinds[x.kind]), x.label ? ` · ${x.label}` : '')))))
+        : null;
+      const aiBox = info.aiDiffers
+        ? ui.field({
+          type: 'checkbox', id: 'settings-import-ai',
+          label: info.aiHosts.length ? t('settings.data.importRestoreAi', { host: info.aiHosts.join(', ') }) : t('settings.data.importRestoreAiDefault'),
+          hint: t('settings.data.importRestoreAiHint'),
+          value: false, onInput: (v) => { restoreAi = !!v; },
+        })
+        : null;
+      ui.modal({
+        title: t('settings.data.importConfirmTitle'),
+        size: 'sm',
+        body: h('div', { class: 'import-confirm' },
+          h('p', { class: 'modal-text' }, t('settings.data.importConfirmText', { file: fileName })),
+          hosts,
+          h('p', { class: 'hint' }, t('settings.data.importPrivacyReset')),
+          aiBox),
+        actions: [
+          { label: t('common.actions.cancel'), variant: 'ghost', autofocus: true },
+          { label: t('settings.data.importConfirmButton'), icon: 'upload', variant: 'primary', onClick: () => { ok = true; } },
+        ],
+        onClose: () => resolve(ok ? { restoreAi } : null),
+      });
+    });
+  }
+
+  function renderData(el, param) {
     const s = store.get();
     let includeSP = false;
 
@@ -170,22 +259,29 @@ P.define('section:settings', (use) => {
           const f = e.currentTarget.files?.[0];
           e.currentTarget.value = '';
           if (!f) return;
+          if (f.size > MAX_IMPORT_BYTES) {
+            ui.toast(t('settings.data.importTooLarge', { size: fmtBytes(MAX_IMPORT_BYTES) }), 'critical', { timeout: 8000 });
+            return;
+          }
           let obj;
+          let info;
           try {
             obj = JSON.parse(await f.text());
           } catch {
             ui.toast(t('common.importErrors.notJson'), 'critical', { timeout: 7000 });
             return;
           }
-          const ok = await ui.confirm({
-            title: t('settings.data.importConfirmTitle'),
-            text: t('settings.data.importConfirmText', { file: f.name }),
-            confirmLabel: t('settings.data.importConfirmButton'),
-            icon: 'upload',
-          });
-          if (!ok) return;
           try {
-            await store.importData(obj);
+            info = store.inspectImport(obj);
+          } catch (err) {
+            const key = err?.message;
+            ui.toast(i18n.has(key) ? t(key) : t('common.importErrors.invalid'), 'critical', { timeout: 7000 });
+            return;
+          }
+          const choice = await confirmImport(f.name, info);
+          if (!choice) return;
+          try {
+            await store.importData(obj, { restoreAi: choice.restoreAi });
             ui.toast(t('settings.data.imported'), 'ok');
             use('router').refresh();
           } catch (err) {
@@ -197,7 +293,7 @@ P.define('section:settings', (use) => {
     });
     const importBlock = ui.section({ title: t('settings.data.importTitle'), lede: t('settings.data.importLede') },
       file,
-      h('div', { class: 'actions-row' }, ui.button({ icon: 'upload', label: t('settings.data.importButton'), onClick: () => file.click() })));
+      h('div', { class: 'actions-row' }, ui.button({ icon: 'upload', label: t('settings.data.importButton'), attrs: { id: 'settings-import' }, onClick: () => file.click() })));
 
     const hasPwa = P.has('pwa') && typeof use('pwa').renderPanel === 'function';
     const persistStatus = h('p', { class: 'meta-line', 'aria-live': 'polite' }, t('settings.data.persistUnknown'));
@@ -248,7 +344,7 @@ P.define('section:settings', (use) => {
 
     const resetBlock = ui.section({ title: t('settings.data.resetTitle'), lede: t('settings.data.resetLede'), cls: 'block-danger' },
       h('div', { class: 'actions-row' }, ui.button({
-        icon: 'trash-2', label: t('settings.data.resetButton'), variant: 'danger',
+        icon: 'trash-2', label: t('settings.data.resetButton'), variant: 'danger', attrs: { id: 'settings-reset' },
         onClick: async () => {
           const first = await ui.confirm({ title: t('settings.data.resetConfirm1Title'), text: t('settings.data.resetConfirm1Text'), confirmLabel: t('settings.data.resetConfirm1Button'), danger: true });
           if (!first) return;
@@ -262,6 +358,7 @@ P.define('section:settings', (use) => {
         },
       })));
 
+    focusParam(el, param, { export: 'settings-export', import: 'settings-import', reset: 'settings-reset' });
     let pwaCleanup = null;
     const pwaSlot = hasPwa ? h('div', { class: 'settings-pwa' }) : null;
     el.append(...[exportBlock, importBlock, pwaSlot, storageBlock, resetBlock].filter(Boolean));
@@ -278,6 +375,24 @@ P.define('section:settings', (use) => {
     };
   }
 
+  /* The user's official authority, next to the disclaimer (falls back to the EU baseline). */
+  function authorityLine() {
+    const official = use('data').get('official') || {};
+    const cc = store.get().settings.country || null;
+    const own = cc ? official.countries?.[cc] : null;
+    const entry = own || official.countries?.[official.fallbackCountry || 'EU'] || null;
+    const where = own ? regionName(cc) : t('settings.about.euBaseline');
+    const number = P.has('emergency') ? use('emergency').label(cc) : '112';
+    return h('div', { class: 'about-authority' },
+      ui.icon('landmark', { size: 20, cls: 'about-authority-icon' }),
+      h('div', null,
+        h('p', null,
+          h('span', { class: 'about-authority-label' }, t('settings.about.authorityLabel', { country: where })), ' ',
+          entry?.authority ? ui.externalLink(entry.authority.url, entry.authority.name) : h('span', null, t('settings.about.authorityNone'))),
+        h('p', { class: 'about-authority-call' }, t('settings.about.authorityCall', { number })),
+        cc ? null : h('p', { class: 'hint' }, h('a', { href: '#/settings/general/country', class: 'link' }, t('settings.about.authoritySetCountry')))));
+  }
+
   function renderAbout(el, param) {
     const build = use('data').build();
     const current = i18n.lang();
@@ -288,13 +403,15 @@ P.define('section:settings', (use) => {
       h('ul', { class: 'credits' }, CREDITS.map((c) => h('li', { class: 'credit' },
         h('span', { class: 'credit-name' }, c.url ? ui.externalLink(c.url, c.name) : t(c.nameKey)),
         h('span', { class: 'credit-what' }, t(`settings.about.credit.${c.what}`)),
-        h('span', { class: 'credit-license' }, c.licenseKey ? t(`settings.about.license.${c.licenseKey}`) : c.license)))));
+        h('span', { class: 'credit-license' }, c.licenseKey ? t(`settings.about.license.${c.licenseKey}`) : c.license),
+        c.attribution ? h('span', { class: 'credit-attr', lang: 'und' }, c.attribution) : null))));
 
     el.append(
       h('section', { class: 'block disclaimer', lang: current },
         h('p', { class: 'kicker' }, t('settings.about.disclaimerKicker')),
         h('h2', { class: 'block-title' }, t('settings.about.disclaimerTitle')),
-        h('p', { class: 'disclaimer-text' }, t('settings.about.disclaimer'))),
+        h('p', { class: 'disclaimer-text' }, t('settings.about.disclaimer')),
+        authorityLine()),
       h('section', { class: 'block' },
         h('h2', { class: 'block-title block-title-sm' }, t('settings.about.otherLanguages')),
         h('div', { class: 'disclaimer-others' }, others.map((l) => h('div', { class: 'disclaimer-alt', lang: l },

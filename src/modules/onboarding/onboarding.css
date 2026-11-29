@@ -25,6 +25,10 @@
   height: 100%;
 }
 
+/* No step strip on the disclaimer: the body scrolls and the footer (checkbox and Accept) stays
+   visible at the bottom of the sheet. */
+.onb-frame.is-disclaimer { grid-template-rows: auto minmax(0, 1fr) auto; }
+
 .onb-top {
   display: flex;
   align-items: center;
@@ -48,7 +52,7 @@
 
 .onb-lang-icon { position: absolute; left: 10px; color: var(--ink-3); pointer-events: none; }
 
-.onb-lang-select { min-height: 40px; padding-left: 36px; width: auto; font-size: var(--fs-sm); }
+.onb-lang-select { min-height: var(--tap); padding-left: 36px; width: auto; font-size: var(--fs-sm); }
 
 .onb-steps {
   list-style: none;
@@ -163,11 +167,19 @@
 
 .onb-accept label { font-weight: 600; cursor: pointer; }
 
+.onb-actions .onb-accept {
+  flex: 1 1 100%;
+  min-height: var(--tap);
+  padding: var(--s-2) var(--s-3);
+}
+
+.onb-actions .onb-accept label { display: flex; align-items: center; min-height: 28px; }
+
 .onb-accept:has(:checked) { border-color: var(--ink); }
 
 /* Region */
 
-.onb-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.onb-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--s-4); }
 
 .onb-fields .field + .field { margin-top: 0; }
 

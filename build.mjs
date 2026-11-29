@@ -72,6 +72,24 @@ function gateDebug(errors) {
   }
 }
 
+/* Leaflet writes string tooltip/popup content with innerHTML, so content must be a DOM node or a
+   function returning one. Raw HTML assignment is not allowed anywhere in core or modules. */
+const HTML_SINK_RULES = [
+  { re: /\.bind(?:Tooltip|Popup)\(\s*[`'"]/, msg: 'bindTooltip/bindPopup with a string literal (pass a DOM node)' },
+  { re: /\.bind(?:Tooltip|Popup)\(\s*t\(/, msg: 'bindTooltip/bindPopup with a translated string (pass a DOM node)' },
+  { re: /\.(?:innerHTML|outerHTML)\s*\+?=(?!=)/, msg: 'innerHTML/outerHTML assignment' },
+  { re: /\.insertAdjacentHTML\s*\(/, msg: 'insertAdjacentHTML' },
+  { re: /\.setContent\(\s*[`'"]/, msg: 'Leaflet setContent with a string literal (pass a DOM node)' },
+];
+
+function gateHtmlSinks(errors) {
+  for (const p of [...walk(join(SRC, 'core'), (f) => f.endsWith('.js')), ...walk(join(SRC, 'modules'), (f) => f.endsWith('.js'))]) {
+    read(p).split('\n').forEach((line, i) => {
+      for (const rule of HTML_SINK_RULES) if (rule.re.test(line)) errors.push(`${rule.msg} in ${rel(p)}:${i + 1}`);
+    });
+  }
+}
+
 function loadJson(errors) {
   const json = new Map();
   for (const p of walk(SRC, (f) => f.endsWith('.json'))) {
@@ -123,6 +141,7 @@ export function runGates() {
   const errors = [];
   gateEmoji(srcTextFiles(), errors);
   gateDebug(errors);
+  gateHtmlSinks(errors);
   const json = loadJson(errors);
   const i18n = loadI18n(json, errors);
   return { errors, json, i18n };
@@ -142,7 +161,7 @@ function buildSprite() {
     const inner = m[2].replace(/\s*\n\s*/g, '').replace(/\s+\/>/g, '/>').trim();
     return `<symbol id="i-${name}" viewBox="${viewBox}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${inner}</symbol>`;
   });
-  const sprite = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">${symbols.join('')}</svg>`;
+  const sprite = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0" class="icon-sprite">${symbols.join('')}</svg>`;
   return { sprite, count: files.length };
 }
 
@@ -163,7 +182,7 @@ function buildScript() {
     ...coreOrdered.map(wrapModule),
     ...modules.map(wrapModule),
   ];
-  return { script: escScript(parts.join('\n')), vendor: vendor.length, core: core.length, modules: modules.length };
+  return { script: escScript(parts.join('\n').replace(/\r\n?/g, '\n')), vendor: vendor.length, core: core.length, modules: modules.length };
 }
 
 function buildStyle() {
@@ -172,7 +191,8 @@ function buildStyle() {
     ...list(join(SRC, 'vendor'), '.css'),
     ...walk(join(SRC, 'modules'), (f) => f.endsWith('.css')),
   ];
-  return files.map((p) => `/* ${rel(p)} */\n${read(p).trim()}`).join('\n').replace(/<\/style/gi, '<\\/style');
+  /* line endings are normalised because the HTML parser turns CR LF into LF before the CSP hash is checked */
+  return files.map((p) => `/* ${rel(p)} */\n${read(p).trim()}`).join('\n').replace(/\r\n?/g, '\n').replace(/<\/style/gi, '<\\/style');
 }
 
 function buildData(json, bundles, buildInfo) {
@@ -199,7 +219,7 @@ function build({ checkOnly }) {
   const { errors, json, i18n } = runGates();
   if (errors.length) fail(errors);
   if (checkOnly) {
-    process.stdout.write(`PREPPER gates passed (emoji, debug statements, JSON, i18n parity across ${LANGS.join('/')}, ${i18n.namespaces.length} namespaces).\n`);
+    process.stdout.write(`PREPPER gates passed (emoji, debug statements, HTML sinks, JSON, i18n parity across ${LANGS.join('/')}, ${i18n.namespaces.length} namespaces).\n`);
     return;
   }
 
@@ -216,10 +236,12 @@ function build({ checkOnly }) {
   const buildInfo = { version: APP_VERSION, hash: contentHash, icons: ICON_SET };
   const data = buildData(json, i18n.bundles, buildInfo);
   const scriptHash = sha(script, 'base64');
+  const styleText = `\n${style}\n`;
+  const styleHash = sha(styleText, 'base64');
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'sha256-${scriptHash}'`,
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' 'sha256-${styleHash}'`,
     "img-src 'self' data: blob: https:",
     "connect-src 'self' https:",
     "worker-src 'self'",
@@ -227,11 +249,12 @@ function build({ checkOnly }) {
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
+    "frame-src 'none'",
   ].join('; ');
 
   const html = template
     .replace('<!--CSP-->', () => `<meta http-equiv="Content-Security-Policy" content="${csp}">`)
-    .replace('<!--STYLE-->', () => `<style>\n${style}\n</style>`)
+    .replace('<!--STYLE-->', () => `<style>${styleText}</style>`)
     .replace('<!--SPRITE-->', () => sprite)
     .replace('<!--DATA-->', () => data)
     .replace('<!--SCRIPT-->', () => `<script>${script}</script>`);
@@ -245,7 +268,11 @@ function build({ checkOnly }) {
   let swNote = 'skipped (no src/pwa/sw.js)';
   const swSrc = join(SRC, 'pwa', 'sw.js');
   if (existsSync(swSrc)) {
-    const version = sha(html).slice(0, 12);
+    /* manifest and PWA icons are served cache-first, so they are part of the version */
+    const pwaFiles = [join(ROOT, 'manifest.webmanifest'), ...walk(join(ROOT, 'icons'))].filter((f) => existsSync(f));
+    const versionHash = createHash('sha256').update(html);
+    for (const f of pwaFiles) versionHash.update(`\n${rel(f)}\n`).update(readFileSync(f));
+    const version = versionHash.digest('hex').slice(0, 12);
     writeFileSync(join(ROOT, 'sw.js'), read(swSrc).replaceAll('__VERSION__', version));
     swNote = `sw.js written (version ${version})`;
   }

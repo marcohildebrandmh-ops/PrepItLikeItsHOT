@@ -27,7 +27,8 @@
       "installed": "Instalada en este dispositivo",
       "available": "Se puede instalar en este dispositivo",
       "ios": "Instalar con Compartir y Añadir a pantalla de inicio",
-      "unsupported": "Usa el menú del navegador para instalarla o guardarla en marcadores"
+      "unsupported": "Usa el menú del navegador para instalarla o guardarla en marcadores",
+      "installing": "Instalada – ábrela desde la pantalla de inicio o la lista de apps"
     },
     "installButton": "Instalar app",
     "installDone": "PREPPER se ha instalado.",

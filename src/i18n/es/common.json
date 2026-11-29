@@ -115,7 +115,8 @@
     "privacy": "Política de privacidad del proveedor",
     "revokeHint": "Puedes retirar este permiso en cualquier momento en Ajustes.",
     "allow": "Permitir",
-    "deny": "Ahora no"
+    "deny": "Ahora no",
+    "proxyNote": "Si la solicitud directa se bloquea, se envía a través de tu proxy CORS ({host}), que ve entonces la solicitud completa, incluida la ubicación."
   },
   "howCalculated": "Cómo se calcula",
   "how": {

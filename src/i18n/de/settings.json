@@ -91,7 +91,16 @@
     "resetConfirm2Title": "Bist du dir ganz sicher?",
     "resetConfirm2Text": "Dies ist der letzte Schritt. Gelöschte Daten lassen sich nicht wiederherstellen.",
     "resetConfirm2Button": "Endgültig löschen",
-    "resetDone": "Alle Daten gelöscht."
+    "resetDone": "Alle Daten gelöscht.",
+    "importTooLarge": "Diese Datei ist größer als {size} und damit viel größer als jede PREPPER-Sicherung. Es wurde nichts importiert.",
+    "importHostsIntro": "Nach dem Import kann PREPPER diese externen Dienste aus der Sicherung kontaktieren:",
+    "importHostAi": "KI-Endpunkt",
+    "importHostFeed": "eigener Nachrichtenfeed",
+    "importHostLayer": "eigene Kartenebene",
+    "importRestoreAi": "Auch die KI-Einstellungen aus der Sicherung übernehmen (Endpunkt: {host})",
+    "importRestoreAiDefault": "Auch KI-Anbieter und -Modell aus der Sicherung übernehmen",
+    "importRestoreAiHint": "Lass das ausgeschaltet, wenn du die Sicherung nicht selbst erstellt hast. Dein gespeicherter API-Schlüssel würde an diesen Endpunkt gesendet.",
+    "importPrivacyReset": "Zu deiner Sicherheit werden Zustimmungen zu Drittanbietern nicht übernommen (du wirst erneut gefragt), alle Schwärzungen für die KI werden eingeschaltet und Angaben zum Selbstschutz bleiben aus KI-Anfragen und Exporten heraus."
   },
   "about": {
     "disclaimerKicker": "Bitte lesen",
@@ -111,15 +120,46 @@
       "off": "Produktdaten für die Barcode-Suche",
       "leaflet": "Bibliothek für interaktive Karten",
       "lucide": "Symbolsatz",
-      "gov": "Wetter-, Erdbeben-, Weltraumwetter- und Satellitendaten",
-      "meteo": "Wettervorhersagen",
-      "bio": "Artbeobachtungen",
-      "news": "Schlagzeilen verlinken auf die Originalartikel"
+      "meteo": "Wettervorhersagen, Luftqualität, Höhe und Abfluss (Copernicus-Daten)",
+      "news": "Nur Schlagzeilen, jeweils mit Link zum Originalartikel",
+      "dwd": "Wetter und amtliche Warnungen für Deutschland",
+      "ea": "Hochwasserwarnungen und Pegelstände in England",
+      "bfs": "Ortsdosisleistung in Deutschland",
+      "pegel": "Pegelstände der Bundeswasserstraßen",
+      "hubeau": "Pegel und Abflüsse in Frankreich",
+      "gvp": "Vulkane und Ausbruchsdaten",
+      "effis": "Waldbrandgefahr und Brandflächen in Europa",
+      "gdacs": "Weltweite Katastrophenwarnungen",
+      "meteoalarm": "Unwetterwarnungen in ganz Europa",
+      "nina": "Amtliche Warnungen der Bevölkerung in Deutschland",
+      "nasa": "Naturereignisse, aktive Brände und Weltraumwetter-Meldungen",
+      "noaa": "US-Wetterwarnungen, Hurrikane, Tsunami-Meldungen und Weltraumwetter",
+      "usgs": "Erdbeben, Vulkanwarnungen und US-Pegel",
+      "safecast": "Strahlungsmessungen von Bürgerinnen und Bürgern",
+      "wikidata": "Militär- und Infrastrukturstandorte",
+      "gbif": "Artnachweise",
+      "inat": "Artbeobachtungen",
+      "zxing": "Barcode-Scan"
     },
     "license": {
       "publicDomain": "Gemeinfrei",
       "perRecord": "Lizenz je Datensatz",
-      "providerTerms": "Gemäß den Bedingungen des jeweiligen Anbieters"
-    }
+      "providerTerms": "Gemäß den Bedingungen des jeweiligen Anbieters",
+      "citation": "Freie Nutzung mit Quellenangabe",
+      "attribution": "Freie Nutzung mit Namensnennung",
+      "disclaimer": "Freie Nutzung; mit lokalen Behörden abgleichen",
+      "official": "Amtliche Warnungen, unverändert angezeigt",
+      "nasa": "Offene NASA-Daten, Nennung erbeten",
+      "headlines": "Nur Schlagzeile und Link, gemäß den Bedingungen des Anbieters"
+    },
+    "authorityLabel": "Offizielle Empfehlungen ({country}):",
+    "authorityCall": "Im Notfall: {number}.",
+    "authorityNone": "noch keine offizielle Quelle hinterlegt",
+    "authoritySetCountry": "Wähle dein Land, um deine nationale Behörde zu sehen",
+    "euBaseline": "EU-Basis"
+  },
+  "keys": {
+    "originTitle": "Der Speicher gehört zur ganzen Webadresse",
+    "originText": "Der Browserspeicher gehört zum Web-Ursprung ({origin}), nicht nur zu dieser App. Jede andere Seite mit demselben Ursprung, zum Beispiel andere Projekte unter derselben github.io-Kontodomain, kann deine Schlüssel und gespeicherten Daten lesen. Für sensible Nutzung betreibe PREPPER unter einer eigenen Domain und verwende Schlüssel mit niedrigem Ausgabelimit."
   }
 }

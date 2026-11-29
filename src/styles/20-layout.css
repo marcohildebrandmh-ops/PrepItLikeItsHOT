@@ -28,10 +28,11 @@
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 2px;
   align-self: center;
-  padding: 10px 0 8px;
+  min-height: var(--tap);
+  padding: 0;
   color: var(--ink);
   text-decoration: none;
 }
@@ -45,6 +46,8 @@
 }
 
 .brand-dot {
+  align-self: flex-end;
+  margin-bottom: 0.72rem;
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 50%;
@@ -322,9 +325,9 @@
 
 .panel:focus-visible { outline-offset: 6px; }
 
-/* Collapsible icon rail: tablets */
+/* Collapsible icon rail: tablets, including 1024 px wide tablets held upright (iPad Pro) */
 
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 768px) and (max-width: 1023.98px), (min-width: 768px) and (max-width: 1024.98px) and (orientation: portrait) {
   .app { grid-template-columns: var(--rail-w-collapsed) minmax(0, 1fr); }
   .app[data-rail="expanded"] { grid-template-columns: var(--rail-w) minmax(0, 1fr); }
   :root { --gutter: var(--s-6); }
@@ -377,10 +380,17 @@
     border-color: transparent;
     background: transparent;
   }
-  .search-trigger-label,
   .search-trigger-kbd { display: none; }
+  .search-trigger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .sos-trigger { padding: 0 var(--s-3) 0 10px; gap: 6px; }
-  .lang { padding: 0 var(--s-2); }
+  .lang { min-width: var(--tap); justify-content: center; padding: 0 var(--s-2); }
   .lang-icon { display: none; }
   .offline-pill span { display: none; }
   .offline-pill { padding: 0 var(--s-2); }
@@ -452,12 +462,16 @@
     border-radius: 0 0 3px 3px;
   }
 
-  .main { padding-top: var(--s-6); padding-bottom: var(--s-6); }
+  .main { padding-top: var(--s-5); padding-bottom: var(--s-6); }
   .site-foot {
     padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s-5));
   }
-  .page-head { padding-bottom: var(--s-5); }
-  .panel { padding-top: var(--s-6); }
+  /* Compact page head: kicker and title only, so content starts above the fold */
+  .page-head { padding-bottom: var(--s-4); }
+  .page-title { margin-top: var(--s-2); max-width: none; font-size: clamp(1.625rem, 1.2rem + 2vw, 2rem); }
+  .page-head .lede { display: none; }
+  .page-head:has(+ .tabs) { padding-bottom: var(--s-3); }
+  .panel { padding-top: var(--s-5); }
 }
 
 @media (min-width: 1440px) {
@@ -466,6 +480,9 @@
 
 /* Narrow phones: keep every header control visible */
 
+.sos-trigger[data-count="2"] .sos-trigger-num,
+.sos-trigger[data-count="3"] .sos-trigger-num { font-size: 1rem; letter-spacing: 0; }
+
 @media (max-width: 419.98px) {
   .masthead { gap: var(--s-1); padding-left: max(var(--s-3), env(safe-area-inset-left)); padding-right: max(var(--s-2), env(safe-area-inset-right)); }
   .brand-word { font-size: 1.125rem; letter-spacing: 0.06em; }
@@ -473,4 +490,19 @@
   .sos-trigger-num { font-size: 1.0625rem; }
   .lang { gap: 0; padding: 0 6px; }
   .lang-chevron { display: none; }
+}
+
+/* 320 px (also 1280 px at 400 % zoom): the language picker becomes a compact code button and
+   the brand gives up its letter spacing, so the emergency button and the gear stay on screen. */
+@media (max-width: 359.98px) {
+  .masthead { gap: 0; padding-left: max(var(--s-2), env(safe-area-inset-left)); padding-right: max(var(--s-1), env(safe-area-inset-right)); }
+  .brand-word { font-size: 1rem; letter-spacing: 0.02em; }
+  .brand-dot { display: none; }
+  .masthead-tools { gap: 0; }
+  .sos-trigger { padding: 0 8px 0 6px; gap: 2px; }
+  .sos-trigger .icon { width: 16px; height: 16px; }
+  .sos-trigger-num { font-size: 1rem; }
+  .sos-trigger[data-count="2"] .sos-trigger-num,
+  .sos-trigger[data-count="3"] .sos-trigger-num { font-size: 0.875rem; }
+  .lang { min-width: var(--tap); justify-content: center; padding: 0 4px; font-size: var(--fs-xs); }
 }

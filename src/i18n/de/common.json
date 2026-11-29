@@ -115,7 +115,8 @@
     "privacy": "Datenschutzerklärung des Anbieters",
     "revokeHint": "Du kannst diese Zustimmung jederzeit in den Einstellungen widerrufen.",
     "allow": "Erlauben",
-    "deny": "Nicht jetzt"
+    "deny": "Nicht jetzt",
+    "proxyNote": "Wird die direkte Anfrage blockiert, geht sie über deinen CORS-Proxy ({host}). Der Proxy sieht dann die vollständige Anfrage einschließlich des Standorts."
   },
   "howCalculated": "So wird das berechnet",
   "how": {

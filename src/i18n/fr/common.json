@@ -92,12 +92,12 @@
     "inDays_other": "dans {count} jours"
   },
   "net": {
-    "offline": "Vous êtes hors ligne. Les données enregistrées sont affichées si disponibles ; reconnectez-vous puis réessayez.",
+    "offline": "Vous êtes hors ligne. Les données enregistrées sont affichées si disponibles ; reconnectez-vous puis réessayez.",
     "cors": "Le fournisseur bloque cette requête depuis le navigateur (CORS). Vous pouvez définir votre propre proxy CORS dans Réglages > Clés, ou réessayer plus tard.",
     "timeout": "Le fournisseur n’a pas répondu à temps. Vérifiez votre connexion et réessayez.",
-    "http": "Le fournisseur a renvoyé une erreur (HTTP {status}). Le service est peut-être indisponible ; réessayez plus tard.",
+    "http": "Le fournisseur a renvoyé une erreur (HTTP {status}). Le service est peut-être indisponible ; réessayez plus tard.",
     "ratelimit": "Trop de requêtes vers ce fournisseur. Patientez quelques minutes ou ajoutez votre propre clé API dans Réglages > Clés.",
-    "parse": "Le fournisseur a envoyé des données dans un format inattendu. Son interface a peut-être changé ; réessayez plus tard.",
+    "parse": "Le fournisseur a envoyé des données dans un format inattendu. Son interface a peut-être changé ; réessayez plus tard.",
     "consent": "Votre accord est nécessaire pour contacter un service tiers. Rien n’a été envoyé."
   },
   "importErrors": {
@@ -107,7 +107,7 @@
     "invalid": "La sauvegarde est endommagée ou incomplète. Vos données actuelles n’ont pas été modifiées."
   },
   "consent": {
-    "title": "Se connecter à {provider} ?",
+    "title": "Se connecter à {provider} ?",
     "intro": "Pour afficher ces informations, PREPPER doit les demander directement à {provider}, un tiers. PREPPER n’a pas de serveur propre et n’est pas lié à ce fournisseur.",
     "provider": "Fournisseur",
     "dataSent": "Données envoyées",
@@ -115,7 +115,8 @@
     "privacy": "Politique de confidentialité du fournisseur",
     "revokeHint": "Vous pouvez retirer cette autorisation à tout moment dans les Réglages.",
     "allow": "Autoriser",
-    "deny": "Pas maintenant"
+    "deny": "Pas maintenant",
+    "proxyNote": "Si la requête directe est bloquée, elle passe par votre proxy CORS ({host}), qui voit alors la requête complète, position comprise."
   },
   "howCalculated": "Mode de calcul",
   "how": {
@@ -123,5 +124,5 @@
     "inputs": "Données d’entrée",
     "sources": "Sources"
   },
-  "source": "Source :"
+  "source": "Source :"
 }

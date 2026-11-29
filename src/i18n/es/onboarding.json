@@ -13,7 +13,7 @@
   "done": "Todo listo. Tu resumen ya está preparado.",
   "doneWithItems_one": "Todo listo, con {count} reserva añadida.",
   "doneWithItems_other": "Todo listo, con {count} reservas añadidas.",
-  "authority": "Recomendaciones oficiales para {country}:",
+  "authority": "Recomendaciones oficiales ({country}):",
   "authorityNone": "aún no hay fuente oficial registrada",
   "emergency": "número de emergencias {number}",
   "steps": {
@@ -100,10 +100,27 @@
     "later": "Más tarde",
     "other": "Añadir otra cosa",
     "presets": {
-      "water6": { "name": "Agua potable", "amount": "{volume}", "note": "Por ejemplo, cuatro botellas de 1,5 L" },
-      "water12": { "name": "Agua potable", "amount": "{volume}", "note": "Por ejemplo, dos packs de seis botellas de 1 L" },
-      "rice": { "name": "Arroz o pasta", "amount": "{mass}", "note": "En seco, unas {kcal} kcal en total" },
-      "cans": { "name": "Platos en conserva", "amount": "{count} latas", "note": "Unas {each} kcal por lata" }
+      "water6": {
+        "name": "Agua potable",
+        "amount": "{volume}",
+        "note": "Por ejemplo, cuatro botellas de 1,5 L"
+      },
+      "water12": {
+        "name": "Agua potable",
+        "amount": "{volume}",
+        "note": "Por ejemplo, dos packs de seis botellas de 1 L"
+      },
+      "rice": {
+        "name": "Arroz o pasta",
+        "amount": "{mass}",
+        "note": "En seco, unas {kcal} kcal en total"
+      },
+      "cans": {
+        "name": "Platos en conserva",
+        "amount": "{count} latas",
+        "note": "Unas {each} kcal por lata"
+      }
     }
-  }
+  },
+  "emergencySplit": "policía {police}, bomberos y ambulancia {fire}"
 }

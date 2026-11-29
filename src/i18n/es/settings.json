@@ -91,7 +91,16 @@
     "resetConfirm2Title": "¿Estás completamente seguro?",
     "resetConfirm2Text": "Es el último paso. Los datos borrados no se pueden recuperar.",
     "resetConfirm2Button": "Borrar definitivamente",
-    "resetDone": "Todos los datos se han borrado."
+    "resetDone": "Todos los datos se han borrado.",
+    "importTooLarge": "Este archivo supera {size}, mucho más que cualquier copia de PREPPER. No se ha importado nada.",
+    "importHostsIntro": "Tras la importación, PREPPER puede contactar con estos servicios externos de la copia:",
+    "importHostAi": "Endpoint de IA",
+    "importHostFeed": "fuente de noticias propia",
+    "importHostLayer": "capa de mapa propia",
+    "importRestoreAi": "Restaurar también los ajustes de IA de la copia (endpoint: {host})",
+    "importRestoreAiDefault": "Restaurar también el proveedor y el modelo de IA de la copia",
+    "importRestoreAiHint": "Déjalo desactivado si no has creado tú la copia. Tu clave de API guardada se enviaría a ese endpoint.",
+    "importPrivacyReset": "Por tu seguridad, los permisos para contactar con terceros no se restauran (se te volverán a pedir), se activan todas las ocultaciones para la IA y los datos de autoprotección quedan fuera de las solicitudes de IA y de las exportaciones."
   },
   "about": {
     "disclaimerKicker": "Léelo",
@@ -111,15 +120,46 @@
       "off": "Datos de productos para códigos de barras",
       "leaflet": "Biblioteca de mapas interactivos",
       "lucide": "Conjunto de iconos",
-      "gov": "Datos meteorológicos, sísmicos, de clima espacial y satelitales",
-      "meteo": "Previsiones meteorológicas",
-      "bio": "Observaciones de especies",
-      "news": "Los titulares enlazan a los artículos originales"
+      "meteo": "Previsiones meteorológicas, calidad del aire, altitud y caudales (datos Copernicus)",
+      "news": "Solo titulares, cada uno enlazado al artículo original",
+      "dwd": "Tiempo y avisos oficiales para Alemania",
+      "ea": "Avisos de inundación y niveles de ríos en Inglaterra",
+      "bfs": "Tasa de dosis gamma ambiental en Alemania",
+      "pegel": "Niveles de agua de las vías navegables federales alemanas",
+      "hubeau": "Niveles y caudales de ríos en Francia",
+      "gvp": "Volcanes y datos de erupciones",
+      "effis": "Peligro y superficie quemada por incendios forestales en Europa",
+      "gdacs": "Alertas mundiales de desastres",
+      "meteoalarm": "Avisos meteorológicos en toda Europa",
+      "nina": "Avisos oficiales a la población en Alemania",
+      "nasa": "Eventos naturales, incendios activos y avisos de clima espacial",
+      "noaa": "Avisos meteorológicos de EE. UU., huracanes, mensajes de tsunami y clima espacial",
+      "usgs": "Terremotos, alertas volcánicas y estaciones de aforo de EE. UU.",
+      "safecast": "Mediciones ciudadanas de radiación",
+      "wikidata": "Instalaciones militares y de infraestructura",
+      "gbif": "Registros de presencia de especies",
+      "inat": "Observaciones de especies",
+      "zxing": "Lectura de códigos de barras"
     },
     "license": {
       "publicDomain": "Dominio público",
       "perRecord": "Licencia según cada registro",
-      "providerTerms": "Según las condiciones de cada proveedor"
-    }
+      "providerTerms": "Según las condiciones de cada proveedor",
+      "citation": "Uso libre citando la fuente",
+      "attribution": "Uso libre con atribución",
+      "disclaimer": "Uso libre; confirmar con las autoridades locales",
+      "official": "Avisos oficiales, mostrados sin cambios",
+      "nasa": "Datos abiertos de la NASA, se pide mención",
+      "headlines": "Solo titular y enlace, según las condiciones de cada proveedor"
+    },
+    "authorityLabel": "Recomendaciones oficiales ({country}):",
+    "authorityCall": "En una emergencia, llama al {number}.",
+    "authorityNone": "aún no hay fuente oficial registrada",
+    "authoritySetCountry": "Elige tu país para ver tu autoridad nacional",
+    "euBaseline": "referencia de la UE"
+  },
+  "keys": {
+    "originTitle": "El almacenamiento se comparte con toda la dirección web",
+    "originText": "El almacenamiento del navegador pertenece al origen web ({origin}), no solo a esta app. Cualquier otra página del mismo origen, por ejemplo otros proyectos del mismo dominio de cuenta github.io, puede leer tus claves y tus datos guardados. Para un uso sensible, usa PREPPER en un dominio propio y elige claves con un límite de gasto bajo."
   }
 }

@@ -89,13 +89,29 @@ P.define('router', (use) => {
     return r;
   }
 
+  /* A dialog that belongs to the page being left (consent, editor) must not stay open over
+     another page. Cancelling resolves it the same way as Esc ("not now"). */
+  function closeStrayDialogs(hash) {
+    for (const dlg of document.querySelectorAll('dialog.modal[open]')) {
+      /* a dialog opened right after the navigation (go() then open an editor) belongs to the new page */
+      if (dlg.dataset.route === hash) continue;
+      dlg.dispatchEvent(new Event('cancel', { cancelable: true }));
+    }
+  }
+
   function render(force = false) {
+    const rawHash = location.hash;
     const r = resolve();
     const api = sections.get(r.section) || null;
     const shell = use('shell');
+    const moved = rendered.section !== r.section || rendered.tab !== r.tab || rendered.param !== r.param;
+    if (started && !force && moved) closeStrayDialogs(rawHash);
     const sameSection = rendered.page && rendered.section === r.section && !force;
     if (sameSection) {
       if (rendered.tab !== r.tab || rendered.param !== r.param) rendered.page.select(r.tab, r.param);
+    } else if (force) {
+      /* language change or data refresh: redraw in place, keep focus and scroll position */
+      rendered.page = shell.page(r.section, api, r.tab, r.param);
     } else {
       const first = !started;
       rendered.page = null;

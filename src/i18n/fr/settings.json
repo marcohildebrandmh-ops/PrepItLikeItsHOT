@@ -55,7 +55,7 @@
     "importTitle": "Restaurer une sauvegarde",
     "importLede": "Remplace toutes les données de cet appareil par le contenu d’une sauvegarde PREPPER.",
     "importButton": "Choisir un fichier",
-    "importConfirmTitle": "Remplacer les données actuelles ?",
+    "importConfirmTitle": "Remplacer les données actuelles ?",
     "importConfirmText": "Tout le contenu de cet appareil sera remplacé par celui de {file}. Cette action est irréversible. Exportez d’abord une sauvegarde en cas de doute.",
     "importConfirmButton": "Remplacer et importer",
     "imported": "Sauvegarde restaurée.",
@@ -64,8 +64,8 @@
     "persistLabel": "Stockage persistant",
     "persistUnknown": "Vérification…",
     "persistUnsupported": "Non pris en charge par ce navigateur",
-    "persistGranted": "Accordé : le navigateur n’effacera pas vos données automatiquement",
-    "persistDenied": "Refusé. Installer l’application ou l’ajouter aux favoris peut aider ; faites des sauvegardes régulières.",
+    "persistGranted": "Accordé : le navigateur n’effacera pas vos données automatiquement",
+    "persistDenied": "Refusé. Installer l’application ou l’ajouter aux favoris peut aider ; faites des sauvegardes régulières.",
     "persistNotYet": "Pas encore demandé ou refusé",
     "persistButton": "Demander le stockage persistant",
     "estimateLabel": "Espace utilisé",
@@ -78,20 +78,29 @@
     "engine": {
       "indexeddb": "IndexedDB (recommandé)",
       "localstorage": "Stockage local de secours (espace limité)",
-      "memory": "Mémoire seulement : données perdues à la fermeture"
+      "memory": "Mémoire seulement : données perdues à la fermeture"
     },
     "clearCache": "Vider le cache",
     "cacheCleared": "Données en cache supprimées.",
     "resetTitle": "Tout supprimer",
     "resetLede": "Supprime vos plans, stocks, réglages, données en cache et clés API enregistrées de cet appareil.",
     "resetButton": "Supprimer toutes les données",
-    "resetConfirm1Title": "Supprimer toutes les données ?",
+    "resetConfirm1Title": "Supprimer toutes les données ?",
     "resetConfirm1Text": "Votre foyer, vos stocks, plans et réglages seront supprimés de cet appareil. Exportez d’abord une sauvegarde si vous pourriez en avoir besoin.",
     "resetConfirm1Button": "Continuer",
-    "resetConfirm2Title": "En êtes-vous certain ?",
+    "resetConfirm2Title": "En êtes-vous certain ?",
     "resetConfirm2Text": "C’est la dernière étape. Les données supprimées sont irrécupérables.",
     "resetConfirm2Button": "Supprimer définitivement",
-    "resetDone": "Toutes les données ont été supprimées."
+    "resetDone": "Toutes les données ont été supprimées.",
+    "importTooLarge": "Ce fichier dépasse {size}, bien plus que n’importe quelle sauvegarde PREPPER. Rien n’a été importé.",
+    "importHostsIntro": "Après l’import, PREPPER pourra contacter ces services externes présents dans la sauvegarde :",
+    "importHostAi": "Point d’accès IA",
+    "importHostFeed": "flux d’actualités personnalisé",
+    "importHostLayer": "couche de carte personnalisée",
+    "importRestoreAi": "Restaurer aussi les réglages IA de la sauvegarde (point d’accès : {host})",
+    "importRestoreAiDefault": "Restaurer aussi le fournisseur et le modèle d’IA de la sauvegarde",
+    "importRestoreAiHint": "Laissez cette case décochée si vous n’avez pas créé la sauvegarde vous-même : votre clé d’API enregistrée serait envoyée à ce point d’accès.",
+    "importPrivacyReset": "Pour votre sécurité, les autorisations de contacter des tiers ne sont pas restaurées (elles vous seront redemandées), tous les masquages pour l’IA sont activés et les informations d’autoprotection restent exclues des requêtes IA et des exports."
   },
   "about": {
     "disclaimerKicker": "À lire",
@@ -111,15 +120,46 @@
       "off": "Données produits pour les codes-barres",
       "leaflet": "Bibliothèque de cartes interactives",
       "lucide": "Jeu d’icônes",
-      "gov": "Données météo, séismes, météo spatiale et satellites",
-      "meteo": "Prévisions météo",
-      "bio": "Observations d’espèces",
-      "news": "Les titres renvoient aux articles d’origine"
+      "meteo": "Prévisions météo, qualité de l’air, altitude et débits (données Copernicus)",
+      "news": "Titres uniquement, chacun renvoyant à l’article d’origine",
+      "dwd": "Météo et alertes officielles pour l’Allemagne",
+      "ea": "Alertes crues et niveaux des rivières en Angleterre",
+      "bfs": "Débit de dose gamma ambiant en Allemagne",
+      "pegel": "Niveaux d’eau des voies navigables fédérales allemandes",
+      "hubeau": "Hauteurs et débits des cours d’eau en France",
+      "gvp": "Volcans et données d’éruptions",
+      "effis": "Danger et surfaces brûlées des feux de forêt en Europe",
+      "gdacs": "Alertes mondiales aux catastrophes",
+      "meteoalarm": "Vigilances météo dans toute l’Europe",
+      "nina": "Alertes officielles à la population en Allemagne",
+      "nasa": "Événements naturels, feux actifs et notifications de météo spatiale",
+      "noaa": "Alertes météo américaines, ouragans, messages tsunami et météo spatiale",
+      "usgs": "Séismes, alertes volcaniques et stations hydrométriques américaines",
+      "safecast": "Mesures citoyennes de radioactivité",
+      "wikidata": "Sites militaires et d’infrastructure",
+      "gbif": "Données d’occurrence d’espèces",
+      "inat": "Observations d’espèces",
+      "zxing": "Lecture de codes-barres"
     },
     "license": {
       "publicDomain": "Domaine public",
       "perRecord": "Licence propre à chaque donnée",
-      "providerTerms": "Selon les conditions de chaque fournisseur"
-    }
+      "providerTerms": "Selon les conditions de chaque fournisseur",
+      "citation": "Usage libre avec citation",
+      "attribution": "Usage libre avec attribution",
+      "disclaimer": "Usage libre ; à confirmer auprès des autorités locales",
+      "official": "Alertes officielles, affichées telles quelles",
+      "nasa": "Données ouvertes de la NASA, mention demandée",
+      "headlines": "Titre et lien uniquement, selon les conditions de chaque fournisseur"
+    },
+    "authorityLabel": "Recommandations officielles ({country}) :",
+    "authorityCall": "En cas d’urgence, appelez le {number}.",
+    "authorityNone": "pas encore de source officielle enregistrée",
+    "authoritySetCountry": "Choisissez votre pays pour voir votre autorité nationale",
+    "euBaseline": "référence UE"
+  },
+  "keys": {
+    "originTitle": "Le stockage est partagé avec toute l’adresse web",
+    "originText": "Le stockage du navigateur appartient à l’origine web ({origin}), pas à cette seule application. Toute autre page de la même origine, par exemple d’autres projets sur le même domaine de compte github.io, peut lire vos clés et vos données enregistrées. Pour un usage sensible, utilisez PREPPER sur son propre domaine et privilégiez des clés à faible plafond de dépenses."
   }
 }

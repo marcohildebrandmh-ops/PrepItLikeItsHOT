@@ -51,7 +51,7 @@
   "header": {
     "search": "Search and jump (Ctrl+K)",
     "searchShort": "Search",
-    "emergencyLabel": "Emergency numbers, general emergency {number}",
+    "emergencyLabel": "{number}, emergency numbers",
     "language": "Language",
     "settings": "Settings",
     "toggleNav": "Expand or collapse navigation",
@@ -77,7 +77,61 @@
     "section": "Section",
     "hintMove": "to move",
     "hintOpen": "to open",
-    "hintClose": "to close"
+    "hintClose": "to close",
+    "settings": {
+      "units": {
+        "title": "Units (metric or imperial)",
+        "keywords": "units metric imperial litres gallons kilograms pounds kilometres miles"
+      },
+      "language": {
+        "title": "Language",
+        "keywords": "language english german french spanish"
+      },
+      "country": {
+        "title": "Country and emergency numbers",
+        "keywords": "country region emergency number official guidance"
+      },
+      "motion": {
+        "title": "Motion and animations",
+        "keywords": "motion animation reduce transitions"
+      },
+      "ticker": {
+        "title": "News ticker",
+        "keywords": "ticker headlines news refresh interval"
+      },
+      "proxy": {
+        "title": "CORS proxy",
+        "keywords": "cors proxy blocked provider"
+      },
+      "keys": {
+        "title": "API keys",
+        "keywords": "api keys token nasa firms donki"
+      },
+      "ai": {
+        "title": "AI analysis settings",
+        "keywords": "ai artificial intelligence provider model endpoint redaction"
+      },
+      "feeds": {
+        "title": "News feeds",
+        "keywords": "feeds rss sources custom feed"
+      },
+      "layers": {
+        "title": "Map layers",
+        "keywords": "layers map wms tiles geojson custom layer"
+      },
+      "export": {
+        "title": "Export a backup",
+        "keywords": "backup export download save json"
+      },
+      "import": {
+        "title": "Restore from a backup",
+        "keywords": "import restore backup upload file"
+      },
+      "reset": {
+        "title": "Delete all data",
+        "keywords": "reset delete erase clear all data"
+      }
+    }
   },
   "missing": {
     "title": "Not available in this build",
@@ -89,7 +143,7 @@
   },
   "emergency": {
     "title": "Emergency numbers",
-    "forCountry": "Numbers for {country}. Tap a number to call.",
+    "forCountry": "{country}: tap a number to call.",
     "noCountry": "No country selected. 112 works in the EU and on most mobile phones worldwide.",
     "note": "Verify local numbers in advance. PREPPER is not an emergency service.",
     "setCountry": "Choose your country in Settings",
@@ -108,7 +162,10 @@
       "nonEmergency": "Non-emergency",
       "children": "Children and youth",
       "women": "Violence against women",
-      "deaf": "For deaf people (SMS/text)"
+      "deaf": "For deaf people (SMS/text)",
+      "alt": "Also works (mobile)",
+      "sms": "Text message (deaf or hard of hearing)",
+      "other": "Other number"
     }
   }
 }

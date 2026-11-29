@@ -312,7 +312,7 @@ P.define('risk-view:blast', (use) => {
       L.circleMarker(mem.gz, { radius: 5, color: cssVar('--ink'), weight: 2, fillColor: '#FFFFFF', fillOpacity: 1, interactive: false }).addTo(group);
       for (const f of facilities) {
         L.circleMarker([f.item.lat, f.item.lon], { radius: 6, color: cssVar('--ink'), weight: 2, fillColor: cssVar('--surface-2'), fillOpacity: 1 })
-          .bindTooltip(`${t(`risk.blast.nearby.${f.kind}`)}: ${f.item.name || ''}`).addTo(group);
+          .bindTooltip(h('span', null, `${t(`risk.blast.nearby.${f.kind}`)}: ${f.item.name || ''}`)).addTo(group);
       }
       if (bounds) map.fitBounds(bounds, { padding: [24, 24], animate: false, maxZoom: 14 });
       if (animate) animateCircles(items.reverse());

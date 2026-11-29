@@ -26,35 +26,26 @@ P.define('shell', (use) => {
   }
 
   function emergency() {
-    const country = use('store').get().settings.country;
-    const official = use('data').get('official');
-    const nums = official?.countries?.[country]?.emergencyNumbers;
-    const general = nums?.general;
-    const first = Array.isArray(general) ? general[0] : general;
-    return { country, general: String(first ?? '112'), nums: nums && typeof nums === 'object' ? nums : null };
+    const country = use('store').get().settings.country || null;
+    const em = use('emergency');
+    return { country, general: em.label(country), primary: em.primary(country), list: em.list(country) };
   }
-
-  function toNumbers(v) {
-    if (v == null) return [];
-    if (Array.isArray(v)) return v.flatMap(toNumbers);
-    if (typeof v === 'object') return toNumbers(v.number ?? v.phone ?? null);
-    return [String(v)];
-  }
-
-  const telHref = (n) => `tel:${String(n).replace(/[^\d+*#]/g, '')}`;
 
   function openEmergency() {
-    const { country, general, nums } = emergency();
+    const em = use('emergency');
+    const { country, list } = emergency();
+    const groups = new Map();
+    for (const item of list) {
+      if (!groups.has(item.kind)) groups.set(item.kind, { labelKey: item.labelKey, numbers: [] });
+      const g = groups.get(item.kind);
+      if (!g.numbers.includes(item.number)) g.numbers.push(item.number);
+    }
     const rows = [];
-    const entries = nums ? Object.entries(nums) : [['general', general]];
-    for (const [kind, val] of entries) {
-      const list = toNumbers(val).filter((n) => /\d/.test(n));
-      if (!list.length) continue;
-      const key = `shell.emergency.kinds.${kind}`;
-      const label = i18n().has(key) ? t(key) : kind;
+    for (const [kind, g] of groups) {
+      const label = i18n().has(g.labelKey) ? t(g.labelKey) : t('shell.emergency.kinds.other');
       rows.push(h('li', { class: 'sos-row' },
         h('span', { class: 'sos-kind' }, label),
-        h('span', { class: 'sos-nums' }, list.map((n) => h('a', { class: 'sos-num', href: telHref(n) }, ui().icon('phone', { size: 18 }), h('span', null, n))))));
+        h('span', { class: 'sos-nums' }, g.numbers.map((n) => h('a', { class: 'sos-num', href: em.telHref(n), 'aria-label': `${label}: ${n}` }, ui().icon('phone', { size: 18 }), h('span', null, n))))));
     }
     const regionName = country ? regionLabel(country) : null;
     ui().modal({
@@ -79,10 +70,12 @@ P.define('shell', (use) => {
 
   function refreshEmergency() {
     if (!refs.sosNum) return;
-    const { general } = emergency();
+    const { general, primary } = emergency();
     refs.sosNum.textContent = general;
-    refs.sos.setAttribute('aria-label', t('shell.header.emergencyLabel', { number: general }));
-    refs.sos.title = t('shell.header.emergencyLabel', { number: general });
+    refs.sos.dataset.count = String(primary.length);
+    const label = t('shell.header.emergencyLabel', { number: general });
+    refs.sos.setAttribute('aria-label', label);
+    refs.sos.title = label;
   }
 
   function refreshOnline() {
@@ -130,10 +123,10 @@ P.define('shell', (use) => {
     refs.offline = h('span', { class: 'offline-pill', hidden: true }, ui().icon('wifi-off', { size: 16 }), h('span', null, t('shell.header.offline')));
 
     const searchBtn = h('button', {
-      class: 'search-trigger', type: 'button', 'aria-label': t('shell.header.search'), 'aria-keyshortcuts': 'Control+K Meta+K',
+      class: 'search-trigger', type: 'button', title: t('shell.header.search'), 'aria-keyshortcuts': 'Control+K Meta+K',
       on: { click: () => use('search').open() },
     }, ui().icon('search', { size: 18 }), h('span', { class: 'search-trigger-label' }, t('shell.header.searchShort')),
-    h('kbd', { class: 'search-trigger-kbd' }, isMac ? '⌘ K' : 'Ctrl K'));
+    h('kbd', { class: 'search-trigger-kbd', 'aria-hidden': 'true' }, isMac ? '⌘ K' : 'Ctrl K'));
 
     refs.settings = h('a', {
       class: 'icon-link', href: '#/settings/general', 'aria-label': t('shell.header.settings'), title: t('shell.header.settings'),
@@ -188,7 +181,7 @@ P.define('shell', (use) => {
     const title = api?.titleKey ? t(api.titleKey) : t(`shell.sections.${sectionId}.title`);
     const lede = api?.ledeKey ? t(api.ledeKey) : t(`shell.sections.${sectionId}.lede`);
     const kickerLabel = navIndex >= 0 ? t(`shell.nav.${sectionId}`) : t('shell.header.settings');
-    const heading = h('h1', { class: 'page-title', tabindex: '-1' }, title);
+    const heading = h('h1', { class: 'page-title', id: 'page-title', tabindex: '-1' }, title);
     const head = h('header', { class: 'page-head' },
       h('p', { class: 'kicker' },
         navIndex >= 0 ? h('span', { class: 'kicker-num' }, `${String(navIndex + 1).padStart(2, '0')} / ${String(router.NAV.length).padStart(2, '0')}`) : null,
@@ -236,7 +229,7 @@ P.define('shell', (use) => {
       panel = h('div', { class: 'panel panel-single' });
       article.appendChild(panel);
     } else {
-      tabsCtl = ui().tabs(article, tabs.map((x) => ({ id: x.id, label: t(x.labelKey), icon: x.icon })), tabId, (id) => router.go(router.href(sectionId, id)));
+      tabsCtl = ui().tabs(article, tabs.map((x) => ({ id: x.id, label: t(x.labelKey), icon: x.icon })), tabId, (id) => router.go(router.href(sectionId, id)), { labelledBy: 'page-title' });
       panel = tabsCtl.panel;
       panel.classList.add('panel');
     }

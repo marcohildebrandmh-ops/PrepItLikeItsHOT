@@ -27,7 +27,8 @@
       "installed": "Installed on this device",
       "available": "Can be installed on this device",
       "ios": "Install via Share, then Add to Home Screen",
-      "unsupported": "Use your browser menu to install or bookmark this page"
+      "unsupported": "Use your browser menu to install or bookmark this page",
+      "installing": "Installed – open it from your home screen or app list"
     },
     "installButton": "Install app",
     "installDone": "PREPPER was installed.",

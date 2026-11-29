@@ -58,6 +58,50 @@ P.define('search', (use) => {
     },
   });
 
+  /* Individual settings, so that "units" or "proxy" lands on the right control. */
+  const SETTINGS = [
+    { id: 'units', tab: 'general', param: 'units', icon: 'scale' },
+    { id: 'language', tab: 'general', param: 'language', icon: 'languages' },
+    { id: 'country', tab: 'general', param: 'country', icon: 'flag' },
+    { id: 'motion', tab: 'general', param: 'motion', icon: 'sliders-horizontal' },
+    { id: 'ticker', tab: 'general', param: 'ticker', icon: 'newspaper' },
+    { id: 'proxy', tab: 'keys', icon: 'shield' },
+    { id: 'keys', tab: 'keys', icon: 'key-round' },
+    { id: 'ai', tab: 'ai', icon: 'bot' },
+    { id: 'feeds', tab: 'feeds', icon: 'rss' },
+    { id: 'layers', tab: 'layers', icon: 'layers' },
+    { id: 'export', tab: 'data', param: 'export', icon: 'download' },
+    { id: 'import', tab: 'data', param: 'import', icon: 'upload' },
+    { id: 'reset', tab: 'data', param: 'reset', icon: 'trash-2' },
+  ];
+
+  provider({
+    id: 'core-settings',
+    order: 1,
+    search(q) {
+      if (!q) return [];
+      const router = use('router');
+      if (!router.section('settings')) return [];
+      const i18n = use('i18n');
+      const settingsTitle = t('shell.header.settings');
+      const out = [];
+      for (const it of SETTINGS) {
+        const key = `shell.palette.settings.${it.id}`;
+        const title = t(`${key}.title`);
+        const fields = [title, t(`${key}.keywords`), i18n.tFor('en', `${key}.title`), i18n.tFor('en', `${key}.keywords`)];
+        if (!matches(q, ...fields)) continue;
+        out.push({
+          title,
+          sub: `${settingsTitle} · ${t(`settings.tabs.${it.tab}`)}`,
+          icon: it.icon,
+          go: router.href('settings', it.tab, it.param),
+          score: rank(q, title) + 0.5,
+        });
+      }
+      return out;
+    },
+  });
+
   function close() {
     if (dlg) {
       const d = dlg;
@@ -80,7 +124,7 @@ P.define('search', (use) => {
       'aria-autocomplete': 'list', 'aria-label': t('shell.palette.label'), placeholder: t('shell.palette.placeholder'),
       autocomplete: 'off', spellcheck: 'false', value: initial,
     });
-    const list = h('ul', { class: 'palette-list', id: listId, role: 'listbox', 'aria-label': t('shell.palette.results') });
+    const list = h('ul', { class: 'palette-list', id: listId, role: 'listbox', tabindex: '-1', 'aria-label': t('shell.palette.results') });
     const empty = h('p', { class: 'palette-empty', hidden: true }, t('shell.palette.empty'));
     const hint = h('p', { class: 'palette-hint' },
       h('span', null, h('kbd', null, '↑'), h('kbd', null, '↓'), ' ', t('shell.palette.hintMove')),
@@ -111,6 +155,7 @@ P.define('search', (use) => {
 
     function paint() {
       clear(list);
+      input.setAttribute('aria-expanded', String(results.length > 0));
       results.forEach((r, i) => {
         list.appendChild(h('li', {
           id: `palette-opt-${i}`, role: 'option', class: 'palette-opt', 'aria-selected': 'false',
@@ -162,7 +207,9 @@ P.define('search', (use) => {
       if (opener && document.contains(opener)) opener.focus();
     });
     dlg.addEventListener('click', (e) => {
-      if (e.target === dlg) close();
+      if (e.target !== dlg) return;
+      close();
+      if (opener && document.contains(opener)) opener.focus();
     });
     document.body.appendChild(dlg);
     dlg.showModal();

@@ -91,7 +91,16 @@
     "resetConfirm2Title": "Are you completely sure?",
     "resetConfirm2Text": "This is the last step. Deleted data cannot be recovered.",
     "resetConfirm2Button": "Delete permanently",
-    "resetDone": "All data deleted."
+    "resetDone": "All data deleted.",
+    "importTooLarge": "This file is larger than {size}, far more than any PREPPER backup. Nothing was imported.",
+    "importHostsIntro": "After the import, PREPPER may contact these external services from the backup:",
+    "importHostAi": "AI endpoint",
+    "importHostFeed": "custom news feed",
+    "importHostLayer": "custom map layer",
+    "importRestoreAi": "Also restore the AI settings from the backup (endpoint: {host})",
+    "importRestoreAiDefault": "Also restore the AI provider and model from the backup",
+    "importRestoreAiHint": "Leave this off unless you made the backup yourself. Your saved API key would be sent to that endpoint.",
+    "importPrivacyReset": "For your safety, permissions to contact third parties are not restored (you will be asked again), all AI redaction switches are turned on, and self-protection details stay out of AI requests and exports."
   },
   "about": {
     "disclaimerKicker": "Please read",
@@ -111,15 +120,46 @@
       "off": "Product data for barcode lookup",
       "leaflet": "Interactive map library",
       "lucide": "Icon set",
-      "gov": "Weather, earthquake, space weather and satellite data",
-      "meteo": "Weather forecasts",
-      "bio": "Species observations",
-      "news": "Headlines link to the original articles"
+      "meteo": "Weather forecasts, air quality, elevation and river flow (Copernicus data)",
+      "news": "Headlines only, each linked to the original article",
+      "dwd": "Weather and official warnings for Germany",
+      "ea": "Flood warnings and river levels in England",
+      "bfs": "Ambient gamma dose rate in Germany",
+      "pegel": "Water levels of German federal waterways",
+      "hubeau": "River levels and flows in France",
+      "gvp": "Volcanoes and eruption data",
+      "effis": "Wildfire danger and burnt areas in Europe",
+      "gdacs": "Global disaster alerts",
+      "meteoalarm": "Weather warnings across Europe",
+      "nina": "Official public warnings in Germany",
+      "nasa": "Natural events, active fires and space weather notifications",
+      "noaa": "US weather alerts, hurricanes, tsunami messages and space weather",
+      "usgs": "Earthquakes, volcano alerts and US river gauges",
+      "safecast": "Citizen radiation measurements",
+      "wikidata": "Military and infrastructure sites",
+      "gbif": "Species occurrence records",
+      "inat": "Species observations",
+      "zxing": "Barcode scanning"
     },
     "license": {
       "publicDomain": "Public domain",
       "perRecord": "Licenses per record",
-      "providerTerms": "According to each provider’s terms"
-    }
+      "providerTerms": "According to each provider’s terms",
+      "citation": "Free use with citation",
+      "attribution": "Free use with attribution",
+      "disclaimer": "Free use; confirm with local authorities",
+      "official": "Official warnings, shown verbatim",
+      "nasa": "NASA open data, credit requested",
+      "headlines": "Headline and link only, per each provider’s terms"
+    },
+    "authorityLabel": "Official guidance ({country}):",
+    "authorityCall": "In an emergency, call {number}.",
+    "authorityNone": "no official source on file yet",
+    "authoritySetCountry": "Choose your country to see your national authority",
+    "euBaseline": "EU baseline"
+  },
+  "keys": {
+    "originTitle": "Storage is shared with the whole web address",
+    "originText": "Browser storage belongs to the web origin ({origin}), not to this app alone. Every other page on the same origin, for example other projects on the same github.io account domain, can read your keys and saved data. For sensitive use, run PREPPER on its own domain and prefer keys with low spending limits."
   }
 }

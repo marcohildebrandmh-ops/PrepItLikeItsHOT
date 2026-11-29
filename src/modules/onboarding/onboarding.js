@@ -61,9 +61,23 @@ P.define('onboarding', (use) => {
 
   function countryData(code) {
     const off = official();
-    const c = (code && off.countries?.[code]) || off.countries?.[off.fallbackCountry || 'EU'] || null;
-    const nums = c?.emergencyNumbers?.general;
-    return { authority: c?.authority || null, emergency: String((Array.isArray(nums) ? nums[0] : nums) || '112') };
+    const own = code ? off.countries?.[code] : null;
+    const c = own || off.countries?.[off.fallbackCountry || 'EU'] || null;
+    return { authority: c?.authority || null, emergency: emergencyText(own ? code : null) };
+  }
+
+  /* "112", or for split systems such as Japan "police 110, fire and ambulance 119". */
+  function emergencyText(code) {
+    if (!P.has('emergency')) return t('onboarding.emergency', { number: '112' });
+    const em = use('emergency');
+    const primary = em.primary(code);
+    if (primary.length > 1) {
+      const nums = Object.fromEntries(em.list(code).map((x) => [x.kind, x.number]));
+      if (nums.police && nums.fire && nums.fire === nums.ambulance && nums.police !== nums.fire) {
+        return t('onboarding.emergencySplit', { police: nums.police, fire: nums.fire });
+      }
+    }
+    return t('onboarding.emergency', { number: em.label(code) });
   }
 
   function counts() {
@@ -143,7 +157,7 @@ P.define('onboarding', (use) => {
   }
 
   function saveLocation(loc) {
-    const saved = { lat: util.round(loc.lat, 5), lon: util.round(loc.lon, 5), label: loc.label, countryCode: loc.countryCode || null, setAt: new Date().toISOString() };
+    const saved = { lat: util.round(loc.lat, 2), lon: util.round(loc.lon, 2), label: loc.label, countryCode: loc.countryCode || null, setAt: new Date().toISOString() };
     store.update((s) => {
       s.location.saved = saved;
       if (!s.settings.country && saved.countryCode && dataCountries().includes(saved.countryCode)) s.settings.country = saved.countryCode;
@@ -352,7 +366,7 @@ P.define('onboarding', (use) => {
       h('span', null,
         h('span', { class: 'onb-authority-label' }, t('onboarding.authority', { country: where })), ' ',
         cd.authority ? ui.externalLink(cd.authority.url, cd.authority.name) : h('span', null, t('onboarding.authorityNone')),
-        h('span', { class: 'onb-authority-sos' }, ' · ', t('onboarding.emergency', { number: cd.emergency }))));
+        h('span', { class: 'onb-authority-sos' }, ' · ', cd.emergency)));
   }
 
   function disclaimerView() {
@@ -376,9 +390,12 @@ P.define('onboarding', (use) => {
       content: [
         h('div', { class: 'onb-disclaimer', lang: i18n.lang() }, h('p', null, text)),
         authorityLine(session.draft.country || null),
-        h('div', { class: 'onb-accept' }, box, h('label', { for: 'onb-accept' }, t('onboarding.disclaimer.checkbox'))),
       ],
-      actions: [h('span', { class: 'onb-actions-note' }, t('onboarding.disclaimer.required')), accept],
+      actions: [
+        h('div', { class: 'onb-accept' }, box, h('label', { for: 'onb-accept' }, t('onboarding.disclaimer.checkbox'))),
+        h('span', { class: 'onb-actions-note' }, t('onboarding.disclaimer.required')),
+        accept,
+      ],
     };
   }
 
@@ -390,6 +407,12 @@ P.define('onboarding', (use) => {
       h('span', { class: 'onb-actions-spacer' }),
       extra || null,
       session.single ? null : ui.button({ label: skipLabel || t('onboarding.skip'), variant: 'ghost', onClick: () => {
+          if (session.steps[session.stage] === 'region' && session.draft.country && !store.get().settings.country) {
+            const keep = session.draft.country;
+            store.update((s) => {
+              s.settings.country = keep;
+            });
+          }
           if (!last) return go(session.stage + 1);
           session.draft.presets.clear();
           return complete();
@@ -448,12 +471,12 @@ P.define('onboarding', (use) => {
     const plus = ui.button({ icon: 'plus', label: t(`onboarding.household.more.${key}`), iconOnly: true, onClick: () => set(d.counts[key] + 1), attrs: { 'data-k': `${key}-plus` } });
     minus.disabled = d.counts[key] <= 0;
     plus.disabled = d.counts[key] >= MAX_COUNT;
-    return h('li', { class: 'onb-counter', role: 'group', 'aria-labelledby': labelId },
+    return h('li', { class: 'onb-counter-item' }, h('div', { class: 'onb-counter', role: 'group', 'aria-labelledby': labelId },
       ui.icon(icon, { size: 22, cls: 'onb-counter-icon' }),
       h('span', { class: 'onb-counter-text' },
         h('span', { class: 'onb-counter-label', id: labelId }, t(`onboarding.household.groups.${key}`)),
         h('span', { class: 'onb-counter-hint' }, t(`onboarding.household.hints.${key}`))),
-      h('span', { class: 'onb-stepper' }, minus, out, plus));
+      h('span', { class: 'onb-stepper' }, minus, out, plus)));
   }
 
   function householdView() {
@@ -576,9 +599,10 @@ P.define('onboarding', (use) => {
     paint({ keepFocus: true });
     navigator.geolocation.getCurrentPosition((pos) => {
       if (!session || session.draft !== d) return;
-      const lat = util.round(pos.coords.latitude, 4);
-      const lon = util.round(pos.coords.longitude, 4);
-      const label = t('onboarding.location.deviceLabel', { coords: util.fmtCoords(lat, lon, 3) });
+      /* about 1 km: enough for every feature, and less precise data leaves the device */
+      const lat = util.round(pos.coords.latitude, 2);
+      const lon = util.round(pos.coords.longitude, 2);
+      const label = t('onboarding.location.deviceLabel', { coords: util.fmtCoords(lat, lon, 2) });
       saveLocation({ lat, lon, label, countryCode: store.get().settings.country || null });
       d.results = null;
       d.message = { level: 'ok', text: t('onboarding.location.savedMsg', { place: label }) };

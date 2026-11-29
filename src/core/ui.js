@@ -28,10 +28,11 @@ P.define('ui', (use) => {
     return h('button', { ...base, type, disabled, on: onClick ? { click: onClick } : null }, kids);
   }
 
-  function tabs(container, items, activeId, onChange) {
+  function tabs(container, items, activeId, onChange, { labelledBy, label } = {}) {
     const id = uid('tabs-');
     const indicator = h('span', { class: 'tabs-indicator', 'aria-hidden': 'true' });
-    const list = h('div', { class: 'tablist', role: 'tablist' });
+    const list = h('div', { class: 'tablist', role: 'tablist', 'aria-labelledby': labelledBy || null, 'aria-label': labelledBy ? null : label || null });
+    const scroller = h('div', { class: 'tablist-scroll' }, list);
     const panel = h('div', { class: 'tabpanel', role: 'tabpanel', tabindex: '0' });
     const buttons = new Map();
     let active = activeId;
@@ -53,15 +54,26 @@ P.define('ui', (use) => {
       }
       const btn = buttons.get(tabId);
       panel.setAttribute('aria-labelledby', btn.id);
-      if (focus) btn.focus();
-      const sc = list.parentElement;
-      if (sc && sc.clientWidth) {
-        const left = btn.offsetLeft;
-        const right = left + btn.offsetWidth;
-        if (left < sc.scrollLeft) sc.scrollLeft = Math.max(0, left - 16);
-        else if (right > sc.scrollLeft + sc.clientWidth) sc.scrollLeft = right - sc.clientWidth + 16;
-      }
+      if (focus) btn.focus({ preventScroll: true });
+      reveal(btn);
       moveIndicator();
+    }
+
+    /* Keep the selected tab inside the visible part of a scrolling strip. */
+    function reveal(btn) {
+      if (!btn || !scroller.clientWidth || scroller.scrollWidth <= scroller.clientWidth) return;
+      const pad = 32;
+      const left = btn.offsetLeft;
+      const right = left + btn.offsetWidth;
+      if (left - pad < scroller.scrollLeft) scroller.scrollLeft = Math.max(0, left - pad);
+      else if (right + pad > scroller.scrollLeft + scroller.clientWidth) scroller.scrollLeft = right + pad - scroller.clientWidth;
+      fade();
+    }
+
+    function fade() {
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      scroller.classList.toggle('is-clipped-start', max > 1 && scroller.scrollLeft > 1);
+      scroller.classList.toggle('is-clipped-end', max > 1 && scroller.scrollLeft < max - 1);
     }
 
     function activate(tabId) {
@@ -96,12 +108,22 @@ P.define('ui', (use) => {
       }
     });
 
-    const wrap = h('div', { class: 'tabs' }, h('div', { class: 'tablist-scroll' }, list), panel);
+    const wrap = h('div', { class: 'tabs' }, h('div', { class: 'tablist-bar' }, scroller), panel);
     container.appendChild(wrap);
-    if ('ResizeObserver' in window) new ResizeObserver(moveIndicator).observe(list);
+    scroller.addEventListener('scroll', fade, { passive: true });
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => {
+        moveIndicator();
+        fade();
+      });
+      ro.observe(scroller);
+      ro.observe(list);
+    }
     select(activeId);
     requestAnimationFrame(() => {
+      reveal(buttons.get(active));
       moveIndicator();
+      fade();
       list.classList.add('is-ready');
     });
     return { el: wrap, list, panel, select: (tabId) => select(tabId), active: () => active };
@@ -181,7 +203,7 @@ P.define('ui', (use) => {
   function modal({ title, body, actions = [], size = 'md', onClose, lede } = {}) {
     const titleId = uid('dlg-');
     const opener = document.activeElement;
-    const dlg = h('dialog', { class: ['modal', `modal-${size}`], 'aria-labelledby': titleId });
+    const dlg = h('dialog', { class: ['modal', `modal-${size}`], 'aria-labelledby': titleId, dataset: { route: location.hash } });
     let closed = false;
 
     function close(result) {
@@ -387,17 +409,30 @@ P.define('ui', (use) => {
     return h('a', { class: ['ext', cls], href: safe, target: '_blank', rel: 'noopener noreferrer' }, label, icon('arrow-up-right', { size: 14, cls: 'ext-icon' }));
   }
 
+  function howContent({ formula = [], inputs = [], sources = [] } = {}) {
+    return [
+      formula.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.formula')), h('ol', { class: 'how-formula' }, formula.map((f) => h('li', null, f)))) : null,
+      inputs.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.inputs')),
+        h('table', { class: 'how-inputs' }, h('tbody', null, inputs.map(([k, v]) => h('tr', null, h('th', { scope: 'row' }, k), h('td', null, v)))))) : null,
+      sources.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.sources')),
+        h('ul', { class: 'how-sources' }, sources.map((s) => h('li', null, externalLink(s.url, s.title))))) : null,
+    ].filter(Boolean);
+  }
+
   function howCalculated({ formula = [], inputs = [], sources = [], title, id } = {}) {
     return accordion({
       id, title: title || t('common.howCalculated'), icon: 'scale', cls: 'how', level: 4,
-      body: () => [
-        formula.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.formula')), h('ol', { class: 'how-formula' }, formula.map((f) => h('li', null, f)))) : null,
-        inputs.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.inputs')),
-          h('table', { class: 'how-inputs' }, h('tbody', null, inputs.map(([k, v]) => h('tr', null, h('th', { scope: 'row' }, k), h('td', null, v)))))) : null,
-        sources.length ? h('div', { class: 'how-block' }, h('p', { class: 'how-label' }, t('common.how.sources')),
-          h('ul', { class: 'how-sources' }, sources.map((s) => h('li', null, externalLink(s.url, s.title))))) : null,
-      ],
+      body: () => howContent({ formula, inputs, sources }),
     });
+  }
+
+  /* Static variant for use inside an accordion (nesting depth stays at two). */
+  function howBlock({ formula = [], inputs = [], sources = [], title, id } = {}) {
+    const kids = howContent({ formula, inputs, sources });
+    const kid = uid('how-');
+    return h('section', { class: 'how-static', id: id || null, 'aria-labelledby': kid },
+      h('p', { class: 'how-static-kicker', id: kid }, icon('scale', { size: 16, cls: 'how-static-icon' }), h('span', null, title || t('common.howCalculated'))),
+      kids);
   }
 
   function sourceLine({ source, url, fetchedAt } = {}) {
@@ -418,6 +453,6 @@ P.define('ui', (use) => {
 
   return {
     icon, button, tabs, accordion, modal, confirm, toast, status, ring, kpi, empty, field,
-    howCalculated, sourceLine, externalLink, section, motionOK, STATUS_ICON,
+    howCalculated, howBlock, sourceLine, externalLink, section, motionOK, STATUS_ICON,
   };
 });

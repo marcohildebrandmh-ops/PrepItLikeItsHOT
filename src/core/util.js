@@ -3,12 +3,27 @@ P.define('util', (use) => {
   const SVG_TAGS = new Set(['svg', 'use', 'g', 'path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect', 'text', 'tspan', 'title', 'defs', 'linearGradient', 'stop']);
   const BOOL_PROPS = new Set(['checked', 'disabled', 'selected', 'hidden', 'required', 'readOnly', 'multiple', 'open', 'inert']);
   const VALUE_PROPS = new Set(['value', 'indeterminate']);
-  const UNSAFE_URL = /^\s*(javascript|vbscript|data:(?!image\/(png|jpe?g|gif|webp);))/i;
+  const URL_NOISE = /[\u0000-\u0020\u007F-\u00A0\u1680\u2000-\u200F\u2028\u2029\u202F\u205F\u3000\uFEFF]/g;
+  const LINK_SCHEMES = new Set(['http', 'https', 'mailto', 'tel', 'blob']);
+  const SRC_SCHEMES = new Set(['http', 'https', 'blob']);
+  const DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp)[;,]/i;
   const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
   const i18n = () => use('i18n');
   const imperial = () => use('store').get().settings.units === 'imperial';
   const locale = () => i18n().locale();
+
+  /* Browsers drop tabs, newlines and leading control characters from a URL scheme, so the
+     check runs on a copy without them. Relative and hash URLs have no scheme and pass. */
+  function safeAttrUrl(key, val) {
+    const raw = String(val);
+    const cleaned = raw.replace(URL_NOISE, '');
+    const m = /^([a-z][a-z\d+.-]*):/i.exec(cleaned);
+    if (!m) return raw;
+    const scheme = m[1].toLowerCase();
+    if (key === 'src') return SRC_SCHEMES.has(scheme) || (scheme === 'data' && DATA_IMAGE.test(cleaned)) ? raw : null;
+    return LINK_SCHEMES.has(scheme) ? raw : null;
+  }
 
   function append(el, child) {
     if (child == null || child === false || child === true) return;
@@ -45,8 +60,9 @@ P.define('util', (use) => {
         for (const [k, v] of Object.entries(val)) if (v != null) el.dataset[k] = String(v);
       } else if (!isSvg && (BOOL_PROPS.has(key) || VALUE_PROPS.has(key))) {
         el[key] = val;
-      } else if ((key === 'href' || key === 'src' || key === 'action') && UNSAFE_URL.test(String(val))) {
-        continue;
+      } else if (key === 'href' || key === 'src' || key === 'action' || key === 'xlink:href') {
+        const safe = safeAttrUrl(key, val);
+        if (safe != null) el.setAttribute(key, safe);
       } else if (key.startsWith('on')) {
         continue;
       } else {
@@ -190,7 +206,8 @@ P.define('util', (use) => {
       const gal = l * 0.264172;
       return unitFmt(gal, 'gallon', gal < 10 ? 1 : 0);
     }
-    return unitFmt(l, 'liter', l < 10 ? 1 : 0);
+    /* capital L in every language: a lowercase l reads as the digit 1 */
+    return unitFmt(l, 'liter', l < 10 ? 1 : 0).replace(/(^|[\s\u00A0\u202F])l(?=$|[\s\u00A0\u202F])/, '$1L');
   }
 
   function fmtMass(kg) {

@@ -15,6 +15,16 @@ P.define('net', (use) => {
     return tpl.replace('{url}', encodeURIComponent(url));
   }
 
+  function proxyHost() {
+    const tpl = store().keys.get('corsProxy');
+    if (!tpl || !tpl.includes('{url}')) return null;
+    try {
+      return new URL(tpl.replace('{url}', 'x')).host || null;
+    } catch {
+      return null;
+    }
+  }
+
   function makeError(kind, extra = {}) {
     return { kind, message: t(`common.net.${kind}`, extra), ...extra };
   }
@@ -89,11 +99,12 @@ P.define('net', (use) => {
         delete s.consent[id];
       });
     },
-    ask(id, { provider, dataSent, privacyUrl } = {}) {
+    ask(id, { provider, dataSent, privacyUrl, useProxy = true } = {}) {
       if (consent.has(id)) return Promise.resolve(true);
       if (pendingConsent.has(id)) return pendingConsent.get(id);
       const { h } = use('util');
       const ui = use('ui');
+      const viaProxy = useProxy !== false ? proxyHost() : null;
       const p = new Promise((resolve) => {
         let granted = false;
         ui.modal({
@@ -104,12 +115,13 @@ P.define('net', (use) => {
             h('dl', { class: 'consent-facts' },
               h('dt', null, t('common.consent.provider')), h('dd', null, provider || id),
               h('dt', null, t('common.consent.dataSent')), h('dd', null, dataSent || t('common.consent.dataDefault'))),
+            viaProxy ? h('p', { class: 'consent-proxy' }, t('common.consent.proxyNote', { host: viaProxy })) : null,
             privacyUrl ? h('p', null, ui.externalLink(privacyUrl, t('common.consent.privacy'))) : null,
             h('p', { class: 'hint' }, t('common.consent.revokeHint'))),
           actions: [
-            { label: t('common.consent.deny'), variant: 'ghost' },
+            { label: t('common.consent.deny'), variant: 'ghost', autofocus: true },
             {
-              label: t('common.consent.allow'), variant: 'primary', autofocus: true,
+              label: t('common.consent.allow'), variant: 'primary',
               onClick: () => {
                 granted = true;
               },
@@ -131,5 +143,5 @@ P.define('net', (use) => {
     },
   };
 
-  return { fetchJSON, fetchText, errorText, consent, online: isOnline };
+  return { fetchJSON, fetchText, errorText, consent, online: isOnline, proxyHost };
 });

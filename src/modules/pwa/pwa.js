@@ -46,8 +46,12 @@ P.define('pwa', (use) => {
     return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   }
 
+  // After the user accepts the browser prompt the app is installing but not yet standalone.
+  let installAccepted = false;
+
   function installState() {
     if (isStandalone()) return 'installed';
+    if (installAccepted) return 'installing';
     if (deferredPrompt) return 'available';
     if (isIOS()) return 'ios';
     return 'unsupported';
@@ -60,6 +64,7 @@ P.define('pwa', (use) => {
     try {
       await evt.prompt();
       const choice = await evt.userChoice;
+      if (choice?.outcome === 'accepted') installAccepted = true;
       events.emit('pwa:change', { install: installState() });
       return choice?.outcome === 'accepted' ? 'accepted' : 'dismissed';
     } catch {
@@ -370,7 +375,9 @@ P.define('pwa', (use) => {
     if (booted) return;
     booted = true;
 
+    // The in-app Install button is the only prompt, so the browser's own mini-infobar is suppressed.
     window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
       deferredPrompt = e;
       events.emit('pwa:change', { install: 'available' });
     });

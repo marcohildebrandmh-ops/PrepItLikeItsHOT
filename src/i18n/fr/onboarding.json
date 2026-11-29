@@ -13,7 +13,7 @@
   "done": "C’est prêt. Votre vue d’ensemble vous attend.",
   "doneWithItems_one": "C’est prêt, {count} provision ajoutée.",
   "doneWithItems_other": "C’est prêt, {count} provisions ajoutées.",
-  "authority": "Recommandations officielles pour {country} :",
+  "authority": "Recommandations officielles ({country}) :",
   "authorityNone": "pas encore de source officielle enregistrée",
   "emergency": "numéro d’urgence {number}",
   "steps": {
@@ -26,13 +26,13 @@
     "kicker": "À lire avant de commencer",
     "title": "PREPPER est une aide à la planification, pas une autorité",
     "lede": "Acceptez une fois pour continuer. Vous pouvez relire ce texte à tout moment dans Réglages, À propos.",
-    "fallback": "PREPPER est un projet open source indépendant. Ce n’est pas une autorité publique et il ne remplace ni les alertes officielles, ni les consignes, ni les services d’urgence. Les données et estimations peuvent être fausses ou obsolètes. Utilisation à vos risques ; suivez toujours vos autorités locales.",
+    "fallback": "PREPPER est un projet open source indépendant. Ce n’est pas une autorité publique et il ne remplace ni les alertes officielles, ni les consignes, ni les services d’urgence. Les données et estimations peuvent être fausses ou obsolètes. Utilisation à vos risques ; suivez toujours vos autorités locales.",
     "checkbox": "J’ai lu et j’accepte cet avertissement.",
     "accept": "Accepter et continuer",
     "required": "Obligatoire pour utiliser PREPPER"
   },
   "region": {
-    "title": "Où habitez-vous ?",
+    "title": "Où habitez-vous ?",
     "lede": "Votre pays détermine les recommandations officielles et les numéros d’urgence. Il est enregistré uniquement sur cet appareil.",
     "country": "Pays",
     "countryHint": "Pays dont les recommandations officielles sont enregistrées. Tous les autres pays peuvent être choisis plus tard dans les réglages.",
@@ -40,7 +40,7 @@
     "euName": "l’UE"
   },
   "household": {
-    "title": "Pour qui vous préparez-vous ?",
+    "title": "Pour qui vous préparez-vous ?",
     "lede": "Les besoins en eau et en nourriture dépendent du nombre de personnes et d’animaux qui vivent avec vous.",
     "refine": "Vous pourrez ajouter noms, âges exacts, niveau d’activité et besoins particuliers plus tard dans Plan, Foyer.",
     "groups": {
@@ -69,7 +69,7 @@
     }
   },
   "location": {
-    "title": "Où PREPPER doit-il regarder ?",
+    "title": "Où PREPPER doit-il regarder ?",
     "lede": "Une position enregistrée active l’indice de risque local, les hôpitaux et abris les plus proches et les alertes à proximité. Elle reste sur cet appareil.",
     "label": "Commune, ville ou code postal",
     "search": "Rechercher",
@@ -79,8 +79,8 @@
     "or": "ou",
     "useDevice": "Utiliser ma position actuelle",
     "deviceHint": "Votre navigateur demande l’autorisation. La position est arrondie et ne quitte jamais cet appareil.",
-    "saved": "Position enregistrée :",
-    "savedMsg": "Position enregistrée : {place}",
+    "saved": "Position enregistrée :",
+    "savedMsg": "Position enregistrée : {place}",
     "tooShort": "Saisissez au moins deux lettres, puis lancez la recherche.",
     "consentData": "Le nom de lieu saisi, ainsi que votre adresse IP comme pour tout site web.",
     "consentDenied": "Rien n’a été envoyé. Vous pouvez utiliser votre position actuelle ou passer cette étape.",
@@ -94,16 +94,33 @@
     }
   },
   "supplies": {
-    "title": "Qu’avez-vous déjà ?",
+    "title": "Qu’avez-vous déjà ?",
     "lede": "Touchez ce qui se trouve chez vous en ce moment. Quantités et dates de péremption se modifient plus tard.",
     "hint": "Les valeurs caloriques sont des moyennes courantes. Vérifiez les étiquettes de vos produits.",
     "later": "Plus tard",
     "other": "Ajouter autre chose",
     "presets": {
-      "water6": { "name": "Eau potable", "amount": "{volume}", "note": "Par exemple quatre bouteilles de 1,5 L" },
-      "water12": { "name": "Eau potable", "amount": "{volume}", "note": "Par exemple deux packs de six bouteilles de 1 L" },
-      "rice": { "name": "Riz ou pâtes", "amount": "{mass}", "note": "Secs, environ {kcal} kcal au total" },
-      "cans": { "name": "Plats en conserve", "amount": "{count} boîtes", "note": "Environ {each} kcal par boîte" }
+      "water6": {
+        "name": "Eau potable",
+        "amount": "{volume}",
+        "note": "Par exemple quatre bouteilles de 1,5 L"
+      },
+      "water12": {
+        "name": "Eau potable",
+        "amount": "{volume}",
+        "note": "Par exemple deux packs de six bouteilles de 1 L"
+      },
+      "rice": {
+        "name": "Riz ou pâtes",
+        "amount": "{mass}",
+        "note": "Secs, environ {kcal} kcal au total"
+      },
+      "cans": {
+        "name": "Plats en conserve",
+        "amount": "{count} boîtes",
+        "note": "Environ {each} kcal par boîte"
+      }
     }
-  }
+  },
+  "emergencySplit": "police {police}, pompiers et ambulance {fire}"
 }

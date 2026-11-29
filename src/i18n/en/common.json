@@ -115,7 +115,8 @@
     "privacy": "Provider privacy policy",
     "revokeHint": "You can withdraw this permission at any time in Settings.",
     "allow": "Allow",
-    "deny": "Not now"
+    "deny": "Not now",
+    "proxyNote": "If the direct request is blocked, it is sent through your CORS proxy ({host}), which then sees the full request including location."
   },
   "howCalculated": "How this is calculated",
   "how": {

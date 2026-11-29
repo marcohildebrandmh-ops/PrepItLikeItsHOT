@@ -178,17 +178,30 @@ function stamped(res) {
   return res.blob().then((body) => new Response(body, { status: res.status, statusText: res.statusText, headers }));
 }
 
+// One trim run per cache at a time. A put that lands while a run is in progress marks it
+// dirty, and the run repeats until the cache is at or below its limit.
 const trimming = new Map();
+async function trimOnce(name, max) {
+  const cache = await caches.open(name);
+  const keys = await cache.keys();
+  const excess = keys.length - max;
+  for (let i = 0; i < excess; i++) await cache.delete(keys[i]);
+}
 function trim(name, max) {
-  if (trimming.get(name)) return trimming.get(name);
-  const run = (async () => {
-    const cache = await caches.open(name);
-    const keys = await cache.keys();
-    const excess = keys.length - max;
-    for (let i = 0; i < excess; i++) await cache.delete(keys[i]);
+  const active = trimming.get(name);
+  if (active) {
+    active.again = true;
+    return active.run;
+  }
+  const state = { again: false, run: null };
+  state.run = (async () => {
+    do {
+      state.again = false;
+      await trimOnce(name, max);
+    } while (state.again);
   })().finally(() => trimming.delete(name));
-  trimming.set(name, run);
-  return run;
+  trimming.set(name, state);
+  return state.run;
 }
 
 async function runtimeAsset(event) {
