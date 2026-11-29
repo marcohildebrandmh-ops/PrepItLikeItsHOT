@@ -2,7 +2,7 @@
 
 Ein unabhängiger, offline-fähiger Vorsorgeplaner für Haushalte, der vollständig im Browser läuft.
 
-English: [README.md](README.md) | Live-App: <https://marcohildebrandmh-ops.github.io/PrepItLikeItsHOT/>
+English: [README.md](README.md)
 
 > PREPPER ist keine Behörde. Im Notfall folge den Anweisungen deiner örtlichen Behörden und wähle die örtliche Notrufnummer. Siehe [Haftungsausschluss](#haftungsausschluss).
 
@@ -112,6 +112,18 @@ Tabs der Einstellungen: Allgemein (Sprache, Land, Einheiten, Bewegung, Aktualisi
 
 **Sicherung.** Nutze „Sicherung“ in der Übersicht oder Einstellungen > Daten > „Sicherung herunterladen“. Die JSON-Datei enthält Haushalt, Vorräte, Pläne und Einstellungen, aber nie API-Schlüssel oder zwischengespeicherte Kartendaten. Wiederherstellen kannst du sie unter Einstellungen > Daten > „Sicherungsdatei wählen“; dabei werden alle Daten auf dem Gerät ersetzt. Dateien über 5 MB werden abgelehnt. Vor dem Wiederherstellen listet PREPPER jeden externen Host auf, den die Sicherung kontaktieren würde (KI-Endpunkt, eigene Feeds, eigene Ebenen). Zustimmungen zu Drittanbietern werden nicht übernommen, alle Schwärzungsoptionen der KI werden wieder eingeschaltet, Selbstschutz bleibt aus KI-Anfragen und Sicherungen heraus, und dein aktueller KI-Anbieter mit Endpunkt und Modell bleibt erhalten, außer du setzt den Haken, um ihn aus der Sicherung zu übernehmen.
 
+## Starten
+
+Dieses Repository enthält den Quellcode; die App wird nirgends gehostet. Lade es herunter oder klone es und starte die App auf deinem eigenen Gerät:
+
+```sh
+git clone https://github.com/marcohildebrandmh-ops/PrepItLikeItsHOT.git
+cd PrepItLikeItsHOT
+npx http-server -p 8080 -c-1 .   # oder: python3 -m http.server 8080
+```
+
+Öffne dann <http://localhost:8080/>. Die fertige App ist die einzelne Datei `index.html`; du kannst sie auch direkt von der Festplatte öffnen, Offline-Speicher und Installation funktionieren aber nur, wenn sie über `http://localhost` oder HTTPS ausgeliefert wird. Für andere Geräte legst du `index.html`, `manifest.webmanifest`, `sw.js` und `icons/` auf einen beliebigen statischen Webserver mit HTTPS.
+
 ## Als App installieren
 
 PREPPER ist eine Progressive Web App. Nach dem ersten Öffnen wird die App für die Offline-Nutzung gespeichert.
@@ -129,7 +141,7 @@ Kartenkacheln werden nur für Gebiete zwischengespeichert, die du tatsächlich a
 - **Alles bleibt auf deinem Gerät.** Die Daten liegen in IndexedDB (Ersatz: localStorage). Es gibt keinen PREPPER-Server, kein Konto, keine Analyse und kein Tracking.
 - **Kein Abruf bei Dritten ohne deine Zustimmung** (einzige Ausnahme: eine „Verbindung testen“-Schaltfläche, die du selbst drückst). Jeder Anbieter fragt einmal, nennt den Dritten und die gesendeten Daten und verlinkt seine Datenschutzerklärung. Jede Zustimmung kannst du in den Einstellungen oder im Tab Ebenen widerrufen.
 - **Schlüssel** werden im localStorage dieses Browsers gespeichert. Jeder mit Zugriff auf das Gerät und Browser-Erweiterungen können sie lesen. Sie werden nie exportiert und nie in KI-Daten eingefügt.
-- **Der Speicher gehört zum ganzen Web-Ursprung.** Browserspeicher gehört zum Ursprung (Schema, Host und Port), nicht nur zu dieser App. Auf GitHub Pages kann jede andere Seite unter derselben `github.io`-Kontodomain die Schlüssel und Daten von PREPPER lesen. Für sensible Nutzung betreibe PREPPER unter einer eigenen Domain und verwende Schlüssel mit niedrigem Ausgabelimit. Die App zeigt diesen Hinweis unter Einstellungen > Schlüssel und Einstellungen > KI.
+- **Der Speicher gehört zum ganzen Web-Ursprung.** Browserspeicher gehört zum Ursprung (Schema, Host und Port), nicht nur zu dieser App. Wenn du PREPPER auf einer gemeinsam genutzten Domain hostest (zum Beispiel einer `github.io`-Kontodomain), kann jede andere Seite unter diesem Ursprung die Schlüssel und Daten lesen. Für sensible Nutzung betreibe PREPPER unter einer eigenen Domain und verwende Schlüssel mit niedrigem Ausgabelimit. Die App zeigt diesen Hinweis unter Einstellungen > Schlüssel und Einstellungen > KI.
 - **Koordinaten werden gerundet:** auf 0,01 Grad (etwa 1 km), bevor sie an eine Kartenebene, Overpass oder den Risikoindex gehen, auf 0,1 Grad (etwa 10 km) für ortsbezogene Warnfeeds und standardmäßig für KI-Anfragen.
 - **Content Security Policy.** Die Seite erlaubt nur ihr eigenes eingebettetes Skript und Stylesheet, erkannt an SHA-256-Hashes (kein `'unsafe-inline'`), keine Frames, keine Plugins und keine Formularübermittlung. Texte von Anbietern werden nie als HTML eingefügt.
 - **Selbstschutz** (ein optionaler Faktor, standardmäßig aus) ist von Sicherungen und KI-Anfragen ausgeschlossen, solange du nicht „In Sicherungen einbeziehen“ bzw. „In KI-Analyse einbeziehen“ einschaltest (oder für eine einzelne Sicherung „Selbstschutz-Einstellungen einschließen“ ankreuzt).
@@ -249,7 +261,7 @@ Ergänze die Texte `layers.example.*` in `layers.json` in allen vier Sprachen. O
 
 **Screenshots für die Dokumentation.** `SCREENSHOTS=1 npx playwright test tests/screenshots.spec.js --project chromium-desktop` erzeugt `docs/img/` neu, aus einem erfundenen Demo-Haushalt, synthetischen API-Antworten und neutralen Platzhalter-Kartenkacheln.
 
-**Veröffentlichung.** `.github/workflows/pages.yml` läuft bei jedem Push auf `main` (und manuell). Er führt die Build-Prüfungen aus, baut neu und schlägt fehl, wenn die eingecheckte `index.html` oder `sw.js` vom Build abweicht, und veröffentlicht dann `index.html`, `manifest.webmanifest`, `sw.js` und `icons/` auf GitHub Pages. Stelle in deinem Fork unter Settings > Pages die Source auf „GitHub Actions“ und checke die neu gebaute `index.html` und `sw.js` mit deinen Änderungen ein.
+**Änderungen einchecken.** `index.html` und `sw.js` sind Build-Ergebnisse, werden aber mit eingecheckt, damit das Repository immer eine sofort lauffähige App enthält. Führe `node build.mjs` aus und checke die neu gebauten Dateien zusammen mit deinen Änderungen in `src/` ein.
 
 ## Methodik in Kürze
 
@@ -268,12 +280,12 @@ Details: [METHODOLOGY.md](METHODOLOGY.md) (Englisch).
 - Viele Feeds und manche Dienste blockieren Browseranfragen (CORS) und funktionieren nur über deinen eigenen CORS-Proxy. MeteoAlarm (Atom-Feeds), die Tsunami-Meldungen und Safecast gehen nur über einen Proxy.
 - Keine nationale Quelle im Datensatz nennt kcal pro Person, deshalb wird für alle Länder die Energietabelle der US Dietary Guidelines verwendet.
 - Verbrauchswerte für Heizen und Kochen sind Annahmen mit typischen Spannen, keine Messwerte; die meisten sind als „Faustwert, keine einzelne Quelle“ gekennzeichnet. Der Bedarf an Strom und Licht ist eine gekennzeichnete Annahme.
-- Browserspeicher teilen sich alle Seiten mit demselben Ursprung. Auf einer gemeinsamen `github.io`-Domain können andere Seiten die Schlüssel und Daten von PREPPER lesen; nutze für sensible Zwecke eine eigene Domain.
+- Browserspeicher teilen sich alle Seiten mit demselben Ursprung. Wenn du sie auf einer gemeinsam genutzten Domain (etwa `github.io`) hostest, können andere Seiten dort die Schlüssel und Daten von PREPPER lesen; nutze für sensible Zwecke eine eigene Domain.
 - Der Resilienzindex ist eine Heuristik. Seine Schwellen wurden für die Planung gewählt, nicht an Ergebnisdaten angepasst.
 - Der Druckwellen-Schätzer ist ein Lernmodell für flaches Gelände und klare Luft; reale Auswirkungen weichen stark ab.
 - Auf iPhone und iPad gibt es keine eingebaute Barcode-Erkennung, deshalb nutzt der Kamerascanner den mitgelieferten ZXing-Decoder, der langsamer sein kann.
 - KI-Antworten können falsch, unvollständig oder veraltet sein.
-- Die Browsertests laufen nur in Chromium, mit iPad- und Smartphone-Ansichten; es gibt keinen WebKit-Testlauf (Safari/iOS). Der Veröffentlichungs-Workflow führt die Build-Prüfungen aus, nicht die Browsertests.
+- Die Browsertests laufen nur in Chromium, mit iPad- und Smartphone-Ansichten; es gibt keinen WebKit-Testlauf (Safari/iOS).
 
 ## Danksagungen und Lizenzen
 

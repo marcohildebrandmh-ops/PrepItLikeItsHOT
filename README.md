@@ -2,7 +2,7 @@
 
 An independent, offline-first crisis preparedness planner for households that runs entirely in your browser.
 
-Deutsch: [README.de.md](README.de.md) | Live app: <https://marcohildebrandmh-ops.github.io/PrepItLikeItsHOT/>
+Deutsch: [README.de.md](README.de.md)
 
 > PREPPER is not an official authority. In an emergency, follow your local authorities and call your local emergency number. See the [Disclaimer](#disclaimer).
 
@@ -112,6 +112,18 @@ Settings tabs: General (language, country, units, motion, news refresh, ticker),
 
 **Backup.** Use Backup on Home or Settings > Data > Download backup. The JSON file contains your household, inventory, plans and settings, but never API keys or cached map data. Restore it under Settings > Data > Choose backup file; this replaces all data on the device. Files over 5 MB are refused. Before restoring, PREPPER lists every external host the backup would contact (AI endpoint, custom feeds, custom layers). Permissions to contact third parties are not restored, all AI redaction switches are turned back on, self-protection stays out of AI requests and exports, and your current AI provider, endpoint and model are kept unless you tick the box to restore them from the backup.
 
+## Run it
+
+This repository contains the source code; it is not hosted anywhere. Download or clone it and run it on your own device:
+
+```sh
+git clone https://github.com/marcohildebrandmh-ops/PrepItLikeItsHOT.git
+cd PrepItLikeItsHOT
+npx http-server -p 8080 -c-1 .   # or: python3 -m http.server 8080
+```
+
+Then open <http://localhost:8080/>. The built app is the single file `index.html`; you can also open it directly from disk, but offline caching and installation need it to be served over `http://localhost` or HTTPS. To make it available on other devices, put `index.html`, `manifest.webmanifest`, `sw.js` and `icons/` on any static web server with HTTPS.
+
 ## Install as an app
 
 PREPPER is a Progressive Web App. Once opened, the app shell is stored for offline use.
@@ -129,7 +141,7 @@ Map tiles are cached only for areas you actually view; PREPPER does not prefetch
 - **Everything stays on your device.** State is stored in IndexedDB (fallback: localStorage). There is no PREPPER server, no account, no analytics and no tracking.
 - **Nothing is fetched from a third party before you allow it** (the only exception is a Test connection button you press yourself). Each provider asks once, names the third party and what is sent, and links its privacy policy. You can withdraw each permission in Settings or in the Layers tab.
 - **Keys** you enter are stored in this browser's localStorage. Anyone with access to the device, and browser extensions, can read them. They are never exported and never placed inside AI data.
-- **Storage is shared with the whole web origin.** Browser storage belongs to the origin (scheme, host and port), not to this app alone. On GitHub Pages every other page under the same `github.io` account domain can read PREPPER's keys and saved data. For sensitive use, run PREPPER on its own domain and prefer keys with low spending limits. The app shows this notice in Settings > Keys and Settings > AI.
+- **Storage is shared with the whole web origin.** Browser storage belongs to the origin (scheme, host and port), not to this app alone. If you host PREPPER on a shared domain (for example a `github.io` account domain), every other page on that origin can read its keys and saved data. For sensitive use, run PREPPER on its own domain and prefer keys with low spending limits. The app shows this notice in Settings > Keys and Settings > AI.
 - **Coordinates are rounded** to 0.01 degrees (about 1 km) before they go to a map layer, Overpass or the risk index, to 0.1 degrees (about 10 km) for location-based warning feeds and, by default, for AI requests.
 - **Content Security Policy.** The page allows only its own inline script and stylesheet, identified by SHA-256 hashes (no `'unsafe-inline'`), no frames, no plugins and no form submissions. Text from providers is never inserted as HTML.
 - **Self-protection** (an optional factor, off by default) is excluded from backups and from AI requests unless you switch on "Include in backups" or "Include in AI analysis" (or tick "Include self-protection settings" for a single export).
@@ -249,7 +261,7 @@ Add the `layers.example.*` strings to `layers.json` in all four languages. Optio
 
 **Documentation screenshots.** `SCREENSHOTS=1 npx playwright test tests/screenshots.spec.js --project chromium-desktop` regenerates `docs/img/` from a fictional demo household, synthetic API responses and neutral placeholder map tiles.
 
-**Deployment.** `.github/workflows/pages.yml` runs on every push to `main` (and manually). It runs the build gates, rebuilds and fails if the committed `index.html` or `sw.js` differ from the build, then publishes `index.html`, `manifest.webmanifest`, `sw.js` and `icons/` to GitHub Pages. In your fork, set Settings > Pages > Source to "GitHub Actions", and commit the rebuilt `index.html` and `sw.js` with your changes.
+**Committing changes.** `index.html` and `sw.js` are build output but are committed, so the repository always contains a ready-to-run app. Run `node build.mjs` and commit the rebuilt files together with your changes in `src/`.
 
 ## Methodology summary
 
@@ -268,12 +280,12 @@ Details: [METHODOLOGY.md](METHODOLOGY.md).
 - Many feeds and some services block browser requests (CORS) and only work through your own CORS proxy. MeteoAlarm (Atom feeds), the tsunami bulletins and Safecast are proxy-only.
 - No national source in the dataset states kcal per person, so the US Dietary Guidelines energy table is used for every country.
 - Heating and cooking consumption values are assumptions with typical ranges, not measurements; most are labelled "Rule of thumb, no single source". Power and light needs are labelled assumptions.
-- Browser storage is shared by every page on the same origin. On a shared `github.io` domain other pages can read PREPPER's keys and data; use a dedicated domain for sensitive use.
+- Browser storage is shared by every page on the same origin. If you host it on a shared domain (such as `github.io`), other pages there can read PREPPER's keys and data; use a dedicated domain for sensitive use.
 - The resilience index is a heuristic. Its thresholds were chosen for planning, not fitted to outcome data.
 - The blast estimator is an educational model for flat terrain and clear air; real effects differ greatly.
 - On iPhone and iPad there is no built-in barcode detection, so the camera scanner uses the bundled ZXing decoder, which can be slower.
 - AI output may be wrong, incomplete or outdated.
-- The browser tests run in Chromium only, with iPad and phone viewports; there is no WebKit (Safari/iOS) test run. The deploy workflow runs the build gates, not the browser tests.
+- The browser tests run in Chromium only, with iPad and phone viewports; there is no WebKit (Safari/iOS) test run.
 
 ## Credits and licenses
 
