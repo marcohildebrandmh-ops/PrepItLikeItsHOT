@@ -1,0 +1,145 @@
+{
+  "title": "Map & risk",
+  "lede": "Your location, live hazard layers from public sources, and tools to understand local risk. Nothing loads from a third party until you allow it.",
+  "tabs": {
+    "map": "Map",
+    "index": "Risk index",
+    "compare": "Compare",
+    "blast": "Blast estimator",
+    "layers": "Layers"
+  },
+  "delegate": {
+    "title": "Not available in this build",
+    "index": "The local risk index is provided by a separate module that is not part of this build.",
+    "compare": "Comparing two locations is provided by a separate module that is not part of this build.",
+    "blast": "The blast estimator is provided by a separate module that is not part of this build."
+  },
+  "canvasLabel": "Interactive map. Use the plus and minus buttons to zoom, drag to move.",
+  "consent": {
+    "tilesData": "The map area you view (tile coordinates) and your IP address. No account, no location history.",
+    "placeholderTitle": "The map is off until you load it",
+    "placeholderText": "Map images come from the OpenStreetMap Foundation. Loading them tells their servers which area you are looking at. PREPPER asks once and remembers your choice.",
+    "load": "Load map",
+    "layersStillWork": "Layers, lists and location search also work without the map."
+  },
+  "search": {
+    "label": "Search for a place",
+    "placeholder": "Town, address or postcode",
+    "submit": "Search",
+    "searching": "Searching…",
+    "none": "No places found for \"{q}\". Try a nearby town or a postcode.",
+    "results_one": "{count} place found",
+    "results_other": "{count} places found",
+    "attribution": "Search by Nominatim, data © OpenStreetMap contributors."
+  },
+  "geo": {
+    "dataSent": "The text you search for, or the point you picked (rounded to about 1 km) when looking up its place name, and your IP address."
+  },
+  "locate": {
+    "button": "Use my position",
+    "denied": "Location access was denied. You can search for a place or tap the map instead.",
+    "unsupported": "This browser cannot share your position. Search for a place or tap the map instead.",
+    "error": "Your position could not be determined. Search for a place or tap the map instead."
+  },
+  "pick": {
+    "title": "Selected place",
+    "hint": "Tap the map to pick a point",
+    "unnamed": "Point on the map",
+    "rounded": "rounded to about 1 km",
+    "save": "Save as my location",
+    "compare": "Set as comparison",
+    "clear": "Clear selection",
+    "saved": "Saved as your location: {label}",
+    "compareSet": "Comparison location set: {label}"
+  },
+  "location": {
+    "saved": "Your location:",
+    "compare": "Comparison:",
+    "none": "No location saved yet. Search for a place, use your position or tap the map, then choose Save as my location.",
+    "setAt": "saved {age}",
+    "clearCompare": "Remove",
+    "savedMarker": "Your saved location",
+    "compareMarker": "Comparison location"
+  },
+  "drawer": {
+    "toggle": "Layers",
+    "open": "Choose layers",
+    "title": "Layers",
+    "lede": "Switch on what matters to you. Each provider asks for permission the first time; data is cached so it stays available offline.",
+    "countOn_one": "{count} on",
+    "countOn_other": "{count} on"
+  },
+  "list": {
+    "title": "Nearby",
+    "empty": "Nothing to list right now.",
+    "showAll_one": "Show all {count}",
+    "showAll_other": "Show all {count}",
+    "focus": "Show on map",
+    "fromSaved": "Distances from your saved location.",
+    "fromCenter": "Distances from the map centre."
+  },
+  "active": {
+    "title": "Active layers",
+    "emptyTitle": "No layers switched on",
+    "empty": "Open the layer list to add weather, hazards, rivers and more. Nothing is requested until you switch a layer on.",
+    "fetched": "fetched {age}",
+    "fromCache": "from cache",
+    "showingCache": "Showing the last saved data.",
+    "proxyHint": "Set a CORS proxy",
+    "keysHint": "Add a key",
+    "allow": "Allow"
+  },
+  "settings": {
+    "radiusTitle": "Search radius",
+    "radiusLede": "How far around your location layers look for stations and events. Smaller areas load faster.",
+    "radius": "Default radius for layers",
+    "radiusHint": "Used for river gauges, radiation stations and similar lists. Earthquakes always use 500 km.",
+    "militaryRadius": "Radius for military sites",
+    "militaryRadiusHint": "Used by the military sites list when that module is installed.",
+    "customTitle": "Your own layers",
+    "customLede": "Add a map service you trust: a WMS service, an XYZ tile template or a GeoJSON file. Only secure https addresses are accepted.",
+    "none": "No custom layers yet.",
+    "label": "Name",
+    "kind": "Type",
+    "kinds": {
+      "wms": "WMS service",
+      "xyz": "XYZ tiles",
+      "geojson": "GeoJSON URL"
+    },
+    "url": "Address (URL)",
+    "urlHint": {
+      "wms": "Base address of the WMS service, without request parameters.",
+      "xyz": "Tile template with {z}, {x} and {y}, for example https://example.org/tiles/{z}/{x}/{y}.png",
+      "geojson": "Address of a GeoJSON file. The provider must allow browser requests (CORS)."
+    },
+    "layers": "WMS layer names",
+    "layersHint": "Comma-separated layer names from the service's capabilities.",
+    "attribution": "Attribution",
+    "attributionHint": "Credit line required by the provider, shown on the map.",
+    "test": "Test connection",
+    "testing": "Testing…",
+    "testOk": "Works",
+    "testProblem": "Problem",
+    "testTiles": "A test image loaded successfully.",
+    "testFailed": "No image could be loaded. Check the address and layer names.",
+    "testGeojson_one": "Valid GeoJSON with {count} feature.",
+    "testGeojson_other": "Valid GeoJSON with {count} features.",
+    "testNotGeojson": "The file loaded but is not GeoJSON.",
+    "testDenied": "Not tested: permission to contact this provider was not given.",
+    "add": "Add layer",
+    "added": "Layer added: {name}",
+    "remove": "Remove {name}",
+    "removeTitle": "Remove this layer?",
+    "removeText": "{name} will be removed from your layers. Cached data for it is kept until the cache is cleared.",
+    "invalid": {
+      "kind": "Choose a layer type.",
+      "url": "Enter a valid https address.",
+      "template": "An XYZ template needs {z}, {x} and {y}.",
+      "layers": "Enter at least one WMS layer name."
+    },
+    "proxyHint": "Some providers block requests from browsers. You can set your own CORS proxy under",
+    "proxyLink": "Settings > Keys",
+    "overpassTitle": "OpenStreetMap queries",
+    "overpassLede": "Which Overpass server is used for infrastructure and military site layers."
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "groups": {
+    "weather": "Météo et alertes",
+    "space": "Météo spatiale",
+    "hazard": "Dangers",
+    "water": "Cours d'eau et crues",
+    "infra": "Infrastructures",
+    "military": "Militaire",
+    "nature": "Nature",
+    "custom": "Vos couches"
+  },
+  "avail": {
+    "direct": "Direct",
+    "proxy": "Proxy",
+    "key": "Clé",
+    "directLong": "Fonctionne directement dans le navigateur",
+    "proxyLong": "Nécessite votre propre proxy CORS (Réglages > Clés)",
+    "keyLong": "Nécessite votre propre clé d'API gratuite (Réglages > Clés)"
+  },
+  "keys": {
+    "firmsKey": "clé de carte NASA FIRMS",
+    "donkiKey": "clé d'API NASA"
+  },
+  "status": {
+    "off": "désactivée",
+    "loading": "chargement…",
+    "live": "images de carte en direct",
+    "waiting": "en attente",
+    "error": "échec du chargement",
+    "fetchedAge": "récupéré {age}",
+    "cachedAge": "en cache {age}",
+    "needsProxy": "proxy CORS requis",
+    "needsKey": "clé d'API requise",
+    "region": "hors de votre région"
+  },
+  "errors": {
+    "needsProxy": "Ce fournisseur n'autorise pas les requêtes directes depuis le navigateur. Définissez votre propre proxy CORS dans Réglages > Clés pour utiliser cette couche.",
+    "needsKey": "Cette couche nécessite votre propre {key}. Ajoutez-la dans Réglages > Clés ; elle n'est enregistrée que sur cet appareil.",
+    "region": "Cette source ne couvre que {regions}. Votre position enregistrée ou votre pays se trouve ailleurs.",
+    "nolocation": "Enregistrez d'abord votre position (recherche, votre position ou toucher la carte), ou chargez la carte pour utiliser son centre.",
+    "nocountry": "Définissez votre pays dans Réglages > Général, ou enregistrez une position, pour choisir le bon flux national."
+  },
+  "consent": {
+    "coords": "Votre position enregistrée ou le centre de la carte (latitude et longitude, arrondies à environ 1 km) et votre adresse IP.",
+    "tiles": "La zone de carte que vous consultez (coordonnées des tuiles) et votre adresse IP.",
+    "none": "Seulement votre adresse IP et la requête elle-même. Aucune position n'est envoyée."
+  },
+  "common": {
+    "details": "Détails",
+    "source": "Source",
+    "noData": "Pas de données"
+  },
+  "alerts": {
+    "none": "Aucune alerte en cours",
+    "count_one": "{count} alerte en cours",
+    "count_other": "{count} alertes en cours",
+    "until": "jusqu'à {time}"
+  },
+  "wmo": {
+    "clear": "ciel dégagé",
+    "partly": "partiellement nuageux",
+    "overcast": "couvert",
+    "fog": "brouillard",
+    "drizzle": "bruine",
+    "freezingRain": "pluie verglaçante",
+    "rain": "pluie",
+    "snow": "neige",
+    "showers": "averses",
+    "snowShowers": "averses de neige",
+    "thunder": "orage",
+    "thunderHail": "orage avec grêle",
+    "unknown": "temps inconnu"
+  },
+  "weather": {
+    "name": "Prévisions météo",
+    "note": "Conditions actuelles et tendance sur trois jours à votre position, issues de modèles météo. Les modèles peuvent manquer des orages locaux ; les vigilances officielles priment.",
+    "now": "Maintenant {temp} (ressenti {feels}), {cond}. Vent {wind} de {dir}, rafales jusqu'à {gust}.",
+    "day": "{day} : {cond}, {max} / {min}, pluie {precip} mm, rafales {gust}",
+    "status": {
+      "calm": "Pas de temps notable",
+      "gusty": "Fortes rafales ({gust})",
+      "storm": "Rafales de tempête ({gust})",
+      "hurricane": "Rafales ouragan ({gust})",
+      "thunder": "Orages possibles",
+      "ice": "Pluie verglaçante possible"
+    }
+  },
+  "airquality": {
+    "name": "Qualité de l'air",
+    "note": "Particules modélisées et indice européen de qualité de l'air à votre position (Copernicus CAMS). Les personnes atteintes de maladies cardiaques ou pulmonaires doivent être prudentes dès « moyen ».",
+    "line": "Indice européen {aqi} ({band}). PM2,5 {pm25} µg/m³, PM10 {pm10} µg/m³. Indice US {us}.",
+    "band": {
+      "good": "Bon",
+      "fair": "Correct",
+      "moderate": "Moyen",
+      "poor": "Médiocre",
+      "veryPoor": "Très médiocre",
+      "extremelyPoor": "Extrêmement médiocre"
+    }
+  },
+  "nws": {
+    "name": "Alertes météo US (NWS)",
+    "note": "Veilles, avertissements et bulletins en cours du National Weather Service américain pour votre point. États-Unis uniquement."
+  },
+  "dwd": {
+    "name": "Alertes météo allemandes (DWD)",
+    "note": "Avertissements officiels du Deutscher Wetterdienst pour votre zone, via Bright Sky. Allemagne uniquement."
+  },
+  "meteoalarm": {
+    "name": "Alertes météo européennes (MeteoAlarm)",
+    "note": "Alertes météo nationales regroupées par EUMETNET pour votre pays. Le flux est volumineux et bloque les requêtes du navigateur ; il nécessite donc votre propre proxy CORS."
+  },
+  "nhc": {
+    "name": "Tempêtes tropicales (NHC)",
+    "note": "Cônes de prévision, trajectoires, veilles et avertissements des tempêtes tropicales actives dans l'Atlantique et le Pacifique est et central, ainsi que les zones de perspective. Vide hors saison cyclonique."
+  },
+  "gdacs": {
+    "name": "Catastrophes mondiales (GDACS)",
+    "note": "Séismes, cyclones tropicaux, inondations, volcans, feux de forêt et sécheresses en cours, avec un niveau d'alerte d'impact automatique (vert, orange, rouge). Ces niveaux sont des estimations pour la planification humanitaire, pas des alertes locales.",
+    "green": "Vert : faible impact attendu",
+    "orange": "Orange : impact modéré attendu",
+    "red": "Rouge : impact grave attendu",
+    "alert": "Niveau d'alerte : {level}",
+    "report": "Rapport GDACS",
+    "statusNear_one": "{count} événement orange ou rouge à moins de {km} km",
+    "statusNear_other": "{count} événements orange ou rouges à moins de {km} km",
+    "statusClear_one": "Aucun près de vous ({count} événement dans le monde)",
+    "statusClear_other": "Aucun près de vous ({count} événements dans le monde)",
+    "types": {
+      "EQ": "Séisme",
+      "TC": "Cyclone tropical",
+      "FL": "Inondation",
+      "VO": "Volcan",
+      "WF": "Feu de forêt",
+      "DR": "Sécheresse"
+    }
+  },
+  "eonet": {
+    "name": "Événements naturels (NASA EONET)",
+    "note": "Événements naturels en cours suivis par la NASA grâce aux satellites et à des partenaires, comme les feux, tempêtes et activités volcaniques, dans une vaste zone autour de vous.",
+    "status_one": "{count} événement en cours",
+    "status_other": "{count} événements en cours"
+  },
+  "tsunami": {
+    "name": "Bulletins tsunami",
+    "note": "Derniers bulletins des centres d'alerte aux tsunamis de la NOAA (Pacifique et États-Unis). Les flux bloquent les requêtes du navigateur ; cette couche nécessite donc votre propre proxy CORS. En cas d'alerte tsunami, suivez les autorités locales et gagnez les hauteurs.",
+    "statusNone": "Aucun bulletin d'alerte récent",
+    "statusActive": "Bulletin récent : voir les détails"
+  },
+  "quakes": {
+    "name": "Séismes près de vous",
+    "note": "Séismes de magnitude 2,5 et plus à moins de 500 km au cours des 30 derniers jours, d'après le catalogue mondial de l'US Geological Survey.",
+    "legendSmall": "moins de M4,5",
+    "legend45": "M4,5 à 5,9",
+    "legend6": "M6 à 6,9",
+    "legend7": "M7 et plus",
+    "depth": "Profondeur {km} km",
+    "tsunamiFlag": "Indicateur tsunami activé : consultez les informations officielles.",
+    "usgs": "Page de l'événement USGS",
+    "none": "Aucun séisme de M2,5 ou plus à moins de 500 km au cours des 30 derniers jours.",
+    "summary_one": "{count} séisme en 30 jours. Le plus fort : {mag}, {place}.",
+    "summary_other": "{count} séismes en 30 jours. Le plus fort : {mag}, {place}.",
+    "statusCount_one": "{count} en 30 jours, aucun fort à proximité",
+    "statusCount_other": "{count} en 30 jours, aucun fort à proximité",
+    "statusStrong": "M{mag} à moins de 200 km"
+  },
+  "quakesWorld": {
+    "name": "Séismes dans le monde",
+    "note": "Tous les séismes de magnitude 4,5 et plus dans le monde au cours des sept derniers jours (USGS).",
+    "status_one": "{count} en 7 jours",
+    "status_other": "{count} en 7 jours"
+  },
+  "volcanoes": {
+    "name": "Volcans (Smithsonian)",
+    "note": "Volcans ayant connu des éruptions au cours des 12 000 dernières années, d'après le Global Volcanism Program de la Smithsonian. Indique où se trouvent les volcans, pas leur activité actuelle."
+  },
+  "volcanoUs": {
+    "name": "Niveaux d'alerte volcanique US",
+    "note": "Volcans américains actuellement au-dessus de la normale, d'après le USGS Volcano Hazards Program. La source ne fournit pas de coordonnées ; il s'agit donc d'une liste sans points sur la carte.",
+    "levels": "{alert}, code aviation {color}",
+    "status_one": "{count} volcan US au-dessus de la normale",
+    "status_other": "{count} volcans US au-dessus de la normale",
+    "alert": {
+      "NORMAL": "Normal",
+      "ADVISORY": "Avis",
+      "WATCH": "Veille",
+      "WARNING": "Alerte",
+      "UNASSIGNED": "Non attribué"
+    },
+    "color": {
+      "GREEN": "vert",
+      "YELLOW": "jaune",
+      "ORANGE": "orange",
+      "RED": "rouge",
+      "UNASSIGNED": "non attribué"
+    }
+  },
+  "effis": {
+    "name": "Danger d'incendie et zones brûlées (EFFIS)",
+    "note": "Prévision de l'indice météo des feux et zones récemment brûlées, issues du Système européen d'information sur les feux de forêt. Les couleurs vont d'un danger faible à extrême. Europe, Moyen-Orient et Afrique du Nord."
+  },
+  "firms": {
+    "name": "Feux actifs (NASA FIRMS)",
+    "note": "Points chauds détectés par satellite au cours des dernières 24 heures (VIIRS). Tout point chaud n'est pas un feu de forêt : l'industrie et les brûlages dirigés apparaissent aussi. Nécessite votre propre clé de carte FIRMS gratuite.",
+    "hotspot": "Point chaud (confiance {confidence})",
+    "status_one": "{count} point chaud en 24 h",
+    "status_other": "{count} points chauds en 24 h",
+    "none": "Aucun point chaud en 24 h",
+    "conf": {
+      "high": "élevée",
+      "nominal": "nominale",
+      "low": "faible"
+    }
+  },
+  "radiation": {
+    "name": "Radioactivité (BfS, Allemagne)",
+    "note": "Débit de dose gamma horaire du réseau fédéral de mesure (environ 1 700 sondes). Le fond naturel en Allemagne se situe généralement entre 0,05 et 0,18 µSv/h ; la pluie peut l'augmenter brièvement. Les données EURDEP d'autres pays ne sont pas affichées car leurs conditions interdisent la réutilisation.",
+    "summary": "Station la plus proche {name} : {value} {unit} (mesuré {age}).",
+    "noStations": "Aucune station active dans le rayon de recherche.",
+    "split": "Cosmique {cosmic}, tellurique {terrestrial}",
+    "band": {
+      "typical": "Fond naturel habituel",
+      "slightly": "Légèrement élevé, souvent après la pluie",
+      "elevated": "Élevé : consultez les informations officielles",
+      "high": "Haut : suivez les consignes officielles",
+      "unknown": "Pas de mesure"
+    }
+  },
+  "safecast": {
+    "name": "Radioactivité (Safecast, données citoyennes)",
+    "note": "Mesures envoyées par des bénévoles du monde entier (CC0). Les appareils et méthodes varient et les valeurs peuvent être anciennes. Le service bloque les requêtes du navigateur ; cette couche nécessite donc votre propre proxy CORS.",
+    "citizen": "Mesure citoyenne, non officielle",
+    "status_one": "{count} mesure",
+    "status_other": "{count} mesures"
+  },
+  "glofas": {
+    "name": "Indicateur de crue (GloFAS)",
+    "note": "Un indicateur qualitatif issu du modèle mondial de crues Copernicus, à la cellule fluviale de 5 km la plus proche. Il compare le débit prévu au débit habituel récent. Ce n'est pas une alerte crue et il ne voit ni les petits ruisseaux, ni les fortes pluies locales, ni les submersions marines.",
+    "summary": "Débit aujourd'hui {today}. Normal (médiane des trois derniers mois) {baseline}. Pic prévu dans les 7 prochains jours {peak}, environ {ratio} fois la normale.",
+    "band": {
+      "normal": "Débit normal",
+      "elevated": "Débit supérieur à la normale",
+      "high": "Débit élevé",
+      "veryHigh": "Débit très élevé",
+      "noRiver": "Pas de grand cours d'eau ici",
+      "noData": "Pas de données"
+    },
+    "explain": {
+      "noRiver": "La cellule du modèle la plus proche a très peu de débit ; il n'y a probablement pas de grand cours d'eau à proximité. Des inondations dues à de fortes pluies restent possibles.",
+      "noData": "Le modèle n'a renvoyé aucun débit pour ce point."
+    },
+    "how": {
+      "f1": "Débit normal = médiane du débit journalier sur les 92 derniers jours.",
+      "f2": "Pic = plus forte médiane d'ensemble prévue pour aujourd'hui et les 7 prochains jours.",
+      "f3": "Rapport pic / normal : moins de 1,5 normal, 1,5 à 3 supérieur, 3 à 6 élevé, 6 ou plus très élevé.",
+      "baseline": "Débit normal",
+      "peak": "Pic prévu",
+      "upper": "Pic haut de l'ensemble"
+    }
+  },
+  "gauges": {
+    "status_one": "{count} station",
+    "status_other": "{count} stations",
+    "statusHigh_one": "{count} station en hautes eaux",
+    "statusHigh_other": "{count} stations en hautes eaux",
+    "state": {
+      "low": "Basses eaux",
+      "normal": "Normal",
+      "high": "Hautes eaux"
+    }
+  },
+  "pegel": {
+    "name": "Niveaux d'eau (PEGELONLINE, Allemagne)",
+    "note": "Niveaux d'eau actuels sur les voies navigables fédérales, classés par rapport aux basses et hautes eaux moyennes lorsque c'est possible. Données brutes non validées. Allemagne uniquement."
+  },
+  "usgsWater": {
+    "name": "Niveaux d'eau (USGS, États-Unis)",
+    "note": "Dernières hauteurs d'eau des stations de l'US Geological Survey à proximité. États-Unis uniquement."
+  },
+  "eaFlood": {
+    "name": "Alertes crues (Environment Agency, Angleterre)",
+    "note": "Alertes et avertissements de crue en vigueur près de vous, et stations de mesure proches. Angleterre uniquement.",
+    "sev": {
+      "1": "Avertissement de crue grave : danger de mort",
+      "2": "Avertissement de crue : inondation attendue",
+      "3": "Alerte crue : inondation possible",
+      "4": "Avertissement levé"
+    }
+  },
+  "hubeau": {
+    "name": "Hauteurs d'eau (Hub'Eau, France)",
+    "note": "Dernières hauteurs d'eau en temps réel des stations hydrométriques françaises (données Vigicrues/SCHAPI). France uniquement."
+  },
+  "nature": {
+    "status_one": "{count} observation enregistrée",
+    "status_other": "{count} observations enregistrées",
+    "license": "Licence : {license}",
+    "allRights": "Tous droits réservés par l'observateur"
+  },
+  "gbif": {
+    "name": "Données d'espèces (GBIF)",
+    "note": "Observations enregistrées de plantes et d'animaux dans un rayon d'environ 10 km, issues de musées, d'inventaires et de sciences participatives. Elles indiquent où une espèce a été vue, pas combien d'individus vivent ici. Seules les données CC0 et CC BY sont affichées ; chacune garde sa licence.",
+    "summary": "{shown} données sous licence libre affichées, sur {total} données dans cette zone."
+  },
+  "inat": {
+    "name": "Observations de faune (iNaturalist)",
+    "note": "Observations récentes de qualité recherche dans un rayon d'environ 10 km. Elles montrent des observations enregistrées, pas des estimations de population. Les lieux des espèces sensibles sont flous. Chaque observation a sa propre licence.",
+    "obscured": "lieu flouté"
+  },
+  "spaceweather": {
+    "name": "Météo spatiale (NOAA)",
+    "note": "Échelles actuelles de météo spatiale de la NOAA : tempêtes géomagnétiques (G), coupures radio (R) et tempêtes de rayonnement solaire (S), chacune de 0 (aucune) à 5 (extrême), ainsi que l'indice planétaire K.",
+    "status": "{g} {name}",
+    "geomagnetic": "Tempêtes géomagnétiques",
+    "radio": "Coupures radio",
+    "radiation": "Rayonnement solaire",
+    "forecastDay": "{day} : géomagnétique {g}, risque de coupure radio {r} %, risque de tempête de rayonnement {s} %"
+  },
+  "space": {
+    "unknown": "Pas de valeur actuelle.",
+    "names": {
+      "none": "aucune",
+      "minor": "mineure",
+      "moderate": "modérée",
+      "strong": "forte",
+      "severe": "sévère",
+      "extreme": "extrême"
+    },
+    "G0": "Calme : pas de tempête géomagnétique (Kp inférieur à 5). Aucun effet attendu sur les réseaux électriques, les satellites ou la radio.",
+    "G1": "G1 mineure (Kp 5) : faibles fluctuations possibles du réseau électrique, impact mineur sur les satellites. Aurores visibles aux hautes latitudes (vers 60° géomagnétiques).",
+    "G2": "G2 modérée (Kp 6) : alarmes de tension possibles sur les réseaux des hautes latitudes ; les tempêtes longues peuvent endommager des transformateurs. La radio HF peut faiblir aux hautes latitudes. Aurores jusqu'à environ 55° géomagnétiques.",
+    "G3": "G3 forte (Kp 7) : corrections de tension parfois nécessaires, déclenchements intempestifs de certaines protections. Problèmes possibles de navigation satellite et basse fréquence, radio HF intermittente. Aurores jusqu'à environ 50°.",
+    "G4": "G4 sévère (Kp 8) : problèmes étendus de régulation de tension possibles ; certaines protections peuvent déconnecter des éléments clés du réseau. Navigation satellite dégradée pendant des heures, radio HF sporadique. Aurores jusqu'à environ 45°.",
+    "G5": "G5 extrême (Kp 9) : problèmes étendus de régulation de tension ; certains réseaux peuvent s'effondrer et des transformateurs être endommagés. Radio HF impossible par endroits pendant un à deux jours, navigation satellite dégradée pendant des jours. Aurores jusqu'à environ 40°.",
+    "R0": "Pas de coupure radio.",
+    "R1": "R1 mineure : faible dégradation de la radio HF côté jour, pertes de contact occasionnelles.",
+    "R2": "R2 modérée : coupure limitée de la radio HF côté jour pendant quelques dizaines de minutes.",
+    "R3": "R3 forte : coupure étendue de la radio HF pendant environ une heure côté jour ; navigation basse fréquence dégradée.",
+    "R4": "R4 sévère : coupure de la radio HF sur la majeure partie du côté jour pendant une à deux heures ; légères perturbations possibles de la navigation satellite.",
+    "R5": "R5 extrême : coupure totale de la radio HF sur tout le côté jour pendant des heures ; les erreurs de navigation satellite augmentent.",
+    "S0": "Pas de tempête de rayonnement solaire.",
+    "S1": "S1 mineure : faibles effets sur la radio HF dans les régions polaires. Pas d'effet biologique ou satellitaire notable.",
+    "S2": "S2 modérée : risque de rayonnement accru pour l'équipage et les passagers des vols polaires à haute altitude ; perturbations satellitaires ponctuelles.",
+    "S3": "S3 forte : risque de rayonnement sur les vols aux hautes latitudes ; perturbations satellitaires, radio HF et navigation polaires dégradées probables.",
+    "S4": "S4 sévère : exposition accrue sur les vols aux hautes latitudes ; problèmes satellitaires et coupures HF polaires sur plusieurs jours probables.",
+    "S5": "S5 extrême : risque de rayonnement élevé sur les vols aux hautes latitudes ; satellites possiblement endommagés ; coupure HF polaire totale possible."
+  },
+  "aurora": {
+    "name": "Ovale auroral (NOAA OVATION)",
+    "note": "Prévision à court terme des zones où une aurore pourrait être visible, environ 30 à 90 minutes à l'avance. Plus la teinte est foncée, plus la probabilité est élevée. Affichage simplifié sur une grille de 2 degrés.",
+    "status": "Probabilité à votre position : {p} %",
+    "statusNoLoc": "Prévision pour {time}",
+    "summary": "Prévision valable pour {time}."
+  },
+  "donki": {
+    "name": "Notifications de météo spatiale (NASA DONKI)",
+    "note": "Notifications sur les éruptions solaires, éjections de masse coronale et tempêtes géomagnétiques des sept derniers jours. Nécessite votre propre clé d'API NASA gratuite (api.nasa.gov).",
+    "status_one": "{count} notification en 7 jours",
+    "status_other": "{count} notifications en 7 jours"
+  },
+  "custom": {
+    "feature": "Objet",
+    "note": {
+      "wms": "Votre propre couche WMS. Le fournisseur voit la zone de carte que vous consultez.",
+      "xyz": "Votre propre couche de tuiles. Le fournisseur voit la zone de carte que vous consultez.",
+      "geojson": "Votre propre couche GeoJSON, mise en cache pour un usage hors ligne."
+    }
+  },
+  "tab": {
+    "title": "Toutes les couches",
+    "lede": "Chaque source de données que la carte peut afficher : qui la fournit, ce qui est envoyé et l'âge de votre copie. Activez les couches ici ou sur la carte ; vous pouvez retirer votre accord à tout moment.",
+    "count_one": "{count} couche disponible, {on} activée(s).",
+    "count_other": "{count} couches disponibles, {on} activée(s).",
+    "openMap": "Ouvrir la carte",
+    "settings": "Réglages des couches",
+    "provider": "Fournisseur",
+    "dataSent": "Données envoyées",
+    "access": "Accès",
+    "ttl": "Actualisation",
+    "ttlNone": "à la demande",
+    "ttlMin_one": "chaque minute",
+    "ttlMin_other": "toutes les {count} minutes",
+    "ttlHours_one": "toutes les heures",
+    "ttlHours_other": "toutes les {count} heures",
+    "liveTiles": "les images se chargent quand vous déplacez la carte",
+    "lastFetched": "Dernière récupération",
+    "cached": "en cache",
+    "notCached": "pas en cache (images en direct)",
+    "consent": "Autorisation",
+    "consentSince": "autorisé depuis le {date}",
+    "consentNone": "pas encore demandée",
+    "consentHandled": "demandée pour chaque serveur au chargement",
+    "revoke": "Retirer",
+    "revoked": "Autorisation retirée. La couche est désactivée.",
+    "terms": "Conditions",
+    "termsLink": "Conditions d'utilisation",
+    "license": "Licence",
+    "infra": "Infrastructures à proximité",
+    "military": "Sites militaires"
+  }
+}

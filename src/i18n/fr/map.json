@@ -1,0 +1,145 @@
+{
+  "title": "Carte et risques",
+  "lede": "Votre position, des couches de dangers en direct issues de sources publiques et des outils pour comprendre le risque local. Rien n'est chargé depuis un tiers sans votre accord.",
+  "tabs": {
+    "map": "Carte",
+    "index": "Indice de risque",
+    "compare": "Comparer",
+    "blast": "Estimation de souffle",
+    "layers": "Couches"
+  },
+  "delegate": {
+    "title": "Non disponible dans cette version",
+    "index": "L'indice de risque local est fourni par un module distinct absent de cette version.",
+    "compare": "La comparaison de deux lieux est fournie par un module distinct absent de cette version.",
+    "blast": "L'estimation de souffle est fournie par un module distinct absent de cette version."
+  },
+  "canvasLabel": "Carte interactive. Utilisez les boutons plus et moins pour zoomer, faites glisser pour vous déplacer.",
+  "consent": {
+    "tilesData": "La zone de carte que vous consultez (coordonnées des tuiles) et votre adresse IP. Aucun compte, aucun historique de position.",
+    "placeholderTitle": "La carte reste éteinte jusqu'à ce que vous la chargiez",
+    "placeholderText": "Les images de la carte proviennent de la Fondation OpenStreetMap. Les charger indique à ses serveurs la zone que vous regardez. PREPPER demande une fois et retient votre choix.",
+    "load": "Charger la carte",
+    "layersStillWork": "Les couches, les listes et la recherche de lieu fonctionnent aussi sans la carte."
+  },
+  "search": {
+    "label": "Rechercher un lieu",
+    "placeholder": "Ville, adresse ou code postal",
+    "submit": "Rechercher",
+    "searching": "Recherche…",
+    "none": "Aucun lieu trouvé pour « {q} ». Essayez une ville voisine ou un code postal.",
+    "results_one": "{count} lieu trouvé",
+    "results_other": "{count} lieux trouvés",
+    "attribution": "Recherche par Nominatim, données © contributeurs OpenStreetMap."
+  },
+  "geo": {
+    "dataSent": "Le texte recherché, ou le point choisi (arrondi à environ 1 km) lorsque son nom est recherché, et votre adresse IP."
+  },
+  "locate": {
+    "button": "Ma position",
+    "denied": "L'accès à la position a été refusé. Vous pouvez rechercher un lieu ou toucher la carte.",
+    "unsupported": "Ce navigateur ne peut pas partager votre position. Recherchez un lieu ou touchez la carte.",
+    "error": "Votre position n'a pas pu être déterminée. Recherchez un lieu ou touchez la carte."
+  },
+  "pick": {
+    "title": "Lieu sélectionné",
+    "hint": "Touchez la carte pour choisir un point",
+    "unnamed": "Point sur la carte",
+    "rounded": "arrondi à environ 1 km",
+    "save": "Enregistrer comme ma position",
+    "compare": "Définir pour comparer",
+    "clear": "Effacer la sélection",
+    "saved": "Enregistré comme votre position : {label}",
+    "compareSet": "Lieu de comparaison défini : {label}"
+  },
+  "location": {
+    "saved": "Votre position :",
+    "compare": "Comparaison :",
+    "none": "Aucune position enregistrée. Recherchez un lieu, utilisez votre position ou touchez la carte, puis choisissez « Enregistrer comme ma position ».",
+    "setAt": "enregistrée {age}",
+    "clearCompare": "Retirer",
+    "savedMarker": "Votre position enregistrée",
+    "compareMarker": "Lieu de comparaison"
+  },
+  "drawer": {
+    "toggle": "Couches",
+    "open": "Choisir des couches",
+    "title": "Couches",
+    "lede": "Activez ce qui compte pour vous. Chaque fournisseur demande votre accord la première fois ; les données sont mises en cache et restent disponibles hors ligne.",
+    "countOn_one": "{count} active",
+    "countOn_other": "{count} actives"
+  },
+  "list": {
+    "title": "À proximité",
+    "empty": "Rien à afficher pour le moment.",
+    "showAll_one": "Tout afficher ({count})",
+    "showAll_other": "Tout afficher ({count})",
+    "focus": "Afficher sur la carte",
+    "fromSaved": "Distances depuis votre position enregistrée.",
+    "fromCenter": "Distances depuis le centre de la carte."
+  },
+  "active": {
+    "title": "Couches actives",
+    "emptyTitle": "Aucune couche activée",
+    "empty": "Ouvrez la liste des couches pour ajouter météo, dangers, cours d'eau et plus. Rien n'est demandé avant que vous activiez une couche.",
+    "fetched": "récupéré {age}",
+    "fromCache": "depuis le cache",
+    "showingCache": "Affichage des dernières données enregistrées.",
+    "proxyHint": "Définir un proxy CORS",
+    "keysHint": "Ajouter une clé",
+    "allow": "Autoriser"
+  },
+  "settings": {
+    "radiusTitle": "Rayon de recherche",
+    "radiusLede": "Jusqu'où les couches cherchent des stations et des événements autour de votre position. Les petites zones se chargent plus vite.",
+    "radius": "Rayon par défaut des couches",
+    "radiusHint": "Utilisé pour les stations hydrométriques, de radioactivité et listes similaires. Les séismes utilisent toujours 500 km.",
+    "militaryRadius": "Rayon pour les sites militaires",
+    "militaryRadiusHint": "Utilisé par la liste des sites militaires lorsque ce module est installé.",
+    "customTitle": "Vos propres couches",
+    "customLede": "Ajoutez un service cartographique de confiance : un service WMS, un modèle de tuiles XYZ ou un fichier GeoJSON. Seules les adresses https sécurisées sont acceptées.",
+    "none": "Aucune couche personnalisée pour l'instant.",
+    "label": "Nom",
+    "kind": "Type",
+    "kinds": {
+      "wms": "Service WMS",
+      "xyz": "Tuiles XYZ",
+      "geojson": "Adresse GeoJSON"
+    },
+    "url": "Adresse (URL)",
+    "urlHint": {
+      "wms": "Adresse de base du service WMS, sans paramètres de requête.",
+      "xyz": "Modèle de tuiles avec {z}, {x} et {y}, par exemple https://example.org/tiles/{z}/{x}/{y}.png",
+      "geojson": "Adresse d'un fichier GeoJSON. Le fournisseur doit autoriser les requêtes du navigateur (CORS)."
+    },
+    "layers": "Noms des couches WMS",
+    "layersHint": "Noms de couches séparés par des virgules, tirés des capacités du service.",
+    "attribution": "Attribution",
+    "attributionHint": "Mention exigée par le fournisseur, affichée sur la carte.",
+    "test": "Tester la connexion",
+    "testing": "Test en cours…",
+    "testOk": "Fonctionne",
+    "testProblem": "Problème",
+    "testTiles": "Une image de test a été chargée.",
+    "testFailed": "Aucune image n'a pu être chargée. Vérifiez l'adresse et les noms de couches.",
+    "testGeojson_one": "GeoJSON valide avec {count} objet.",
+    "testGeojson_other": "GeoJSON valide avec {count} objets.",
+    "testNotGeojson": "Le fichier a été chargé mais ce n'est pas du GeoJSON.",
+    "testDenied": "Non testé : l'autorisation de contacter ce fournisseur n'a pas été donnée.",
+    "add": "Ajouter la couche",
+    "added": "Couche ajoutée : {name}",
+    "remove": "Retirer {name}",
+    "removeTitle": "Retirer cette couche ?",
+    "removeText": "{name} sera retirée de vos couches. Ses données en cache sont conservées jusqu'au vidage du cache.",
+    "invalid": {
+      "kind": "Choisissez un type de couche.",
+      "url": "Saisissez une adresse https valide.",
+      "template": "Un modèle XYZ doit contenir {z}, {x} et {y}.",
+      "layers": "Saisissez au moins un nom de couche WMS."
+    },
+    "proxyHint": "Certains fournisseurs bloquent les requêtes du navigateur. Vous pouvez définir votre propre proxy CORS dans",
+    "proxyLink": "Réglages > Clés",
+    "overpassTitle": "Requêtes OpenStreetMap",
+    "overpassLede": "Quel serveur Overpass est utilisé pour les couches infrastructures et sites militaires."
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "groups": {
+    "weather": "Wetter und Warnungen",
+    "space": "Weltraumwetter",
+    "hazard": "Gefahren",
+    "water": "Flüsse und Hochwasser",
+    "infra": "Infrastruktur",
+    "military": "Militär",
+    "nature": "Natur",
+    "custom": "Deine Ebenen"
+  },
+  "avail": {
+    "direct": "Direkt",
+    "proxy": "Proxy",
+    "key": "Schlüssel",
+    "directLong": "Funktioniert direkt im Browser",
+    "proxyLong": "Braucht deinen eigenen CORS-Proxy (Einstellungen > Schlüssel)",
+    "keyLong": "Braucht deinen eigenen kostenlosen API-Schlüssel (Einstellungen > Schlüssel)"
+  },
+  "keys": {
+    "firmsKey": "NASA-FIRMS-Map-Key",
+    "donkiKey": "NASA-API-Schlüssel"
+  },
+  "status": {
+    "off": "aus",
+    "loading": "lädt…",
+    "live": "live Kartenbilder",
+    "waiting": "wartet",
+    "error": "konnte nicht laden",
+    "fetchedAge": "abgerufen {age}",
+    "cachedAge": "gespeichert {age}",
+    "needsProxy": "braucht CORS-Proxy",
+    "needsKey": "braucht API-Schlüssel",
+    "region": "nicht für deine Region"
+  },
+  "errors": {
+    "needsProxy": "Dieser Anbieter erlaubt keine direkten Anfragen aus dem Browser. Richte unter Einstellungen > Schlüssel einen eigenen CORS-Proxy ein, um diese Ebene zu nutzen.",
+    "needsKey": "Diese Ebene braucht deinen eigenen {key}. Trage ihn unter Einstellungen > Schlüssel ein; er wird nur auf diesem Gerät gespeichert.",
+    "region": "Diese Quelle deckt nur {regions} ab. Dein gespeicherter Standort oder dein Land liegt woanders.",
+    "nolocation": "Speichere zuerst deinen Standort (Suche, eigene Position oder Tippen auf die Karte) oder lade die Karte, damit ihre Mitte genutzt werden kann.",
+    "nocountry": "Lege dein Land unter Einstellungen > Allgemein fest oder speichere einen Standort, damit der passende nationale Feed gewählt werden kann."
+  },
+  "consent": {
+    "coords": "Dein gespeicherter Standort oder die Kartenmitte (Breite und Länge, auf etwa 1 km gerundet) und deine IP-Adresse.",
+    "tiles": "Der Kartenausschnitt, den du ansiehst (Kachelkoordinaten), und deine IP-Adresse.",
+    "none": "Nur deine IP-Adresse und die Anfrage selbst. Es wird kein Standort gesendet."
+  },
+  "common": {
+    "details": "Details",
+    "source": "Quelle",
+    "noData": "Keine Daten"
+  },
+  "alerts": {
+    "none": "Keine aktiven Warnungen",
+    "count_one": "{count} aktive Warnung",
+    "count_other": "{count} aktive Warnungen",
+    "until": "bis {time}"
+  },
+  "wmo": {
+    "clear": "klar",
+    "partly": "teils bewölkt",
+    "overcast": "bedeckt",
+    "fog": "Nebel",
+    "drizzle": "Nieselregen",
+    "freezingRain": "gefrierender Regen",
+    "rain": "Regen",
+    "snow": "Schnee",
+    "showers": "Regenschauer",
+    "snowShowers": "Schneeschauer",
+    "thunder": "Gewitter",
+    "thunderHail": "Gewitter mit Hagel",
+    "unknown": "Wetter unbekannt"
+  },
+  "weather": {
+    "name": "Wettervorhersage",
+    "note": "Aktuelles Wetter und Drei-Tage-Ausblick an deinem Standort aus Wettermodellen. Modelle können lokale Unwetter übersehen; amtliche Warnungen haben Vorrang.",
+    "now": "Jetzt {temp} (gefühlt {feels}), {cond}. Wind {wind} aus {dir}, Böen bis {gust}.",
+    "day": "{day}: {cond}, {max} / {min}, Niederschlag {precip} mm, Böen {gust}",
+    "status": {
+      "calm": "Kein auffälliges Wetter",
+      "gusty": "Starke Böen ({gust})",
+      "storm": "Sturmböen ({gust})",
+      "hurricane": "Orkanböen ({gust})",
+      "thunder": "Gewitter möglich",
+      "ice": "Gefrierender Regen möglich"
+    }
+  },
+  "airquality": {
+    "name": "Luftqualität",
+    "note": "Modellierter Feinstaub und der Europäische Luftqualitätsindex an deinem Standort (Copernicus CAMS). Menschen mit Herz- oder Lungenerkrankungen sollten ab „mäßig“ vorsichtig sein.",
+    "line": "Europäischer AQI {aqi} ({band}). PM2,5 {pm25} µg/m³, PM10 {pm10} µg/m³. US-AQI {us}.",
+    "band": {
+      "good": "Gut",
+      "fair": "Ausreichend",
+      "moderate": "Mäßig",
+      "poor": "Schlecht",
+      "veryPoor": "Sehr schlecht",
+      "extremelyPoor": "Extrem schlecht"
+    }
+  },
+  "nws": {
+    "name": "US-Wetterwarnungen (NWS)",
+    "note": "Aktive Vorwarnungen, Warnungen und Hinweise des US National Weather Service für deinen Punkt. Nur USA."
+  },
+  "dwd": {
+    "name": "Wetterwarnungen (DWD)",
+    "note": "Amtliche Warnungen des Deutschen Wetterdienstes für dein Warngebiet, über Bright Sky. Nur Deutschland."
+  },
+  "meteoalarm": {
+    "name": "Europäische Wetterwarnungen (MeteoAlarm)",
+    "note": "Von EUMETNET gesammelte nationale Wetterwarnungen für dein Land. Der Feed ist groß und blockiert Browser-Anfragen, daher braucht er deinen eigenen CORS-Proxy."
+  },
+  "nhc": {
+    "name": "Tropenstürme (NHC)",
+    "note": "Prognosekegel, Zugbahnen, Vorwarnungen und Warnungen für aktive Tropenstürme im Atlantik sowie im östlichen und zentralen Pazifik, dazu Ausblicksgebiete. Außerhalb der Hurrikansaison leer."
+  },
+  "gdacs": {
+    "name": "Katastrophen weltweit (GDACS)",
+    "note": "Aktuelle Erdbeben, tropische Wirbelstürme, Überschwemmungen, Vulkane, Waldbrände und Dürren mit automatischer Auswirkungsstufe (grün, orange, rot). Die Stufen sind Schätzungen für humanitäre Planung, keine lokalen Warnungen.",
+    "green": "Grün: geringe erwartete Auswirkungen",
+    "orange": "Orange: mittlere erwartete Auswirkungen",
+    "red": "Rot: schwere erwartete Auswirkungen",
+    "alert": "Alarmstufe: {level}",
+    "report": "GDACS-Bericht",
+    "statusNear_one": "{count} oranges oder rotes Ereignis im Umkreis von {km} km",
+    "statusNear_other": "{count} orange oder rote Ereignisse im Umkreis von {km} km",
+    "statusClear_one": "Keines in deiner Nähe ({count} Ereignis weltweit)",
+    "statusClear_other": "Keines in deiner Nähe ({count} Ereignisse weltweit)",
+    "types": {
+      "EQ": "Erdbeben",
+      "TC": "Tropischer Wirbelsturm",
+      "FL": "Überschwemmung",
+      "VO": "Vulkan",
+      "WF": "Waldbrand",
+      "DR": "Dürre"
+    }
+  },
+  "eonet": {
+    "name": "Naturereignisse (NASA EONET)",
+    "note": "Laufende Naturereignisse, die die NASA aus Satelliten- und Partnerquellen verfolgt, etwa Waldbrände, Stürme und Vulkanaktivität, in einem weiten Gebiet um dich.",
+    "status_one": "{count} laufendes Ereignis",
+    "status_other": "{count} laufende Ereignisse"
+  },
+  "tsunami": {
+    "name": "Tsunami-Meldungen",
+    "note": "Neueste Meldungen der NOAA-Tsunami-Warnzentren für den Pazifik und die USA. Die Feeds blockieren Browser-Anfragen, daher braucht diese Ebene deinen eigenen CORS-Proxy. Bei einer Tsunami-Warnung den Behörden folgen und höher gelegenes Gelände aufsuchen.",
+    "statusNone": "Keine aktuelle Warnmeldung",
+    "statusActive": "Aktuelle Meldung: Details prüfen"
+  },
+  "quakes": {
+    "name": "Erdbeben in deiner Nähe",
+    "note": "Erdbeben ab Magnitude 2,5 im Umkreis von 500 km in den letzten 30 Tagen, aus dem weltweiten Katalog des US Geological Survey.",
+    "legendSmall": "unter M4,5",
+    "legend45": "M4,5 bis 5,9",
+    "legend6": "M6 bis 6,9",
+    "legend7": "ab M7",
+    "depth": "Tiefe {km} km",
+    "tsunamiFlag": "Tsunami-Hinweis gesetzt: amtliche Tsunami-Informationen prüfen.",
+    "usgs": "USGS-Ereignisseite",
+    "none": "Keine Erdbeben ab M2,5 im Umkreis von 500 km in den letzten 30 Tagen.",
+    "summary_one": "{count} Erdbeben in 30 Tagen. Stärkstes: {mag}, {place}.",
+    "summary_other": "{count} Erdbeben in 30 Tagen. Stärkstes: {mag}, {place}.",
+    "statusCount_one": "{count} in 30 Tagen, keines stark in der Nähe",
+    "statusCount_other": "{count} in 30 Tagen, keines stark in der Nähe",
+    "statusStrong": "M{mag} im Umkreis von 200 km"
+  },
+  "quakesWorld": {
+    "name": "Erdbeben weltweit",
+    "note": "Alle Erdbeben ab Magnitude 4,5 weltweit in den letzten sieben Tagen (USGS).",
+    "status_one": "{count} in 7 Tagen",
+    "status_other": "{count} in 7 Tagen"
+  },
+  "volcanoes": {
+    "name": "Vulkane (Smithsonian)",
+    "note": "Vulkane mit Ausbrüchen in den letzten 12 000 Jahren, aus dem Global Volcanism Program der Smithsonian Institution. Zeigt, wo Vulkane liegen, nicht ihre aktuelle Aktivität."
+  },
+  "volcanoUs": {
+    "name": "US-Vulkanwarnstufen",
+    "note": "US-Vulkane, die derzeit über dem Normalzustand liegen, vom USGS Volcano Hazards Program. Die Quelle liefert keine Koordinaten, daher ist dies eine Liste ohne Kartenpunkte.",
+    "levels": "{alert}, Luftfahrtcode {color}",
+    "status_one": "{count} US-Vulkan über normal",
+    "status_other": "{count} US-Vulkane über normal",
+    "alert": {
+      "NORMAL": "Normal",
+      "ADVISORY": "Hinweis",
+      "WATCH": "Beobachtung",
+      "WARNING": "Warnung",
+      "UNASSIGNED": "Nicht zugeordnet"
+    },
+    "color": {
+      "GREEN": "grün",
+      "YELLOW": "gelb",
+      "ORANGE": "orange",
+      "RED": "rot",
+      "UNASSIGNED": "nicht zugeordnet"
+    }
+  },
+  "effis": {
+    "name": "Waldbrandgefahr und Brandflächen (EFFIS)",
+    "note": "Prognose des Waldbrand-Gefahrenindex und kürzlich verbrannte Flächen aus dem Europäischen Waldbrand-Informationssystem. Die Farben reichen von geringer bis extremer Gefahr. Europa, Naher Osten und Nordafrika."
+  },
+  "firms": {
+    "name": "Aktive Feuer (NASA FIRMS)",
+    "note": "Per Satellit erkannte Hitzepunkte der letzten 24 Stunden (VIIRS). Nicht jeder Hitzepunkt ist ein Waldbrand: Auch Industrie und kontrolliertes Abbrennen erscheinen. Braucht deinen eigenen kostenlosen FIRMS-Map-Key.",
+    "hotspot": "Hitzepunkt ({confidence} Konfidenz)",
+    "status_one": "{count} Hitzepunkt in 24 h",
+    "status_other": "{count} Hitzepunkte in 24 h",
+    "none": "Keine Hitzepunkte in 24 h",
+    "conf": {
+      "high": "hohe",
+      "nominal": "normale",
+      "low": "niedrige"
+    }
+  },
+  "radiation": {
+    "name": "Radioaktivität (BfS, Deutschland)",
+    "note": "Stündliche Gamma-Ortsdosisleistung aus dem bundesweiten Messnetz (etwa 1 700 Sonden). Die natürliche Strahlung liegt in Deutschland meist bei 0,05 bis 0,18 µSv/h; Regen kann sie kurzzeitig erhöhen. EURDEP-Daten für andere Länder werden nicht gezeigt, weil deren Bedingungen keine Weiterverwendung erlauben.",
+    "summary": "Nächste Messstelle {name}: {value} {unit} (gemessen {age}).",
+    "noStations": "Keine aktiven Messstellen im Suchradius.",
+    "split": "Kosmisch {cosmic}, terrestrisch {terrestrial}",
+    "band": {
+      "typical": "Übliche Hintergrundstrahlung",
+      "slightly": "Leicht erhöht, oft nach Regen",
+      "elevated": "Erhöht: amtliche Informationen prüfen",
+      "high": "Hoch: amtlichen Anweisungen folgen",
+      "unknown": "Kein Messwert"
+    }
+  },
+  "safecast": {
+    "name": "Radioaktivität (Safecast, Bürgerdaten)",
+    "note": "Von Freiwilligen weltweit hochgeladene Messungen (CC0). Geräte und Methoden unterscheiden sich, Werte können alt sein. Der Dienst blockiert Browser-Anfragen, daher braucht diese Ebene deinen eigenen CORS-Proxy.",
+    "citizen": "Bürgermessung, nicht amtlich",
+    "status_one": "{count} Messung",
+    "status_other": "{count} Messungen"
+  },
+  "glofas": {
+    "name": "Hochwasser-Indikator Flüsse (GloFAS)",
+    "note": "Ein qualitativer Indikator aus dem globalen Copernicus-Hochwassermodell an der nächsten 5-km-Flusszelle. Er vergleicht den vorhergesagten Abfluss mit dem üblichen Abfluss der letzten Zeit. Er ist keine Hochwasserwarnung und erfasst weder kleine Bäche noch Starkregen vor Ort oder Sturmfluten.",
+    "summary": "Abfluss heute {today}. Normal (Median der letzten drei Monate) {baseline}. Vorhergesagter Höchstwert in den nächsten 7 Tagen {peak}, etwa das {ratio}-Fache des Normalen.",
+    "band": {
+      "normal": "Normaler Abfluss",
+      "elevated": "Erhöhter Abfluss",
+      "high": "Hoher Abfluss",
+      "veryHigh": "Sehr hoher Abfluss",
+      "noRiver": "Kein großer Fluss hier",
+      "noData": "Keine Daten"
+    },
+    "explain": {
+      "noRiver": "Die nächste Modellzelle hat sehr wenig Abfluss, vermutlich liegt kein großer Fluss in der Nähe. Überflutungen durch Starkregen sind trotzdem möglich.",
+      "noData": "Das Modell lieferte für diesen Punkt keinen Abfluss."
+    },
+    "how": {
+      "f1": "Normaler Abfluss = Median des täglichen Abflusses der letzten 92 Tage.",
+      "f2": "Höchstwert = höchster vorhergesagter Ensemble-Median für heute und die nächsten 7 Tage.",
+      "f3": "Verhältnis Höchstwert / Normal: unter 1,5 normal, 1,5 bis 3 erhöht, 3 bis 6 hoch, ab 6 sehr hoch.",
+      "baseline": "Normaler Abfluss",
+      "peak": "Vorhergesagter Höchstwert",
+      "upper": "Oberer Ensemble-Höchstwert"
+    }
+  },
+  "gauges": {
+    "status_one": "{count} Pegel",
+    "status_other": "{count} Pegel",
+    "statusHigh_one": "{count} Pegel mit Hochwasser",
+    "statusHigh_other": "{count} Pegel mit Hochwasser",
+    "state": {
+      "low": "Niedrigwasser",
+      "normal": "Normal",
+      "high": "Hochwasser"
+    }
+  },
+  "pegel": {
+    "name": "Pegel (PEGELONLINE, Deutschland)",
+    "note": "Aktuelle Wasserstände an Bundeswasserstraßen, wo verfügbar eingeordnet nach mittlerem Niedrig- und Hochwasser. Rohdaten, ungeprüft. Nur Deutschland."
+  },
+  "usgsWater": {
+    "name": "Pegel (USGS, USA)",
+    "note": "Neueste Pegelstände von Messstellen des US Geological Survey in der Nähe. Nur USA."
+  },
+  "eaFlood": {
+    "name": "Hochwasserwarnungen (Environment Agency, England)",
+    "note": "Geltende Hochwasserhinweise und -warnungen in deiner Nähe sowie Messstationen. Nur England.",
+    "sev": {
+      "1": "Schwere Hochwasserwarnung: Lebensgefahr",
+      "2": "Hochwasserwarnung: Überflutung erwartet",
+      "3": "Hochwasserhinweis: Überflutung möglich",
+      "4": "Warnung aufgehoben"
+    }
+  },
+  "hubeau": {
+    "name": "Wasserstände (Hub'Eau, Frankreich)",
+    "note": "Neueste Echtzeit-Wasserstände französischer Messstationen (Daten von Vigicrues/SCHAPI). Nur Frankreich."
+  },
+  "nature": {
+    "status_one": "{count} erfasste Beobachtung",
+    "status_other": "{count} erfasste Beobachtungen",
+    "license": "Lizenz: {license}",
+    "allRights": "Alle Rechte bei der beobachtenden Person"
+  },
+  "gbif": {
+    "name": "Artnachweise (GBIF)",
+    "note": "Erfasste Beobachtungen von Pflanzen und Tieren im Umkreis von etwa 10 km, aus Museen, Erhebungen und Bürgerwissenschaft. Nachweise zeigen, wo etwas gesehen wurde, nicht wie viele hier leben. Gezeigt werden nur CC0- und CC-BY-Datensätze; jeder behält seine eigene Lizenz.",
+    "summary": "{shown} frei lizenzierte Nachweise gezeigt, von {total} Nachweisen in diesem Gebiet."
+  },
+  "inat": {
+    "name": "Tierbeobachtungen (iNaturalist)",
+    "note": "Aktuelle Beobachtungen in Forschungsqualität im Umkreis von etwa 10 km. Sie zeigen erfasste Sichtungen, keine Bestandsschätzungen. Fundorte empfindlicher Arten sind unscharf. Jede Beobachtung hat ihre eigene Lizenz.",
+    "obscured": "Fundort unscharf"
+  },
+  "spaceweather": {
+    "name": "Weltraumwetter (NOAA)",
+    "note": "Aktuelle NOAA-Skalen für Weltraumwetter: geomagnetische Stürme (G), Funkausfälle (R) und solare Strahlungsstürme (S), jeweils von 0 (keine) bis 5 (extrem), dazu der planetare K-Index.",
+    "status": "{g} {name}",
+    "geomagnetic": "Geomagnetische Stürme",
+    "radio": "Funkausfälle",
+    "radiation": "Solare Strahlung",
+    "forecastDay": "{day}: geomagnetisch {g}, Funkausfall-Wahrscheinlichkeit {r} %, Strahlungssturm-Wahrscheinlichkeit {s} %"
+  },
+  "space": {
+    "unknown": "Kein aktueller Wert.",
+    "names": {
+      "none": "keiner",
+      "minor": "gering",
+      "moderate": "mäßig",
+      "strong": "stark",
+      "severe": "schwer",
+      "extreme": "extrem"
+    },
+    "G0": "Ruhig: kein geomagnetischer Sturm (Kp unter 5). Keine Auswirkungen auf Stromnetze, Satelliten oder Funk zu erwarten.",
+    "G1": "G1 gering (Kp 5): schwache Schwankungen im Stromnetz möglich, Satellitenbetrieb leicht beeinflusst. Polarlichter in hohen Breiten sichtbar (um 60° geomagnetisch).",
+    "G2": "G2 mäßig (Kp 6): Spannungsalarme in Stromnetzen hoher Breiten möglich; lange Stürme können Transformatoren schädigen. Kurzwellenfunk kann in höheren Breiten schwinden. Polarlichter bis etwa 55° geomagnetisch.",
+    "G3": "G3 stark (Kp 7): Spannungskorrekturen können nötig sein, einige Schutzeinrichtungen lösen fälschlich aus. Probleme bei Satelliten- und Langwellennavigation sowie zeitweise gestörter Kurzwellenfunk möglich. Polarlichter bis etwa 50°.",
+    "G4": "G4 schwer (Kp 8): mögliche großflächige Probleme bei der Spannungsregelung; Schutzsysteme können wichtige Netzteile abschalten. Satellitennavigation stundenlang beeinträchtigt, Kurzwellenfunk lückenhaft. Polarlichter bis etwa 45°.",
+    "G5": "G5 extrem (Kp 9): großflächige Probleme bei der Spannungsregelung; einzelne Netze können zusammenbrechen, Transformatoren beschädigt werden. Kurzwellenfunk ein bis zwei Tage vielerorts unmöglich, Satellitennavigation tagelang gestört. Polarlichter bis etwa 40°.",
+    "R0": "Kein Funkausfall.",
+    "R1": "R1 gering: schwache Störung des Kurzwellenfunks auf der Tagseite, gelegentlich Verbindungsabbrüche.",
+    "R2": "R2 mäßig: begrenzter Kurzwellen-Ausfall auf der Tagseite für einige zehn Minuten.",
+    "R3": "R3 stark: großflächiger Kurzwellen-Ausfall für etwa eine Stunde auf der Tagseite; Langwellennavigation gestört.",
+    "R4": "R4 schwer: Kurzwellen-Ausfall auf dem Großteil der Tagseite für ein bis zwei Stunden; leichte Störungen der Satellitennavigation möglich.",
+    "R5": "R5 extrem: vollständiger Kurzwellen-Ausfall auf der gesamten Tagseite für Stunden; Fehler der Satellitennavigation nehmen zu.",
+    "S0": "Kein solarer Strahlungssturm.",
+    "S1": "S1 gering: kleine Auswirkungen auf Kurzwellenfunk in Polargebieten. Keine nennenswerten biologischen oder Satellitenfolgen.",
+    "S2": "S2 mäßig: erhöhtes Strahlungsrisiko für Besatzung und Passagiere auf hoch fliegenden Polarflügen; vereinzelte Satellitenstörungen.",
+    "S3": "S3 stark: Strahlungsrisiko auf Flügen in hohen Breiten; Satellitenstörungen sowie gestörter polarer Kurzwellenfunk und Navigation wahrscheinlich.",
+    "S4": "S4 schwer: erhöhte Strahlenbelastung auf Flügen in hohen Breiten; Satellitenprobleme und polare Kurzwellen-Ausfälle über Tage wahrscheinlich.",
+    "S5": "S5 extrem: hohes Strahlungsrisiko auf Flügen in hohen Breiten; Satelliten können beschädigt werden; vollständiger polarer Kurzwellen-Ausfall möglich."
+  },
+  "aurora": {
+    "name": "Polarlicht-Oval (NOAA OVATION)",
+    "note": "Kurzfristige Vorhersage, wo Polarlichter sichtbar sein könnten, etwa 30 bis 90 Minuten im Voraus. Dunklere Flächen bedeuten höhere Wahrscheinlichkeit. Vereinfacht auf einem 2-Grad-Raster.",
+    "status": "Wahrscheinlichkeit an deinem Standort: {p} %",
+    "statusNoLoc": "Vorhersage für {time}",
+    "summary": "Vorhersage gültig für {time}."
+  },
+  "donki": {
+    "name": "Weltraumwetter-Meldungen (NASA DONKI)",
+    "note": "Meldungen zu Sonneneruptionen, koronalen Massenauswürfen und geomagnetischen Stürmen der letzten sieben Tage. Braucht deinen eigenen kostenlosen NASA-API-Schlüssel von api.nasa.gov.",
+    "status_one": "{count} Meldung in 7 Tagen",
+    "status_other": "{count} Meldungen in 7 Tagen"
+  },
+  "custom": {
+    "feature": "Objekt",
+    "note": {
+      "wms": "Deine eigene WMS-Ebene. Der Anbieter sieht den Kartenausschnitt, den du ansiehst.",
+      "xyz": "Deine eigene Kachelebene. Der Anbieter sieht den Kartenausschnitt, den du ansiehst.",
+      "geojson": "Deine eigene GeoJSON-Ebene, für die Offline-Nutzung zwischengespeichert."
+    }
+  },
+  "tab": {
+    "title": "Alle Ebenen",
+    "lede": "Jede Datenquelle, die die Karte zeigen kann: wer sie bereitstellt, was gesendet wird und wie aktuell deine Kopie ist. Schalte Ebenen hier oder auf der Karte ein; die Erlaubnis kannst du jederzeit zurückziehen.",
+    "count_one": "{count} Ebene verfügbar, {on} eingeschaltet.",
+    "count_other": "{count} Ebenen verfügbar, {on} eingeschaltet.",
+    "openMap": "Karte öffnen",
+    "settings": "Ebenen-Einstellungen",
+    "provider": "Anbieter",
+    "dataSent": "Gesendete Daten",
+    "access": "Zugang",
+    "ttl": "Aktualisierung",
+    "ttlNone": "bei Bedarf",
+    "ttlMin_one": "jede Minute",
+    "ttlMin_other": "alle {count} Minuten",
+    "ttlHours_one": "jede Stunde",
+    "ttlHours_other": "alle {count} Stunden",
+    "liveTiles": "Kartenbilder laden beim Bewegen der Karte",
+    "lastFetched": "Zuletzt abgerufen",
+    "cached": "gespeichert",
+    "notCached": "nicht gespeichert (Live-Bilder)",
+    "consent": "Erlaubnis",
+    "consentSince": "erlaubt seit {date}",
+    "consentNone": "noch nicht gefragt",
+    "consentHandled": "wird beim Laden je Server abgefragt",
+    "revoke": "Zurückziehen",
+    "revoked": "Erlaubnis zurückgezogen. Die Ebene ist ausgeschaltet.",
+    "terms": "Bedingungen",
+    "termsLink": "Nutzungsbedingungen",
+    "license": "Lizenz",
+    "infra": "Infrastruktur in der Nähe",
+    "military": "Militärische Anlagen"
+  }
+}

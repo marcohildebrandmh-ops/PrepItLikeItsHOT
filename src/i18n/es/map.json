@@ -1,0 +1,145 @@
+{
+  "title": "Mapa y riesgo",
+  "lede": "Tu ubicación, capas de peligros en directo de fuentes públicas y herramientas para entender el riesgo local. No se carga nada de terceros hasta que lo permitas.",
+  "tabs": {
+    "map": "Mapa",
+    "index": "Índice de riesgo",
+    "compare": "Comparar",
+    "blast": "Estimador de onda expansiva",
+    "layers": "Capas"
+  },
+  "delegate": {
+    "title": "No disponible en esta versión",
+    "index": "El índice de riesgo local lo aporta un módulo aparte que no forma parte de esta versión.",
+    "compare": "La comparación de dos lugares la aporta un módulo aparte que no forma parte de esta versión.",
+    "blast": "El estimador de onda expansiva lo aporta un módulo aparte que no forma parte de esta versión."
+  },
+  "canvasLabel": "Mapa interactivo. Usa los botones más y menos para hacer zoom y arrastra para moverte.",
+  "consent": {
+    "tilesData": "La zona del mapa que miras (coordenadas de teselas) y tu dirección IP. Sin cuenta ni historial de ubicaciones.",
+    "placeholderTitle": "El mapa está apagado hasta que lo cargues",
+    "placeholderText": "Las imágenes del mapa vienen de la Fundación OpenStreetMap. Al cargarlas, sus servidores saben qué zona estás mirando. PREPPER pregunta una vez y recuerda tu elección.",
+    "load": "Cargar mapa",
+    "layersStillWork": "Las capas, las listas y la búsqueda de lugares también funcionan sin el mapa."
+  },
+  "search": {
+    "label": "Buscar un lugar",
+    "placeholder": "Localidad, dirección o código postal",
+    "submit": "Buscar",
+    "searching": "Buscando…",
+    "none": "No se encontraron lugares para «{q}». Prueba con una localidad cercana o un código postal.",
+    "results_one": "{count} lugar encontrado",
+    "results_other": "{count} lugares encontrados",
+    "attribution": "Búsqueda con Nominatim, datos © colaboradores de OpenStreetMap."
+  },
+  "geo": {
+    "dataSent": "El texto que buscas, o el punto elegido (redondeado a aproximadamente 1 km) al consultar su nombre, y tu dirección IP."
+  },
+  "locate": {
+    "button": "Usar mi posición",
+    "denied": "Se denegó el acceso a la ubicación. Puedes buscar un lugar o tocar el mapa.",
+    "unsupported": "Este navegador no puede compartir tu posición. Busca un lugar o toca el mapa.",
+    "error": "No se pudo determinar tu posición. Busca un lugar o toca el mapa."
+  },
+  "pick": {
+    "title": "Lugar seleccionado",
+    "hint": "Toca el mapa para elegir un punto",
+    "unnamed": "Punto en el mapa",
+    "rounded": "redondeado a aproximadamente 1 km",
+    "save": "Guardar como mi ubicación",
+    "compare": "Usar para comparar",
+    "clear": "Quitar selección",
+    "saved": "Guardado como tu ubicación: {label}",
+    "compareSet": "Lugar de comparación fijado: {label}"
+  },
+  "location": {
+    "saved": "Tu ubicación:",
+    "compare": "Comparación:",
+    "none": "Aún no hay ubicación guardada. Busca un lugar, usa tu posición o toca el mapa y elige «Guardar como mi ubicación».",
+    "setAt": "guardada {age}",
+    "clearCompare": "Quitar",
+    "savedMarker": "Tu ubicación guardada",
+    "compareMarker": "Lugar de comparación"
+  },
+  "drawer": {
+    "toggle": "Capas",
+    "open": "Elegir capas",
+    "title": "Capas",
+    "lede": "Activa lo que te importa. Cada proveedor pide permiso la primera vez; los datos se guardan en caché y siguen disponibles sin conexión.",
+    "countOn_one": "{count} activa",
+    "countOn_other": "{count} activas"
+  },
+  "list": {
+    "title": "Cerca",
+    "empty": "Nada que mostrar por ahora.",
+    "showAll_one": "Mostrar los {count}",
+    "showAll_other": "Mostrar los {count}",
+    "focus": "Mostrar en el mapa",
+    "fromSaved": "Distancias desde tu ubicación guardada.",
+    "fromCenter": "Distancias desde el centro del mapa."
+  },
+  "active": {
+    "title": "Capas activas",
+    "emptyTitle": "No hay capas activadas",
+    "empty": "Abre la lista de capas para añadir tiempo, peligros, ríos y más. No se solicita nada hasta que actives una capa.",
+    "fetched": "obtenido {age}",
+    "fromCache": "desde la caché",
+    "showingCache": "Se muestran los últimos datos guardados.",
+    "proxyHint": "Configurar un proxy CORS",
+    "keysHint": "Añadir una clave",
+    "allow": "Permitir"
+  },
+  "settings": {
+    "radiusTitle": "Radio de búsqueda",
+    "radiusLede": "Hasta dónde buscan las capas estaciones y eventos alrededor de tu ubicación. Las zonas pequeñas cargan más rápido.",
+    "radius": "Radio predeterminado de las capas",
+    "radiusHint": "Se usa para estaciones de aforo, de radiación y listas similares. Los terremotos siempre usan 500 km.",
+    "militaryRadius": "Radio para instalaciones militares",
+    "militaryRadiusHint": "Lo usa la lista de instalaciones militares cuando ese módulo está instalado.",
+    "customTitle": "Tus propias capas",
+    "customLede": "Añade un servicio de mapas de confianza: un servicio WMS, una plantilla de teselas XYZ o un archivo GeoJSON. Solo se aceptan direcciones https seguras.",
+    "none": "Aún no hay capas propias.",
+    "label": "Nombre",
+    "kind": "Tipo",
+    "kinds": {
+      "wms": "Servicio WMS",
+      "xyz": "Teselas XYZ",
+      "geojson": "Dirección GeoJSON"
+    },
+    "url": "Dirección (URL)",
+    "urlHint": {
+      "wms": "Dirección base del servicio WMS, sin parámetros de petición.",
+      "xyz": "Plantilla de teselas con {z}, {x} e {y}, por ejemplo https://example.org/tiles/{z}/{x}/{y}.png",
+      "geojson": "Dirección de un archivo GeoJSON. El proveedor debe permitir peticiones del navegador (CORS)."
+    },
+    "layers": "Nombres de capas WMS",
+    "layersHint": "Nombres de capas separados por comas, tomados de las capacidades del servicio.",
+    "attribution": "Atribución",
+    "attributionHint": "Línea de crédito que exige el proveedor; se muestra en el mapa.",
+    "test": "Probar conexión",
+    "testing": "Probando…",
+    "testOk": "Funciona",
+    "testProblem": "Problema",
+    "testTiles": "Se cargó correctamente una imagen de prueba.",
+    "testFailed": "No se pudo cargar ninguna imagen. Revisa la dirección y los nombres de capas.",
+    "testGeojson_one": "GeoJSON válido con {count} elemento.",
+    "testGeojson_other": "GeoJSON válido con {count} elementos.",
+    "testNotGeojson": "El archivo se cargó, pero no es GeoJSON.",
+    "testDenied": "No probado: no se dio permiso para contactar con este proveedor.",
+    "add": "Añadir capa",
+    "added": "Capa añadida: {name}",
+    "remove": "Quitar {name}",
+    "removeTitle": "¿Quitar esta capa?",
+    "removeText": "{name} se quitará de tus capas. Sus datos en caché se conservan hasta que se vacíe la caché.",
+    "invalid": {
+      "kind": "Elige un tipo de capa.",
+      "url": "Introduce una dirección https válida.",
+      "template": "Una plantilla XYZ necesita {z}, {x} e {y}.",
+      "layers": "Introduce al menos un nombre de capa WMS."
+    },
+    "proxyHint": "Algunos proveedores bloquean las peticiones del navegador. Puedes configurar tu propio proxy CORS en",
+    "proxyLink": "Ajustes > Claves",
+    "overpassTitle": "Consultas a OpenStreetMap",
+    "overpassLede": "Qué servidor Overpass se usa para las capas de infraestructura e instalaciones militares."
+  }
+}

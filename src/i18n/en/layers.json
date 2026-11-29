@@ -1,0 +1,401 @@
+{
+  "groups": {
+    "weather": "Weather and warnings",
+    "space": "Space weather",
+    "hazard": "Hazards",
+    "water": "Rivers and floods",
+    "infra": "Infrastructure",
+    "military": "Military",
+    "nature": "Nature",
+    "custom": "Your layers"
+  },
+  "avail": {
+    "direct": "Direct",
+    "proxy": "Proxy",
+    "key": "Key",
+    "directLong": "Works directly in the browser",
+    "proxyLong": "Needs your own CORS proxy (Settings > Keys)",
+    "keyLong": "Needs your own free API key (Settings > Keys)"
+  },
+  "keys": {
+    "firmsKey": "NASA FIRMS map key",
+    "donkiKey": "NASA API key"
+  },
+  "status": {
+    "off": "off",
+    "loading": "loading…",
+    "live": "live map images",
+    "waiting": "waiting",
+    "error": "could not load",
+    "fetchedAge": "fetched {age}",
+    "cachedAge": "cached {age}",
+    "needsProxy": "needs CORS proxy",
+    "needsKey": "needs API key",
+    "region": "not for your region"
+  },
+  "errors": {
+    "needsProxy": "This provider does not allow direct requests from browsers. Set your own CORS proxy under Settings > Keys to use this layer.",
+    "needsKey": "This layer needs your own {key}. Add it under Settings > Keys; it is stored only on this device.",
+    "region": "This source only covers {regions}. Your saved location or country is elsewhere.",
+    "nolocation": "Save your location first (search, use your position or tap the map), or load the map so its centre can be used.",
+    "nocountry": "Set your country in Settings > General, or save a location, so the right national feed can be chosen."
+  },
+  "consent": {
+    "coords": "Your saved location or the map centre (latitude and longitude, rounded to about 1 km) and your IP address.",
+    "tiles": "The map area you view (tile coordinates) and your IP address.",
+    "none": "Only your IP address and the request itself. No location is sent."
+  },
+  "common": {
+    "details": "Details",
+    "source": "Source",
+    "noData": "No data"
+  },
+  "alerts": {
+    "none": "No active warnings",
+    "count_one": "{count} active warning",
+    "count_other": "{count} active warnings",
+    "until": "until {time}"
+  },
+  "wmo": {
+    "clear": "clear sky",
+    "partly": "partly cloudy",
+    "overcast": "overcast",
+    "fog": "fog",
+    "drizzle": "drizzle",
+    "freezingRain": "freezing rain",
+    "rain": "rain",
+    "snow": "snow",
+    "showers": "rain showers",
+    "snowShowers": "snow showers",
+    "thunder": "thunderstorm",
+    "thunderHail": "thunderstorm with hail",
+    "unknown": "weather unknown"
+  },
+  "weather": {
+    "name": "Weather forecast",
+    "note": "Current conditions and a three-day outlook at your location from weather models. Models can miss local storms; official warnings take priority.",
+    "now": "Now {temp} (feels like {feels}), {cond}. Wind {wind} from {dir}, gusts up to {gust}.",
+    "day": "{day}: {cond}, {max} / {min}, rain {precip} mm, gusts {gust}",
+    "status": {
+      "calm": "No notable weather",
+      "gusty": "Strong gusts ({gust})",
+      "storm": "Storm gusts ({gust})",
+      "hurricane": "Hurricane-force gusts ({gust})",
+      "thunder": "Thunderstorms possible",
+      "ice": "Freezing rain possible"
+    }
+  },
+  "airquality": {
+    "name": "Air quality",
+    "note": "Modelled particulate matter and the European Air Quality Index at your location (Copernicus CAMS). People with heart or lung conditions should take care from 'moderate' upwards.",
+    "line": "European AQI {aqi} ({band}). PM2.5 {pm25} µg/m³, PM10 {pm10} µg/m³. US AQI {us}.",
+    "band": {
+      "good": "Good",
+      "fair": "Fair",
+      "moderate": "Moderate",
+      "poor": "Poor",
+      "veryPoor": "Very poor",
+      "extremelyPoor": "Extremely poor"
+    }
+  },
+  "nws": {
+    "name": "US weather warnings (NWS)",
+    "note": "Active watches, warnings and advisories from the US National Weather Service for your point. United States only."
+  },
+  "dwd": {
+    "name": "German weather warnings (DWD)",
+    "note": "Official warnings of the Deutscher Wetterdienst for your warning area, via Bright Sky. Germany only."
+  },
+  "meteoalarm": {
+    "name": "European weather warnings (MeteoAlarm)",
+    "note": "National weather warnings collected by EUMETNET for your country. The feed is large and blocks browser requests, so it needs your own CORS proxy."
+  },
+  "nhc": {
+    "name": "Tropical storms (NHC)",
+    "note": "Forecast cones, tracks, watches and warnings for active tropical storms in the Atlantic and eastern and central Pacific, plus outlook areas. Empty outside the hurricane season."
+  },
+  "gdacs": {
+    "name": "Global disasters (GDACS)",
+    "note": "Current earthquakes, tropical cyclones, floods, volcanoes, wildfires and droughts with an automatic impact alert level (green, orange, red). The levels are estimates for humanitarian planning, not local warnings.",
+    "green": "Green: low expected impact",
+    "orange": "Orange: moderate expected impact",
+    "red": "Red: severe expected impact",
+    "alert": "Alert level: {level}",
+    "report": "GDACS report",
+    "statusNear_one": "{count} orange or red event within {km} km",
+    "statusNear_other": "{count} orange or red events within {km} km",
+    "statusClear_one": "None near you ({count} event worldwide)",
+    "statusClear_other": "None near you ({count} events worldwide)",
+    "types": {
+      "EQ": "Earthquake",
+      "TC": "Tropical cyclone",
+      "FL": "Flood",
+      "VO": "Volcano",
+      "WF": "Wildfire",
+      "DR": "Drought"
+    }
+  },
+  "eonet": {
+    "name": "Natural events (NASA EONET)",
+    "note": "Open natural events tracked by NASA from satellite and partner sources, such as wildfires, storms and volcanic activity, in a wide area around you.",
+    "status_one": "{count} open event",
+    "status_other": "{count} open events"
+  },
+  "tsunami": {
+    "name": "Tsunami bulletins",
+    "note": "Latest bulletins from the NOAA Pacific and National Tsunami Warning Centers. The feeds block browser requests, so this needs your own CORS proxy. In a tsunami warning, follow local authorities and move to high ground.",
+    "statusNone": "No recent warning bulletin",
+    "statusActive": "Recent bulletin: check details"
+  },
+  "quakes": {
+    "name": "Earthquakes near you",
+    "note": "Earthquakes of magnitude 2.5 and above within 500 km over the last 30 days, from the US Geological Survey's global catalogue.",
+    "legendSmall": "below M4.5",
+    "legend45": "M4.5 to 5.9",
+    "legend6": "M6 to 6.9",
+    "legend7": "M7 and above",
+    "depth": "Depth {km} km",
+    "tsunamiFlag": "Tsunami flag set: check official tsunami information.",
+    "usgs": "USGS event page",
+    "none": "No earthquakes of M2.5 or more within 500 km in the last 30 days.",
+    "summary_one": "{count} earthquake in 30 days. Strongest: {mag}, {place}.",
+    "summary_other": "{count} earthquakes in 30 days. Strongest: {mag}, {place}.",
+    "statusCount_one": "{count} in 30 days, none strong nearby",
+    "statusCount_other": "{count} in 30 days, none strong nearby",
+    "statusStrong": "M{mag} within 200 km"
+  },
+  "quakesWorld": {
+    "name": "Earthquakes worldwide",
+    "note": "All earthquakes of magnitude 4.5 and above worldwide over the past seven days (USGS).",
+    "status_one": "{count} in 7 days",
+    "status_other": "{count} in 7 days"
+  },
+  "volcanoes": {
+    "name": "Volcanoes (Smithsonian)",
+    "note": "Volcanoes with eruptions in the last 12 000 years, from the Smithsonian Global Volcanism Program. Shows where volcanoes are, not current activity."
+  },
+  "volcanoUs": {
+    "name": "US volcano alert levels",
+    "note": "US volcanoes currently above normal, from the USGS Volcano Hazards Program. The source gives no coordinates, so this is a list without map points.",
+    "levels": "{alert}, aviation code {color}",
+    "status_one": "{count} US volcano above normal",
+    "status_other": "{count} US volcanoes above normal",
+    "alert": {
+      "NORMAL": "Normal",
+      "ADVISORY": "Advisory",
+      "WATCH": "Watch",
+      "WARNING": "Warning",
+      "UNASSIGNED": "Unassigned"
+    },
+    "color": {
+      "GREEN": "green",
+      "YELLOW": "yellow",
+      "ORANGE": "orange",
+      "RED": "red",
+      "UNASSIGNED": "unassigned"
+    }
+  },
+  "effis": {
+    "name": "Fire danger and burnt areas (EFFIS)",
+    "note": "Fire weather index forecast and recently burnt areas from the European Forest Fire Information System. Colours run from low danger to extreme. Europe, Middle East and North Africa."
+  },
+  "firms": {
+    "name": "Active fires (NASA FIRMS)",
+    "note": "Satellite-detected heat spots from the last 24 hours (VIIRS). Not every hotspot is a wildfire: industry and controlled burns also appear. Needs your own free FIRMS map key.",
+    "hotspot": "Heat spot ({confidence} confidence)",
+    "status_one": "{count} heat spot in 24 h",
+    "status_other": "{count} heat spots in 24 h",
+    "none": "No heat spots in 24 h",
+    "conf": {
+      "high": "high",
+      "nominal": "nominal",
+      "low": "low"
+    }
+  },
+  "radiation": {
+    "name": "Radiation (BfS, Germany)",
+    "note": "Hourly gamma dose rate from the federal monitoring network (about 1 700 probes). Natural background in Germany is usually 0.05 to 0.18 µSv/h; rain can raise it briefly. EURDEP data for other countries is not shown because its terms do not allow reuse.",
+    "summary": "Nearest station {name}: {value} {unit} (measured {age}).",
+    "noStations": "No active stations in the search radius.",
+    "split": "Cosmic {cosmic}, terrestrial {terrestrial}",
+    "band": {
+      "typical": "Typical background",
+      "slightly": "Slightly raised, often after rain",
+      "elevated": "Elevated: check official information",
+      "high": "High: follow official instructions",
+      "unknown": "No reading"
+    }
+  },
+  "safecast": {
+    "name": "Radiation (Safecast, citizen data)",
+    "note": "Measurements uploaded by volunteers worldwide (CC0). Devices and methods vary and readings may be old. The service blocks browser requests, so this needs your own CORS proxy.",
+    "citizen": "Citizen measurement, not official",
+    "status_one": "{count} measurement",
+    "status_other": "{count} measurements"
+  },
+  "glofas": {
+    "name": "River flood indicator (GloFAS)",
+    "note": "A qualitative indicator from the Copernicus global flood model at the nearest 5 km river cell. It compares forecast river flow with recent normal flow. It is not a flood warning and cannot see small streams, heavy local rain or storm surge.",
+    "summary": "Flow today {today}. Normal (median of the last three months) {baseline}. Forecast peak in the next 7 days {peak}, about {ratio} times normal.",
+    "band": {
+      "normal": "Normal river flow",
+      "elevated": "Above normal river flow",
+      "high": "High river flow",
+      "veryHigh": "Very high river flow",
+      "noRiver": "No large river here",
+      "noData": "No data"
+    },
+    "explain": {
+      "noRiver": "The nearest model cell has very little flow, so there is probably no large river close by. Local flooding from heavy rain is still possible.",
+      "noData": "The model returned no river flow for this point."
+    },
+    "how": {
+      "f1": "Normal flow = median of the daily river discharge over the past 92 days.",
+      "f2": "Peak = highest ensemble-median discharge forecast for today and the next 7 days.",
+      "f3": "Ratio peak / normal: below 1.5 normal, 1.5 to 3 above normal, 3 to 6 high, 6 or more very high.",
+      "baseline": "Normal flow",
+      "peak": "Forecast peak",
+      "upper": "Upper ensemble peak"
+    }
+  },
+  "gauges": {
+    "status_one": "{count} gauge",
+    "status_other": "{count} gauges",
+    "state": {
+      "low": "Low water",
+      "normal": "Normal",
+      "high": "High water"
+    },
+    "statusHigh_one": "{count} gauge at high water",
+    "statusHigh_other": "{count} gauges at high water"
+  },
+  "pegel": {
+    "name": "River gauges (PEGELONLINE, Germany)",
+    "note": "Current water levels on federal waterways, with a classification against mean low and high water where available. Raw, unvalidated data. Germany only."
+  },
+  "usgsWater": {
+    "name": "River gauges (USGS, United States)",
+    "note": "Latest gauge height readings from US Geological Survey stations nearby. United States only."
+  },
+  "eaFlood": {
+    "name": "Flood warnings (Environment Agency, England)",
+    "note": "Flood alerts and warnings in force near you, and nearby monitoring stations. England only.",
+    "sev": {
+      "1": "Severe flood warning: danger to life",
+      "2": "Flood warning: flooding expected",
+      "3": "Flood alert: flooding possible",
+      "4": "Warning no longer in force"
+    }
+  },
+  "hubeau": {
+    "name": "River levels (Hub'Eau, France)",
+    "note": "Latest real-time water levels from French hydrometric stations (Vigicrues/SCHAPI data). France only."
+  },
+  "nature": {
+    "status_one": "{count} recorded observation",
+    "status_other": "{count} recorded observations",
+    "license": "Licence: {license}",
+    "allRights": "All rights reserved by the observer"
+  },
+  "gbif": {
+    "name": "Species records (GBIF)",
+    "note": "Recorded observations of plants and animals within about 10 km, from museums, surveys and citizen science. Records show where something was seen, not how many live here. Only CC0 and CC BY records are shown; each keeps its own licence.",
+    "summary": "{shown} openly licensed records shown, out of {total} records in this area."
+  },
+  "inat": {
+    "name": "Wildlife sightings (iNaturalist)",
+    "note": "Recent research-grade observations within about 10 km. They show recorded sightings, not population estimates. Locations of sensitive species are blurred. Each observation has its own licence.",
+    "obscured": "location blurred"
+  },
+  "spaceweather": {
+    "name": "Space weather (NOAA)",
+    "note": "Current NOAA space weather scales: geomagnetic storms (G), radio blackouts (R) and solar radiation storms (S), each from 0 (none) to 5 (extreme), plus the planetary K-index.",
+    "status": "{g} {name}",
+    "geomagnetic": "Geomagnetic storms",
+    "radio": "Radio blackouts",
+    "radiation": "Solar radiation",
+    "forecastDay": "{day}: geomagnetic {g}, radio blackout chance {r} %, radiation storm chance {s} %"
+  },
+  "space": {
+    "unknown": "No current reading.",
+    "names": {
+      "none": "none",
+      "minor": "minor",
+      "moderate": "moderate",
+      "strong": "strong",
+      "severe": "severe",
+      "extreme": "extreme"
+    },
+    "G0": "Quiet: no geomagnetic storm (Kp below 5). No effects on power grids, satellites or radio are expected.",
+    "G1": "G1 minor (Kp 5): weak power grid fluctuations can occur and satellite operations may be slightly affected. Aurora may be visible at high latitudes (around 60° geomagnetic).",
+    "G2": "G2 moderate (Kp 6): high-latitude power systems may see voltage alarms; long storms can damage transformers. HF radio can fade at higher latitudes. Aurora down to about 55° geomagnetic.",
+    "G3": "G3 strong (Kp 7): voltage corrections may be needed and some protection devices may trip falsely. Satellite and low-frequency navigation problems and intermittent HF radio are possible. Aurora down to about 50°.",
+    "G4": "G4 severe (Kp 8): possible widespread voltage control problems; some protective systems may trip key grid assets. Satellite navigation degraded for hours, HF radio sporadic. Aurora down to about 45°.",
+    "G5": "G5 extreme (Kp 9): widespread voltage control problems; some grids may collapse or black out and transformers may be damaged. HF radio may be impossible for one to two days and satellite navigation degraded for days. Aurora down to about 40°.",
+    "R0": "No radio blackout.",
+    "R1": "R1 minor: weak degradation of HF radio on the sunlit side, occasional loss of contact.",
+    "R2": "R2 moderate: limited HF radio blackout on the sunlit side for tens of minutes.",
+    "R3": "R3 strong: wide-area HF radio blackout for about an hour on the sunlit side; low-frequency navigation degraded.",
+    "R4": "R4 severe: HF radio blackout on most of the sunlit side for one to two hours; minor satellite navigation disruptions possible.",
+    "R5": "R5 extreme: complete HF radio blackout on the whole sunlit side for hours; satellite navigation errors increase.",
+    "S0": "No solar radiation storm.",
+    "S1": "S1 minor: small effects on HF radio in polar regions. No biological or satellite effects of note.",
+    "S2": "S2 moderate: elevated radiation risk for crew and passengers on high-flying polar flights; occasional satellite upsets.",
+    "S3": "S3 strong: radiation risk on high-latitude flights; satellite upsets and degraded polar HF radio and navigation likely.",
+    "S4": "S4 severe: elevated radiation exposure on high-latitude flights; satellite problems and polar HF blackouts for days likely.",
+    "S5": "S5 extreme: high radiation risk on high-latitude flights; satellites may be damaged; complete polar HF blackout possible."
+  },
+  "aurora": {
+    "name": "Aurora oval (NOAA OVATION)",
+    "note": "Short-term forecast of where the aurora may be visible, about 30 to 90 minutes ahead. Darker shading means a higher chance. Shown on a simplified 2-degree grid.",
+    "status": "Chance at your location: {p} %",
+    "statusNoLoc": "Forecast for {time}",
+    "summary": "Forecast valid for {time}."
+  },
+  "donki": {
+    "name": "Space weather notifications (NASA DONKI)",
+    "note": "Notifications about solar flares, coronal mass ejections and geomagnetic storms from the last seven days. Needs your own free NASA API key from api.nasa.gov.",
+    "status_one": "{count} notification in 7 days",
+    "status_other": "{count} notifications in 7 days"
+  },
+  "custom": {
+    "feature": "Feature",
+    "note": {
+      "wms": "Your own WMS layer. The provider sees the map area you view.",
+      "xyz": "Your own tile layer. The provider sees the map area you view.",
+      "geojson": "Your own GeoJSON layer, cached for offline use."
+    }
+  },
+  "tab": {
+    "title": "All layers",
+    "lede": "Every data source the map can show, who provides it, what is sent and how fresh your copy is. Switch layers on here or on the map; withdraw permission at any time.",
+    "count_one": "{count} layer available, {on} switched on.",
+    "count_other": "{count} layers available, {on} switched on.",
+    "openMap": "Open map",
+    "settings": "Layer settings",
+    "provider": "Provider",
+    "dataSent": "Data sent",
+    "access": "Access",
+    "ttl": "Refresh",
+    "ttlNone": "on demand",
+    "ttlMin_one": "every {count} minute",
+    "ttlMin_other": "every {count} minutes",
+    "ttlHours_one": "every hour",
+    "ttlHours_other": "every {count} hours",
+    "liveTiles": "map images load as you move the map",
+    "lastFetched": "Last fetched",
+    "cached": "cached",
+    "notCached": "not cached (live images)",
+    "consent": "Permission",
+    "consentSince": "allowed since {date}",
+    "consentNone": "not asked yet",
+    "revoke": "Withdraw",
+    "revoked": "Permission withdrawn. The layer is switched off.",
+    "terms": "Terms",
+    "termsLink": "Terms of use",
+    "license": "Licence",
+    "military": "Military sites",
+    "consentHandled": "asked per server when the layer loads",
+    "infra": "Infrastructure nearby"
+  }
+}

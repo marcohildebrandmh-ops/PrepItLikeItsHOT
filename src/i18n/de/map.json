@@ -1,0 +1,145 @@
+{
+  "title": "Karte & Risiko",
+  "lede": "Dein Standort, aktuelle Gefahrenebenen aus öffentlichen Quellen und Werkzeuge, um das Risiko vor Ort einzuschätzen. Von Dritten wird erst etwas geladen, wenn du es erlaubst.",
+  "tabs": {
+    "map": "Karte",
+    "index": "Risikoindex",
+    "compare": "Vergleich",
+    "blast": "Druckwellen-Schätzer",
+    "layers": "Ebenen"
+  },
+  "delegate": {
+    "title": "In dieser Version nicht verfügbar",
+    "index": "Der lokale Risikoindex kommt aus einem eigenen Modul, das in dieser Version fehlt.",
+    "compare": "Der Vergleich zweier Orte kommt aus einem eigenen Modul, das in dieser Version fehlt.",
+    "blast": "Der Druckwellen-Schätzer kommt aus einem eigenen Modul, das in dieser Version fehlt."
+  },
+  "canvasLabel": "Interaktive Karte. Mit Plus und Minus zoomen, zum Verschieben ziehen.",
+  "consent": {
+    "tilesData": "Der Kartenausschnitt, den du ansiehst (Kachelkoordinaten), und deine IP-Adresse. Kein Konto, kein Standortverlauf.",
+    "placeholderTitle": "Die Karte bleibt aus, bis du sie lädst",
+    "placeholderText": "Die Kartenbilder kommen von der OpenStreetMap Foundation. Beim Laden erfahren deren Server, welchen Ausschnitt du ansiehst. PREPPER fragt einmal und merkt sich deine Wahl.",
+    "load": "Karte laden",
+    "layersStillWork": "Ebenen, Listen und die Ortssuche funktionieren auch ohne Karte."
+  },
+  "search": {
+    "label": "Ort suchen",
+    "placeholder": "Ort, Adresse oder Postleitzahl",
+    "submit": "Suchen",
+    "searching": "Suche läuft…",
+    "none": "Keine Orte für „{q}“ gefunden. Versuche einen Nachbarort oder eine Postleitzahl.",
+    "results_one": "{count} Ort gefunden",
+    "results_other": "{count} Orte gefunden",
+    "attribution": "Suche über Nominatim, Daten © OpenStreetMap-Mitwirkende."
+  },
+  "geo": {
+    "dataSent": "Dein Suchbegriff oder der gewählte Punkt (auf etwa 1 km gerundet), wenn sein Ortsname nachgeschlagen wird, und deine IP-Adresse."
+  },
+  "locate": {
+    "button": "Meine Position",
+    "denied": "Der Standortzugriff wurde abgelehnt. Du kannst stattdessen einen Ort suchen oder auf die Karte tippen.",
+    "unsupported": "Dieser Browser kann deine Position nicht teilen. Suche einen Ort oder tippe auf die Karte.",
+    "error": "Deine Position konnte nicht ermittelt werden. Suche einen Ort oder tippe auf die Karte."
+  },
+  "pick": {
+    "title": "Gewählter Ort",
+    "hint": "Tippe auf die Karte, um einen Punkt zu wählen",
+    "unnamed": "Punkt auf der Karte",
+    "rounded": "auf etwa 1 km gerundet",
+    "save": "Als meinen Standort speichern",
+    "compare": "Als Vergleichsort",
+    "clear": "Auswahl aufheben",
+    "saved": "Als dein Standort gespeichert: {label}",
+    "compareSet": "Vergleichsort gesetzt: {label}"
+  },
+  "location": {
+    "saved": "Dein Standort:",
+    "compare": "Vergleich:",
+    "none": "Noch kein Standort gespeichert. Suche einen Ort, nutze deine Position oder tippe auf die Karte und wähle dann „Als meinen Standort speichern“.",
+    "setAt": "gespeichert {age}",
+    "clearCompare": "Entfernen",
+    "savedMarker": "Dein gespeicherter Standort",
+    "compareMarker": "Vergleichsort"
+  },
+  "drawer": {
+    "toggle": "Ebenen",
+    "open": "Ebenen wählen",
+    "title": "Ebenen",
+    "lede": "Schalte ein, was für dich wichtig ist. Jeder Anbieter fragt beim ersten Mal um Erlaubnis; die Daten werden zwischengespeichert und bleiben offline verfügbar.",
+    "countOn_one": "{count} an",
+    "countOn_other": "{count} an"
+  },
+  "list": {
+    "title": "In der Nähe",
+    "empty": "Gerade nichts aufzulisten.",
+    "showAll_one": "Alle {count} zeigen",
+    "showAll_other": "Alle {count} zeigen",
+    "focus": "Auf der Karte zeigen",
+    "fromSaved": "Entfernungen ab deinem gespeicherten Standort.",
+    "fromCenter": "Entfernungen ab der Kartenmitte."
+  },
+  "active": {
+    "title": "Aktive Ebenen",
+    "emptyTitle": "Keine Ebene eingeschaltet",
+    "empty": "Öffne die Ebenenliste, um Wetter, Gefahren, Flüsse und mehr hinzuzufügen. Abgefragt wird erst, wenn du eine Ebene einschaltest.",
+    "fetched": "abgerufen {age}",
+    "fromCache": "aus dem Speicher",
+    "showingCache": "Es werden die zuletzt gespeicherten Daten gezeigt.",
+    "proxyHint": "CORS-Proxy einrichten",
+    "keysHint": "Schlüssel hinzufügen",
+    "allow": "Erlauben"
+  },
+  "settings": {
+    "radiusTitle": "Suchradius",
+    "radiusLede": "Wie weit Ebenen rund um deinen Standort nach Stationen und Ereignissen suchen. Kleinere Gebiete laden schneller.",
+    "radius": "Standardradius für Ebenen",
+    "radiusHint": "Gilt für Pegel, Strahlungsmessstellen und ähnliche Listen. Erdbeben nutzen immer 500 km.",
+    "militaryRadius": "Radius für militärische Anlagen",
+    "militaryRadiusHint": "Wird von der Liste militärischer Anlagen genutzt, wenn dieses Modul installiert ist.",
+    "customTitle": "Eigene Ebenen",
+    "customLede": "Füge einen Kartendienst hinzu, dem du vertraust: einen WMS-Dienst, eine XYZ-Kachelvorlage oder eine GeoJSON-Datei. Nur sichere https-Adressen sind erlaubt.",
+    "none": "Noch keine eigenen Ebenen.",
+    "label": "Name",
+    "kind": "Typ",
+    "kinds": {
+      "wms": "WMS-Dienst",
+      "xyz": "XYZ-Kacheln",
+      "geojson": "GeoJSON-Adresse"
+    },
+    "url": "Adresse (URL)",
+    "urlHint": {
+      "wms": "Basisadresse des WMS-Dienstes, ohne Anfrageparameter.",
+      "xyz": "Kachelvorlage mit {z}, {x} und {y}, zum Beispiel https://example.org/tiles/{z}/{x}/{y}.png",
+      "geojson": "Adresse einer GeoJSON-Datei. Der Anbieter muss Browser-Anfragen erlauben (CORS)."
+    },
+    "layers": "WMS-Ebenennamen",
+    "layersHint": "Kommagetrennte Ebenennamen aus den Capabilities des Dienstes.",
+    "attribution": "Quellenangabe",
+    "attributionHint": "Vom Anbieter verlangte Quellenzeile, wird auf der Karte angezeigt.",
+    "test": "Verbindung testen",
+    "testing": "Wird getestet…",
+    "testOk": "Funktioniert",
+    "testProblem": "Problem",
+    "testTiles": "Ein Testbild wurde erfolgreich geladen.",
+    "testFailed": "Es konnte kein Bild geladen werden. Prüfe Adresse und Ebenennamen.",
+    "testGeojson_one": "Gültiges GeoJSON mit {count} Objekt.",
+    "testGeojson_other": "Gültiges GeoJSON mit {count} Objekten.",
+    "testNotGeojson": "Die Datei wurde geladen, ist aber kein GeoJSON.",
+    "testDenied": "Nicht getestet: Die Erlaubnis, diesen Anbieter zu kontaktieren, wurde nicht erteilt.",
+    "add": "Ebene hinzufügen",
+    "added": "Ebene hinzugefügt: {name}",
+    "remove": "{name} entfernen",
+    "removeTitle": "Diese Ebene entfernen?",
+    "removeText": "{name} wird aus deinen Ebenen entfernt. Zwischengespeicherte Daten bleiben, bis der Speicher geleert wird.",
+    "invalid": {
+      "kind": "Wähle einen Ebenentyp.",
+      "url": "Gib eine gültige https-Adresse ein.",
+      "template": "Eine XYZ-Vorlage braucht {z}, {x} und {y}.",
+      "layers": "Gib mindestens einen WMS-Ebenennamen ein."
+    },
+    "proxyHint": "Manche Anbieter blockieren Anfragen aus dem Browser. Einen eigenen CORS-Proxy kannst du einrichten unter",
+    "proxyLink": "Einstellungen > Schlüssel",
+    "overpassTitle": "OpenStreetMap-Abfragen",
+    "overpassLede": "Welcher Overpass-Server für die Ebenen Infrastruktur und militärische Anlagen genutzt wird."
+  }
+}
