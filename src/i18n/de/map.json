@@ -14,7 +14,7 @@
     "compare": "Der Vergleich zweier Orte kommt aus einem eigenen Modul, das in dieser Version fehlt.",
     "blast": "Der Druckwellen-Schätzer kommt aus einem eigenen Modul, das in dieser Version fehlt."
   },
-  "canvasLabel": "Interaktive Karte. Mit Plus und Minus zoomen, zum Verschieben ziehen.",
+  "canvasLabel": "Interaktive Karte. Mit Plus und Minus zoomen, zum Verschieben ziehen. Pfeiltasten verschieben die Karte, Plus und Minus zoomen.",
   "consent": {
     "tilesData": "Der Kartenausschnitt, den du ansiehst (Kachelkoordinaten), und deine IP-Adresse. Kein Konto, kein Standortverlauf.",
     "placeholderTitle": "Die Karte bleibt aus, bis du sie lädst",
@@ -88,7 +88,8 @@
     "showingCache": "Es werden die zuletzt gespeicherten Daten gezeigt.",
     "proxyHint": "CORS-Proxy einrichten",
     "keysHint": "Schlüssel hinzufügen",
-    "allow": "Erlauben"
+    "allow": "Erlauben",
+    "retryAt": "Nächster automatischer Versuch um {time}."
   },
   "settings": {
     "radiusTitle": "Suchradius",
@@ -142,5 +143,7 @@
     "proxyLink": "Einstellungen > Schlüssel",
     "overpassTitle": "OpenStreetMap-Abfragen",
     "overpassLede": "Welcher Overpass-Server für die Ebenen Infrastruktur und militärische Anlagen genutzt wird."
-  }
+  },
+  "zoomIn": "Vergrößern",
+  "zoomOut": "Verkleinern"
 }

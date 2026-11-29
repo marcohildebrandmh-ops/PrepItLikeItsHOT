@@ -36,9 +36,10 @@
   "errors": {
     "needsProxy": "This provider does not allow direct requests from browsers. Set your own CORS proxy under Settings > Keys to use this layer.",
     "needsKey": "This layer needs your own {key}. Add it under Settings > Keys; it is stored only on this device.",
-    "region": "This source only covers {regions}. Your saved location or country is elsewhere.",
+    "region": "This source only covers: {regions}. Your saved location or country is elsewhere.",
     "nolocation": "Save your location first (search, use your position or tap the map), or load the map so its centre can be used.",
-    "nocountry": "Set your country in Settings > General, or save a location, so the right national feed can be chosen."
+    "nocountry": "Set your country in Settings > General, or save a location, so the right national feed can be chosen.",
+    "keyRejected": "The provider rejected your API key. Check it under Settings > Keys."
   },
   "consent": {
     "coords": "Your saved location or the map centre (latitude and longitude, rounded to about 1 km) and your IP address.",
@@ -295,7 +296,8 @@
     "status_one": "{count} recorded observation",
     "status_other": "{count} recorded observations",
     "license": "Licence: {license}",
-    "allRights": "All rights reserved by the observer"
+    "allRights": "All rights reserved by the observer",
+    "credit": "© {creator} · {license}"
   },
   "gbif": {
     "name": "Species records (GBIF)",
@@ -314,7 +316,7 @@
     "geomagnetic": "Geomagnetic storms",
     "radio": "Radio blackouts",
     "radiation": "Solar radiation",
-    "forecastDay": "{day}: geomagnetic {g}, radio blackout chance {r} %, radiation storm chance {s} %"
+    "forecastDay": "{day}: geomagnetic {g}; NOAA forecast: radio blackout {r} %, radiation storm {s} %"
   },
   "space": {
     "unknown": "No current reading.",
@@ -348,7 +350,7 @@
   "aurora": {
     "name": "Aurora oval (NOAA OVATION)",
     "note": "Short-term forecast of where the aurora may be visible, about 30 to 90 minutes ahead. Darker shading means a higher chance. Shown on a simplified 2-degree grid.",
-    "status": "Chance at your location: {p} %",
+    "status": "NOAA aurora forecast at your location: {p} %",
     "statusNoLoc": "Forecast for {time}",
     "summary": "Forecast valid for {time}."
   },
@@ -394,8 +396,12 @@
     "terms": "Terms",
     "termsLink": "Terms of use",
     "license": "Licence",
-    "military": "Military sites",
+    "military": "Publicly mapped military sites",
     "consentHandled": "asked per server when the layer loads",
-    "infra": "Infrastructure nearby"
+    "infra": "Infrastructure nearby",
+    "attribution": "Attribution",
+    "details": "Details",
+    "detailsFor": "Details for {name}",
+    "nearby": "Nearby places"
   }
 }

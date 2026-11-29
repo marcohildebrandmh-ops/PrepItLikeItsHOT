@@ -114,7 +114,7 @@
   "checklists": {
     "kicker": "Official kit",
     "title": "Your official kit checklist",
-    "lede": "Based on {authority} for {country}. Items are matched against your inventory; tick anything you keep elsewhere.",
+    "lede": "Based on {authority} ({country}). Items are matched against your inventory; tick anything you keep elsewhere.",
     "ledeFallback": "No official list is stored for your country, so this shows the European baseline from {authority}. Items are matched against your inventory; tick anything you keep elsewhere.",
     "countryLabel": "Show the list for",
     "ready": "{done} of {total} ready",
@@ -127,8 +127,8 @@
     "openInventory": "Open inventory",
     "matchHint": "Matching uses inventory categories and item names, so it can miss things or match loosely. Your ticks are saved on this device.",
     "daysTitle": "Days recommended in your country",
-    "daysLede": "What the official guidance for {country} asks households to cover.",
-    "daysLedeFallback": "No country is set or stored, so this shows the {country} baseline. Set your country in Settings.",
+    "daysLede": "{country}: what the official guidance asks households to cover.",
+    "daysLedeFallback": "No country is set or stored, so this shows the baseline ({country}). Set your country in Settings.",
     "daysLabel": "Self-sufficiency",
     "daysValue_one": "{count} day",
     "daysValue_other": "{count} days",
@@ -152,7 +152,7 @@
     "intl": "International and shared sources",
     "retrieved": "retrieved {date}",
     "authority": "Authority:",
-    "warnings": "Warning channels:",
+    "warnings": "Official warning channels:",
     "types": {
       "official": "Official",
       "officialPartner": "Official partner",
@@ -234,7 +234,7 @@
       "livestock": "livestock",
       "other": "other animal"
     },
-    "warnings": "How we are warned",
+    "warnings": "Official warning channels",
     "warningsBlank": "Set your country in Settings to list the official warning channels.",
     "radioStation": "Local radio station and frequency",
     "utilities": "Turning off utilities",
@@ -256,5 +256,32 @@
       "neighborContact": "We are in touch with neighbours"
     },
     "notes": "Notes"
+  },
+  "channels": {
+    "sirens": "sirens",
+    "radio": "radio",
+    "tv": "TV",
+    "cellBroadcast": "cell broadcast",
+    "outdoorSirens": "outdoor sirens",
+    "warningSignal": "public warning signal (sirens)",
+    "floodWarnings": "flood warnings",
+    "metOffice": "Met Office warnings",
+    "euAlert": "national public warning systems (EU-Alert cell broadcast)",
+    "vma": "VMA (Important Public Announcement)",
+    "nodvarsel": "Nødvarsel (cell broadcast)",
+    "tyfoner": "sirens (tyfoner)",
+    "nrk": "NRK P1 (DAB radio)",
+    "icaro": "radio (SRG ICARO)",
+    "alertReady": "Alert Ready (TV, radio, wireless)",
+    "auEmergencyAlert": "Emergency Alert (phone text/voice)",
+    "eew": "Earthquake Early Warning",
+    "municipalRadio": "municipal disaster radio",
+    "wea": "Wireless Emergency Alerts (WEA)",
+    "eas": "Emergency Alert System (EAS)",
+    "suomi112": "112 Suomi app",
+    "alertswiss": "Alertswiss app",
+    "hazardsNearMe": "Hazards Near Me app",
+    "ukEmergencyAlerts": "Emergency Alerts (phone)",
+    "auWarningSystem": "Australian Warning System"
   }
 }

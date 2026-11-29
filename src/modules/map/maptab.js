@@ -406,8 +406,10 @@ P.define('map-tab', (use) => {
         l.tiles && !l.fetch ? h('span', { class: 'source-age' }, ' · ', t('layers.status.live')) : null,
         fromCache ? h('span', { class: 'badge badge-cache' }, ui.icon('database', { size: 14 }), t('map.active.fromCache')) : null);
       const errEl = err ? errorBox(l, err, fromCache) : null;
+      const attr = layers.attributionText(l);
       return h('article', { class: ['lyr-active', err && 'has-error'], dataset: { layer: l.id } },
-        head, summary ? h('div', { class: 'lyr-summary' }, summary) : null, legend, note ? h('p', { class: 'lyr-note' }, note) : null, errEl, meta);
+        head, summary ? h('div', { class: 'lyr-summary' }, summary) : null, legend, note ? h('p', { class: 'lyr-note' }, note) : null, errEl, meta,
+        attr ? h('p', { class: 'lyr-attr' }, attr) : null);
     }
 
     function safe(fn) {
@@ -435,6 +437,7 @@ P.define('map-tab', (use) => {
         h('div', null,
           h('p', null, layers.errorText(err)),
           fromCache ? h('p', { class: 'hint' }, t('map.active.showingCache')) : null,
+          layers.retryAt(l.id) ? h('p', { class: 'hint' }, t('map.active.retryAt', { time: util.fmtDate(new Date(layers.retryAt(l.id)), { timeStyle: 'short' }) })) : null,
           actions.length ? h('div', { class: 'actions-row' }, actions) : null));
     }
 

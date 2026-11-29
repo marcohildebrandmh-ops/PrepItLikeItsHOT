@@ -74,7 +74,7 @@ P.define('risk-result', (use) => {
     if (sub.id === 'social') {
       for (const s of socialCitations()) sources.push(s);
     }
-    return c().how({ id: `risk-how-${sub.id}`, formula, inputs, sources });
+    return c().howBlock({ id: `risk-how-${sub.id}`, formula, inputs, sources });
   }
 
   function socialCitations() {

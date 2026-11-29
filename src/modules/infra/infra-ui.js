@@ -123,20 +123,22 @@ P.define('infra-ui', (use) => {
 
   // Shared state machine for list views: cached entry, loading flag, last error, auto-load once consent exists.
   function listController(el, { fetch, entry, layerId, render }) {
-    const st = { loading: false, error: null, showAll: false };
+    const st = { loading: false, error: null, partial: null, showAll: false };
     const root = h('div', { class: 'infra-view' });
     el.appendChild(root);
     const offs = [];
     let disposed = false;
 
-    async function load() {
+    // Buttons pass their click event (a manual refresh that bypasses fresh caches); auto() passes false.
+    async function load(manual) {
       if (st.loading || !infra.savedLocation() || !alive()) return;
       st.loading = true;
       st.error = null;
       paint();
-      const res = await fetch();
+      const res = await fetch(manual !== false);
       st.loading = false;
       st.error = res.ok ? null : res.error;
+      st.partial = res.ok ? res.data?.failed || null : null;
       if (!disposed) paint();
     }
 
@@ -168,7 +170,7 @@ P.define('infra-ui', (use) => {
 
     function auto() {
       const e = entry();
-      if (infra.savedLocation() && net().online() && !infra.isFresh(e) && overpass().hasConsent()) load();
+      if (infra.savedLocation() && net().online() && !infra.isFresh(e) && overpass().hasConsent()) load(false);
     }
 
     offs.push(
@@ -267,7 +269,7 @@ P.define('infra-ui', (use) => {
           }));
         } else if (items.length) {
           wrap.appendChild(h('ol', { class: 'infra-rows' }, items.slice(0, 50).map((s) => row({
-            icon: 'flag', title: s.n || t('infra.unnamed'), unnamed: !s.n, sub: t('infra.military.customSource', { source: b.entry.label || b.entry.id }), km: s.km, bearingDeg: s.bearingDeg, lat: s.la, lon: s.lo,
+            icon: 'map-pin', title: s.n || t('infra.unnamed'), unnamed: !s.n, sub: t('infra.military.customSource', { source: b.entry.label || b.entry.id }), km: s.km, bearingDeg: s.bearingDeg, lat: s.la, lon: s.lo,
           }))));
         }
       }
@@ -275,17 +277,17 @@ P.define('infra-ui', (use) => {
     return wrap;
   }
 
-  function renderMilitaryList(el) {
+  function renderMilitaryList(el, { embedded = false } = {}) {
     const ctl = listController(el, {
       layerId: 'military',
-      fetch: () => infra.fetchMilitary({ radiusKm: infra.militaryRadius() }),
+      fetch: (force) => infra.fetchMilitary({ radiusKm: infra.militaryRadius(), force }),
       entry: () => infra.militaryEntry(infra.savedLocation(), infra.militaryRadius()),
       render: ({ st, load, paint, entry }) => {
         const from = infra.savedLocation();
         const R = infra.militaryRadius();
         const head = [
-          h('p', { class: 'kicker' }, t('infra.military.kicker')),
-          h('h2', { class: 'block-title' }, t('infra.military.title')),
+          embedded ? null : h('p', { class: 'kicker' }, t('infra.military.kicker')),
+          embedded ? null : h('h2', { class: 'block-title' }, t('infra.military.title')),
           h('p', { class: 'block-lede' }, t('infra.military.purpose')),
           notes(),
         ];
@@ -298,12 +300,12 @@ P.define('infra-ui', (use) => {
           paint();
           if (viaKeyboard) el.querySelector(`.infra-mil [data-km="${km}"]`)?.focus();
           const e = infra.militaryEntry(from, km);
-          if (!infra.isFresh(e) && net().online() && (overpass().hasConsent() || entry)) load();
+          if (!infra.isFresh(e) && net().online() && (overpass().hasConsent() || entry)) load(false);
         };
         const controls = h('div', { class: 'infra-controls' },
           radiusControl('infra-mil-radius', infra.MIL_RADII, R, pick),
           ui.button({
-            label: entry ? t('common.actions.refresh') : t('infra.load'), icon: entry ? 'refresh-cw' : 'download', variant: entry ? 'ghost' : 'primary', size: 'sm',
+            label: entry ? t('common.actions.refresh') : t('infra.military.loadButton'), icon: entry ? 'refresh-cw' : 'download', variant: entry ? 'ghost' : 'primary',
             attrs: { id: 'infra-mil-load', 'data-focus-key': 'mil-load' }, disabled: st.loading || !net().online(), onClick: load,
           }));
         const body = [];
@@ -311,7 +313,7 @@ P.define('infra-ui', (use) => {
           if (sites.length) {
             const shown = st.showAll ? sites : sites.slice(0, PAGE);
             body.push(h('ol', { class: 'infra-rows', id: 'infra-mil-rows', 'aria-label': t('infra.military.listLabel') }, shown.map((s) => row({
-              icon: 'shield', title: s.n || t('infra.unnamed'), unnamed: !s.n,
+              icon: s.ty === 'airfield' ? 'plane' : 'flag', title: s.n || t('infra.unnamed'), unnamed: !s.n,
               sub: [t(`infra.military.types.${s.ty}`), s.op ? t('infra.operator', { operator: s.op }) : null].filter(Boolean).join(' · '),
               km: s.km, bearingDeg: s.bearingDeg, lat: s.la, lon: s.lo,
             }))));
@@ -325,7 +327,7 @@ P.define('infra-ui', (use) => {
               })));
             }
           } else {
-            body.push(ui.empty({ icon: 'shield', title: t('infra.military.emptyTitle', { radius: fmtDistance(R) }), text: t('infra.military.emptyText') }));
+            body.push(ui.empty({ icon: 'flag', title: t('infra.military.emptyTitle', { radius: fmtDistance(R) }), text: t('infra.military.emptyText') }));
           }
         }
         return h('section', { class: 'block infra-mil' }, head, controls,
@@ -340,17 +342,17 @@ P.define('infra-ui', (use) => {
 
   // ---------- Civil infrastructure list ----------
 
-  function renderInfraList(el) {
+  function renderInfraList(el, { embedded = false } = {}) {
     const ctl = listController(el, {
       layerId: 'infra',
-      fetch: () => infra.fetchAmenities({ radiusKm: infra.infraRadius() }),
+      fetch: (force) => infra.fetchAmenities({ radiusKm: infra.infraRadius(), force }),
       entry: () => infra.amenityEntry(infra.savedLocation(), infra.infraRadius()),
       render: ({ st, load, paint, entry }) => {
         const from = infra.savedLocation();
         const R = infra.infraRadius();
         const head = [
-          h('p', { class: 'kicker' }, t('infra.civil.kicker')),
-          h('h2', { class: 'block-title' }, t('infra.civil.title')),
+          embedded ? null : h('p', { class: 'kicker' }, t('infra.civil.kicker')),
+          embedded ? null : h('h2', { class: 'block-title' }, t('infra.civil.title')),
           h('p', { class: 'block-lede' }, t('infra.civil.lede')),
         ];
         if (!from) return h('section', { class: 'block infra-civil' }, head, noLocation(), attributionLine());
@@ -359,7 +361,7 @@ P.define('infra-ui', (use) => {
           infra.setInfraRadius(km);
           paint();
           if (viaKeyboard) el.querySelector(`.infra-civil [data-km="${km}"]`)?.focus();
-          if (!infra.isFresh(infra.amenityEntry(from, km)) && net().online() && (overpass().hasConsent() || entry)) load();
+          if (!infra.isFresh(infra.amenityEntry(from, km)) && net().online() && (overpass().hasConsent() || entry)) load(false);
         };
         const list = infra.amenityList(from, entry);
         const group = (ids, titleKey) => {
@@ -368,10 +370,11 @@ P.define('infra-ui', (use) => {
             const near = list.find((i) => i.k === id);
             const r = entry ? entry.data.radii?.[id] ?? infra.kindRadius(id, R) : infra.kindRadius(id, R);
             if (!near) {
+              const notLoaded = entry?.data?.radii?.[id] == null;
               return h('li', { class: 'infra-li is-none' }, h('div', { class: 'infra-row' },
                 h('span', { class: 'infra-row-icon' }, ui.icon(k.icon, { size: 18 })),
                 h('span', { class: 'infra-row-main' }, h('span', { class: 'infra-row-title' }, t(`infra.kinds.${id}`)),
-                  h('span', { class: 'infra-row-sub' }, t('infra.civil.noneWithin', { radius: fmtDistance(r) })))));
+                  h('span', { class: 'infra-row-sub' }, notLoaded ? t('infra.civil.notLoaded') : t('infra.civil.noneWithin', { radius: fmtDistance(r) })))));
             }
             const n = list.filter((i) => i.k === id).length;
             return row({
@@ -386,10 +389,12 @@ P.define('infra-ui', (use) => {
           h('div', { class: 'infra-controls' },
             radiusControl('infra-civ-radius', infra.INFRA_RADII, R, pick),
             ui.button({
-              label: entry ? t('common.actions.refresh') : t('infra.load'), icon: entry ? 'refresh-cw' : 'download', variant: entry ? 'ghost' : 'primary', size: 'sm',
+              label: entry ? t('common.actions.refresh') : t('infra.load'), icon: entry ? 'refresh-cw' : 'download', variant: entry ? 'ghost' : 'primary',
               attrs: { id: 'infra-civ-load', 'data-focus-key': 'civ-load' }, disabled: st.loading || !net().online(), onClick: load,
             })),
           stateLine({ st, load, entry, count: entry ? entry.data.items.length : 0, countKey: 'infra.civil.count', radiusKm: R }),
+          !st.loading && st.partial ? st.partial.map((f) => statusLine('cache', t(`infra.partial.${f.part}`, { error: f.message || '' }),
+            ui.button({ label: t('common.actions.retry'), icon: 'refresh-cw', variant: 'ghost', size: 'sm', onClick: load }))) : null,
           entry ? [group(ESSENTIAL_ORDER, 'infra.civil.essentials'), group(STRATEGIC_ORDER, 'infra.civil.strategic')] : null,
           h('p', { class: 'hint infra-civil-notes' }, t('infra.civil.shelterTags'), ' ', t('infra.civil.waterNote')),
           attributionLine({ mirror: entry?.data?.mirror, fetchedAt: entry?.fetchedAt }));

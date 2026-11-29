@@ -83,13 +83,16 @@
     "count_one": "{count} place",
     "count_other": "{count} places",
     "sites_one": "{count} site",
-    "sites_other": "{count} sites"
+    "sites_other": "{count} sites",
+    "partial_one": "{count} place · partly loaded",
+    "partial_other": "{count} places · partly loaded"
   },
   "notes": {
     "label": "Important notes",
     "notShelter": "Military sites are not shelters. Entering them is prohibited and dangerous unless officials explicitly direct you there. Official shelters, hospitals and civil-protection points are separate layers.",
     "incomplete": "OpenStreetMap is incomplete and unverified; the absence of a site does not mean there is none; presence is not a statement about threat.",
-    "photo": "Rules on photographing military sites differ by country."
+    "photo": "Rules on photographing military sites differ by country.",
+    "about": "About this layer"
   },
   "legal": {
     "generic": "Photographing or filming military installations is a criminal offence in many countries. Follow local signs and never fly drones near them.",
@@ -121,7 +124,8 @@
       "range": "Firing range",
       "training_area": "Training area",
       "area": "Military area"
-    }
+    },
+    "loadButton": "Load publicly mapped military sites"
   },
   "wikidata": {
     "toggle": "Show encyclopedic context (Wikidata)",
@@ -167,7 +171,8 @@
     "count_one": "{count} place loaded",
     "count_other": "{count} places loaded",
     "shelterTags": "Civil-protection points use only OpenStreetMap tags for designated points: emergency=assembly_point, emergency=disaster_help_point and amenity=shelter with shelter_type=bomb_shelter. Bus and weather shelters and historic bunkers are excluded; follow official instructions on which shelters are open.",
-    "waterNote": "Water points include taps, wells and springs; treat water from wells and springs as untreated unless it is signposted as drinking water."
+    "waterNote": "Water points include taps, wells and springs; treat water from wells and springs as untreated unless it is signposted as drinking water.",
+    "notLoaded": "Not loaded yet"
   },
   "search": {
     "notLoaded": "Not loaded yet. Open the layer list to load nearby places.",
@@ -207,5 +212,9 @@
       "rail": "railway train station rail",
       "chemical": "chemical plant industry factory"
     }
+  },
+  "partial": {
+    "local": "Nearby places (hospitals, pharmacies, water and others) could not be updated: {error}",
+    "strategic": "Critical infrastructure (power plants, dams, airports, ports, substations, rail, chemical works) could not be loaded: {error} Nearby places are shown."
   }
 }

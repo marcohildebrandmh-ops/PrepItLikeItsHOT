@@ -14,7 +14,7 @@
     "compare": "Comparing two locations is provided by a separate module that is not part of this build.",
     "blast": "The blast estimator is provided by a separate module that is not part of this build."
   },
-  "canvasLabel": "Interactive map. Use the plus and minus buttons to zoom, drag to move.",
+  "canvasLabel": "Interactive map. Use the plus and minus buttons to zoom, drag to move. Arrow keys move the map, plus and minus zoom.",
   "consent": {
     "tilesData": "The map area you view (tile coordinates) and your IP address. No account, no location history.",
     "placeholderTitle": "The map is off until you load it",
@@ -88,7 +88,8 @@
     "showingCache": "Showing the last saved data.",
     "proxyHint": "Set a CORS proxy",
     "keysHint": "Add a key",
-    "allow": "Allow"
+    "allow": "Allow",
+    "retryAt": "Next automatic attempt at {time}."
   },
   "settings": {
     "radiusTitle": "Search radius",
@@ -142,5 +143,7 @@
     "proxyLink": "Settings > Keys",
     "overpassTitle": "OpenStreetMap queries",
     "overpassLede": "Which Overpass server is used for infrastructure and military site layers."
-  }
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out"
 }

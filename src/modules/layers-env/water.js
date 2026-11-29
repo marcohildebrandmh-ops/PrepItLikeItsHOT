@@ -20,7 +20,7 @@ P.define('layer:glofas', (use) => {
   const m3 = (v) => `${util.fmtNumber(v, { maximumFractionDigits: v < 10 ? 1 : 0 })} m³/s`;
 
   return {
-    id: 'glofas', order: 70, group: 'water', icon: 'waves',
+    id: 'glofas', order: 70, group: 'water', icon: 'chart-line',
     labelKey: 'layers.glofas.name', noteKey: 'layers.glofas.note',
     provider: kit.provider('om_flood', { url: 'https://open-meteo.com/' }),
     sendsCoords: true, ttlMin: 180,
@@ -105,7 +105,7 @@ P.define('layer:pegel', (use) => {
   const STATE = { low: 'watch', normal: 'ok', high: 'warning' };
   const tpl = kit.api('pegelonline')?.urlTemplate || 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude={lat}&longitude={lon}&radius={radiusKm}&includeTimeseries=true&includeCurrentMeasurement=true';
   return {
-    id: 'pegel', order: 72, group: 'water', icon: 'droplets',
+    id: 'pegel', order: 72, group: 'water', icon: 'ruler',
     labelKey: 'layers.pegel.name', noteKey: 'layers.pegel.note',
     provider: kit.provider('pegelonline', { url: 'https://www.pegelonline.wsv.de/' }),
     sendsCoords: true, ttlMin: 30, regions: ['DE'],
@@ -176,7 +176,7 @@ P.define('layer:ea-flood', (use) => {
   const tplFloods = kit.api('ea_flood')?.urlTemplate || 'https://environment.data.gov.uk/flood-monitoring/id/floods?lat={lat}&long={lon}&dist={radiusKm}';
   const tplStations = kit.api('ea_stations')?.urlTemplate || 'https://environment.data.gov.uk/flood-monitoring/id/stations?lat={lat}&long={lon}&dist={radiusKm}';
   return {
-    id: 'ea-flood', order: 76, group: 'water', icon: 'waves',
+    id: 'ea-flood', order: 76, group: 'water', icon: 'cloud-rain',
     labelKey: 'layers.eaFlood.name', noteKey: 'layers.eaFlood.note',
     provider: kit.provider('ea_flood', { url: 'https://environment.data.gov.uk/flood-monitoring/doc/reference' }),
     sendsCoords: true, ttlMin: 15, regions: ['GB'],
@@ -218,7 +218,7 @@ P.define('layer:hubeau', (use) => {
   const g = use('layer-gauges');
   const tpl = (kit.api('hubeau_hydrometrie')?.urlTemplate || 'https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?latitude={lat}&longitude={lon}&distance={radiusKm}&grandeur_hydro=H&size=50').replace('size=50', 'size=300');
   return {
-    id: 'hubeau', order: 78, group: 'water', icon: 'droplets',
+    id: 'hubeau', order: 78, group: 'water', icon: 'chart-column',
     labelKey: 'layers.hubeau.name', noteKey: 'layers.hubeau.note',
     provider: kit.provider('hubeau_hydrometrie', { url: 'https://hubeau.eaufrance.fr/' }),
     sendsCoords: true, ttlMin: 30, regions: ['FR'],

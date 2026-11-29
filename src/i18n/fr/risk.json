@@ -147,11 +147,11 @@
     },
     "strategic": {
       "title": "Sites stratégiques à proximité",
-      "lede": "Distances aux centrales nucléaires, sites militaires, barrages, postes électriques, usines chimiques, aéroports et ports cartographiés."
+      "lede": "Distances aux centrales nucléaires, sites militaires, barrages, postes électriques, usines chimiques, aéroports et ports cartographiés. La distance sert uniquement de facteur de planification ; elle ne signifie pas qu’un site est une cible."
     },
     "social": {
       "title": "Cohésion sociale et sécurité",
-      "lede": "Vos liens avec les voisins, les visites de contrôle pour les personnes seules et la coordination du foyer."
+      "lede": "Vos liens avec les voisins, les prises de nouvelles des personnes vivant seules et la coordination du foyer."
     }
   },
   "factors": {
@@ -191,17 +191,17 @@
   },
   "factorsHelp": {
     "elevation": "Les terrains bas sont plus souvent inondés ou touchés par les submersions marines. L'altitude seule ne dit rien des vallées fluviales.",
-    "floodRatio": "Débit maximal prévu sur les 30 prochains jours divisé par la médiane des 92 derniers jours. Un signal grossier, pas une alerte crue.",
+    "floodRatio": "Débit maximal prévu sur les 30 prochains jours divisé par la médiane des 92 derniers jours. Un indicateur approximatif, pas une alerte aux crues.",
     "riverSize": "Les grandes rivières peuvent inonder de vastes zones. GloFAS utilise une grille de 5 km et se cale sur la maille fluviale la plus proche.",
     "quakes": "Nombre issu du catalogue de l'USGS. La fréquence passée n'est pas une prévision.",
     "supermarketKm": "Des distances courtes facilitent le réapprovisionnement quand les transports sont limités.",
     "fuelKm": "Le carburant pour groupe électrogène et véhicules est plus facile à obtenir à proximité ; les pompes ont besoin d'électricité.",
-    "farmShare": "Plus de terres agricoles à proximité signifie plus de production alimentaire locale. Indicateur : part des polygones d'occupation du sol cartographiés dans un rayon de 5 km (un nombre, pas une surface).",
+    "farmShare": "Plus de terres agricoles à proximité signifie plus de production alimentaire locale. Indicateur : part des polygones d’occupation du sol cartographiés dans un rayon de 5 km (un nombre, pas une surface) ; les prairies comptent comme terres agricoles.",
     "builtShare": "Les zones densément bâties dépendent davantage des livraisons quotidiennes. Indicateur : part des polygones d'occupation du sol (un nombre, pas une surface) ; il s'agit des chaînes d'approvisionnement, pas d'un jugement sur les lieux.",
     "waterCount": "Points d'eau potable, sources et puits cartographiés. Leur eau peut quand même nécessiter un traitement.",
     "waterKm": "Distance au point d'eau cartographié le plus proche.",
     "riverPresent": "Un cours d'eau proche est une source de secours, mais son eau doit toujours être traitée.",
-    "forestShare": "La forêt offre du bois de chauffage et un peu de cueillette. Indicateur : part des polygones d'occupation du sol (un nombre, pas une surface). L'usage est souvent réglementé ; vos réserves comptent davantage.",
+    "forestShare": "La forêt offre du bois de chauffage et un peu de cueillette. Indicateur : part des polygones d’occupation du sol (un nombre, pas une surface) ; les bois naturels comptent comme forêt. L’usage est souvent réglementé ; vos réserves comptent davantage.",
     "heatDays": "D'après le module chauffage : jours pendant lesquels votre combustible stocké chaufferait les pièces utilisées.",
     "heatIndependence": "Votre propre estimation de la part de votre chauffage qui fonctionne sans le réseau électrique.",
     "hospitalKm": "Des distances courtes aident quand les transports et le téléphone sont limités.",
@@ -443,7 +443,7 @@
     },
     "guide": {
       "title": "Entrez, restez à l'intérieur, restez à l'écoute.",
-      "text": "Si une détonation se produisait un jour, se rendre au centre ou au sous-sol d'un bâtiment solide et y rester au moins 24 heures protège le mieux des retombées. Suivez les messages officiels.",
+      "text": "Si une détonation se produisait un jour, se rendre au centre ou au sous-sol d’un bâtiment solide et y rester au moins 24 heures offre la meilleure protection contre les retombées. Suivez les messages officiels.",
       "link": "Lire le guide sur la détonation nucléaire"
     },
     "how": {
@@ -453,7 +453,8 @@
       "thermal": "Brûlures au 3e degré : r = 0,67 km × W^0,41 par temps clair (NWFAQ 5.6.1.1). Les explosions au sol utilisent une part thermique effective de 0,18 au lieu de 0,35 (Glasstone & Dolan §7.101).",
       "fallout": "Retombées : isolignes idéalisées de débit de dose (H+1) pour une explosion au sol avec un vent de 15 mph (Glasstone & Dolan tableau 9.93) ; longueur sous le vent × F, avec F = 1 + (v − 15)/60 au-dessus de 15 mph et 1 + (v − 15)/30 en dessous (§9.97). Vent : Open-Meteo 500 hPa, à défaut 850 hPa.",
       "limits": "Modèle pédagogique approximatif : terrain plat, air au niveau de la mer, bonne visibilité, aucun abri. La réalité diffère.",
-      "refRow": "{effect}, référence 1 kt"
+      "refRow": "{effect}, référence 1 kt",
+      "fireballAssumption": "Hypothèse : rayon maximal = 2 × rayon au breakaway (110 W^0.4 ft, G&D §2.127) ; G&D §2.03 donne pour 1 Mt un maximum plus petit (environ 0,87 km)."
     }
   }
 }

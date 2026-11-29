@@ -1,14 +1,14 @@
 {
   "mirrors": {
     "title": "Overpass-Server (OpenStreetMap-Abfragen)",
-    "lede": "Die Ebenen Infrastruktur und Militär fragen OpenStreetMap über einen öffentlichen Overpass-Server ab. Die Server werden in der angezeigten Reihenfolge versucht; fällt einer aus oder ist überlastet, wird der nächste aktivierte genutzt. Vor der ersten Anfrage fragt jeder Server um Ihre Erlaubnis.",
+    "lede": "Die Ebenen Infrastruktur und Militär fragen OpenStreetMap über einen öffentlichen Overpass-Server ab. Die Server werden in der angezeigten Reihenfolge versucht; fällt einer aus oder ist überlastet, wird der nächste aktivierte genutzt. Vor der ersten Anfrage fragt jeder Server um deine Erlaubnis.",
     "preferred": "Zuerst versuchen",
     "preferredHint": "Der Server, den PREPPER zuerst kontaktiert. Es werden nur aktivierte Server angezeigt.",
     "terms": "Nutzungsbedingungen",
     "consented": "Erlaubnis erteilt am {date}.",
-    "notConsented": "Noch keine Erlaubnis erteilt; Sie werden vor der ersten Anfrage gefragt.",
+    "notConsented": "Noch keine Erlaubnis erteilt; du wirst vor der ersten Anfrage gefragt.",
     "revoke": "Erlaubnis widerrufen",
-    "privacy": "Jede Abfrage teilt dem Server mit, für welches Gebiet Sie sich interessieren (Mittelpunkt auf etwa 1 km gerundet). Ergebnisse werden auf diesem Gerät gespeichert, damit die Listen auch offline funktionieren.",
+    "privacy": "Jede Abfrage teilt dem Server mit, für welches Gebiet du dich interessierst (Mittelpunkt auf etwa 1 km gerundet). Ergebnisse werden auf diesem Gerät gespeichert, damit die Listen auch offline funktionieren.",
     "main": {
       "operator": "FOSSGIS e.V., Deutschland"
     },
@@ -17,18 +17,18 @@
     },
     "vk": {
       "operator": "VK / Mail.ru, Russland",
-      "note": "Betrieben von VK (Mail.ru) in Russland. In unseren Tests war dieser Server am zuverlässigsten, aber das abgefragte Gebiet würde an ein Unternehmen in Russland gesendet. Ausgeschaltet, solange Sie ihn nicht einschalten.",
+      "note": "Betrieben von VK (Mail.ru) in Russland. In unseren Tests war dieser Server am zuverlässigsten, aber das abgefragte Gebiet würde an ein Unternehmen in Russland gesendet. Ausgeschaltet, solange du ihn nicht einschaltest.",
       "confirmTitle": "Den in Russland betriebenen Server verwenden?",
       "confirmYes": "Einschalten"
     }
   },
   "errors": {
-    "nomirror": "Kein Overpass-Server ist aktiviert. Schalten Sie unter Einstellungen > Ebenen einen ein.",
-    "overpass": "Der Overpass-Server hat die Abfrage abgebrochen (Zeitüberschreitung oder Überlastung). Versuchen Sie es später erneut oder wählen Sie einen kleineren Radius.",
-    "nolocation": "Speichern Sie zuerst einen Standort."
+    "nomirror": "Kein Overpass-Server ist aktiviert. Schalte unter Einstellungen > Ebenen einen ein.",
+    "overpass": "Der Overpass-Server hat die Abfrage abgebrochen (Zeitüberschreitung oder Überlastung). Versuche es später erneut oder wähle einen kleineren Radius.",
+    "nolocation": "Speichere zuerst einen Standort."
   },
   "consent": {
-    "dataSent": "Das abgefragte Gebiet: ein Kreis um Ihren gespeicherten Standort (Mittelpunkt auf etwa 1 km gerundet) und die gesuchten Arten von Orten. Kein Name, kein Konto, keine sonstigen persönlichen Daten."
+    "dataSent": "Das abgefragte Gebiet: ein Kreis um deinen gespeicherten Standort (Mittelpunkt auf etwa 1 km gerundet) und die gesuchten Arten von Orten. Kein Name, kein Konto, keine sonstigen persönlichen Daten."
   },
   "kinds": {
     "hospital": "Krankenhaus",
@@ -59,7 +59,7 @@
   },
   "unnamed": "Unbenannter Standort",
   "operator": "Betreiber: {operator}",
-  "fromHome": "{distance} {dir} Ihres gespeicherten Standorts",
+  "fromHome": "{distance} {dir} deines gespeicherten Standorts",
   "dirLabel": "{distance}, Richtung {dir}",
   "showOnMap": "Auf der Karte zeigen",
   "via": "über {mirror}",
@@ -70,7 +70,7 @@
   "layer": {
     "infra": {
       "label": "Infrastruktur",
-      "note": "Krankenhäuser, Apotheken, Rettungsdienste, Bevölkerungsschutz-Punkte, Wasser, Tankstellen, Lebensmittelläden und kritische Infrastruktur aus OpenStreetMap. Ungeprüft: Rufen Sie im Notfall vorher an."
+      "note": "Krankenhäuser, Apotheken, Rettungsdienste, Bevölkerungsschutz-Punkte, Wasser, Tankstellen, Lebensmittelläden und kritische Infrastruktur aus OpenStreetMap. Ungeprüft: Ruf im Notfall vorher an."
     },
     "military": {
       "label": "Militärische Standorte",
@@ -83,19 +83,22 @@
     "count_one": "{count} Ort",
     "count_other": "{count} Orte",
     "sites_one": "{count} Standort",
-    "sites_other": "{count} Standorte"
+    "sites_other": "{count} Standorte",
+    "partial_one": "{count} Ort · teilweise geladen",
+    "partial_other": "{count} Orte · teilweise geladen"
   },
   "notes": {
     "label": "Wichtige Hinweise",
-    "notShelter": "Militärische Standorte sind keine Schutzräume. Das Betreten ist verboten und gefährlich, sofern Behörden Sie nicht ausdrücklich dorthin leiten. Offizielle Schutzräume, Krankenhäuser und Bevölkerungsschutz-Punkte sind eigene Ebenen.",
+    "notShelter": "Militärische Standorte sind keine Schutzräume. Das Betreten ist verboten und gefährlich, sofern Behörden dich nicht ausdrücklich dorthin leiten. Offizielle Schutzräume, Krankenhäuser und Bevölkerungsschutz-Punkte sind eigene Ebenen.",
     "incomplete": "OpenStreetMap ist unvollständig und ungeprüft; fehlt ein Standort, heißt das nicht, dass es keinen gibt; ein eingetragener Standort ist keine Aussage über eine Bedrohung.",
-    "photo": "Die Regeln zum Fotografieren militärischer Anlagen unterscheiden sich von Land zu Land."
+    "photo": "Die Regeln zum Fotografieren militärischer Anlagen unterscheiden sich von Land zu Land.",
+    "about": "Über diese Ebene"
   },
   "legal": {
-    "generic": "Das Fotografieren oder Filmen militärischer Anlagen ist in vielen Ländern strafbar. Beachten Sie Schilder vor Ort und lassen Sie keine Drohnen in ihrer Nähe fliegen.",
+    "generic": "Das Fotografieren oder Filmen militärischer Anlagen ist in vielen Ländern strafbar. Beachte Schilder vor Ort und lass keine Drohnen in ihrer Nähe fliegen.",
     "partial": "(teilweise geprüft)",
     "source": "Gesetzestext",
-    "DE": "Nach § 109g StGB ist es strafbar, Abbildungen oder Beschreibungen militärischer Anlagen anzufertigen oder weiterzugeben, wenn dadurch die Sicherheit der Bundesrepublik oder die Schlagkraft der Truppe gefährdet wird. Fotografieren Sie keine Anlagen, fliegen Sie keine Drohnen in ihrer Nähe und prüfen Sie die aktuelle Fassung des Gesetzes.",
+    "DE": "Nach § 109g StGB ist es strafbar, Abbildungen oder Beschreibungen militärischer Anlagen anzufertigen oder weiterzugeben, wenn dadurch die Sicherheit der Bundesrepublik oder die Schlagkraft der Truppe gefährdet wird. Fotografiere keine Anlagen, flieg keine Drohnen in ihrer Nähe und prüfe die aktuelle Fassung des Gesetzes.",
     "US": "Nach 18 U.S.C. § 795 ist es verboten, ausgewiesene wichtige militärische Anlagen oder Ausrüstung ohne Erlaubnis des Kommandanten zu fotografieren, zu skizzieren oder zu kartieren; § 797 betrifft die Veröffentlichung solcher Bilder.",
     "GB": "Nach dem National Security Act 2023 (s. 4) ist es strafbar, einen „prohibited place“ zu einem für die Sicherheit oder Interessen des Vereinigten Königreichs schädlichen Zweck zu inspizieren, auch durch Fotografieren oder mit einer Drohne; bis zu 14 Jahre Haft.",
     "CH": "Nach Art. 329 StGB ist es strafbar, militärische Sperrgebiete unberechtigt zu betreten, militärische Anlagen oder Gegenstände abzubilden oder solche Abbildungen zu veröffentlichen.",
@@ -106,13 +109,13 @@
   "military": {
     "kicker": "Lageeinschätzung",
     "title": "Öffentlich kartierte militärische Standorte",
-    "purpose": "Nur zur Planung: welche öffentlich kartierten militärischen Standorte in der Nähe Ihres gespeicherten Standorts liegen, um Evakuierungswege zu planen, den Teilwert „Nähe zu strategischen Zielen“ im Resilienz-Index zu stützen und dem Druckwellen-Rechner Kontext zu geben. Angezeigt werden nur Name, Art und Betreiber (soweit eingetragen).",
+    "purpose": "Nur zur Planung: welche öffentlich kartierten militärischen Standorte in der Nähe deines gespeicherten Standorts liegen, um Evakuierungswege zu planen, den Teilwert „Nähe zu strategischen Zielen“ im Resilienz-Index zu stützen und dem Druckwellen-Rechner Kontext zu geben. Angezeigt werden nur Name, Art und Betreiber (soweit eingetragen).",
     "listLabel": "Militärische Standorte, nächste zuerst",
     "count_one": "{count} Standort im Umkreis von {radius}",
     "count_other": "{count} Standorte im Umkreis von {radius}",
     "emptyTitle": "Keine öffentlich kartierten Standorte im Umkreis von {radius}",
     "emptyText": "Das heißt nicht, dass es keine gibt: OpenStreetMap ist unvollständig, und manche Standorte werden bewusst nicht eingetragen.",
-    "customSource": "Ihre Quelle: {source}",
+    "customSource": "Deine Quelle: {source}",
     "types": {
       "base": "Militärstützpunkt",
       "barracks": "Kaserne",
@@ -121,19 +124,20 @@
       "range": "Schießplatz",
       "training_area": "Truppenübungsplatz",
       "area": "Militärisches Gelände"
-    }
+    },
+    "loadButton": "Öffentlich kartierte militärische Standorte laden"
   },
   "wikidata": {
     "toggle": "Enzyklopädischen Kontext anzeigen (Wikidata)",
-    "hint": "Ergänzt Einträge aus Wikidata für Ihr Land. Gesendet wird nur das Land, nicht Ihre Koordinaten.",
+    "hint": "Ergänzt Einträge aus Wikidata für dein Land. Gesendet wird nur das Land, nicht deine Koordinaten.",
     "label": "Historischer/enzyklopädischer Kontext, kann geschlossene Standorte enthalten.",
     "title": "Enzyklopädischer Kontext",
     "entry": "Wikidata-Eintrag",
     "none": "Keine Wikidata-Einträge im Umkreis von {radius}.",
-    "notLoaded": "Noch nicht geladen. Schalten Sie die Option aus und wieder ein, um es erneut zu versuchen.",
-    "noCountry": "Legen Sie in den Einstellungen Ihr Land fest, um diese Option zu nutzen; sie ist für eine Reihe europäischer Länder, die USA, Kanada und Australien verfügbar.",
+    "notLoaded": "Noch nicht geladen. Schalte die Option aus und wieder ein, um es erneut zu versuchen.",
+    "noCountry": "Lege in den Einstellungen dein Land fest, um diese Option zu nutzen; sie ist für eine Reihe europäischer Länder, die USA, Kanada und Australien verfügbar.",
     "provider": "Wikidata Query Service (Wikimedia Foundation)",
-    "dataSent": "Ihr Land (zum Beispiel Deutschland) und die Art der gesuchten Einträge. Keine Koordinaten.",
+    "dataSent": "Dein Land (zum Beispiel Deutschland) und die Art der gesuchten Einträge. Keine Koordinaten.",
     "attribution": "Daten von Wikidata (CC0)"
   },
   "byo": {
@@ -144,7 +148,7 @@
   },
   "noLocation": {
     "title": "Kein gespeicherter Standort",
-    "text": "Speichern Sie Ihren Wohnort auf der Karte, um Orte in der Nähe nach Entfernung und Richtung aufzulisten.",
+    "text": "Speichere deinen Wohnort auf der Karte, um Orte in der Nähe nach Entfernung und Richtung aufzulisten.",
     "action": "Standort festlegen"
   },
   "state": {
@@ -152,13 +156,13 @@
     "offline": "Offline. Angezeigt wird die gespeicherte Liste (abgerufen {age}).",
     "staleError": "Angezeigt wird die gespeicherte Liste (abgerufen {age}). Aktualisierung fehlgeschlagen: {error}",
     "offlineReady": "Liste offline verfügbar, abgerufen {age}",
-    "offlineEmpty": "Sie sind offline, und für diesen Radius ist noch nichts gespeichert.",
-    "idle": "Noch nichts geladen. Beim Laden wird das Gebiet um Ihren gespeicherten Standort an einen Overpass-Server gesendet; Sie werden vorher gefragt."
+    "offlineEmpty": "Du bist offline, und für diesen Radius ist noch nichts gespeichert.",
+    "idle": "Noch nichts geladen. Beim Laden wird das Gebiet um deinen gespeicherten Standort an einen Overpass-Server gesendet; du wirst vorher gefragt."
   },
   "civil": {
     "kicker": "In der Nähe",
     "title": "Nächstgelegene wichtige Orte",
-    "lede": "Das nächste Krankenhaus, die nächste Apotheke, der nächste Bevölkerungsschutz-Punkt, Wasser und weitere wichtige Orte aus OpenStreetMap, mit Entfernung und Richtung von Ihrem gespeicherten Standort. Die Listen werden für die Offline-Nutzung gespeichert.",
+    "lede": "Das nächste Krankenhaus, die nächste Apotheke, der nächste Bevölkerungsschutz-Punkt, Wasser und weitere wichtige Orte aus OpenStreetMap, mit Entfernung und Richtung von deinem gespeicherten Standort. Die Listen werden für die Offline-Nutzung gespeichert.",
     "essentials": "Grundversorgung",
     "strategic": "Kritische Infrastruktur",
     "noneWithin": "Keine im Umkreis von {radius} eingetragen",
@@ -166,11 +170,12 @@
     "within_other": "{count} im Umkreis von {radius}",
     "count_one": "{count} Ort geladen",
     "count_other": "{count} Orte geladen",
-    "shelterTags": "Bevölkerungsschutz-Punkte nutzen nur OpenStreetMap-Tags für ausgewiesene Punkte: emergency=assembly_point, emergency=disaster_help_point und amenity=shelter mit shelter_type=bomb_shelter. Bus- und Wetterunterstände sowie historische Bunker sind ausgeschlossen; folgen Sie den behördlichen Angaben, welche Schutzräume geöffnet sind.",
-    "waterNote": "Wasserstellen umfassen Zapfstellen, Brunnen und Quellen; behandeln Sie Wasser aus Brunnen und Quellen als unbehandelt, sofern es nicht als Trinkwasser ausgeschildert ist."
+    "shelterTags": "Bevölkerungsschutz-Punkte nutzen nur OpenStreetMap-Tags für ausgewiesene Punkte: emergency=assembly_point, emergency=disaster_help_point und amenity=shelter mit shelter_type=bomb_shelter. Bus- und Wetterunterstände sowie historische Bunker sind ausgeschlossen; folge den behördlichen Angaben, welche Schutzräume geöffnet sind.",
+    "waterNote": "Wasserstellen umfassen Zapfstellen, Brunnen und Quellen; behandle Wasser aus Brunnen und Quellen als unbehandelt, sofern es nicht als Trinkwasser ausgeschildert ist.",
+    "notLoaded": "Noch nicht geladen"
   },
   "search": {
-    "notLoaded": "Noch nicht geladen. Öffnen Sie die Ebenenliste, um Orte in der Nähe zu laden.",
+    "notLoaded": "Noch nicht geladen. Öffne die Ebenenliste, um Orte in der Nähe zu laden.",
     "titles": {
       "hospital": "Nächstes Krankenhaus",
       "pharmacy": "Nächste Apotheke",
@@ -207,5 +212,9 @@
       "rail": "bahnhof zug bahn",
       "chemical": "chemie chemiewerk industrie fabrik"
     }
+  },
+  "partial": {
+    "local": "Orte in der Nähe (Krankenhäuser, Apotheken, Wasser und weitere) konnten nicht aktualisiert werden: {error}",
+    "strategic": "Kritische Infrastruktur (Kraftwerke, Talsperren, Flughäfen, Häfen, Umspannwerke, Bahn, Chemiewerke) konnte nicht geladen werden: {error} Orte in der Nähe werden angezeigt."
   }
 }

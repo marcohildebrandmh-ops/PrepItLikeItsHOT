@@ -11,6 +11,10 @@ P.define('infra', (use) => {
   const DEFAULT_INFRA_RADIUS = 25;
   const DEFAULT_MIL_RADIUS = 25;
   const TTL_MS = 24 * 3600 * 1000;
+  // Strategic sites change rarely; their larger query is repeated at most weekly.
+  const STRAT_TTL_MS = 7 * 24 * 3600 * 1000;
+  const LOCAL_TIMEOUT_S = 30;
+  const STRAT_TIMEOUT_S = 90;
   // Query centres are rounded to 0.01 degrees (about 1 km) before they leave the device;
   // the radius is widened by this slack so the full circle around the true point is covered.
   const SLACK_KM = 1;
@@ -32,8 +36,8 @@ P.define('infra', (use) => {
   const KINDS = [
     { id: 'hospital', icon: 'hospital', tier: 'service', q: ['nwr["amenity"="hospital"]'], match: (g) => has(g, 'amenity', 'hospital') },
     { id: 'pharmacy', icon: 'pill', tier: 'local', q: ['nwr["amenity"="pharmacy"]'], match: (g) => has(g, 'amenity', 'pharmacy') },
-    { id: 'fire', icon: 'flame', tier: 'service', q: ['nwr["amenity"="fire_station"]'], match: (g) => has(g, 'amenity', 'fire_station') },
-    { id: 'police', icon: 'siren', tier: 'service', q: ['nwr["amenity"="police"]'], match: (g) => has(g, 'amenity', 'police') },
+    { id: 'fire', icon: 'fire-extinguisher', tier: 'service', q: ['nwr["amenity"="fire_station"]'], match: (g) => has(g, 'amenity', 'fire_station') },
+    { id: 'police', icon: 'shield-check', tier: 'service', q: ['nwr["amenity"="police"]'], match: (g) => has(g, 'amenity', 'police') },
     {
       id: 'shelter', icon: 'users', tier: 'service',
       q: ['nwr["emergency"="assembly_point"]', 'nwr["emergency"="disaster_help_point"]', 'nwr["amenity"="shelter"]["shelter_type"="bomb_shelter"]'],
@@ -55,7 +59,7 @@ P.define('infra', (use) => {
       id: 'substation', icon: 'zap', tier: 'regional', q: [`nwr["power"="substation"]["voltage"~"${SUBSTATION_VOLTAGE}"]`],
       match: (g) => has(g, 'power', 'substation') && reVoltage.test(String(g.voltage || '')),
     },
-    { id: 'dam', icon: 'dam', tier: 'strategic', q: ['nwr["waterway"="dam"]["name"]'], match: (g) => has(g, 'waterway', 'dam') && has(g, 'name') },
+    { id: 'dam', icon: 'dam', tier: 'strategic', q: ['way["waterway"="dam"]["name"]'], match: (g) => has(g, 'waterway', 'dam') && has(g, 'name') },
     {
       id: 'airport', icon: 'plane', tier: 'strategic', q: ['nwr["aeroway"="aerodrome"]["iata"]', 'nwr["aeroway"="aerodrome"]["aerodrome"="international"]'],
       match: (g) => has(g, 'aeroway', 'aerodrome') && (has(g, 'iata') || has(g, 'aerodrome', 'international')),
@@ -68,6 +72,12 @@ P.define('infra', (use) => {
     { id: 'chemical', icon: 'flask-conical', tier: 'regional', q: ['nwr["industrial"="chemical"]'], match: (g) => has(g, 'industrial', 'chemical') },
   ];
   const KIND_BY_ID = new Map(KINDS.map((k) => [k.id, k]));
+  // Local and service kinds (radius at most 25 km) form one quick query; the regional and strategic
+  // kinds (nuclear, dams, airports, ports, substations, chemical, rail) a second, slower one.
+  const isLocalKind = (k) => k.tier === 'local' || k.tier === 'service';
+  const LOCAL_KINDS = KINDS.filter(isLocalKind);
+  const STRAT_KINDS = KINDS.filter((k) => !isLocalKind(k));
+  const STRAT_R = 100;
 
   const MIL_TYPES = ['base', 'barracks', 'airfield', 'naval_base', 'range', 'training_area'];
   const LANDUSE_KEYS = ['farmland', 'meadow', 'forest', 'wood', 'residential', 'industrial', 'commercial', 'retail'];
@@ -78,7 +88,8 @@ P.define('infra', (use) => {
   };
 
   const round2 = (n) => Math.round(n * 100) / 100;
-  const f5 = (n) => Number(n).toFixed(5);
+  // Centres are already rounded to 0.01 degrees (about 1 km); nothing more precise is sent.
+  const fc = (n) => Number(n).toFixed(2);
   const metres = (km) => Math.round(km * 1000);
 
   function savedLocation() {
@@ -152,46 +163,64 @@ P.define('infra', (use) => {
 
   // ---------- Queries ----------
 
-  function amenityQL(c, R) {
+  function localQL(c, R) {
     const lines = [];
-    for (const k of KINDS) {
+    for (const k of LOCAL_KINDS) {
       const r = metres(kindRadius(k.id, R) + SLACK_KM);
-      for (const f of k.q) lines.push(`${f}(around:${r},${f5(c.lat)},${f5(c.lon)});`);
+      for (const f of k.q) lines.push(`${f}(around:${r},${fc(c.lat)},${fc(c.lon)});`);
     }
-    return `[out:json][timeout:30];(${lines.join('')});out center tags;`;
+    return `[out:json][timeout:${LOCAL_TIMEOUT_S}];(${lines.join('')});out center tags;`;
+  }
+
+  function bboxOf(c, km) {
+    const dLat = km / 111.32;
+    const dLon = km / (111.32 * Math.max(0.15, Math.cos((c.lat * Math.PI) / 180)));
+    const f3 = (n) => Number(n).toFixed(3);
+    return [f3(Math.max(-90, c.lat - dLat)), f3(Math.max(-180, c.lon - dLon)), f3(Math.min(90, c.lat + dLat)), f3(Math.min(180, c.lon + dLon))].join(',');
+  }
+
+  // Bounding boxes are far cheaper for Overpass than large around() circles. The strategic query
+  // always uses the widest radii; results are cut to the circle for the chosen radius afterwards.
+  function strategicQL(c) {
+    const lines = [];
+    for (const k of STRAT_KINDS) {
+      const box = bboxOf(c, kindRadius(k.id, STRAT_R) + SLACK_KM);
+      for (const f of k.q) lines.push(`${f}(${box});`);
+    }
+    return `[out:json][timeout:${STRAT_TIMEOUT_S}];(${lines.join('')});out center tags;`;
   }
 
   function militaryQL(c, R) {
     const r = metres(R + SLACK_KM);
-    const at = `(around:${r},${f5(c.lat)},${f5(c.lon)})`;
+    const at = `(around:${r},${fc(c.lat)},${fc(c.lon)})`;
     const timeout = R > 100 ? 90 : 25;
     return `[out:json][timeout:${timeout}];(nwr["military"~"^(base|barracks|airfield|naval_base|range|training_area)$"]${at};nwr["landuse"="military"]${at};nwr["aeroway"="aerodrome"]["military"="airfield"]${at};);out center tags;`;
   }
 
   function contextQL(c) {
-    const at5 = `(around:5000,${f5(c.lat)},${f5(c.lon)})`;
+    const at5 = `(around:5000,${fc(c.lat)},${fc(c.lon)})`;
     const parts = ['[out:json][timeout:25];', `way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)$"]${at5};out count;`];
     for (const k of LANDUSE_KEYS) {
       parts.push(k === 'wood' ? `wr["natural"="wood"]${at5};out count;` : `wr["landuse"="${k}"]${at5};out count;`);
     }
-    parts.push(`node["place"~"^(city|town)$"]["population"](around:150000,${f5(c.lat)},${f5(c.lon)});out;`);
+    parts.push(`node["place"~"^(city|town)$"]["population"](around:150000,${fc(c.lat)},${fc(c.lon)});out;`);
     return parts.join('');
   }
 
-  function transformAmenities(c, R) {
+  function transformAmenities(c, R, kinds) {
     return (elements, meta) => {
       const items = [];
       for (const el of elements) {
         const tags = el.tags || {};
         const p = elementPoint(el);
         if (!p) continue;
-        for (const k of KINDS) {
+        for (const k of kinds) {
           if (!k.match(tags)) continue;
           if (haversine(c.lat, c.lon, p.lat, p.lon) > kindRadius(k.id, R) + SLACK_KM + 0.05) continue;
           items.push({ id: elId(el), k: k.id, n: cleanName(tags), op: tags.operator ? util.stripText(tags.operator, 60) : null, s: k.sub ? k.sub(tags) : null, la: p.lat, lo: p.lon });
         }
       }
-      const radii = Object.fromEntries(KINDS.map((k) => [k.id, kindRadius(k.id, R)]));
+      const radii = Object.fromEntries(kinds.map((k) => [k.id, kindRadius(k.id, R)]));
       return { ...meta, center: c, radiusKm: R, radii, items: dedupe(items, 0.04, (i) => (i.n ? 1 : 0)) };
     };
   }
@@ -257,7 +286,49 @@ P.define('infra', (use) => {
     return best;
   }
 
-  const isFresh = (entry) => !!entry && Date.now() - Date.parse(entry.fetchedAt) < TTL_MS;
+  const ageOk = (entry, ttl) => !!entry && Date.now() - Date.parse(entry.fetchedAt) < ttl;
+  // Merged amenity entries carry their own freshness (local part daily, strategic part weekly).
+  const isFresh = (entry) => !!entry && (typeof entry.fresh === 'boolean' ? entry.fresh : ageOk(entry, TTL_MS));
+
+  /*
+    Combines the local query (cache 'infra:amen:') and the strategic query ('infra:strat:') into one
+    entry shaped like a single result. Strategic items are cut to the radius for R. 'missing' lists
+    the parts that have never loaded for this place, so the UI can say "not loaded" instead of "none".
+  */
+  function amenEntry(from, R) {
+    if (!from) return null;
+    const loc = findCache('infra:amen:', from, { minRadius: R || 0 });
+    const str = findCache('infra:strat:', from);
+    if (!loc && !str) return null;
+    const Reff = R || loc?.data.radiusKm || infraRadius();
+    const center = loc?.data.center || str.data.center;
+    const localIds = new Set(LOCAL_KINDS.map((k) => k.id));
+    const items = [];
+    const radii = {};
+    if (loc) {
+      items.push(...(loc.data.items || []).filter((i) => localIds.has(i.k)));
+      for (const k of LOCAL_KINDS) radii[k.id] = loc.data.radii?.[k.id] ?? kindRadius(k.id, Reff);
+    }
+    if (str) {
+      const shift = haversine(center.lat, center.lon, str.data.center.lat, str.data.center.lon);
+      for (const k of STRAT_KINDS) radii[k.id] = Math.max(0, kindRadius(k.id, Reff) - shift);
+      for (const it of str.data.items || []) {
+        if (localIds.has(it.k)) continue;
+        if (haversine(str.data.center.lat, str.data.center.lon, it.la, it.lo) <= kindRadius(it.k, Reff) + SLACK_KM + 0.05) items.push(it);
+      }
+    }
+    const stamps = [loc?.fetchedAt, str?.fetchedAt].filter(Boolean).sort();
+    return {
+      id: loc?.id || str.id,
+      fetchedAt: stamps[0],
+      fresh: ageOk(loc, TTL_MS) && ageOk(str, STRAT_TTL_MS),
+      data: {
+        center, radiusKm: loc?.data.radiusKm ?? Reff, radii, items,
+        mirror: loc?.data.mirror || str?.data.mirror || null,
+        missing: [loc ? null : 'local', str ? null : 'strategic'].filter(Boolean),
+      },
+    };
+  }
 
   function withGeo(item, from, fetchedAt) {
     return {
@@ -274,23 +345,57 @@ P.define('infra', (use) => {
 
   // ---------- Fetchers ----------
 
-  async function fetchAmenities({ lat, lon, radiusKm, interactive = true } = {}) {
+  /*
+    Runs the two amenity queries one after the other (the Overpass module also serialises all
+    requests). A failure of one part keeps the other part's results; the error is reported in
+    data.failed so lists can show partial results with a retry.
+  */
+  async function fetchAmenities({ lat, lon, radiusKm, interactive = true, force = false } = {}) {
     const from = lat != null ? { lat, lon } : savedLocation();
     if (!from) return { ok: false, data: null, fromCache: false, fetchedAt: null, error: { kind: 'nolocation', message: t('infra.errors.nolocation') } };
     const R = INFRA_RADII.includes(radiusKm) ? radiusKm : infraRadius();
     const c = centerOf(from.lat, from.lon);
-    const res = await use('overpass').query(amenityQL(c, R), {
-      cacheId: `infra:amen:${cKey(c)}:${R}`, layerId: 'infra', interactive, timeoutS: 40, transform: transformAmenities(c, R),
-    });
-    if (res.ok) events.emit('layer:data', { id: 'infra' });
-    return res;
+    const ovp = use('overpass');
+    const failed = [];
+    const stop = (err) => err && ['consent', 'offline', 'nomirror'].includes(err.kind);
+    let attempted = 0;
+    if (force || !ageOk(findCache('infra:amen:', c, { minRadius: R }), TTL_MS)) {
+      attempted += 1;
+      const r = await ovp.query(localQL(c, R), {
+        cacheId: `infra:amen:${cKey(c)}:${R}`, layerId: 'infra', interactive, timeoutS: LOCAL_TIMEOUT_S + 15, transform: transformAmenities(c, R, LOCAL_KINDS),
+      });
+      if (!r.ok) failed.push({ part: 'local', error: r.error });
+    }
+    if (!stop(failed[0]?.error) && (force || !ageOk(findCache('infra:strat:', c), STRAT_TTL_MS))) {
+      attempted += 1;
+      const r = await ovp.query(strategicQL(c), {
+        cacheId: `infra:strat:${cKey(c)}`, layerId: 'infra', interactive, timeoutS: STRAT_TIMEOUT_S + 15, transform: transformAmenities(c, STRAT_R, STRAT_KINDS),
+      });
+      if (!r.ok) failed.push({ part: 'strategic', error: r.error });
+    }
+    const entry = amenEntry(c, R);
+    const allFailed = attempted > 0 && failed.length === attempted;
+    if (!entry || (allFailed && entry.fetchedAt == null)) {
+      return { ok: false, data: null, fromCache: false, fetchedAt: null, error: failed[0]?.error || { kind: 'parse', message: t('common.net.parse') } };
+    }
+    const data = { ...entry.data, failed: failed.length ? failed.map((f) => ({ part: f.part, kind: f.error?.kind || 'http', message: errText(f.error) })) : null };
+    if (allFailed) return { ok: false, data, fromCache: true, fetchedAt: entry.fetchedAt, error: failed[0].error };
+    events.emit('layer:data', { id: 'infra' });
+    return { ok: true, data, fromCache: false, fetchedAt: entry.fetchedAt, error: null };
   }
 
-  async function fetchMilitary({ lat, lon, radiusKm, interactive = true } = {}) {
+  function errText(err) {
+    if (!err) return '';
+    return P.has('overpass') ? use('overpass').errorText(err) : (err.message || '');
+  }
+
+  async function fetchMilitary({ lat, lon, radiusKm, interactive = true, force = false } = {}) {
     const from = lat != null ? { lat, lon } : savedLocation();
     if (!from) return { ok: false, data: null, fromCache: false, fetchedAt: null, error: { kind: 'nolocation', message: t('infra.errors.nolocation') } };
     const R = MIL_RADII.includes(radiusKm) ? radiusKm : militaryRadius();
     const c = centerOf(from.lat, from.lon);
+    const hit = force ? null : findCache('infra:mil:', c, { minRadius: R });
+    if (ageOk(hit, TTL_MS)) return { ok: true, data: hit.data, fromCache: false, fetchedAt: hit.fetchedAt, error: null };
     const res = await use('overpass').query(militaryQL(c, R), {
       cacheId: `infra:mil:${cKey(c)}:${R}`, layerId: 'military', interactive, timeoutS: R > 100 ? 100 : 35, transform: transformMilitary(c, R),
     });
@@ -323,7 +428,7 @@ P.define('infra', (use) => {
       return list[0] ? pick(list[0]) : null;
     }
     if (!KIND_BY_ID.has(kind)) return null;
-    const entry = findCache('infra:amen:', p);
+    const entry = amenEntry(p);
     if (!entry) return null;
     let best = null;
     for (const it of entry.data.items) {
@@ -363,7 +468,7 @@ P.define('infra', (use) => {
       source: 'OpenStreetMap contributors (ODbL) via Overpass API', sourceUrl: OSM_COPYRIGHT, mirror: null,
     };
     if (!p) return out;
-    const amen = findCache('infra:amen:', p);
+    const amen = amenEntry(p);
     const ctx = findCache('infra:ctx:', p);
     const mil = findCache('infra:mil:', p);
     const stamps = [];
@@ -372,7 +477,12 @@ P.define('infra', (use) => {
       const offset = haversine(p.lat, p.lon, amen.data.center.lat, amen.data.center.lon);
       const list = amenityList(p, amen);
       for (const k of KINDS) {
-        const covered = (amen.data.radii?.[k.id] ?? 0) + SLACK_KM - offset;
+        if (amen.data.radii?.[k.id] == null) {
+          out.counts[k.id] = { r1: null, r5: null, r25: null, r100: null };
+          out.nearestKm[k.id] = null;
+          continue;
+        }
+        const covered = amen.data.radii[k.id] + SLACK_KM - offset;
         const ofKind = list.filter((i) => i.k === k.id);
         const count = (r) => (r <= covered ? ofKind.filter((i) => i.km <= r).length : null);
         out.counts[k.id] = { r1: count(1), r5: count(5), r25: count(25), r100: count(100) };
@@ -380,7 +490,7 @@ P.define('infra', (use) => {
       }
       stamps.push(amen.fetchedAt);
       out.mirror = amen.data.mirror;
-      completeness += 0.55;
+      completeness += amen.data.missing.length ? 0.3 : 0.55;
     }
     if (mil) {
       const sites = mil.data.sites.map((s) => withGeo(s, p, mil.fetchedAt)).sort((a, b) => a.km - b.km);
@@ -411,7 +521,7 @@ P.define('infra', (use) => {
   async function loadFacts(lat, lon, { interactive = true, military: withMilitary = false } = {}) {
     const p = Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : savedLocation();
     if (!p) return facts();
-    const amen = findCache('infra:amen:', p);
+    const amen = amenEntry(p);
     if (!isFresh(amen)) await fetchAmenities({ lat: p.lat, lon: p.lon, interactive });
     if (!isFresh(findCache('infra:ctx:', p))) await fetchContext({ lat: p.lat, lon: p.lon, interactive });
     if (withMilitary && !isFresh(findCache('infra:mil:', p))) await fetchMilitary({ lat: p.lat, lon: p.lon, interactive });
@@ -550,17 +660,17 @@ P.define('infra', (use) => {
   }
 
   return {
-    KINDS: KINDS.map(({ id, icon, tier }) => ({ id, icon, tier, labelKey: `infra.kinds.${id}`, filters: KIND_BY_ID.get(id).q })),
-    INFRA_RADII, MIL_RADII, TTL_MS,
+    KINDS: KINDS.map(({ id, icon, tier }) => ({ id, icon, tier, local: isLocalKind({ tier }), labelKey: `infra.kinds.${id}`, filters: KIND_BY_ID.get(id).q })),
+    INFRA_RADII, MIL_RADII, TTL_MS, STRAT_TTL_MS,
     kind: (id) => KIND_BY_ID.get(id) || null,
     kindRadius,
     infraRadius, militaryRadius,
     setInfraRadius: (km) => setRadius('infraRadiusKm', km),
     setMilitaryRadius: (km) => setRadius('militaryRadiusKm', km),
     savedLocation, countryCode,
-    queries: { amenityQL, militaryQL, contextQL, wikidataSparql },
+    queries: { localQL, strategicQL, militaryQL, contextQL, wikidataSparql },
     fetchAmenities, fetchMilitary, fetchContext, fetchWikidata, fetchByo,
-    amenityEntry: (from, R) => (from ? findCache('infra:amen:', from, { minRadius: R || 0 }) : null),
+    amenityEntry: (from, R) => amenEntry(from, R),
     militaryEntry,
     amenityList,
     militarySites(entry, from, R) {
@@ -572,7 +682,7 @@ P.define('infra', (use) => {
     nearest, military, facts, loadFacts,
     legalNote,
     attribution: { text: '© OpenStreetMap contributors (ODbL)', url: OSM_COPYRIGHT },
-    renderMilitaryList: (el) => use('infra-ui').renderMilitaryList(el),
-    renderInfraList: (el) => use('infra-ui').renderInfraList(el),
+    renderMilitaryList: (el, opts) => use('infra-ui').renderMilitaryList(el, opts),
+    renderInfraList: (el, opts) => use('infra-ui').renderInfraList(el, opts),
   };
 });

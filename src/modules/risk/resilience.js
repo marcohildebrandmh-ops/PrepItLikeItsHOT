@@ -134,7 +134,8 @@ P.define('resilience', (use) => {
     const total = vals.reduce((a, b) => a + b, 0);
     if (!total) return null;
     const s = (k) => (num(lu[k]) || 0) / total;
-    return { farmland: s('farmland'), forest: s('forest'), built: s('residential') + s('industrial') + s('commercial') + s('retail') };
+    // Wood polygons count as forest and meadows as farmland, so every polygon in the total is in a share.
+    return { farmland: s('farmland') + s('meadow'), forest: s('forest') + s('wood'), built: s('residential') + s('industrial') + s('commercial') + s('retail') };
   }
 
   const shareVal = (v) => (v == null ? null : { x: v, value: r2(v), unit: 'landShare' });

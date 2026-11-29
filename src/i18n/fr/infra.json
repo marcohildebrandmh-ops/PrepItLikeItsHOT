@@ -83,13 +83,16 @@
     "count_one": "{count} lieu",
     "count_other": "{count} lieux",
     "sites_one": "{count} site",
-    "sites_other": "{count} sites"
+    "sites_other": "{count} sites",
+    "partial_one": "{count} lieu · chargement partiel",
+    "partial_other": "{count} lieux · chargement partiel"
   },
   "notes": {
     "label": "Remarques importantes",
     "notShelter": "Les sites militaires ne sont pas des abris. Y entrer est interdit et dangereux, sauf si les autorités vous y dirigent explicitement. Les abris officiels, les hôpitaux et les points de protection civile sont des couches distinctes.",
     "incomplete": "OpenStreetMap est incomplet et non vérifié ; l'absence d'un site ne signifie pas qu'il n'y en a pas ; sa présence n'est pas une indication de menace.",
-    "photo": "Les règles sur la photographie des sites militaires varient selon les pays."
+    "photo": "Les règles sur la photographie des sites militaires varient selon les pays.",
+    "about": "À propos de cette couche"
   },
   "legal": {
     "generic": "Photographier ou filmer des installations militaires est une infraction pénale dans de nombreux pays. Respectez les panneaux sur place et ne faites jamais voler de drone à proximité.",
@@ -104,7 +107,7 @@
     "ES": "Les installations militaires sont entourées de zones de sécurité soumises à des restrictions sous autorité militaire (Ley 8/1975, RD 689/1978). Aucune clause explicite sur la photographie n'a été trouvée, mais les panneaux d'interdiction sur place et les règles sur les informations de défense classifiées s'appliquent."
   },
   "military": {
-    "kicker": "Connaissance de la situation",
+    "kicker": "Appréciation de la situation",
     "title": "Sites militaires cartographiés publiquement",
     "purpose": "Uniquement pour la planification : quels sites militaires cartographiés publiquement se trouvent près de votre lieu enregistré, afin de planifier des itinéraires d'évacuation, d'alimenter le sous-score « proximité de cibles stratégiques » de l'indice de résilience et de donner du contexte au calculateur d'effets de souffle. Seuls le nom, le type et l'exploitant (s'il est renseigné) sont affichés.",
     "listLabel": "Sites militaires, du plus proche au plus éloigné",
@@ -121,7 +124,8 @@
       "range": "Champ de tir",
       "training_area": "Terrain d'entraînement",
       "area": "Zone militaire"
-    }
+    },
+    "loadButton": "Charger les sites militaires cartographiés publiquement"
   },
   "wikidata": {
     "toggle": "Afficher le contexte encyclopédique (Wikidata)",
@@ -167,7 +171,8 @@
     "count_one": "{count} lieu chargé",
     "count_other": "{count} lieux chargés",
     "shelterTags": "Les points de protection civile reposent uniquement sur les tags OpenStreetMap des points désignés : emergency=assembly_point, emergency=disaster_help_point et amenity=shelter avec shelter_type=bomb_shelter. Les abribus, abris météo et bunkers historiques sont exclus ; suivez les consignes officielles sur les abris ouverts.",
-    "waterNote": "Les points d'eau incluent robinets, puits et sources ; considérez l'eau des puits et des sources comme non traitée, sauf si elle est signalée comme potable."
+    "waterNote": "Les points d'eau incluent robinets, puits et sources ; considérez l'eau des puits et des sources comme non traitée, sauf si elle est signalée comme potable.",
+    "notLoaded": "Pas encore chargé"
   },
   "search": {
     "notLoaded": "Pas encore chargé. Ouvrez la liste des couches pour charger les lieux proches.",
@@ -207,5 +212,9 @@
       "rail": "gare train chemin de fer",
       "chemical": "chimie usine chimique industrie"
     }
+  },
+  "partial": {
+    "local": "Les lieux proches (hôpitaux, pharmacies, eau et autres) n’ont pas pu être mis à jour : {error}",
+    "strategic": "Les infrastructures critiques (centrales, barrages, aéroports, ports, postes électriques, gares, usines chimiques) n’ont pas pu être chargées : {error} Les lieux proches sont affichés."
   }
 }

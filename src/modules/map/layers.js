@@ -14,6 +14,11 @@ P.define('layers', (use) => {
   const customCache = new Map();
   let centerProvider = null;
   const DEFAULT_RADIUS = 50;
+  // Failed fetches are retried after 1, 2, 4, 8 ... minutes, at most every 30 minutes; a rate limit
+  // waits at least 30 minutes unless the provider names a shorter Retry-After.
+  const BACKOFF_BASE_MS = 60000;
+  const BACKOFF_MAX_MS = 30 * 60000;
+  const failures = new Map();
 
   function customLayers() {
     const list = store.get().byo?.customLayers || [];
@@ -59,12 +64,47 @@ P.define('layers', (use) => {
     return (s.location?.saved?.countryCode || s.settings?.country || '').toUpperCase() || null;
   }
 
+  // Coordinates leave the device rounded to 0.01 degrees (about 1 km).
   function ctxFor(layer) {
     const f = from();
     const km = layer.radiusKm || radius();
     const ctx = { radiusKm: km, countryCode: countryCode() };
-    if (f) Object.assign(ctx, { lat: f.lat, lon: f.lon, bbox: use('layerkit').bbox(f.lat, f.lon, km) });
+    if (f) {
+      const lat = util.round(f.lat, 2);
+      const lon = util.round(f.lon, 2);
+      Object.assign(ctx, { lat, lon, bbox: use('layerkit').bbox(lat, lon, km) });
+    }
     return ctx;
+  }
+
+  function backoffMs(err, count) {
+    const exp = Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** Math.max(0, count - 1));
+    const ra = Number(err?.retryAfter);
+    if (Number.isFinite(ra) && ra > 0) return Math.max(ra * 1000, exp);
+    if (err?.kind === 'ratelimit') return Math.max(BACKOFF_MAX_MS, exp);
+    return exp;
+  }
+
+  // Errors that a later retry cannot fix by itself are not counted (consent, missing input).
+  const RETRYABLE = new Set(['http', 'timeout', 'cors', 'parse', 'ratelimit', 'overpass', 'offline', 'keyRejected']);
+
+  function noteOutcome(id, r) {
+    // A partial result (one of several requests failed) backs off like a failure.
+    const part = Array.isArray(r?.data?.failed) && r.data.failed.length ? { kind: r.data.failed[0].kind } : null;
+    const err = r?.ok ? part : r?.error;
+    if (!err) {
+      failures.delete(id);
+      return;
+    }
+    if (!RETRYABLE.has(err.kind)) return;
+    const prev = failures.get(id);
+    const count = (prev?.count || 0) + 1;
+    failures.set(id, { count, failedAt: Date.now(), until: Date.now() + backoffMs(err, count) });
+  }
+
+  function retryAt(id) {
+    const f = failures.get(id);
+    return f && f.until > Date.now() ? f.until : null;
   }
 
   // Why a layer cannot fetch right now (or null when it can).
@@ -137,17 +177,19 @@ P.define('layers', (use) => {
       setResult(id, r);
       return r;
     }
+    if (!force && retryAt(id) && results.has(id)) return results.get(id);
     results.set(id, { ...(results.get(id) || cachedResult(id)), loading: true });
     events.emit('layer:data', { id, loading: true });
     const p = (async () => {
       let r;
       try {
-        r = await layer.fetch(ctx);
+        r = await layer.fetch({ ...ctx, force });
       } catch (err) {
         console.error(`layers: ${id} fetch failed`, err);
         r = { ...cachedResult(id), ok: false, error: { kind: 'parse', message: t('common.net.parse') } };
       }
       r = r || { ok: false, data: null, error: { kind: 'parse', message: t('common.net.parse') } };
+      noteOutcome(id, r);
       setResult(id, r);
       return r;
     })();
@@ -223,6 +265,13 @@ P.define('layers', (use) => {
     events.emit('layer:data', { id });
   }
 
+  // Licence-required credit line from the provider registry, as plain text ("(c)" -> "©", links dropped).
+  function attributionText(l) {
+    const raw = String(l?.provider?.attribution || '').trim();
+    if (!raw || raw === 'n/a') return '';
+    return raw.replace(/\(c\)/gi, '©').replace(/,?\s*\(?link https?:\/\/[^\s)]+\)?/gi, '').replace(/\s{2,}/g, ' ').trim();
+  }
+
   function errorText(err) {
     if (!err) return '';
     if (err.kind === 'needsProxy') return t('layers.errors.needsProxy');
@@ -244,7 +293,7 @@ P.define('layers', (use) => {
 
   return {
     all, get, data, result, refresh, enabled, setEnabled, enabledLayers, refreshEnabled, revoke,
-    label, note, consentId, hasConsent, blocker, availability, from, ctxFor, radius, errorText, askConsent, dataSent,
+    label, note, consentId, hasConsent, blocker, availability, from, ctxFor, radius, errorText, askConsent, dataSent, attributionText, retryAt,
     setCenterProvider: (fn) => { centerProvider = fn; },
   };
 });

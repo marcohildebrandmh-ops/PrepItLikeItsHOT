@@ -83,13 +83,16 @@
     "count_one": "{count} lugar",
     "count_other": "{count} lugares",
     "sites_one": "{count} instalación",
-    "sites_other": "{count} instalaciones"
+    "sites_other": "{count} instalaciones",
+    "partial_one": "{count} lugar · carga parcial",
+    "partial_other": "{count} lugares · carga parcial"
   },
   "notes": {
     "label": "Avisos importantes",
     "notShelter": "Las instalaciones militares no son refugios. Entrar en ellas está prohibido y es peligroso, salvo que las autoridades te indiquen expresamente que vayas allí. Los refugios oficiales, los hospitales y los puntos de protección civil son capas aparte.",
     "incomplete": "OpenStreetMap es incompleto y no está verificado; que no aparezca una instalación no significa que no exista; que aparezca no indica ninguna amenaza.",
-    "photo": "Las normas sobre fotografiar instalaciones militares varían según el país."
+    "photo": "Las normas sobre fotografiar instalaciones militares varían según el país.",
+    "about": "Sobre esta capa"
   },
   "legal": {
     "generic": "Fotografiar o grabar instalaciones militares es delito en muchos países. Respeta las señales del lugar y no vueles nunca drones cerca de ellas.",
@@ -121,7 +124,8 @@
       "range": "Campo de tiro",
       "training_area": "Zona de maniobras",
       "area": "Zona militar"
-    }
+    },
+    "loadButton": "Cargar instalaciones militares cartografiadas públicamente"
   },
   "wikidata": {
     "toggle": "Mostrar contexto enciclopédico (Wikidata)",
@@ -167,7 +171,8 @@
     "count_one": "{count} lugar cargado",
     "count_other": "{count} lugares cargados",
     "shelterTags": "Los puntos de protección civil usan solo etiquetas de OpenStreetMap para puntos designados: emergency=assembly_point, emergency=disaster_help_point y amenity=shelter con shelter_type=bomb_shelter. Se excluyen marquesinas, refugios meteorológicos y búnkeres históricos; sigue las indicaciones oficiales sobre qué refugios están abiertos.",
-    "waterNote": "Los puntos de agua incluyen fuentes, pozos y manantiales; considera el agua de pozos y manantiales como no tratada salvo que esté señalizada como potable."
+    "waterNote": "Los puntos de agua incluyen fuentes, pozos y manantiales; considera el agua de pozos y manantiales como no tratada salvo que esté señalizada como potable.",
+    "notLoaded": "Aún no cargado"
   },
   "search": {
     "notLoaded": "Aún no se ha cargado. Abre la lista de capas para cargar los lugares cercanos.",
@@ -207,5 +212,9 @@
       "rail": "estación tren ferrocarril",
       "chemical": "química planta química industria fábrica"
     }
+  },
+  "partial": {
+    "local": "No se pudieron actualizar los lugares cercanos (hospitales, farmacias, agua y otros): {error}",
+    "strategic": "No se pudieron cargar las infraestructuras críticas (centrales, presas, aeropuertos, puertos, subestaciones, estaciones, plantas químicas): {error} Se muestran los lugares cercanos."
   }
 }

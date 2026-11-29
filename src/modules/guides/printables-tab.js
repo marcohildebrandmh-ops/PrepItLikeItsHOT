@@ -149,7 +149,7 @@ P.define('guides:printables', (use) => {
             : h('div', { class: 'g-field-lines' }, lines(4))),
         h('section', { class: 'g-plan-sec' },
           h('h4', { class: 'g-print-h' }, t('guides.print.warnings')),
-          h('p', null, channels?.length ? channels.join(', ') : t('guides.print.warningsBlank')),
+          h('p', null, channels?.length ? lib().channelList(channels) : t('guides.print.warningsBlank')),
           field(t('guides.print.radioStation'), null)),
         h('section', { class: 'g-plan-sec' },
           h('h4', { class: 'g-print-h' }, t('guides.print.utilities')),

@@ -36,9 +36,10 @@
   "errors": {
     "needsProxy": "Dieser Anbieter erlaubt keine direkten Anfragen aus dem Browser. Richte unter Einstellungen > Schlüssel einen eigenen CORS-Proxy ein, um diese Ebene zu nutzen.",
     "needsKey": "Diese Ebene braucht deinen eigenen {key}. Trage ihn unter Einstellungen > Schlüssel ein; er wird nur auf diesem Gerät gespeichert.",
-    "region": "Diese Quelle deckt nur {regions} ab. Dein gespeicherter Standort oder dein Land liegt woanders.",
+    "region": "Diese Quelle deckt nur ab: {regions}. Dein gespeicherter Standort oder dein Land liegt woanders.",
     "nolocation": "Speichere zuerst deinen Standort (Suche, eigene Position oder Tippen auf die Karte) oder lade die Karte, damit ihre Mitte genutzt werden kann.",
-    "nocountry": "Lege dein Land unter Einstellungen > Allgemein fest oder speichere einen Standort, damit der passende nationale Feed gewählt werden kann."
+    "nocountry": "Lege dein Land unter Einstellungen > Allgemein fest oder speichere einen Standort, damit der passende nationale Feed gewählt werden kann.",
+    "keyRejected": "Der Anbieter hat deinen API-Schlüssel abgelehnt. Prüfe ihn unter Einstellungen > Schlüssel."
   },
   "consent": {
     "coords": "Dein gespeicherter Standort oder die Kartenmitte (Breite und Länge, auf etwa 1 km gerundet) und deine IP-Adresse.",
@@ -295,7 +296,8 @@
     "status_one": "{count} erfasste Beobachtung",
     "status_other": "{count} erfasste Beobachtungen",
     "license": "Lizenz: {license}",
-    "allRights": "Alle Rechte bei der beobachtenden Person"
+    "allRights": "Alle Rechte bei der beobachtenden Person",
+    "credit": "© {creator} · {license}"
   },
   "gbif": {
     "name": "Artnachweise (GBIF)",
@@ -304,7 +306,7 @@
   },
   "inat": {
     "name": "Tierbeobachtungen (iNaturalist)",
-    "note": "Aktuelle Beobachtungen in Forschungsqualität im Umkreis von etwa 10 km. Sie zeigen erfasste Sichtungen, keine Bestandsschätzungen. Fundorte empfindlicher Arten sind unscharf. Jede Beobachtung hat ihre eigene Lizenz.",
+    "note": "Aktuelle Beobachtungen in Forschungsqualität im Umkreis von etwa 10 km. Die Daten zeigen erfasste Sichtungen, keine Bestandsschätzungen. Fundorte empfindlicher Arten sind unscharf. Jede Beobachtung hat ihre eigene Lizenz.",
     "obscured": "Fundort unscharf"
   },
   "spaceweather": {
@@ -314,7 +316,7 @@
     "geomagnetic": "Geomagnetische Stürme",
     "radio": "Funkausfälle",
     "radiation": "Solare Strahlung",
-    "forecastDay": "{day}: geomagnetisch {g}, Funkausfall-Wahrscheinlichkeit {r} %, Strahlungssturm-Wahrscheinlichkeit {s} %"
+    "forecastDay": "{day}: geomagnetisch {g}; NOAA-Vorhersage: Funkausfall {r} %, Strahlungssturm {s} %"
   },
   "space": {
     "unknown": "Kein aktueller Wert.",
@@ -328,7 +330,7 @@
     },
     "G0": "Ruhig: kein geomagnetischer Sturm (Kp unter 5). Keine Auswirkungen auf Stromnetze, Satelliten oder Funk zu erwarten.",
     "G1": "G1 gering (Kp 5): schwache Schwankungen im Stromnetz möglich, Satellitenbetrieb leicht beeinflusst. Polarlichter in hohen Breiten sichtbar (um 60° geomagnetisch).",
-    "G2": "G2 mäßig (Kp 6): Spannungsalarme in Stromnetzen hoher Breiten möglich; lange Stürme können Transformatoren schädigen. Kurzwellenfunk kann in höheren Breiten schwinden. Polarlichter bis etwa 55° geomagnetisch.",
+    "G2": "G2 mäßig (Kp 6): Spannungsalarme in Stromnetzen hoher Breiten möglich; lange Stürme können Transformatoren schädigen. Kurzwellenfunk kann in höheren Breiten gestört sein. Polarlichter bis etwa 55° geomagnetisch.",
     "G3": "G3 stark (Kp 7): Spannungskorrekturen können nötig sein, einige Schutzeinrichtungen lösen fälschlich aus. Probleme bei Satelliten- und Langwellennavigation sowie zeitweise gestörter Kurzwellenfunk möglich. Polarlichter bis etwa 50°.",
     "G4": "G4 schwer (Kp 8): mögliche großflächige Probleme bei der Spannungsregelung; Schutzsysteme können wichtige Netzteile abschalten. Satellitennavigation stundenlang beeinträchtigt, Kurzwellenfunk lückenhaft. Polarlichter bis etwa 45°.",
     "G5": "G5 extrem (Kp 9): großflächige Probleme bei der Spannungsregelung; einzelne Netze können zusammenbrechen, Transformatoren beschädigt werden. Kurzwellenfunk ein bis zwei Tage vielerorts unmöglich, Satellitennavigation tagelang gestört. Polarlichter bis etwa 40°.",
@@ -348,7 +350,7 @@
   "aurora": {
     "name": "Polarlicht-Oval (NOAA OVATION)",
     "note": "Kurzfristige Vorhersage, wo Polarlichter sichtbar sein könnten, etwa 30 bis 90 Minuten im Voraus. Dunklere Flächen bedeuten höhere Wahrscheinlichkeit. Vereinfacht auf einem 2-Grad-Raster.",
-    "status": "Wahrscheinlichkeit an deinem Standort: {p} %",
+    "status": "NOAA-Polarlichtvorhersage an deinem Standort: {p} %",
     "statusNoLoc": "Vorhersage für {time}",
     "summary": "Vorhersage gültig für {time}."
   },
@@ -396,6 +398,10 @@
     "termsLink": "Nutzungsbedingungen",
     "license": "Lizenz",
     "infra": "Infrastruktur in der Nähe",
-    "military": "Militärische Anlagen"
+    "military": "Öffentlich kartierte militärische Standorte",
+    "attribution": "Quellenangabe",
+    "details": "Details",
+    "detailsFor": "Details zu {name}",
+    "nearby": "Orte in der Nähe"
   }
 }

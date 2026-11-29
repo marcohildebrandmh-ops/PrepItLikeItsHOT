@@ -1,6 +1,6 @@
 {
   "title": "Noticias y avisos",
-  "lede": "Avisos oficiales y algunas redacciones de confianza, ordenados según lo que importa en una crisis. Solo titulares, cada uno enlazado a su fuente. No se carga nada hasta que lo permita.",
+  "lede": "Avisos oficiales y algunas redacciones de confianza, ordenados según lo que importa en una crisis. Solo titulares, cada uno enlazado a su fuente. No se carga nada hasta que lo permitas.",
   "tabs": {
     "all": "Todo",
     "alerts": "Alertas y avisos",
@@ -27,39 +27,39 @@
       "country": "Mi país",
       "world": "Mundo"
     },
-    "noLocation": "Aún no hay ubicación guardada, así que se muestran noticias de su país.",
+    "noLocation": "Aún no hay ubicación guardada, así que se muestran noticias de tu país.",
     "noCountry": "Aún no hay país definido, así que se muestran noticias de todo el mundo.",
     "fixLocation": "Guardar una ubicación",
-    "fixCountry": "Elegir su país",
+    "fixCountry": "Elegir tu país",
     "langs": "Idiomas",
-    "langsHint": "Se aplica a las redacciones. Los avisos oficiales se muestran siempre, sea cual sea su idioma.",
-    "oneLang": "Mantenga al menos un idioma seleccionado."
+    "langsHint": "Se aplica a las redacciones. Los avisos oficiales se muestran siempre, sea cual sea tu idioma.",
+    "oneLang": "Mantén al menos un idioma seleccionado."
   },
   "connect": {
     "kicker": "Todavía no se ha cargado nada",
-    "title": "Elija las fuentes que quiere cargar",
-    "lede": "PREPPER no tiene servidor propio. Su navegador consulta directamente a cada proveedor, y solo después de que usted lo permita. Marque los proveedores en los que confía; el resto no se consulta.",
-    "services": "Avisos para su zona",
+    "title": "Elige las fuentes que quieres cargar",
+    "lede": "PREPPER no tiene servidor propio. Tu navegador consulta directamente a cada proveedor, y solo después de que lo permitas. Marca los proveedores en los que confías; el resto no se consulta.",
+    "services": "Avisos para tu zona",
     "feeds": "Noticias y canales oficiales",
     "allow": "Permitir la selección y cargar",
     "selectAll": "Seleccionar todo",
-    "none": "Seleccione primero al menos un proveedor.",
+    "none": "Selecciona primero al menos un proveedor.",
     "granted_one": "{count} proveedor permitido. Cargando titulares…",
     "granted_other": "{count} proveedores permitidos. Cargando titulares…",
     "revoke": "Puede retirar cada permiso cuando quiera en Ajustes > Fuentes.",
-    "moreTitle": "Más fuentes para sus filtros"
+    "moreTitle": "Más fuentes para tus filtros"
   },
   "consent": {
-    "ip": "Su dirección IP y la propia solicitud, como en cualquier sitio web. Sin ubicación ni cuenta.",
-    "ipLocation": "Su dirección IP y su ubicación guardada, redondeada a una décima de grado (unos 10 km).",
-    "viaProxy": "La solicitud pasa por el proxy CORS que usted configuró, que también puede verla."
+    "ip": "Tu dirección IP y la propia solicitud, como en cualquier sitio web. Sin ubicación ni cuenta.",
+    "ipLocation": "Tu dirección IP y tu ubicación guardada, redondeada a una décima de grado (unos 10 km).",
+    "viaProxy": "La solicitud pasa por el proxy CORS que configuraste, que también puede verla."
   },
   "status": {
     "checking": "Consultando fuentes…",
     "offline": "Sin conexión",
     "offlineCached_one": "Se muestra {count} titular guardado de {age}.",
     "offlineCached_other": "Se muestran {count} titulares guardados de {age}.",
-    "offlineEmpty": "Todavía no hay nada guardado en este dispositivo. Conéctese a internet para cargar titulares.",
+    "offlineEmpty": "Todavía no hay nada guardado en este dispositivo. Conéctate a internet para cargar titulares.",
     "never": "Aún no se ha cargado.",
     "updated_one": "Actualizado {age} · {count} titular",
     "updated_other": "Actualizado {age} · {count} titulares",
@@ -67,18 +67,18 @@
     "upToDate": "Ya está al día. Cada fuente se vuelve a consultar solo tras su intervalo mínimo."
   },
   "problems": {
-    "cors": "Estos proveedores bloquearon la solicitud de su navegador (CORS): {names}. Configure su propio proxy CORS para cargarlos.",
+    "cors": "Estos proveedores bloquearon la solicitud de tu navegador (CORS): {names}. Configura tu propio proxy CORS para cargarlos.",
     "other_one": "{count} fuente no se pudo cargar ahora: {names}. Detalles en Fuentes y estado.",
     "other_other": "{count} fuentes no se pudieron cargar ahora: {names}. Detalles en Fuentes y estado.",
-    "needsProxy_one": "{count} fuente más para sus filtros solo funciona a través de un proxy CORS.",
-    "needsProxy_other": "{count} fuentes más para sus filtros solo funcionan a través de un proxy CORS.",
+    "needsProxy_one": "{count} fuente más para tus filtros solo funciona a través de un proxy CORS.",
+    "needsProxy_other": "{count} fuentes más para tus filtros solo funcionan a través de un proxy CORS.",
     "setProxy": "Configurar un proxy CORS"
   },
   "alerts": {
-    "title": "Avisos activos cerca de usted",
+    "title": "Avisos activos cerca de ti",
     "none": "No hay avisos activos",
-    "noneHint": "Según los servicios permitidos, para su ubicación guardada.",
-    "noLocation": "Guarde una ubicación en el mapa para recibir avisos de su zona.",
+    "noneHint": "Según los servicios permitidos, para tu ubicación guardada.",
+    "noLocation": "Guarda una ubicación en el mapa para recibir avisos de tu zona.",
     "distance": "a {km}",
     "kpTitle": "Tormenta geomagnética G{g} (índice planetario Kp {kp})"
   },
@@ -91,7 +91,7 @@
   },
   "empty": {
     "title": "No hay titulares recientes en {topic}",
-    "text": "Nada de las últimas 24 horas coincide con este tema y sus filtros. Pruebe una región más amplia, más idiomas o permita más fuentes."
+    "text": "Nada de las últimas 24 horas coincide con este tema y tus filtros. Prueba una región más amplia, más idiomas o permite más fuentes."
   },
   "list": {
     "label": "Titulares: {topic}",
@@ -117,7 +117,7 @@
       "failed": "No disponible",
       "needsInput": "No utilizable aquí",
       "needsLocation": "Necesita una ubicación guardada",
-      "region": "Fuera de su región",
+      "region": "Fuera de tu región",
       "disabled": "Desactivado",
       "lang": "Idioma no seleccionado",
       "needsProxy": "Necesita un proxy CORS",
@@ -144,7 +144,7 @@
   "kind": {
     "official": "Oficial",
     "media": "Medio",
-    "custom": "Su fuente"
+    "custom": "Tu fuente"
   },
   "level": {
     "critical": "Aviso grave",
@@ -191,8 +191,8 @@
     "officialLede": "Autoridades públicas y organismos internacionales, disponibilidad comprobada el {date}.",
     "mediaTitle": "Redacciones",
     "mediaLede": "Medios públicos y redacciones consolidadas. Solo titulares y enlaces, para uso privado y no comercial según las condiciones de cada proveedor.",
-    "customTitle": "Sus propias fuentes",
-    "customLede": "Añada cualquier fuente RSS, Atom o JSON. Su navegador la consulta igual que las integradas y aparece como su fuente.",
+    "customTitle": "Tus propias fuentes",
+    "customLede": "Añade cualquier fuente RSS, Atom o JSON. Tu navegador la consulta igual que las integradas y aparece como fuente propia.",
     "noCustom": "Todavía no ha añadido fuentes.",
     "verified": {
       "ok": "Disponible",
@@ -213,7 +213,7 @@
     "testLatest": "Más reciente: {title}",
     "testFailed": "No ha funcionado",
     "testError": {
-      "invalidUrl": "Introduzca una dirección web completa que empiece por https:// o http://.",
+      "invalidUrl": "Introduce una dirección web completa que empiece por https:// o http://.",
       "consent": "No se probó porque la solicitud no se permitió.",
       "empty": "La dirección respondió, pero no se encontraron titulares."
     },
@@ -224,11 +224,42 @@
       "label": "Nombre",
       "labelPlaceholder": "p. ej. Ayuntamiento",
       "url": "Dirección de la fuente",
-      "urlHint": "Muchos sitios impiden que los navegadores lean sus fuentes. Pruebe primero; un proxy CORS en Ajustes > Claves puede ayudar.",
+      "urlHint": "Muchos sitios impiden que los navegadores lean sus fuentes. Prueba primero; un proxy CORS en Ajustes > Claves puede ayudar.",
       "kind": "Formato"
     },
     "add": "Añadir fuente",
-    "duplicate": "Esta fuente ya está en su lista.",
+    "duplicate": "Esta fuente ya está en tu lista.",
     "added": "{label} añadida."
+  },
+  "feedName": "{provider} · {kind}",
+  "feedKinds": {
+    "alerts": "alertas",
+    "events": "eventos en curso",
+    "alertsByState": "alertas activas por estado",
+    "spaceAlerts": "alertas de clima espacial",
+    "quakesSignificant": "terremotos importantes (semana)",
+    "warnings": "avisos",
+    "warningsPoint": "avisos para tu ubicación",
+    "warningsRegion": "avisos para tu distrito",
+    "updates": "últimas novedades",
+    "disasters": "desastres",
+    "reports": "informes",
+    "outbreaks": "noticias sobre brotes",
+    "newsEn": "noticias (inglés)",
+    "threats": "informes de amenazas",
+    "activations": "activaciones de cartografía rápida",
+    "flash": "ECHO Flash",
+    "press": "notas de prensa",
+    "tsunami": "mensajes de tsunami",
+    "headlinesApi": "titulares (API)",
+    "headlines": "titulares",
+    "world": "mundo",
+    "uk": "Reino Unido",
+    "science": "ciencia y medio ambiente",
+    "edition": "edición {lang}",
+    "articles": "búsqueda de artículos",
+    "alertsPoint": "alertas para tu ubicación",
+    "quakes45": "terremotos M4,5+ (día)",
+    "kpIndex": "índice K planetario"
   }
 }

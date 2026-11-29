@@ -114,7 +114,7 @@
   "checklists": {
     "kicker": "Kit officiel",
     "title": "Votre liste officielle",
-    "lede": "D'après {authority} pour {country}. Les éléments sont comparés à votre inventaire ; cochez ce que vous avez ailleurs.",
+    "lede": "D’après {authority} ({country}). Les éléments sont comparés à votre inventaire ; cochez ce que vous avez ailleurs.",
     "ledeFallback": "Aucune liste officielle n'est enregistrée pour votre pays : voici donc la base européenne de {authority}. Les éléments sont comparés à votre inventaire ; cochez ce que vous avez ailleurs.",
     "countryLabel": "Afficher la liste pour",
     "ready": "{done} sur {total} prêts",
@@ -127,8 +127,8 @@
     "openInventory": "Ouvrir l'inventaire",
     "matchHint": "La comparaison utilise les catégories et les noms : elle peut manquer des éléments ou être approximative. Vos coches sont enregistrées sur cet appareil.",
     "daysTitle": "Jours recommandés dans votre pays",
-    "daysLede": "Ce que les consignes officielles pour {country} demandent aux foyers de prévoir.",
-    "daysLedeFallback": "Aucun pays défini ou enregistré : voici la base pour {country}. Choisissez votre pays dans les réglages.",
+    "daysLede": "{country} : ce que les consignes officielles demandent aux foyers de prévoir.",
+    "daysLedeFallback": "Aucun pays défini ou enregistré : voici la base ({country}). Choisissez votre pays dans les réglages.",
     "daysLabel": "Autonomie",
     "daysValue_one": "{count} jour",
     "daysValue_other": "{count} jours",
@@ -152,7 +152,7 @@
     "intl": "Sources internationales et communes",
     "retrieved": "consulté le {date}",
     "authority": "Autorité :",
-    "warnings": "Canaux d'alerte :",
+    "warnings": "Canaux d’alerte officiels :",
     "types": {
       "official": "Officiel",
       "officialPartner": "Partenaire officiel",
@@ -234,7 +234,7 @@
       "livestock": "bétail",
       "other": "autre animal"
     },
-    "warnings": "Comment nous sommes alertés",
+    "warnings": "Canaux d’alerte officiels",
     "warningsBlank": "Choisissez votre pays dans les réglages pour afficher les canaux d'alerte officiels.",
     "radioStation": "Station de radio locale et fréquence",
     "utilities": "Couper les réseaux",
@@ -256,5 +256,32 @@
       "neighborContact": "Nous sommes en contact avec nos voisins"
     },
     "notes": "Notes"
+  },
+  "channels": {
+    "sirens": "sirènes",
+    "radio": "radio",
+    "tv": "télévision",
+    "cellBroadcast": "diffusion cellulaire",
+    "outdoorSirens": "sirènes extérieures",
+    "warningSignal": "signal d’alerte public (sirènes)",
+    "floodWarnings": "alertes aux inondations",
+    "metOffice": "alertes du Met Office",
+    "euAlert": "systèmes nationaux d’alerte (EU-Alert par diffusion cellulaire)",
+    "vma": "VMA (message important à la population)",
+    "nodvarsel": "Nødvarsel (diffusion cellulaire)",
+    "tyfoner": "sirènes (tyfoner)",
+    "nrk": "NRK P1 (radio DAB)",
+    "icaro": "radio (SRG ICARO)",
+    "alertReady": "En Alerte (télévision, radio, sans-fil)",
+    "auEmergencyAlert": "Emergency Alert (SMS ou message vocal)",
+    "eew": "alerte précoce aux séismes",
+    "municipalRadio": "radio municipale de crise",
+    "wea": "Wireless Emergency Alerts (WEA)",
+    "eas": "Emergency Alert System (EAS)",
+    "suomi112": "application 112 Suomi",
+    "alertswiss": "application Alertswiss",
+    "hazardsNearMe": "application Hazards Near Me",
+    "ukEmergencyAlerts": "Emergency Alerts (téléphone)",
+    "auWarningSystem": "Australian Warning System"
   }
 }

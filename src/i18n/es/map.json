@@ -14,7 +14,7 @@
     "compare": "La comparación de dos lugares la aporta un módulo aparte que no forma parte de esta versión.",
     "blast": "El estimador de onda expansiva lo aporta un módulo aparte que no forma parte de esta versión."
   },
-  "canvasLabel": "Mapa interactivo. Usa los botones más y menos para hacer zoom y arrastra para moverte.",
+  "canvasLabel": "Mapa interactivo. Usa los botones más y menos para hacer zoom y arrastra para moverte. Las flechas mueven el mapa; más y menos hacen zoom.",
   "consent": {
     "tilesData": "La zona del mapa que miras (coordenadas de teselas) y tu dirección IP. Sin cuenta ni historial de ubicaciones.",
     "placeholderTitle": "El mapa está apagado hasta que lo cargues",
@@ -88,7 +88,8 @@
     "showingCache": "Se muestran los últimos datos guardados.",
     "proxyHint": "Configurar un proxy CORS",
     "keysHint": "Añadir una clave",
-    "allow": "Permitir"
+    "allow": "Permitir",
+    "retryAt": "Próximo intento automático a las {time}."
   },
   "settings": {
     "radiusTitle": "Radio de búsqueda",
@@ -142,5 +143,7 @@
     "proxyLink": "Ajustes > Claves",
     "overpassTitle": "Consultas a OpenStreetMap",
     "overpassLede": "Qué servidor Overpass se usa para las capas de infraestructura e instalaciones militares."
-  }
+  },
+  "zoomIn": "Acercar",
+  "zoomOut": "Alejar"
 }

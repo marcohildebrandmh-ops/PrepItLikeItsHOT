@@ -7,7 +7,8 @@ P.define('boot:infra', (use) => ({
     const router = use('router');
     const t = (k, p) => use('i18n').t(k, p);
     const { fmtDistance, fmtAge, compassLabel } = use('util');
-    const listHref = () => router.href('map', 'layers');
+    // Deep links into the Layers tab: the military list has its own section with an inline load button.
+    const listHref = (id) => router.href('map', 'layers', id === 'military' ? 'military' : 'infra');
 
     search.provider({
       id: 'infra',
@@ -20,7 +21,7 @@ P.define('boot:infra', (use) => ({
           const title = t(`infra.search.titles.${id}`);
           if (!search.matches(q, title, t(`infra.search.keywords.${id}`))) continue;
           const n = infra.nearest(id);
-          const icon = id === 'military' ? 'shield' : infra.kind(id).icon;
+          const icon = id === 'military' ? 'flag' : infra.kind(id).icon;
           if (n) {
             out.push({
               title: `${title}: ${n.name || t('infra.unnamed')}`,
@@ -32,12 +33,12 @@ P.define('boot:infra', (use) => ({
                   router.go('#/map/map');
                   P.use('map').focus(n.lat, n.lon, 15);
                 } else {
-                  router.go(listHref());
+                  router.go(listHref(id));
                 }
               },
             });
           } else {
-            out.push({ title, sub: t('infra.search.notLoaded'), icon, score: search.rank(q, title), go: listHref() });
+            out.push({ title, sub: t('infra.search.notLoaded'), icon, score: search.rank(q, title), go: listHref(id) });
           }
         }
         return out;

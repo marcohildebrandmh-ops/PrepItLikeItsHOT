@@ -65,7 +65,13 @@ P.define('news.parse', (use) => {
     return null;
   }
 
-  function parseXml(text, base) {
+  const CAP_LEVEL = { extreme: 'critical', severe: 'warning', moderate: 'watch', minor: 'watch' };
+
+  /*
+    parseXml(text, base, { cap }) - with cap (MeteoAlarm Atom and other CAP-in-Atom feeds) the
+    entry's cap:severity and cap:expires become the level and end time; expired entries are dropped.
+  */
+  function parseXml(text, base, { cap = false } = {}) {
     const doc = new DOMParser().parseFromString(String(text || ''), 'text/xml');
     if (doc.getElementsByTagName('parsererror').length || !doc.documentElement) throw new Error('parse');
     const root = doc.documentElement.localName;
@@ -77,11 +83,20 @@ P.define('news.parse', (use) => {
       atom = true;
     }
     const out = [];
-    for (const n of nodes.slice(0, MAX_ITEMS)) {
+    for (const n of cap ? nodes : nodes.slice(0, MAX_ITEMS)) {
+      if (out.length >= MAX_ITEMS) break;
       const title = cleanTitle(childText(n, 'title'));
       if (!title) continue;
       const link = cleanLink(atom ? atomLink(n) : (childText(n, 'link') || atomLink(n) || childText(n, 'guid')), base);
       const at = toISO(childText(n, 'pubDate', 'date', 'updated', 'published', 'issued'));
+      if (cap) {
+        const until = childText(n, 'expires').trim();
+        const untilMs = until ? Date.parse(until) : NaN;
+        if (Number.isFinite(untilMs) && untilMs < Date.now()) continue;
+        const level = CAP_LEVEL[childText(n, 'severity').trim().toLowerCase()] || null;
+        out.push({ title, link, at, until: Number.isFinite(untilMs) ? new Date(untilMs).toISOString() : null, level, geo: null });
+        continue;
+      }
       out.push({ title, link, at, geo: geoOf(n) });
     }
     return out;

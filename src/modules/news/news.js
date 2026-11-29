@@ -30,6 +30,18 @@ P.define('news', (use) => {
   const MIN_INTERVAL = { gdacs: 10, who: 30, reliefweb: 15, cems: 30, brightsky: 10, tagesschau: 5, swpc: 5, usgs: 2, nws: 5, ecdc: 30 };
   const DEFAULT_OFF = new Set(['gdacs_rss', 'who_news_rss', 'tagesschau_api', 'radiofrance_franceinter', 'nws_atom', 'nina_dashboard']);
   const POINT_FEEDS = new Set(['brightsky_dwd_alerts']);
+  const CAP_FEEDS = new Set(['meteoalarm_atom']);
+  // Feed names are shown as "<provider> · <localized kind>"; the provider part is a proper name.
+  const FEED_KIND = {
+    gdacs_rss: 'alerts', gdacs_json: 'events', nws_atom: 'alertsByState', swpc_alerts: 'spaceAlerts', usgs_significant_atom: 'quakesSignificant',
+    meteoalarm_atom: 'warnings', metoffice_uk_warnings: 'warnings', brightsky_dwd_alerts: 'warningsPoint', nina_mowas: 'warnings', nina_dashboard: 'warningsRegion',
+    reliefweb_updates_rss: 'updates', reliefweb_disasters_rss: 'disasters', reliefweb_api_v2: 'reports', who_don: 'outbreaks', who_news_rss: 'newsEn',
+    ecdc_threats_rss: 'threats', cems_rapid_mapping: 'activations', echo_flash: 'flash', fema_news: 'press', tsunami_ptwc: 'tsunami',
+    tagesschau_api: 'headlinesApi', tagesschau_rss: 'headlines', bbc_world: 'world', bbc_uk: 'uk', bbc_science: 'science',
+    franceinfo_titres: 'headlines', franceinfo_monde: 'world', radiofrance_franceinter: 'headlines', rtve_noticias: 'headlines',
+    npr_news: 'headlines', npr_world: 'world', dw_en: 'edition', dw_de: 'edition', dw_es: 'edition', dw_fr: 'edition', gdelt_doc: 'articles',
+    alert_nws: 'alertsPoint', alert_usgs: 'quakes45', alert_swpc_kp: 'kpIndex',
+  };
   const METEOALARM = { FR: 'france', DE: 'germany', ES: 'spain', IT: 'italy', AT: 'austria', CH: 'switzerland', NL: 'netherlands', BE: 'belgium', PL: 'poland' };
   const EU = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
   const DAY = 86400000;
@@ -65,12 +77,19 @@ P.define('news', (use) => {
 
   const normTitle = (s) => cls().normalize(s).trim();
 
+  function feedName(id, provider, lang, fallback) {
+    const kind = FEED_KIND[id];
+    const short = SHORT[provider];
+    if (!kind || !short || !i18n.has(`news.feedKinds.${kind}`)) return fallback;
+    return t('news.feedName', { provider: short, kind: t(`news.feedKinds.${kind}`, { lang: String(lang || '').toUpperCase() }) });
+  }
+
   function builtins() {
     const feeds = use('data').get('feeds')?.feeds || [];
     return feeds.map((f) => {
       const provider = providerOf(f.id);
       return {
-        id: f.id, name: f.name, provider, label: SHORT[provider] || f.name, url: f.url, kind: f.kind, type: f.type === 'official' ? 'official' : 'media',
+        id: f.id, name: feedName(f.id, provider, f.lang, f.name), provider, label: SHORT[provider] || f.name, url: f.url, kind: f.kind, type: f.type === 'official' ? 'official' : 'media',
         topics: f.topics || [], countries: f.countries || ['WORLD'], lang: f.lang, verified: f.status, termsUrl: f.termsUrl, terms: f.terms,
         attribution: f.attribution, builtin: true, point: POINT_FEEDS.has(f.id),
       };
@@ -82,9 +101,9 @@ P.define('news', (use) => {
     const usgs = apiDef('usgs_summary');
     const kp = apiDef('swpc_kp');
     return [
-      nws && { id: 'alert_nws', provider: 'nws', name: nws.name, label: SHORT.nws, url: nws.urlTemplate, kind: 'json', type: 'official', countries: ['US'], point: true, service: true, termsUrl: nws.termsUrl, attribution: nws.attribution, verified: nws.status, topics: ['alerts', 'weather'] },
-      usgs && { id: 'alert_usgs', provider: 'usgs', name: usgs.name, label: SHORT.usgs, url: usgs.urlTemplate.replace(/\{[^}]*\}_\{[^}]*\}/, '4.5_day'), kind: 'json', type: 'official', countries: ['WORLD'], needsLocation: true, service: true, termsUrl: usgs.termsUrl, attribution: usgs.attribution, verified: usgs.status, topics: ['alerts', 'weather'] },
-      kp && { id: 'alert_swpc_kp', provider: 'swpc', name: kp.name, label: SHORT.swpc, url: kp.urlTemplate, kind: 'json', type: 'official', countries: ['WORLD'], service: true, termsUrl: kp.termsUrl, attribution: kp.attribution, verified: kp.status, topics: ['space'] },
+      nws && { id: 'alert_nws', provider: 'nws', name: feedName('alert_nws', 'nws', 'en', nws.name), label: SHORT.nws, url: nws.urlTemplate, kind: 'json', type: 'official', countries: ['US'], point: true, service: true, termsUrl: nws.termsUrl, attribution: nws.attribution, verified: nws.status, topics: ['alerts', 'weather'] },
+      usgs && { id: 'alert_usgs', provider: 'usgs', name: feedName('alert_usgs', 'usgs', 'en', usgs.name), label: SHORT.usgs, url: usgs.urlTemplate.replace(/\{[^}]*\}_\{[^}]*\}/, '4.5_day'), kind: 'json', type: 'official', countries: ['WORLD'], needsLocation: true, service: true, termsUrl: usgs.termsUrl, attribution: usgs.attribution, verified: usgs.status, topics: ['alerts', 'weather'] },
+      kp && { id: 'alert_swpc_kp', provider: 'swpc', name: feedName('alert_swpc_kp', 'swpc', 'en', kp.name), label: SHORT.swpc, url: kp.urlTemplate, kind: 'json', type: 'official', countries: ['WORLD'], service: true, termsUrl: kp.termsUrl, attribution: kp.attribution, verified: kp.status, topics: ['space'] },
     ].filter(Boolean);
   }
 
@@ -237,7 +256,7 @@ P.define('news', (use) => {
     try {
       let payload;
       if (src.service) payload = serviceParse(src, res.data);
-      else payload = xml ? parse().parseXml(res.data, url) : parse().parseJson(src.id, res.data, { lang: c.lang, base: url });
+      else payload = xml ? parse().parseXml(res.data, url, { cap: CAP_FEEDS.has(src.id) }) : parse().parseJson(src.id, res.data, { lang: c.lang, base: url });
       const entry = await store.cache.set(`news:feed:${src.id}`, payload);
       decorated.delete(src.id);
       setStatus(src.id, { error: null, status: null, lastOk: Date.parse(entry.fetchedAt), count: Array.isArray(payload) ? payload.length : (payload ? 1 : 0), backoffUntil: null });

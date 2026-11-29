@@ -290,21 +290,28 @@ button.infra-row:focus-visible { outline: 2px solid var(--accent); outline-offse
 .infra-pop-sub,
 .infra-pop-dist { font-size: var(--fs-sm); color: var(--ink-2); }
 
-.infra-map-note {
-  max-width: 17rem;
-  padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r-1);
-  background: rgba(255, 255, 255, .94);
-  font: 12px/1.4 var(--font-sans);
-  color: var(--ink-2);
+.infra-map-note { display: grid; justify-items: end; gap: var(--s-1); max-width: min(17rem, calc(100vw - 48px)); font: 12px/1.4 var(--font-sans); }
+
+.infra-map-note-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(255, 255, 255, .96);
+  font: 600 12px/1 var(--font-sans); color: var(--ink); cursor: pointer; box-shadow: var(--shadow-1);
 }
 
-.infra-map-note p + p { margin-top: var(--s-1); }
+.infra-map-note-btn .icon { color: var(--accent-text); }
+
+.infra-map-note-btn[aria-expanded="true"] { border-color: var(--ink); }
+
+.infra-map-note-panel {
+  max-height: 40vh; overflow: auto; padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line); border-radius: var(--r-1); background: rgba(255, 255, 255, .97); color: var(--ink-2);
+}
+
+.infra-map-note-panel[hidden] { display: none; }
+
+.infra-map-note-panel p + p { margin-top: var(--s-1); }
 
 .infra-map-note-strong { color: var(--ink); font-weight: 600; }
-
-.infra-map-note-strong .icon { vertical-align: -2px; color: var(--warning); }
 
 @media (max-width: 767.98px) {
   .infra-controls { align-items: stretch; }
@@ -313,5 +320,6 @@ button.infra-row:focus-visible { outline: 2px solid var(--accent); outline-offse
   .infra-seg-btn { flex: 1 1 0; min-width: 0; }
   .infra-row { gap: var(--s-2); }
   .infra-row-sub { white-space: normal; }
-  .infra-map-note { max-width: 14rem; }
 }
+
+#infra-mil-load { max-width: 100%; white-space: normal; text-align: left; }

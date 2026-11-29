@@ -119,10 +119,10 @@
       "testedAt": "2026-11-29T05:36:34Z"
     },
     {
-      "id": "meteoalarm_rss_fr",
-      "name": "MeteoAlarm warnings RSS (per country, e.g. France)",
-      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-rss-{country}",
-      "kind": "rss",
+      "id": "meteoalarm_atom",
+      "name": "MeteoAlarm warnings Atom (per country)",
+      "url": "https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-{country}",
+      "kind": "atom",
       "type": "official",
       "topics": [
         "alerts",
@@ -146,9 +146,8 @@
       "terms": "Warnings of national met services aggregated by EUMETNET; redistribution per MeteoAlarm terms, attribute MeteoAlarm + NMS.",
       "termsUrl": "https://meteoalarm.org/en/live/page/terms-and-conditions",
       "attribution": "Source: MeteoAlarm (EUMETNET)",
-      "fields": "channel/item: title, link, pubDate (RFC 822), description. Atom variant meteoalarm-legacy-atom-{country} (ES tested 200) adds cap:* fields.",
-      "testId": "meteoalarm_rss_fr",
-      "testedAt": "2026-11-29T05:36:35Z"
+      "fields": "feed/entry: title, link, updated, cap:event, cap:areaDesc, cap:severity, cap:onset, cap:expires. The legacy RSS variant meteoalarm-legacy-rss-{country} is deprecated (empty channel saying 'This RSS feed has been deprecated. Please use the Atom feed instead').",
+      "testId": "meteoalarm_atom"
     },
     {
       "id": "metoffice_uk_warnings",

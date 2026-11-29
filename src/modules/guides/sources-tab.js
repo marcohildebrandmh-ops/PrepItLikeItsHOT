@@ -24,7 +24,7 @@ P.define('guides:sources', (use) => {
     return [
       c.authority?.name ? h('p', { class: 'g-authority' }, h('span', { class: 'g-authority-label' }, t('guides.sources.authority')), ' ',
         c.authority.url ? ui.externalLink(c.authority.url, c.authority.name) : c.authority.name) : null,
-      c.warningChannels?.length ? h('p', { class: 'g-authority' }, h('span', { class: 'g-authority-label' }, t('guides.sources.warnings')), ' ', c.warningChannels.join(', ')) : null,
+      c.warningChannels?.length ? h('p', { class: 'g-authority' }, h('span', { class: 'g-authority-label' }, t('guides.sources.warnings')), ' ', lib().channelList(c.warningChannels)) : null,
       h('ul', { class: 'g-source-rows' }, sources.map(([id, s]) => h('li', { class: 'g-source-row' },
         h('span', { class: 'g-source-id mono' }, id),
         h('span', { class: 'g-source-main' },

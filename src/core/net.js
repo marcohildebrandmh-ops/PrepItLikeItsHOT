@@ -42,7 +42,7 @@ P.define('net', (use) => {
         referrerPolicy: opts.referrerPolicy || 'no-referrer',
         cache: opts.cache || 'default',
       });
-      if (res.status === 429) return { error: makeError('ratelimit', { status: 429 }) };
+      if (res.status === 429) return { error: makeError('ratelimit', { status: 429, retryAfter: Number(res.headers.get('retry-after')) || null }) };
       if (!res.ok) return { error: makeError('http', { status: res.status }) };
       const text = await res.text();
       try {

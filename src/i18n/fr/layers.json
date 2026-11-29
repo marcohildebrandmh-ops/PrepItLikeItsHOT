@@ -36,9 +36,10 @@
   "errors": {
     "needsProxy": "Ce fournisseur n'autorise pas les requêtes directes depuis le navigateur. Définissez votre propre proxy CORS dans Réglages > Clés pour utiliser cette couche.",
     "needsKey": "Cette couche nécessite votre propre {key}. Ajoutez-la dans Réglages > Clés ; elle n'est enregistrée que sur cet appareil.",
-    "region": "Cette source ne couvre que {regions}. Votre position enregistrée ou votre pays se trouve ailleurs.",
+    "region": "Cette source ne couvre que : {regions}. Votre position enregistrée ou votre pays se trouve ailleurs.",
     "nolocation": "Enregistrez d'abord votre position (recherche, votre position ou toucher la carte), ou chargez la carte pour utiliser son centre.",
-    "nocountry": "Définissez votre pays dans Réglages > Général, ou enregistrez une position, pour choisir le bon flux national."
+    "nocountry": "Définissez votre pays dans Réglages > Général, ou enregistrez une position, pour choisir le bon flux national.",
+    "keyRejected": "Le fournisseur a refusé votre clé d’API. Vérifiez-la dans Réglages > Clés."
   },
   "consent": {
     "coords": "Votre position enregistrée ou le centre de la carte (latitude et longitude, arrondies à environ 1 km) et votre adresse IP.",
@@ -295,7 +296,8 @@
     "status_one": "{count} observation enregistrée",
     "status_other": "{count} observations enregistrées",
     "license": "Licence : {license}",
-    "allRights": "Tous droits réservés par l'observateur"
+    "allRights": "Tous droits réservés par l'observateur",
+    "credit": "© {creator} · {license}"
   },
   "gbif": {
     "name": "Données d'espèces (GBIF)",
@@ -314,7 +316,7 @@
     "geomagnetic": "Tempêtes géomagnétiques",
     "radio": "Coupures radio",
     "radiation": "Rayonnement solaire",
-    "forecastDay": "{day} : géomagnétique {g}, risque de coupure radio {r} %, risque de tempête de rayonnement {s} %"
+    "forecastDay": "{day} : géomagnétique {g} ; prévision NOAA : coupure radio {r} %, tempête de rayonnement {s} %"
   },
   "space": {
     "unknown": "Pas de valeur actuelle.",
@@ -348,7 +350,7 @@
   "aurora": {
     "name": "Ovale auroral (NOAA OVATION)",
     "note": "Prévision à court terme des zones où une aurore pourrait être visible, environ 30 à 90 minutes à l'avance. Plus la teinte est foncée, plus la probabilité est élevée. Affichage simplifié sur une grille de 2 degrés.",
-    "status": "Probabilité à votre position : {p} %",
+    "status": "Prévision d’aurore NOAA à votre position : {p} %",
     "statusNoLoc": "Prévision pour {time}",
     "summary": "Prévision valable pour {time}."
   },
@@ -396,6 +398,10 @@
     "termsLink": "Conditions d'utilisation",
     "license": "Licence",
     "infra": "Infrastructures à proximité",
-    "military": "Sites militaires"
+    "military": "Sites militaires cartographiés publiquement",
+    "attribution": "Attribution",
+    "details": "Détails",
+    "detailsFor": "Détails : {name}",
+    "nearby": "Lieux à proximité"
   }
 }

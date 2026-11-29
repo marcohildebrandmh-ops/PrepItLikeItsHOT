@@ -213,7 +213,7 @@ P.define('boot:ticker', (use) => {
     const close = ctl('x', t('news.ticker.close'), closeTicker, 'ticker-close');
     const empty = !list.length;
     root = h('section', { class: 'ticker', 'aria-label': t('news.ticker.label'), dataset: { mode: motion ? 'motion' : 'static', paused: 'false' } },
-      h('a', { class: 'ticker-label', href: '#/news/all' }, ui.icon('newspaper', { size: 16 }), h('span', null, t('news.ticker.title'))),
+      h('a', { class: 'ticker-label', href: '#/news/all', 'aria-label': t('news.ticker.title') }, ui.icon('newspaper', { size: 16 }), h('span', null, t('news.ticker.title'))),
       empty
         ? h('p', { class: 'ticker-empty' }, t('news.ticker.empty'), ' ', h('a', { class: 'link', href: '#/news/all' }, t('news.ticker.open')))
         : refs.view,

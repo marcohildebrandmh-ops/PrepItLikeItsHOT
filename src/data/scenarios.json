@@ -247,7 +247,7 @@
     },
     {
       "id": "flood",
-      "icon": "waves",
+      "icon": "cloud-rain",
       "hazardGroup": "weather",
       "sources": [
         "au3",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "nuclear_detonation",
-      "icon": "radiation",
+      "icon": "bomb",
       "hazardGroup": "hazmat",
       "sources": [
         "us5",

@@ -323,12 +323,13 @@ P.define('layer:firms', (use) => {
     id: 'firms', order: 52, group: 'hazard', icon: 'flame-kindling',
     labelKey: 'layers.firms.name', noteKey: 'layers.firms.note',
     provider: kit.provider('firms_area', { url: 'https://firms.modaps.eosdis.nasa.gov/' }),
-    sendsCoords: true, needsKey: 'firmsKey', ttlMin: 60, radiusKm: 150,
-    fetch(ctx) {
+    // FIRMS sends no CORS header (apis.json cors: "no"), so the layer needs the user's proxy as well as a key.
+    sendsCoords: true, needsKey: 'firmsKey', needsProxy: kit.api('firms_area')?.cors !== 'yes', ttlMin: 60, radiusKm: 150,
+    async fetch(ctx) {
       const key = use('store').keys.get('firmsKey');
       const b = ctx.bbox;
       const url = tpl.replace('{key}', encodeURIComponent(key || '')).replace('{west}', b.minLon).replace('{south}', b.minLat).replace('{east}', b.maxLon).replace('{north}', b.maxLat);
-      return kit.load('firms', { url, text: true, timeout: 25000 }, (text) => {
+      const res = await kit.load('firms', { url, text: true, proxy: this.needsProxy, timeout: 25000 }, (text) => {
         if (!/latitude/i.test(String(text).split('\n')[0] || '')) throw new Error('csv');
         return {
           items: kit.csv(text).slice(0, 600).map((r, i) => ({
@@ -337,6 +338,11 @@ P.define('layer:firms', (use) => {
           })).filter((r) => r.lat != null && r.lon != null),
         };
       }, { ctx });
+      // FIRMS answers 400 (invalid MAP_KEY), 401 or 403 when it rejects the key.
+      if (!res.ok && res.error?.kind === 'http' && [400, 401, 403].includes(res.error.status)) {
+        return { ...res, error: { ...res.error, kind: 'keyRejected', message: t('layers.errors.keyRejected') } };
+      }
+      return res;
     },
     status(d) {
       const n = (d.items || []).length;

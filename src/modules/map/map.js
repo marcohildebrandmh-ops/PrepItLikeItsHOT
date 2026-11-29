@@ -53,7 +53,9 @@ P.define('map', (use) => {
       markerZoomAnimation: motion,
       worldCopyJump: true,
       minZoom: 2,
+      zoomControl: false,
     });
+    L.control.zoom({ zoomInTitle: t('map.zoomIn'), zoomOutTitle: t('map.zoomOut') }).addTo(map);
     map.attributionControl.setPrefix(LEAFLET_PREFIX);
     L.tileLayer(TILE_URL, {
       maxZoom: 19,
@@ -69,6 +71,9 @@ P.define('map', (use) => {
     return window.L.divIcon({ className: `loc-pin loc-pin-${kind}`, iconSize: [22, 22], iconAnchor: [11, 11] });
   }
 
+  // Leaflet writes string tooltips as HTML, so labels (Nominatim names, imported data) go in as text nodes.
+  const tipNode = (text) => util.h('span', { class: 'loc-tip' }, String(text ?? ''));
+
   function drawLocations() {
     if (!main) return;
     const L = window.L;
@@ -81,11 +86,11 @@ P.define('map', (use) => {
     }
     if (saved) {
       main.markers.saved = L.marker([saved.lat, saved.lon], { icon: locIcon('saved'), keyboard: false, zIndexOffset: 1000, title: t('map.location.savedMarker') })
-        .bindTooltip(saved.label || t('map.location.savedMarker'), { direction: 'top', offset: [0, -10] }).addTo(main.map);
+        .bindTooltip(tipNode(saved.label || t('map.location.savedMarker')), { direction: 'top', offset: [0, -10] }).addTo(main.map);
     }
     if (compare) {
       main.markers.compare = L.marker([compare.lat, compare.lon], { icon: locIcon('compare'), keyboard: false, zIndexOffset: 900, title: t('map.location.compareMarker') })
-        .bindTooltip(compare.label || t('map.location.compareMarker'), { direction: 'top', offset: [0, -10] }).addTo(main.map);
+        .bindTooltip(tipNode(compare.label || t('map.location.compareMarker')), { direction: 'top', offset: [0, -10] }).addTo(main.map);
     }
   }
 

@@ -11,7 +11,7 @@ P.define('blast', () => {
 
   const SOURCES = [
     { id: 'gd', title: 'Glasstone & Dolan (eds.), The Effects of Nuclear Weapons, 3rd ed., US DoD / ERDA, 1977 (OSTI 6852629)', url: 'https://www.osti.gov/biblio/6852629' },
-    { id: 'gd2', title: 'Glasstone & Dolan 1977, ch. 2, §2.127 (fireball radius) – fourmilab mirror', url: 'https://www.fourmilab.ch/etexts/www/effects/eonw_2.pdf' },
+    { id: 'gd2', title: 'Glasstone & Dolan 1977, ch. 2, §2.03 (fireball size) and §2.127 (breakaway radius) – fourmilab mirror', url: 'https://www.fourmilab.ch/etexts/www/effects/eonw_2.pdf' },
     { id: 'gd3', title: 'Glasstone & Dolan 1977, ch. 3, §3.73 and Figs. 3.73b/c (1 kt overpressure curves, cube-root scaling)', url: 'https://www.fourmilab.ch/etexts/www/effects/eonw_3.pdf' },
     { id: 'gd7', title: 'Glasstone & Dolan 1977, ch. 7, §7.88 and §7.101 (thermal partition, surface bursts)', url: 'https://www.fourmilab.ch/etexts/www/effects/eonw_7.pdf' },
     { id: 'gd9', title: 'Glasstone & Dolan 1977, ch. 9, §9.93–9.97 and Table 9.93 (idealized fallout contours)', url: 'https://www.fourmilab.ch/etexts/www/effects/eonw_9.pdf' },
@@ -22,14 +22,14 @@ P.define('blast', () => {
   // of burst for each effect; "surface" = contact surface burst (height of burst 0).
   const REF_1KT = {
     airburst: {
-      fireball: { km: 220 * KM_PER_FT, exp: 0.4, src: 'gd2', note: 'R_max ≈ 2 × R_breakaway = 2 × 110 W^0.4 ft (G&D §2.127.1)' },
+      fireball: { km: 220 * KM_PER_FT, exp: 0.4, src: 'gd2', note: 'Assumption: R_max ≈ 2 × R_breakaway = 2 × 110 W^0.4 ft (breakaway radius from G&D §2.127; the factor 2 is not from G&D)', assumption: true },
       psi20: { km: 0.28, exp: 1 / 3, src: 'nwfaq', note: '20 psi: constant 0.28 km (NWFAQ 5.6.2); G&D Fig. 3.73b peak ≈ 0.29 km' },
       psi5: { km: 0.71, exp: 1 / 3, src: 'nwfaq', note: '5 psi: constant 0.71 km (NWFAQ 5.6.2); G&D Fig. 3.73c peak ≈ 0.70 km' },
       psi1: { km: 2.2, exp: 1 / 3, src: 'nwfaq', note: '1 psi: constant 2.2 km (NWFAQ 5.6.2); G&D Fig. 3.73c peak ≈ 2.13 km' },
       thermal3: { km: 0.67, exp: 0.41, src: 'nwfaq', note: '3rd-degree burns: r = 0.67 Y^0.41 km, clear air (NWFAQ 5.6.1.1)' },
     },
     surface: {
-      fireball: { km: 290 * KM_PER_FT, exp: 0.4, src: 'gd2', note: 'R_max ≈ 2 × 145 W^0.4 ft for a contact surface burst (G&D §2.127.2)' },
+      fireball: { km: 290 * KM_PER_FT, exp: 0.4, src: 'gd2', note: 'Assumption: R_max ≈ 2 × 145 W^0.4 ft for a contact surface burst (breakaway radius from G&D §2.127; the factor 2 is not from G&D)', assumption: true },
       psi20: { km: 710 * KM_PER_FT, exp: 1 / 3, src: 'gd3', note: '20 psi at height of burst 0: ≈ 710 ft, read from G&D Fig. 3.73b' },
       psi5: { km: 1480 * KM_PER_FT, exp: 1 / 3, src: 'gd3', note: '5 psi at height of burst 0: ≈ 1,480 ft, interpolated between the 4 and 6 psi curves of G&D Fig. 3.73c' },
       psi1: { km: 3780 * KM_PER_FT, exp: 1 / 3, src: 'gd3', note: '1 psi at height of burst 0: ≈ 3,780 ft, read from G&D Fig. 3.73c' },

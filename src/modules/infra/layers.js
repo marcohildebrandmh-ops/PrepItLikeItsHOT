@@ -67,7 +67,7 @@ P.define('layer:infra', (use) => {
     sendsCoords: true,
     ttlMin: 1440,
     fetch(ctx = {}) {
-      return infra().fetchAmenities({ lat: ctx.lat, lon: ctx.lon, interactive: ctx.interactive !== false });
+      return infra().fetchAmenities({ lat: ctx.lat, lon: ctx.lon, interactive: ctx.interactive !== false, force: !!ctx.force });
     },
     render(L, map, data) {
       const d = unwrap(data);
@@ -92,10 +92,11 @@ P.define('layer:infra', (use) => {
     summary(data) {
       const d = unwrap(data);
       const { capped } = capByKind(use, d?.items, infra().savedLocation() || d?.center);
-      if (!capped.length) return null;
-      const { fmtNumber } = use('util');
-      return capped.map((c) => use('util').h('p', { class: 'meta-line' },
+      const { fmtNumber, h } = use('util');
+      const out = capped.map((c) => h('p', { class: 'meta-line' },
         t('infra.layer.capped', { kind: t(`infra.kinds.${c.k}`), shown: fmtNumber(c.shown), total: fmtNumber(c.total) })));
+      for (const f of d?.failed || []) out.push(h('p', { class: 'meta-line' }, t(`infra.partial.${f.part}`, { error: f.message || '' })));
+      return out.length ? out : null;
     },
     list(data, from) {
       const d = unwrap(data);
@@ -108,6 +109,7 @@ P.define('layer:infra', (use) => {
     status(data) {
       const d = unwrap(data);
       if (!d) return { level: 'unknown', labelKey: 'infra.status.noData', params: {} };
+      if (d.failed?.length || d.missing?.length) return { level: 'watch', labelKey: 'infra.status.partial', params: { count: d.items.length } };
       return { level: 'ok', labelKey: 'infra.status.count', params: { count: d.items.length } };
     },
   };
@@ -119,12 +121,26 @@ P.define('layer:military', (use) => {
   const { h } = use('util');
   const store = () => use('store');
 
+  // A compact button on the map; the full notes open on demand and stay visible in the list view.
   function noteControl(L) {
-    const ctl = L.control({ position: 'bottomleft' });
+    const ctl = L.control({ position: 'bottomright' });
     ctl.onAdd = () => {
-      const el = h('div', { class: 'infra-map-note', role: 'note' },
-        h('p', { class: 'infra-map-note-strong' }, use('ui').icon('triangle-alert', { size: 14 }), ' ', t('infra.notes.notShelter')),
+      const ui = use('ui');
+      const panelId = `infra-map-note-${Math.random().toString(36).slice(2, 8)}`;
+      const panel = h('div', { class: 'infra-map-note-panel', id: panelId, hidden: true },
+        h('p', { class: 'infra-map-note-strong' }, t('infra.notes.notShelter')),
         h('p', null, t('infra.notes.incomplete')));
+      const btn = h('button', {
+        type: 'button', class: 'infra-map-note-btn', 'aria-expanded': 'false', 'aria-controls': panelId,
+        on: {
+          click: () => {
+            const open = panel.hidden;
+            panel.hidden = !open;
+            btn.setAttribute('aria-expanded', String(open));
+          },
+        },
+      }, ui.icon('info', { size: 16 }), h('span', null, t('infra.notes.about')));
+      const el = h('div', { class: 'infra-map-note' }, panel, btn);
       L.DomEvent.disableClickPropagation(el);
       L.DomEvent.disableScrollPropagation(el);
       return el;
@@ -139,16 +155,17 @@ P.define('layer:military', (use) => {
     for (const s of d?.extras?.custom || []) out.push({ ...s, src: 'custom' });
     for (const s of d?.extras?.wikidata || []) out.push({ ...s, src: 'wikidata' });
     if (!from) return out;
-    return out.map((s) => infra().withGeo(s, from, null)).filter((s) => s.src === 'osm' || s.km <= R).sort((a, b) => a.km - b.km);
+    return out.map((s) => infra().withGeo(s, from, null)).filter((s) => s.km <= R + 1).sort((a, b) => a.km - b.km);
   }
 
   const typeLabel = (s) => t(`infra.military.types.${s.ty || 'area'}`);
+  const siteIcon = (s) => (s.src === 'wikidata' ? 'book-open' : s.src === 'custom' ? 'map-pin' : s.ty === 'airfield' ? 'plane' : 'flag');
 
   return {
     id: 'military',
     order: 70,
     group: 'military',
-    icon: 'shield',
+    icon: 'flag',
     labelKey: 'infra.layer.military.label',
     noteKey: 'infra.layer.military.note',
     provider: PROVIDER,
@@ -156,7 +173,7 @@ P.define('layer:military', (use) => {
     ttlMin: 1440,
     async fetch(ctx = {}) {
       const interactive = ctx.interactive !== false;
-      const res = await infra().fetchMilitary({ lat: ctx.lat, lon: ctx.lon, interactive });
+      const res = await infra().fetchMilitary({ lat: ctx.lat, lon: ctx.lon, interactive, force: !!ctx.force });
       const extras = { wikidata: null, custom: [] };
       if (store().get().layers?.militaryWikidata) {
         const wd = infra().wikidataCached();
@@ -177,7 +194,7 @@ P.define('layer:military', (use) => {
           layer.bindPopup(() => popup(use, s, from, t('infra.wikidata.label')));
         } else {
           layer = L.marker([s.la, s.lo], {
-            icon: pin(use, L, s.src === 'custom' ? 'flag' : 'shield', s.src === 'custom' ? 'infra-pin-custom' : 'infra-pin-military'),
+            icon: pin(use, L, siteIcon(s), s.src === 'custom' ? 'infra-pin-custom' : 'infra-pin-military'),
             title: label, alt: label, keyboard: true, riseOnHover: true,
           });
           layer.bindPopup(() => popup(use, s, from, s.src === 'custom' ? t('infra.military.customSource', { source: s.srcLabel || '' }) : typeLabel(s)));
@@ -197,7 +214,7 @@ P.define('layer:military', (use) => {
       return rowsFrom(d, p).map((s) => ({
         title: s.n || t('infra.unnamed'),
         sub: s.src === 'wikidata' ? t('infra.wikidata.label') : s.src === 'custom' ? t('infra.military.customSource', { source: s.srcLabel || '' }) : [typeLabel(s), s.op ? t('infra.operator', { operator: s.op }) : null].filter(Boolean).join(' · '),
-        km: s.km, bearing: s.bearingDeg, lat: s.la, lon: s.lo, icon: s.src === 'wikidata' ? 'book-open' : s.src === 'custom' ? 'flag' : 'shield', source: s.src,
+        km: s.km, bearing: s.bearingDeg, lat: s.la, lon: s.lo, icon: siteIcon(s), source: s.src,
       }));
     },
     status(data) {

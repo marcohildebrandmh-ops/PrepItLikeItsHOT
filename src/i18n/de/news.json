@@ -1,6 +1,6 @@
 {
   "title": "Nachrichten und Warnungen",
-  "lede": "Amtliche Warnungen und einige verlässliche Redaktionen, sortiert nach dem, was in einer Krise zählt. Nur Schlagzeilen, jeweils mit Link zur Quelle. Geladen wird erst, wenn Sie es erlauben.",
+  "lede": "Amtliche Warnungen und einige verlässliche Redaktionen, sortiert nach dem, was in einer Krise zählt. Nur Schlagzeilen, jeweils mit Link zur Quelle. Geladen wird erst, wenn du es erlaubst.",
   "tabs": {
     "all": "Alle",
     "alerts": "Warnungen",
@@ -27,7 +27,7 @@
       "country": "Mein Land",
       "world": "Welt"
     },
-    "noLocation": "Noch kein Standort gespeichert, daher werden Nachrichten für Ihr Land gezeigt.",
+    "noLocation": "Noch kein Standort gespeichert, daher werden Nachrichten für dein Land gezeigt.",
     "noCountry": "Noch kein Land festgelegt, daher werden weltweite Nachrichten gezeigt.",
     "fixLocation": "Standort speichern",
     "fixCountry": "Land festlegen",
@@ -37,48 +37,48 @@
   },
   "connect": {
     "kicker": "Noch nichts geladen",
-    "title": "Wählen Sie die Quellen, die geladen werden sollen",
-    "lede": "PREPPER hat keinen eigenen Server. Ihr Browser fragt jeden Anbieter direkt an, und zwar erst, nachdem Sie es erlaubt haben. Haken Sie die Anbieter an, denen Sie vertrauen; alle anderen bleiben stumm.",
-    "services": "Warnungen für Ihre Gegend",
+    "title": "Wähle die Quellen, die geladen werden sollen",
+    "lede": "PREPPER hat keinen eigenen Server. Dein Browser fragt jeden Anbieter direkt an, und zwar erst, nachdem du es erlaubt hast. Hake die Anbieter an, denen du vertraust; alle anderen bleiben stumm.",
+    "services": "Warnungen für deine Gegend",
     "feeds": "Nachrichten und amtliche Feeds",
     "allow": "Auswahl erlauben und laden",
     "selectAll": "Alle auswählen",
-    "none": "Wählen Sie zuerst mindestens einen Anbieter aus.",
+    "none": "Wähle zuerst mindestens einen Anbieter aus.",
     "granted_one": "{count} Anbieter erlaubt. Schlagzeilen werden geladen…",
     "granted_other": "{count} Anbieter erlaubt. Schlagzeilen werden geladen…",
-    "revoke": "Jede Erlaubnis können Sie jederzeit unter Einstellungen > Quellen widerrufen.",
-    "moreTitle": "Weitere Quellen für Ihre Filter"
+    "revoke": "Jede Erlaubnis kannst du jederzeit unter Einstellungen > Quellen widerrufen.",
+    "moreTitle": "Weitere Quellen für deine Filter"
   },
   "consent": {
-    "ip": "Ihre IP-Adresse und die Anfrage selbst, wie bei jeder Website. Kein Standort, kein Konto.",
-    "ipLocation": "Ihre IP-Adresse und Ihr gespeicherter Standort, gerundet auf ein Zehntelgrad (etwa 10 km).",
-    "viaProxy": "Die Anfrage läuft über den von Ihnen eingerichteten CORS-Proxy, der sie ebenfalls sehen kann."
+    "ip": "Deine IP-Adresse und die Anfrage selbst, wie bei jeder Website. Kein Standort, kein Konto.",
+    "ipLocation": "Deine IP-Adresse und dein gespeicherter Standort, gerundet auf ein Zehntelgrad (etwa 10 km).",
+    "viaProxy": "Die Anfrage läuft über den von dir eingerichteten CORS-Proxy, der sie ebenfalls sehen kann."
   },
   "status": {
     "checking": "Quellen werden abgefragt…",
     "offline": "Offline",
     "offlineCached_one": "{count} gespeicherte Schlagzeile von {age}.",
     "offlineCached_other": "{count} gespeicherte Schlagzeilen von {age}.",
-    "offlineEmpty": "Auf diesem Gerät ist noch nichts gespeichert. Verbinden Sie sich mit dem Internet, um Schlagzeilen zu laden.",
+    "offlineEmpty": "Auf diesem Gerät ist noch nichts gespeichert. Verbinde dich mit dem Internet, um Schlagzeilen zu laden.",
     "never": "Noch nicht geladen.",
     "updated_one": "Aktualisiert {age} · {count} Schlagzeile",
     "updated_other": "Aktualisiert {age} · {count} Schlagzeilen",
-    "offlineToast": "Sie sind offline. Gespeicherte Schlagzeilen bleiben sichtbar; aktualisieren Sie, sobald Sie wieder online sind.",
+    "offlineToast": "Du bist offline. Gespeicherte Schlagzeilen bleiben sichtbar; aktualisiere, sobald du wieder online bist.",
     "upToDate": "Bereits aktuell. Jede Quelle wird erst nach ihrem Mindestabstand erneut gefragt."
   },
   "problems": {
-    "cors": "Diese Anbieter haben die Anfrage aus Ihrem Browser blockiert (CORS): {names}. Richten Sie einen eigenen CORS-Proxy ein, um sie zu laden.",
+    "cors": "Diese Anbieter haben die Anfrage aus deinem Browser blockiert (CORS): {names}. Richte einen eigenen CORS-Proxy ein, um sie zu laden.",
     "other_one": "{count} Quelle konnte gerade nicht geladen werden: {names}. Details unter Quellen und Status.",
     "other_other": "{count} Quellen konnten gerade nicht geladen werden: {names}. Details unter Quellen und Status.",
-    "needsProxy_one": "{count} weitere Quelle für Ihre Filter funktioniert nur über einen CORS-Proxy.",
-    "needsProxy_other": "{count} weitere Quellen für Ihre Filter funktionieren nur über einen CORS-Proxy.",
+    "needsProxy_one": "{count} weitere Quelle für deine Filter funktioniert nur über einen CORS-Proxy.",
+    "needsProxy_other": "{count} weitere Quellen für deine Filter funktionieren nur über einen CORS-Proxy.",
     "setProxy": "CORS-Proxy einrichten"
   },
   "alerts": {
-    "title": "Aktive Warnungen in Ihrer Nähe",
+    "title": "Aktive Warnungen in deiner Nähe",
     "none": "Keine aktiven Warnungen",
-    "noneHint": "Laut den erlaubten Diensten, für Ihren gespeicherten Standort.",
-    "noLocation": "Speichern Sie einen Standort auf der Karte, um Warnungen für Ihre Gegend zu erhalten.",
+    "noneHint": "Laut den erlaubten Diensten, für deinen gespeicherten Standort.",
+    "noLocation": "Speichere einen Standort auf der Karte, um Warnungen für deine Gegend zu erhalten.",
     "distance": "{km} entfernt",
     "kpTitle": "Geomagnetischer Sturm G{g} (planetarer Kp-Index {kp})"
   },
@@ -91,7 +91,7 @@
   },
   "empty": {
     "title": "Keine aktuellen Schlagzeilen in {topic}",
-    "text": "Aus den letzten 24 Stunden passt nichts zu diesem Thema und Ihren Filtern. Versuchen Sie eine größere Region, mehr Sprachen oder erlauben Sie weitere Quellen."
+    "text": "Aus den letzten 24 Stunden passt nichts zu diesem Thema und deinen Filtern. Versuch eine größere Region, mehr Sprachen oder erlaube weitere Quellen."
   },
   "list": {
     "label": "Schlagzeilen: {topic}",
@@ -117,7 +117,7 @@
       "failed": "Nicht verfügbar",
       "needsInput": "Hier nicht nutzbar",
       "needsLocation": "Braucht gespeicherten Standort",
-      "region": "Außerhalb Ihrer Region",
+      "region": "Außerhalb deiner Region",
       "disabled": "Ausgeschaltet",
       "lang": "Sprache nicht ausgewählt",
       "needsProxy": "Braucht CORS-Proxy",
@@ -160,7 +160,7 @@
     "andMore_one": "Und {count} weitere Warnung.",
     "andMore_other": "Und {count} weitere Warnungen.",
     "dismiss": "Warnung ausblenden: {title}",
-    "dismissed": "Warnung ausgeblendet. Sie bleibt auf diesem Gerät ausgeblendet.",
+    "dismissed": "Warnung ausgeblendet. Die Warnung bleibt auf diesem Gerät ausgeblendet.",
     "undo": "Rückgängig",
     "more_one": "{count} weitere zeigen",
     "more_other": "{count} weitere zeigen",
@@ -192,7 +192,7 @@
     "mediaTitle": "Redaktionen",
     "mediaLede": "Öffentlich-rechtliche Sender und etablierte Redaktionen. Nur Schlagzeilen und Links, für private, nicht kommerzielle Nutzung nach den Bedingungen des jeweiligen Anbieters.",
     "customTitle": "Eigene Feeds",
-    "customLede": "Fügen Sie beliebige RSS-, Atom- oder JSON-Feeds hinzu. Ihr Browser ruft sie wie die eingebauten ab; sie erscheinen als eigener Feed.",
+    "customLede": "Füge beliebige RSS-, Atom- oder JSON-Feeds hinzu. Dein Browser ruft sie wie die eingebauten ab; sie erscheinen als eigener Feed.",
     "noCustom": "Noch keine Feeds hinzugefügt.",
     "verified": {
       "ok": "Verfügbar",
@@ -213,7 +213,7 @@
     "testLatest": "Neueste: {title}",
     "testFailed": "Hat nicht funktioniert",
     "testError": {
-      "invalidUrl": "Geben Sie eine vollständige Webadresse ein, die mit https:// oder http:// beginnt.",
+      "invalidUrl": "Gib eine vollständige Webadresse ein, die mit https:// oder http:// beginnt.",
       "consent": "Nicht getestet, weil die Anfrage nicht erlaubt wurde.",
       "empty": "Die Adresse hat geantwortet, enthält aber keine Schlagzeilen."
     },
@@ -224,11 +224,42 @@
       "label": "Name",
       "labelPlaceholder": "z. B. Stadtverwaltung",
       "url": "Feed-Adresse",
-      "urlHint": "Viele Websites hindern Browser daran, ihre Feeds zu lesen. Testen Sie zuerst; ein CORS-Proxy unter Einstellungen > Schlüssel kann helfen.",
+      "urlHint": "Viele Websites hindern Browser daran, ihre Feeds zu lesen. Teste zuerst; ein CORS-Proxy unter Einstellungen > Schlüssel kann helfen.",
       "kind": "Format"
     },
     "add": "Feed hinzufügen",
-    "duplicate": "Dieser Feed ist bereits in Ihrer Liste.",
+    "duplicate": "Dieser Feed ist bereits in deiner Liste.",
     "added": "{label} hinzugefügt."
+  },
+  "feedName": "{provider} · {kind}",
+  "feedKinds": {
+    "alerts": "Warnungen",
+    "events": "aktuelle Ereignisse",
+    "alertsByState": "aktive Warnungen nach Bundesstaat",
+    "spaceAlerts": "Weltraumwetter-Warnungen",
+    "quakesSignificant": "bedeutende Erdbeben (Woche)",
+    "warnings": "Warnungen",
+    "warningsPoint": "Warnungen für deinen Standort",
+    "warningsRegion": "Warnungen für deinen Kreis",
+    "updates": "neueste Meldungen",
+    "disasters": "Katastrophen",
+    "reports": "Berichte",
+    "outbreaks": "Meldungen zu Krankheitsausbrüchen",
+    "newsEn": "Nachrichten (Englisch)",
+    "threats": "Gefahrenberichte",
+    "activations": "Kartierungseinsätze",
+    "flash": "ECHO Flash",
+    "press": "Pressemitteilungen",
+    "tsunami": "Tsunami-Meldungen",
+    "headlinesApi": "Schlagzeilen (API)",
+    "headlines": "Schlagzeilen",
+    "world": "Welt",
+    "uk": "Großbritannien",
+    "science": "Wissenschaft und Umwelt",
+    "edition": "Ausgabe {lang}",
+    "articles": "Artikelsuche",
+    "alertsPoint": "Warnungen für deinen Standort",
+    "quakes45": "Erdbeben ab M4,5 (Tag)",
+    "kpIndex": "planetarer K-Index"
   }
 }

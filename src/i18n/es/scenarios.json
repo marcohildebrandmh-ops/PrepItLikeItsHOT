@@ -40,7 +40,7 @@
         "detail": "El agua puede salir al principio y luego cortarse; evita tirar de la cadena en un corte largo, porque los desagües pueden desbordarse."
       },
       "no_indoor_burners": {
-        "title": "Nunca uses barbacoas, hornillos ni generadores dentro",
+        "title": "Nunca uses barbacoas, hornillos ni generadores dentro de casa",
         "detail": "Producen monóxido de carbono; en interiores usa solo aparatos aprobados para ello y nunca te calientes con el horno de gas."
       },
       "emergency_help": {
@@ -597,7 +597,7 @@
         "detail": "Cierra las puertas de las habitaciones que no uses y las cortinas; tapa las ventanas con mantas y el suelo con alfombras."
       },
       "no_indoor_burners": {
-        "title": "Nunca uses barbacoas, hornillos ni generadores dentro",
+        "title": "Nunca uses barbacoas, hornillos ni generadores dentro de casa",
         "detail": "Producen monóxido de carbono; en interiores usa solo aparatos aprobados para ello y nunca te calientes con el horno de gas."
       },
       "layers": {

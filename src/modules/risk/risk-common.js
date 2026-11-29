@@ -10,7 +10,7 @@ P.define('risk-common', (use) => {
     infra: 'hospital', evac: 'route', strategic: 'radar', social: 'users',
   };
   const SCENARIO_ICONS = {
-    general: 'compass', blackout: 'power', flood: 'cloud-rain', nuclear: 'radiation', solar: 'sun',
+    general: 'compass', blackout: 'power', flood: 'cloud-rain', nuclear: 'bomb', solar: 'sun',
     supply: 'package', winter: 'snowflake',
   };
   const EFFECT = {
@@ -135,6 +135,11 @@ P.define('risk-common', (use) => {
     return ui.howCalculated(opts);
   }
 
+  // Inside an accordion a second accordion is not allowed; the static block shows the same content.
+  function howBlock(opts) {
+    return (ui.howBlock || ui.howCalculated)(opts);
+  }
+
   function download(prefix, obj) {
     const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -173,7 +178,7 @@ P.define('risk-common', (use) => {
 
   return {
     SUB_ICONS, SCENARIO_ICONS, bandStatus, bandLabel, bandChip, fmtIndex, factorValue, effectEl, rangeBar,
-    coverage, note, how, scenarioPicker, setScenario, weightTable, curveText, download, exportEnvelope, locationLine,
+    coverage, note, how, howBlock, scenarioPicker, setScenario, weightTable, curveText, download, exportEnvelope, locationLine,
     errorNotes,
   };
 });

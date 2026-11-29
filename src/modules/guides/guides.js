@@ -95,6 +95,25 @@ P.define('guides:lib', (use) => {
     return index;
   }
 
+  // Warning channel names from official.json: generic ones are translated, proper names stay as they are.
+  const CHANNEL_KEYS = {
+    Sirens: 'sirens', Radio: 'radio', TV: 'tv', 'Cell Broadcast': 'cellBroadcast', 'Outdoor sirens': 'outdoorSirens',
+    'Public warning signal (sirens)': 'warningSignal', 'Flood warnings': 'floodWarnings', 'Met Office warnings': 'metOffice',
+    'National public warning systems (EU-Alert cell broadcast)': 'euAlert', 'VMA (Important Public Announcement)': 'vma',
+    'Nødvarsel (cell broadcast)': 'nodvarsel', 'Sirens (tyfoner)': 'tyfoner', 'NRK P1 (DAB radio)': 'nrk', 'Radio (SRG ICARO)': 'icaro',
+    'Alert Ready (TV, radio, wireless)': 'alertReady', 'Emergency Alert (phone text/voice)': 'auEmergencyAlert',
+    'Earthquake Early Warning': 'eew', 'Municipal disaster radio': 'municipalRadio', 'Wireless Emergency Alerts (WEA)': 'wea',
+    'Emergency Alert System (EAS)': 'eas', '112 Suomi app': 'suomi112', 'Alertswiss app': 'alertswiss', 'Hazards Near Me app': 'hazardsNearMe',
+    'Emergency Alerts': 'ukEmergencyAlerts', 'Australian Warning System': 'auWarningSystem',
+  };
+
+  function channelLabel(name) {
+    const key = CHANNEL_KEYS[name];
+    return key && use('i18n').has(`guides.channels.${key}`) ? t(`guides.channels.${key}`) : name;
+  }
+
+  const channelList = (list) => (list || []).map(channelLabel).join(', ');
+
   function countryName(cc) {
     const c = official().countries?.[cc];
     const lang = use('i18n').lang();
@@ -251,7 +270,7 @@ P.define('guides:lib', (use) => {
   }
 
   return {
-    official, sourceIndex, countryName, kitCountry, checks, setCheck, clearChecks,
+    official, sourceIndex, countryName, channelLabel, channelList, kitCountry, checks, setCheck, clearChecks,
     kitMatches, kitStatus, kitCategory, phaseLabel, groupLabel, sourceItem, emergencyRows,
   };
 });

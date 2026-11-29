@@ -36,9 +36,10 @@
   "errors": {
     "needsProxy": "Este proveedor no permite peticiones directas desde el navegador. Configura tu propio proxy CORS en Ajustes > Claves para usar esta capa.",
     "needsKey": "Esta capa necesita tu propia {key}. Añádela en Ajustes > Claves; solo se guarda en este dispositivo.",
-    "region": "Esta fuente solo cubre {regions}. Tu ubicación guardada o tu país está en otro lugar.",
+    "region": "Esta fuente solo cubre: {regions}. Tu ubicación guardada o tu país está en otro lugar.",
     "nolocation": "Guarda primero tu ubicación (búsqueda, tu posición o tocando el mapa), o carga el mapa para usar su centro.",
-    "nocountry": "Indica tu país en Ajustes > General, o guarda una ubicación, para elegir el canal nacional adecuado."
+    "nocountry": "Indica tu país en Ajustes > General, o guarda una ubicación, para elegir el canal nacional adecuado.",
+    "keyRejected": "El proveedor rechazó tu clave de API. Revísala en Ajustes > Claves."
   },
   "consent": {
     "coords": "Tu ubicación guardada o el centro del mapa (latitud y longitud, redondeadas a aproximadamente 1 km) y tu dirección IP.",
@@ -295,7 +296,8 @@
     "status_one": "{count} observación registrada",
     "status_other": "{count} observaciones registradas",
     "license": "Licencia: {license}",
-    "allRights": "Todos los derechos reservados por quien observó"
+    "allRights": "Todos los derechos reservados por quien observó",
+    "credit": "© {creator} · {license}"
   },
   "gbif": {
     "name": "Registros de especies (GBIF)",
@@ -314,7 +316,7 @@
     "geomagnetic": "Tormentas geomagnéticas",
     "radio": "Apagones de radio",
     "radiation": "Radiación solar",
-    "forecastDay": "{day}: geomagnética {g}, probabilidad de apagón de radio {r} %, probabilidad de tormenta de radiación {s} %"
+    "forecastDay": "{day}: geomagnética {g}; previsión NOAA: apagón de radio {r} %, tormenta de radiación {s} %"
   },
   "space": {
     "unknown": "Sin valor actual.",
@@ -348,7 +350,7 @@
   "aurora": {
     "name": "Óvalo auroral (NOAA OVATION)",
     "note": "Previsión a corto plazo de dónde podría verse la aurora, unos 30 a 90 minutos por adelantado. Un sombreado más oscuro indica mayor probabilidad. Se muestra en una cuadrícula simplificada de 2 grados.",
-    "status": "Probabilidad en tu ubicación: {p} %",
+    "status": "Previsión de auroras de NOAA en tu ubicación: {p} %",
     "statusNoLoc": "Previsión para {time}",
     "summary": "Previsión válida para {time}."
   },
@@ -396,6 +398,10 @@
     "termsLink": "Condiciones de uso",
     "license": "Licencia",
     "infra": "Infraestructura cercana",
-    "military": "Instalaciones militares"
+    "military": "Instalaciones militares cartografiadas públicamente",
+    "attribution": "Atribución",
+    "details": "Detalles",
+    "detailsFor": "Detalles: {name}",
+    "nearby": "Lugares cercanos"
   }
 }

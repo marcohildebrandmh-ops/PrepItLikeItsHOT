@@ -147,7 +147,7 @@
     },
     "strategic": {
       "title": "Strategic sites nearby",
-      "lede": "Distances to mapped nuclear plants, military sites, dams, substations, chemical works, airports and ports."
+      "lede": "Distances to mapped nuclear plants, military sites, dams, substations, chemical works, airports and ports. Distance is used only as a planning factor; it does not mean any site is a target."
     },
     "social": {
       "title": "Social cohesion and security",
@@ -196,12 +196,12 @@
     "quakes": "Count from the USGS catalogue. Past frequency is not a forecast.",
     "supermarketKm": "Short distances make restocking easier when transport is limited.",
     "fuelKm": "Fuel for generators and vehicles is easier to get nearby; pumps need power.",
-    "farmShare": "More farmland nearby means more local food production. Proxy: share of mapped land-use polygons within 5 km (a count, not area).",
+    "farmShare": "More farmland nearby means more local food production. Proxy: share of mapped land-use polygons within 5 km (a count, not area); meadows count as farmland.",
     "builtShare": "Dense built-up areas depend more on daily deliveries. Proxy: share of land-use polygons (a count, not area); this is about supply chains, not a judgement of places.",
     "waterCount": "Mapped drinking water, springs and wells. Water from them may still need treatment.",
     "waterKm": "Distance to the nearest mapped water point.",
     "riverPresent": "Flowing water nearby is a backup source, but always needs treatment.",
-    "forestShare": "Forests offer firewood and some forage. Proxy: share of land-use polygons (a count, not area). Use is often regulated; stored food matters more.",
+    "forestShare": "Forests offer firewood and some forage. Proxy: share of land-use polygons (a count, not area); natural woodland counts as forest. Use is often regulated; stored food matters more.",
     "heatDays": "From the heating module: days your stored fuel could heat the rooms you use.",
     "heatIndependence": "Your own estimate of how far your heating works without grid power.",
     "hospitalKm": "Short distances help when transport and phones are limited.",
@@ -443,7 +443,7 @@
     },
     "guide": {
       "title": "Get inside, stay inside, stay tuned.",
-      "text": "If a detonation ever happened, going into the middle or basement of a solid building and staying there for at least 24 hours protects most from fallout. Follow official broadcasts.",
+      "text": "If a detonation ever happened, going into the middle or basement of a solid building and staying there for at least 24 hours gives the best protection from fallout. Follow official broadcasts.",
       "link": "Read the nuclear detonation guide"
     },
     "how": {
@@ -453,7 +453,8 @@
       "thermal": "3rd-degree burns: r = 0.67 km × W^0.41 in clear air (NWFAQ 5.6.1.1). Surface bursts use an effective thermal partition of 0.18 instead of 0.35 (Glasstone & Dolan §7.101).",
       "fallout": "Fallout: idealized unit-time dose-rate contours for a contact surface burst at 15 mph wind (Glasstone & Dolan Table 9.93); downwind length × F, with F = 1 + (v − 15)/60 above 15 mph and 1 + (v − 15)/30 below (§9.97). Wind: Open-Meteo 500 hPa, falling back to 850 hPa.",
       "limits": "Rough educational model: flat terrain, sea-level air, clear visibility, no shielding. Real outcomes differ.",
-      "refRow": "{effect}, 1 kt reference"
+      "refRow": "{effect}, 1 kt reference",
+      "fireballAssumption": "Assumption: maximum radius taken as 2 × breakaway radius (110 W^0.4 ft, G&D §2.127); G&D §2.03 gives a smaller 1 Mt maximum (about 0.87 km)."
     }
   }
 }

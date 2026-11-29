@@ -14,7 +14,7 @@
     "compare": "La comparaison de deux lieux est fournie par un module distinct absent de cette version.",
     "blast": "L'estimation de souffle est fournie par un module distinct absent de cette version."
   },
-  "canvasLabel": "Carte interactive. Utilisez les boutons plus et moins pour zoomer, faites glisser pour vous déplacer.",
+  "canvasLabel": "Carte interactive. Utilisez les boutons plus et moins pour zoomer, faites glisser pour vous déplacer. Les flèches déplacent la carte, plus et moins zooment.",
   "consent": {
     "tilesData": "La zone de carte que vous consultez (coordonnées des tuiles) et votre adresse IP. Aucun compte, aucun historique de position.",
     "placeholderTitle": "La carte reste éteinte jusqu'à ce que vous la chargiez",
@@ -88,7 +88,8 @@
     "showingCache": "Affichage des dernières données enregistrées.",
     "proxyHint": "Définir un proxy CORS",
     "keysHint": "Ajouter une clé",
-    "allow": "Autoriser"
+    "allow": "Autoriser",
+    "retryAt": "Prochain essai automatique à {time}."
   },
   "settings": {
     "radiusTitle": "Rayon de recherche",
@@ -142,5 +143,7 @@
     "proxyLink": "Réglages > Clés",
     "overpassTitle": "Requêtes OpenStreetMap",
     "overpassLede": "Quel serveur Overpass est utilisé pour les couches infrastructures et sites militaires."
-  }
+  },
+  "zoomIn": "Zoom avant",
+  "zoomOut": "Zoom arrière"
 }

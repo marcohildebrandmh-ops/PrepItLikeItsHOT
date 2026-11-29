@@ -231,7 +231,7 @@ P.define('risk-view:blast', (use) => {
         ],
         inputs: r.reference.map((x) => [
           t('risk.blast.how.refRow', { effect: t(`risk.blast.effects.${x.id}.name`) }),
-          `${fmtNumber(ref[x.id].km, { maximumFractionDigits: 3 })} km × W^${fmtNumber(x.exponent, { maximumFractionDigits: 3 })} · ${x.note}`,
+          `${fmtNumber(ref[x.id].km, { maximumFractionDigits: 3 })} km × W^${fmtNumber(x.exponent, { maximumFractionDigits: 3 })} · ${ref[x.id].assumption ? t('risk.blast.how.fireballAssumption') : x.note}`,
         ]),
         sources: blast().SOURCES.map((s) => ({ title: s.title, url: s.url })),
       }));

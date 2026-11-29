@@ -160,7 +160,7 @@ P.define('layer:nws', (use) => {
     provider: kit.provider('nws_alerts', { url: 'https://www.weather.gov/' }),
     sendsCoords: true, ttlMin: 10, regions: ['US'],
     fetch(ctx) {
-      const url = tpl.replace('{lat}', kit.num(ctx.lat).toFixed(4)).replace('{lon}', kit.num(ctx.lon).toFixed(4));
+      const url = tpl.replace('{lat}', kit.num(ctx.lat).toFixed(2)).replace('{lon}', kit.num(ctx.lon).toFixed(2));
       return kit.load('nws', { url, headers: { Accept: 'application/geo+json' } }, (raw) => {
         if (!Array.isArray(raw.features)) throw new Error('shape');
         return {
@@ -241,7 +241,7 @@ P.define('layer:meteoalarm', (use) => {
   }
 
   return {
-    id: 'meteoalarm', order: 16, group: 'weather', icon: 'triangle-alert',
+    id: 'meteoalarm', order: 16, group: 'weather', icon: 'cloud-lightning',
     labelKey: 'layers.meteoalarm.name', noteKey: 'layers.meteoalarm.note',
     provider: kit.provider('meteoalarm_atom', { url: 'https://meteoalarm.org/' }),
     sendsCoords: false, needsLocation: false, needsProxy: true, ttlMin: 30,

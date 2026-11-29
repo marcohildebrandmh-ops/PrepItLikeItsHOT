@@ -12,12 +12,12 @@
         "detail": "Telefon, Kartenzahlung und Geldautomaten funktionieren dann womöglich nicht."
       },
       "check_scope": {
-        "title": "Prüfen, ob nur Ihre Wohnung betroffen ist",
-        "detail": "Sehen Sie im Sicherungskasten und in anderen Räumen nach und fragen Sie die Nachbarn, ob sie Strom haben."
+        "title": "Prüfen, ob nur deine Wohnung betroffen ist",
+        "detail": "Sieh im Sicherungskasten und in anderen Räumen nach und frag die Nachbarn, ob sie Strom haben."
       },
       "switch_off": {
         "title": "Geräte ausschalten",
-        "detail": "Schalten Sie Herd, Bügeleisen und ähnliche Geräte aus, die bei Rückkehr des Stroms einen Brand auslösen könnten, und ziehen Sie empfindliche Elektronik aus der Steckdose."
+        "detail": "Schalte Herd, Bügeleisen und ähnliche Geräte aus, die bei Rückkehr des Stroms einen Brand auslösen könnten, und zieh empfindliche Elektronik aus der Steckdose."
       },
       "radio_on": {
         "title": "Batterie- oder Kurbelradio einschalten",
@@ -25,7 +25,7 @@
       },
       "torches": {
         "title": "Taschenlampen statt Kerzen nutzen",
-        "detail": "Halten Sie für jede Person im Haushalt eine Taschenlampe bereit; sie ist sicherer als Kerzen."
+        "detail": "Halte für jede Person im Haushalt eine Taschenlampe bereit; sie ist sicherer als Kerzen."
       },
       "fridge_closed": {
         "title": "Kühlschrank und Gefriertruhe geschlossen halten",
@@ -33,61 +33,61 @@
       },
       "fill_water": {
         "title": "Gefäße mit Leitungswasser füllen",
-        "detail": "Dauert der Ausfall länger als eine Stunde, füllen Sie Flaschen und Töpfe, solange noch Wasser fließt – die Wasserversorgung kann ausfallen."
+        "detail": "Dauert der Ausfall länger als eine Stunde, füll Flaschen und Töpfe, solange noch Wasser fließt – die Wasserversorgung kann ausfallen."
       },
       "spare_drains": {
         "title": "Abfluss und Toilette schonen",
-        "detail": "Das Wasser kann erst noch laufen und dann versiegen; spülen Sie bei längerem Ausfall möglichst nicht, da sich Abflüsse zurückstauen können."
+        "detail": "Das Wasser kann erst noch laufen und dann versiegen; spül bei längerem Ausfall möglichst nicht, da sich Abflüsse zurückstauen können."
       },
       "no_indoor_burners": {
-        "title": "Nie Grill, Campingkocher oder Generator drinnen nutzen",
-        "detail": "Sie erzeugen Kohlenmonoxid; nutzen Sie drinnen nur dafür zugelassene Geräte und heizen Sie nie mit dem Gasherd."
+        "title": "Grill, Campingkocher oder Stromerzeuger nie in Innenräumen betreiben",
+        "detail": "Diese Geräte erzeugen Kohlenmonoxid; nutze drinnen nur dafür zugelassene Geräte und heize nie mit dem Gasherd."
       },
       "emergency_help": {
         "title": "Bei Netzausfall Polizei oder Feuerwehr aufsuchen",
-        "detail": "Wenn der Notruf nicht erreichbar ist, gehen Sie zur nächsten Polizeiwache, Feuerwache oder ins Krankenhaus."
+        "detail": "Wenn der Notruf nicht erreichbar ist, geh zur nächsten Polizeiwache, Feuerwache oder ins Krankenhaus."
       },
       "food_check": {
         "title": "Zu warm gewordene Lebensmittel entsorgen",
-        "detail": "Werfen Sie gekühlte Lebensmittel weg, die 2 Stunden oder länger über 4 °C lagen."
+        "detail": "Wirf gekühlte Lebensmittel weg, die 2 Stunden oder länger über 4 °C lagen."
       },
       "meds_fridge": {
         "title": "Gekühlte Medikamente prüfen",
-        "detail": "War der Strom länger als einen Tag weg, entsorgen Sie sie, sofern die Packung nichts anderes sagt, und fragen Sie in der Apotheke nach."
+        "detail": "War der Strom länger als einen Tag weg, entsorge sie, sofern die Packung nichts anderes sagt, und frag in der Apotheke nach."
       },
       "power_return": {
         "title": "Geräte nach und nach wieder einschalten",
-        "detail": "Schalten Sie bei Rückkehr des Stroms nicht alles gleichzeitig ein, um das Netz nicht zu überlasten."
+        "detail": "Schalte bei Rückkehr des Stroms nicht alles gleichzeitig ein, um das Netz nicht zu überlasten."
       },
       "restock": {
         "title": "Verbrauchte Vorräte auffüllen",
-        "detail": "Ersetzen Sie Verbrauchtes und halten Sie den Vorrat in Umlauf: Älteres zuerst verbrauchen."
+        "detail": "Ersetze Verbrauchtes und halte den Vorrat in Umlauf: Älteres zuerst verbrauchen."
       }
     }
   },
   "local_outage": {
     "title": "Lokaler Stromausfall",
-    "summary": "Der Strom ist in Ihrer Wohnung oder Straße weg. Klären Sie, wie weit der Ausfall reicht, gehen Sie sicher mit Geräten und Leitungen um und schützen Sie Medikamente und Lebensmittel.",
+    "summary": "Der Strom ist in deiner Wohnung oder Straße weg. Kläre, wie weit der Ausfall reicht, geh sicher mit Geräten und Leitungen um und schütze Medikamente und Lebensmittel.",
     "steps": {
       "check_scope": {
-        "title": "Prüfen, ob nur Ihre Wohnung betroffen ist",
-        "detail": "Sehen Sie im Sicherungskasten und in anderen Räumen nach und fragen Sie die Nachbarn, ob sie Strom haben."
+        "title": "Prüfen, ob nur deine Wohnung betroffen ist",
+        "detail": "Sieh im Sicherungskasten und in anderen Räumen nach und frag die Nachbarn, ob sie Strom haben."
       },
       "report_outage": {
         "title": "Störung melden, Abstand zu Leitungen halten",
-        "detail": "Melden Sie den Ausfall dem Netzbetreiber (in Großbritannien: 105); Hochspannung kann ohne Vorwarnung überschlagen."
+        "detail": "Melde den Ausfall dem Netzbetreiber (in Großbritannien: 105); Hochspannung kann ohne Vorwarnung überschlagen."
       },
       "switch_off": {
         "title": "Geräte ausschalten",
-        "detail": "Schalten Sie Herd, Bügeleisen und ähnliche Geräte aus, die bei Rückkehr des Stroms einen Brand auslösen könnten, und ziehen Sie empfindliche Elektronik aus der Steckdose."
+        "detail": "Schalte Herd, Bügeleisen und ähnliche Geräte aus, die bei Rückkehr des Stroms einen Brand auslösen könnten, und zieh empfindliche Elektronik aus der Steckdose."
       },
       "torches": {
         "title": "Taschenlampen statt Kerzen nutzen",
-        "detail": "Halten Sie für jede Person im Haushalt eine Taschenlampe bereit; sie ist sicherer als Kerzen."
+        "detail": "Halte für jede Person im Haushalt eine Taschenlampe bereit; sie ist sicherer als Kerzen."
       },
       "medical_devices": {
         "title": "Strom für Medizingeräte planen",
-        "detail": "Klären Sie mit Arztpraxis, Pflegedienst oder Anbieter, wie Geräte und kühlpflichtige Medikamente versorgt werden."
+        "detail": "Kläre mit Arztpraxis, Pflegedienst oder Anbieter, wie Geräte und kühlpflichtige Medikamente versorgt werden."
       },
       "fridge_closed": {
         "title": "Kühlschrank und Gefriertruhe geschlossen halten",
@@ -99,21 +99,21 @@
       },
       "food_check": {
         "title": "Zu warm gewordene Lebensmittel entsorgen",
-        "detail": "Werfen Sie gekühlte Lebensmittel weg, die 2 Stunden oder länger über 4 °C lagen."
+        "detail": "Wirf gekühlte Lebensmittel weg, die 2 Stunden oder länger über 4 °C lagen."
       },
       "meds_fridge": {
         "title": "Gekühlte Medikamente prüfen",
-        "detail": "War der Strom länger als einen Tag weg, entsorgen Sie sie, sofern die Packung nichts anderes sagt, und fragen Sie in der Apotheke nach."
+        "detail": "War der Strom länger als einen Tag weg, entsorge sie, sofern die Packung nichts anderes sagt, und frag in der Apotheke nach."
       },
       "power_return": {
         "title": "Geräte nach und nach wieder einschalten",
-        "detail": "Schalten Sie bei Rückkehr des Stroms nicht alles gleichzeitig ein, um das Netz nicht zu überlasten."
+        "detail": "Schalte bei Rückkehr des Stroms nicht alles gleichzeitig ein, um das Netz nicht zu überlasten."
       }
     }
   },
   "flood": {
     "title": "Hochwasser",
-    "summary": "Hochwasser kann schnell steigen. Gehen Sie früh, wenn Sie dazu aufgefordert werden, meiden Sie Flutwasser und gehen Sie nach oben – nie in den Keller.",
+    "summary": "Hochwasser kann schnell steigen. Geh früh, wenn du dazu aufgefordert wirst, meide Flutwasser und geh nach oben – nie in den Keller.",
     "steps": {
       "flood_warnings": {
         "title": "Hochwasserwarnungen abonnieren, Notgepäck packen",
@@ -125,23 +125,23 @@
       },
       "evacuate_early": {
         "title": "Früh gehen, wenn evakuiert wird",
-        "detail": "Verlassen Sie tief gelegene Gebiete, bevor Straßen gesperrt werden; wer bleibt, ist für Rettungskräfte unter Umständen nicht mehr erreichbar."
+        "detail": "Verlass tief gelegene Gebiete, bevor Straßen gesperrt werden; wer bleibt, ist für Rettungskräfte unter Umständen nicht mehr erreichbar."
       },
       "no_floodwater": {
         "title": "Nie durch Flutwasser gehen oder fahren",
-        "detail": "15 cm fließendes Wasser können Sie umwerfen, 30 cm ein Auto mitreißen."
+        "detail": "15 cm fließendes Wasser können dich umwerfen, 30 cm ein Auto mitreißen."
       },
       "go_up": {
         "title": "Nach oben gehen, nie in den Keller",
-        "detail": "Meiden Sie Keller, Tiefgaragen und Unterführungen; steigen Sie nicht auf einen geschlossenen Dachboden."
+        "detail": "Meide Keller, Tiefgaragen und Unterführungen; steig nicht auf einen geschlossenen Dachboden."
       },
       "utilities_off": {
         "title": "Gas, Strom und Wasser abstellen, wenn gefahrlos möglich",
-        "detail": "Berühren Sie nie einen Schalter, während Sie im Wasser stehen."
+        "detail": "Berühre nie einen Schalter, während du im Wasser stehst."
       },
       "trapped_high": {
         "title": "Eingeschlossen? Zum höchsten Punkt",
-        "detail": "Bleiben Sie am höchsten Punkt eines stabilen Gebäudes über dem Wasser und wählen Sie den Notruf."
+        "detail": "Bleib am höchsten Punkt eines stabilen Gebäudes über dem Wasser und wähle den Notruf."
       },
       "self_reliant": {
         "title": "Sich auf Selbsthilfe mit den Nachbarn einstellen",
@@ -149,41 +149,41 @@
       },
       "discard_flooded": {
         "title": "Lebensmittel und Wasser mit Flutkontakt entsorgen",
-        "detail": "Das gilt auch für Getränke und Wasservorräte. Waschen Sie nach jedem Kontakt mit Flutwasser gründlich die Hände."
+        "detail": "Das gilt auch für Getränke und Wasservorräte. Wasch nach jedem Kontakt mit Flutwasser gründlich die Hände."
       },
       "check_structure": {
         "title": "Gebäude vor dem Betreten prüfen",
-        "detail": "Achten Sie auf Schäden an der Bausubstanz; ältere Gebäude können Asbest enthalten."
+        "detail": "Achte auf Schäden an der Bausubstanz; ältere Gebäude können Asbest enthalten."
       },
       "document_damage": {
         "title": "Schäden fotografieren",
-        "detail": "Pegel können über Wochen steigen und fallen; halten Sie Wasserstände fest und dokumentieren Sie alles für die Versicherung."
+        "detail": "Pegel können über Wochen steigen und fallen; halte Wasserstände fest und dokumentiere alles für die Versicherung."
       }
     }
   },
   "storm": {
     "title": "Sturm oder Hurrikan",
-    "summary": "Schwerer Sturm kann Bäume und Stromleitungen umreißen. Bereiten Sie sich vorher vor, suchen Sie Schutz in einem innenliegenden Raum und bleiben Sie drinnen, bis er vorüber ist.",
+    "summary": "Schwerer Sturm kann Bäume und Stromleitungen umreißen. Bereite dich vorher vor, such Schutz in einem innenliegenden Raum und bleib drinnen, bis er vorüber ist.",
     "steps": {
       "storm_prepare": {
         "title": "Warnungen prüfen, Geräte laden",
-        "detail": "Laden Sie Handys, Powerbanks und Akkus von Medizingeräten und vermeiden Sie unnötige Fahrten."
+        "detail": "Lade Handys, Powerbanks und Akkus von Medizingeräten und vermeide unnötige Fahrten."
       },
       "secure_objects": {
         "title": "Lose Gegenstände draußen sichern",
-        "detail": "Schließen und verriegeln Sie Türen und Fenster, vor allem auf der Wetterseite."
+        "detail": "Schließ und verriegle Türen und Fenster, vor allem auf der Wetterseite."
       },
       "evacuate_order": {
         "title": "Evakuierungsanordnungen sofort befolgen",
-        "detail": "Verlassen Sie Hurrikan- oder Sturmflut-Evakuierungszonen sofort, wenn dazu aufgerufen wird."
+        "detail": "Verlass Hurrikan- oder Sturmflut-Evakuierungszonen sofort, wenn dazu aufgerufen wird."
       },
       "interior_room": {
         "title": "In einem innenliegenden Raum fern von Fenstern Schutz suchen",
-        "detail": "Nutzen Sie einen Schutzraum, falls vorhanden; stellen Sie sich nie unter einen einzeln stehenden Baum."
+        "detail": "Nutze einen Schutzraum, falls vorhanden; stell dich nie unter einen einzeln stehenden Baum."
       },
       "stay_in_storm": {
         "title": "Drinnen bleiben, bis er vorüber ist",
-        "detail": "Gehen Sie während des Sturms nicht hinaus, um Schäden zu reparieren."
+        "detail": "Geh während des Sturms nicht hinaus, um Schäden zu reparieren."
       },
       "power_lines": {
         "title": "Großen Abstand zu herabgefallenen Stromleitungen halten",
@@ -191,7 +191,7 @@
       },
       "after_hazards": {
         "title": "Danach auf Gefahren achten",
-        "detail": "Meiden Sie beschädigte Mauern, Bäume und herabhängende Kabel."
+        "detail": "Meide beschädigte Mauern, Bäume und herabhängende Kabel."
       },
       "no_wading": {
         "title": "Nicht durch Hochwasser waten",
@@ -199,59 +199,59 @@
       },
       "check_neighbours": {
         "title": "Nach den Nachbarn sehen",
-        "detail": "Fragen Sie, ob alles in Ordnung ist und ob sie etwas brauchen."
+        "detail": "Frag, ob alles in Ordnung ist und ob sie etwas brauchen."
       },
       "restock": {
         "title": "Verbrauchte Vorräte auffüllen",
-        "detail": "Ersetzen Sie Verbrauchtes und halten Sie den Vorrat in Umlauf: Älteres zuerst verbrauchen."
+        "detail": "Ersetze Verbrauchtes und halte den Vorrat in Umlauf: Älteres zuerst verbrauchen."
       }
     }
   },
   "wildfire": {
     "title": "Wald- und Flächenbrand",
-    "summary": "Feuer und Rauch können sich schnell ausbreiten. Melden Sie einen Brand, gehen Sie sofort, wenn Sie dazu aufgefordert werden, und schützen Sie sich vor Rauch.",
+    "summary": "Feuer und Rauch können sich schnell ausbreiten. Melde einen Brand, geh sofort, wenn du dazu aufgefordert wirst, und schütze dich vor Rauch.",
     "steps": {
       "report_fire": {
         "title": "In Sicherheit bringen und Notruf wählen",
-        "detail": "Versuchen Sie nicht, das Feuer selbst zu löschen, und fahren Sie nicht hin."
+        "detail": "Versuch nicht, das Feuer selbst zu löschen, und fahr nicht hin."
       },
       "evacuate_now": {
         "title": "Sofort gehen, wenn evakuiert wird",
-        "detail": "Folgen Sie den Anweisungen der Behörden."
+        "detail": "Folge den Anweisungen der Behörden."
       },
       "close_up_smoke": {
         "title": "Fenster und Türen gegen Rauch geschlossen halten",
-        "detail": "Erreicht Rauch Ihre Gegend, bleiben Sie bei geschlossenen Fenstern und Türen drinnen."
+        "detail": "Erreicht Rauch deine Gegend, bleib bei geschlossenen Fenstern und Türen drinnen."
       },
       "trapped_home_fire": {
         "title": "Kein Ausweg? Ritzen abdichten und drinnen bleiben",
-        "detail": "Dichten Sie Lüftungen und Türspalten gegen Rauch und Funkenflug ab und nehmen Sie nicht das Auto."
+        "detail": "Dichte Lüftungen und Türspalten gegen Rauch und Funkenflug ab und nimm nicht das Auto."
       },
       "clean_air_room": {
         "title": "Einen Raum mit sauberer Luft einrichten",
-        "detail": "Nutzen Sie einen geschlossenen Raum, am besten mit einem mobilen Luftreiniger."
+        "detail": "Nutze einen geschlossenen Raum, am besten mit einem mobilen Luftreiniger."
       },
       "mask_smoke": {
         "title": "Atemwege vor Rauch schützen",
-        "detail": "Tragen Sie eine N95-Maske; während Sie auf Hilfe warten, hilft ein feuchtes Tuch vor Mund und Nase."
+        "detail": "Trag eine N95-Maske; während du auf Hilfe wartest, hilft ein feuchtes Tuch vor Mund und Nase."
       },
       "return_safe": {
         "title": "Erst zurückkehren, wenn die Behörden es erlauben",
-        "detail": "Achten Sie auf heiße Asche und Glutnester und fotografieren Sie Schäden."
+        "detail": "Achte auf heiße Asche und Glutnester und fotografiere Schäden."
       }
     }
   },
   "earthquake": {
     "title": "Erdbeben",
-    "summary": "Schützen Sie sich während der Erschütterungen und stellen Sie sich danach auf Nachbeben, Lecks und womöglich Tage ohne Versorgung ein.",
+    "summary": "Schütze dich während der Erschütterungen und stell dich danach auf Nachbeben, Lecks und womöglich Tage ohne Versorgung ein.",
     "steps": {
       "secure_furniture": {
         "title": "Schwere Möbel und Geräte sichern",
-        "detail": "Befestigen Sie Regale, Kühlschrank, Boiler und Fernseher; schwere Dinge gehören nach unten."
+        "detail": "Befestige Regale, Kühlschrank, Boiler und Fernseher; schwere Dinge gehören nach unten."
       },
       "drop_cover": {
         "title": "Hinknien, schützen, festhalten",
-        "detail": "Bleiben Sie, wo Sie sind, bis das Beben aufhört; drinnen bleiben Sie drinnen und meiden Türrahmen."
+        "detail": "Bleib, wo du bist, bis das Beben aufhört; drinnen bleibst du drinnen und meidest Türrahmen."
       },
       "bed_car": {
         "title": "Im Bett oder Auto: an Ort und Stelle schützen",
@@ -259,11 +259,11 @@
       },
       "outdoors_clear": {
         "title": "Draußen bleiben und Abstand halten",
-        "detail": "Halten Sie Abstand zu Gebäuden, Bäumen, Laternen und Stromleitungen."
+        "detail": "Halte Abstand zu Gebäuden, Bäumen, Laternen und Stromleitungen."
       },
       "coast_high": {
         "title": "An der Küste: in höher gelegenes Gelände",
-        "detail": "Gehen Sie direkt nach dem Beben landeinwärts oder bergauf – ein Tsunami kann folgen."
+        "detail": "Geh direkt nach dem Beben landeinwärts oder bergauf – ein Tsunami kann folgen."
       },
       "aftershocks": {
         "title": "Mit Nachbeben rechnen",
@@ -275,17 +275,17 @@
       },
       "life_without_utilities": {
         "title": "Auf ein Leben zu Hause ohne Versorgung einstellen",
-        "detail": "Ist Ihre Wohnung sicher, bleiben Sie womöglich Tage bis Wochen ohne Strom, Wasser oder Gas dort (Schadensschätzung Tokio)."
+        "detail": "Ist deine Wohnung sicher, bleibst du womöglich Tage bis Wochen ohne Strom, Wasser oder Gas dort (Schadensschätzung Tokio)."
       },
       "restock": {
         "title": "Verbrauchte Vorräte auffüllen",
-        "detail": "Ersetzen Sie Verbrauchtes und halten Sie den Vorrat in Umlauf: Älteres zuerst verbrauchen."
+        "detail": "Ersetze Verbrauchtes und halte den Vorrat in Umlauf: Älteres zuerst verbrauchen."
       }
     }
   },
   "tsunami": {
     "title": "Tsunami",
-    "summary": "Ein starkes Beben an der Küste oder ein plötzlich zurückweichendes Meer sind selbst schon Warnzeichen. Gehen Sie sofort in höher gelegenes Gelände oder landeinwärts und bleiben Sie dort bis zur Entwarnung.",
+    "summary": "Ein starkes Beben an der Küste oder ein plötzlich zurückweichendes Meer sind selbst schon Warnzeichen. Geh sofort in höher gelegenes Gelände oder landeinwärts und bleib dort bis zur Entwarnung.",
     "steps": {
       "natural_signs": {
         "title": "Natürliche Warnzeichen ernst nehmen",
@@ -297,25 +297,25 @@
       },
       "leave_water": {
         "title": "Raus aus dem Wasser, weg vom Ufer",
-        "detail": "Verlassen Sie bei einer Warnung Strände, Häfen, Flussmündungen und Felsplateaus."
+        "detail": "Verlass bei einer Warnung Strände, Häfen, Flussmündungen und Felsplateaus."
       },
       "no_car": {
         "title": "Das Auto stehen lassen",
-        "detail": "Die französischen Behörden raten vom Auto ab; schalten Sie wenn möglich Gas, Strom und Wasser ab."
+        "detail": "Die französischen Behörden raten vom Auto ab; schalte wenn möglich Gas, Strom und Wasser ab."
       },
       "stay_refuge": {
         "title": "Bis zur Entwarnung in der Höhe bleiben",
-        "detail": "Achten Sie auf örtliche Warnungen zu gefährdeten Bereichen und Notunterkünften."
+        "detail": "Achte auf örtliche Warnungen zu gefährdeten Bereichen und Notunterkünften."
       }
     }
   },
   "volcanic_ash": {
     "title": "Vulkanasche",
-    "summary": "Asche in der Luft gefährdet Atemwege und Straßenverkehr. Bleiben Sie drinnen, dichten Sie das Haus ab und tragen Sie draußen eine Maske.",
+    "summary": "Asche in der Luft gefährdet Atemwege und Straßenverkehr. Bleib drinnen, dichte das Haus ab und trag draußen eine Maske.",
     "steps": {
       "seal_house_ash": {
         "title": "Drinnen bleiben und das Haus abdichten",
-        "detail": "Schließen Sie Türen und Fenster und decken Sie Lüftungen ab, bis die Behörden Entwarnung geben."
+        "detail": "Schließ Türen und Fenster und deck Lüftungen ab, bis die Behörden Entwarnung geben."
       },
       "damp_cloth": {
         "title": "Mund und Nase bedecken",
@@ -323,19 +323,19 @@
       },
       "mask_out": {
         "title": "Draußen eine N95-Maske tragen",
-        "detail": "Wählen Sie eine gut sitzende, zertifizierte Maske."
+        "detail": "Wähle eine gut sitzende, zertifizierte Maske."
       },
       "avoid_driving_ash": {
         "title": "Bei starkem Ascheregen nicht Auto fahren",
-        "detail": "Bleiben Sie von den Straßen fern, solange viel Asche fällt."
+        "detail": "Bleib von den Straßen fern, solange viel Asche fällt."
       },
       "no_roof": {
         "title": "Nicht aufs Dach steigen, um Asche zu entfernen",
-        "detail": "Warten Sie auf fachliche Hinweise, bevor Asche vom Dach entfernt wird."
+        "detail": "Warte auf fachliche Hinweise, bevor Asche vom Dach entfernt wird."
       },
       "evacuate_early_adv": {
         "title": "Früh gehen, wenn es empfohlen wird",
-        "detail": "Folgen Sie den Evakuierungs- oder Schutzanweisungen der Behörden."
+        "detail": "Folge den Evakuierungs- oder Schutzanweisungen der Behörden."
       }
     }
   },
@@ -345,7 +345,7 @@
     "steps": {
       "stock_weeks": {
         "title": "Vorräte für Tage oder Wochen zu Hause anlegen",
-        "detail": "Kaufen Sie nach und nach: Lebensmittel, Wasser, Reinigungsmittel und Rezeptmedikamente."
+        "detail": "Kauf nach und nach: Lebensmittel, Wasser, Reinigungsmittel und Rezeptmedikamente."
       },
       "meds_supply": {
         "title": "Ausreichend Dauermedikamente vorrätig halten",
@@ -357,7 +357,7 @@
       },
       "stay_home_sick": {
         "title": "Bei Krankheit zu Hause bleiben",
-        "detail": "Gehen Sie nur für ärztliche Hilfe hinaus und lassen Sie sich impfen, wenn es angeboten wird."
+        "detail": "Geh nur für ärztliche Hilfe hinaus und lass dich impfen, wenn es angeboten wird."
       },
       "ventilate_mask": {
         "title": "Lüften, Einmaltaschentücher, Maske",
@@ -371,19 +371,19 @@
   },
   "supply": {
     "title": "Versorgungsengpass",
-    "summary": "Pandemien, Cyberangriffe, Dürre oder ein langer Stromausfall können Lieferketten unterbrechen. Mit einem rollierenden Vorrat und etwas Bargeld überbrücken Sie leere Regale gelassen.",
+    "summary": "Pandemien, Cyberangriffe, Dürre oder ein langer Stromausfall können Lieferketten unterbrechen. Mit einem rollierenden Vorrat und etwas Bargeld überbrückst du leere Regale gelassen.",
     "steps": {
       "rolling_stock": {
         "title": "Einen rollierenden Vorrat anlegen",
-        "detail": "Kaufen Sie bei jedem Einkauf ein, zwei Dinge mehr, verbrauchen Sie Älteres zuerst und ersetzen Sie es."
+        "detail": "Kauf bei jedem Einkauf ein, zwei Dinge mehr, verbrauche Älteres zuerst und ersetze es."
       },
       "no_cook_food": {
         "title": "Lebensmittel ohne Kühlbedarf wählen",
-        "detail": "Wählen Sie Lebensmittel, die wenig oder kein Kochen und Wasser brauchen, und denken Sie an Allergien, Kleinkinder und Haustiere."
+        "detail": "Wähle Lebensmittel, die wenig oder kein Kochen und Wasser brauchen, und denk an Allergien, Kleinkinder und Haustiere."
       },
       "cash_week": {
         "title": "Bargeld für eine Woche bereithalten",
-        "detail": "Kartenzahlungen können ausfallen; überschlagen Sie, was eine Woche Grundbedarf kostet."
+        "detail": "Kartenzahlungen können ausfallen; überschlage, was eine Woche Grundbedarf kostet."
       },
       "week_no_shop": {
         "title": "Eine Woche ohne Einkaufen einplanen",
@@ -395,21 +395,21 @@
       },
       "restock": {
         "title": "Verbrauchte Vorräte auffüllen",
-        "detail": "Ersetzen Sie Verbrauchtes und halten Sie den Vorrat in Umlauf: Älteres zuerst verbrauchen."
+        "detail": "Ersetze Verbrauchtes und halte den Vorrat in Umlauf: Älteres zuerst verbrauchen."
       }
     }
   },
   "chemical": {
     "title": "Chemieunfall oder Gasaustritt",
-    "summary": "Nach einem Industrieunfall oder Gasaustritt gilt meist: ins Gebäude, abdichten und auf Durchsagen achten. Verlassen Sie das Gebäude nur auf Anweisung oder wenn das Gas drinnen austritt.",
+    "summary": "Nach einem Industrieunfall oder Gasaustritt gilt meist: ins Gebäude, abdichten und auf Durchsagen achten. Verlass das Gebäude nur auf Anweisung oder wenn das Gas drinnen austritt.",
     "steps": {
       "go_in_chem": {
         "title": "Hineingehen, drinnen bleiben, Radio an",
-        "detail": "Schließen Sie Fenster und Türen, schalten Sie die Lüftung aus und verfolgen Sie die amtlichen Meldungen."
+        "detail": "Schließ Fenster und Türen, schalte die Lüftung aus und verfolge die amtlichen Meldungen."
       },
       "interior_seal": {
         "title": "In einem innenliegenden Raum Schutz suchen",
-        "detail": "Dichten Sie ihn mit Folie und Klebeband ab, wenn die Behörden dazu raten."
+        "detail": "Dichte ihn mit Folie und Klebeband ab, wenn die Behörden dazu raten."
       },
       "upper_floor": {
         "title": "Bei Gas im Freien in obere Stockwerke",
@@ -417,33 +417,33 @@
       },
       "leave_if_inside": {
         "title": "Gebäude verlassen, wenn das Gas drinnen austritt",
-        "detail": "Tritt das Gas in dem Gebäude aus, in dem Sie sind, gehen Sie hinaus an die frische Luft."
+        "detail": "Tritt das Gas in dem Gebäude aus, in dem du bist, geh hinaus an die frische Luft."
       },
       "car_shelter": {
         "title": "Kein Gebäude in der Nähe? Ins Auto",
-        "detail": "Schließen Sie die Fenster und schalten Sie Lüftung und Klimaanlage aus."
+        "detail": "Schließ die Fenster und schalte Lüftung und Klimaanlage aus."
       },
       "decon_chem": {
         "title": "Bei Kontakt: weg, ausziehen, abwischen",
-        "detail": "Verlassen Sie den Bereich, legen Sie die Oberbekleidung ab, ohne sie über den Kopf zu ziehen, entfernen Sie den Stoff von der Haut und spülen Sie Haut und Augen mit Wasser."
+        "detail": "Verlass den Bereich, leg die Oberbekleidung ab, ohne sie über den Kopf zu ziehen, entferne den Stoff von der Haut und spül Haut und Augen mit Wasser."
       },
       "no_flames": {
         "title": "Flammen und Funken vermeiden",
-        "detail": "Atmen Sie bei Bedarf durch ein feuchtes Tuch."
+        "detail": "Atme bei Bedarf durch ein feuchtes Tuch."
       },
       "evacuate_now": {
         "title": "Sofort gehen, wenn evakuiert wird",
-        "detail": "Folgen Sie den Anweisungen der Behörden."
+        "detail": "Folge den Anweisungen der Behörden."
       }
     }
   },
   "radiological": {
     "title": "Freisetzung von Radioaktivität",
-    "summary": "Ein Unfall in einem Kernkraftwerk oder eine andere Freisetzung radioaktiver Stoffe. Bleiben Sie drinnen, dichten Sie den Raum ab und verfolgen Sie die amtlichen Meldungen; Jodtabletten nur auf Anweisung.",
+    "summary": "Ein Unfall in einem Kernkraftwerk oder eine andere Freisetzung radioaktiver Stoffe. Bleib drinnen, dichte den Raum ab und verfolge die amtlichen Meldungen; Jodtabletten nur auf Anweisung.",
     "steps": {
       "go_in_rad": {
         "title": "Hineingehen, drinnen bleiben, Radio an",
-        "detail": "Schließen Sie Türen und Fenster, halten Sie Abstand zu Außenwänden und schalten Sie Ventilatoren und Lüftung aus."
+        "detail": "Schließ Türen und Fenster, halte Abstand zu Außenwänden und schalte Ventilatoren und Lüftung aus."
       },
       "deep_shelter": {
         "title": "So tief wie möglich im Gebäude Schutz suchen",
@@ -451,11 +451,11 @@
       },
       "seal_radio": {
         "title": "Ritzen abdichten, Radio anlassen",
-        "detail": "Schließen Sie Lüftungsöffnungen, schalten Sie die Lüftungsanlage aus und telefonieren Sie nur, wenn nötig."
+        "detail": "Schließ Lüftungsöffnungen, schalte die Lüftungsanlage aus und telefoniere nur, wenn nötig."
       },
       "stay_days_rad": {
         "title": "Sich auf ein bis zwei Tage drinnen einstellen",
-        "detail": "Verlassen Sie das Gebäude nicht ohne amtliche Anweisung."
+        "detail": "Verlass das Gebäude nicht ohne amtliche Anweisung."
       },
       "iodine_official": {
         "title": "Jodtabletten nur auf Anweisung einnehmen",
@@ -463,7 +463,7 @@
       },
       "airtight_food": {
         "title": "Lebensmittel und Getränke luftdicht verschließen",
-        "detail": "Decken Sie sie ab oder verpacken Sie sie, solange Sie Schutz suchen."
+        "detail": "Deck sie ab oder verpack sie, solange du Schutz suchst."
       },
       "no_touch_outside": {
         "title": "Draußen nichts anfassen",
@@ -471,7 +471,7 @@
       },
       "self_decon": {
         "title": "Auf Selbst-Dekontamination vorbereitet sein",
-        "detail": "Die Behörden können Sie dazu auffordern; folgen Sie ihren Anweisungen."
+        "detail": "Die Behörden können dich dazu auffordern; folge ihren Anweisungen."
       }
     }
   },
@@ -481,15 +481,15 @@
     "steps": {
       "take_cover_out": {
         "title": "Draußen vor der Druckwelle Deckung suchen",
-        "detail": "Legen Sie sich mit dem Gesicht nach unten, um freie Haut zu schützen, und gehen Sie dann ins nächste Gebäude."
+        "detail": "Leg dich mit dem Gesicht nach unten, um freie Haut zu schützen, und geh dann ins nächste Gebäude."
       },
       "get_inside": {
         "title": "Hineingehen, drinnen bleiben, informiert bleiben",
-        "detail": "Gehen Sie ins nächste stabile Gebäude und verfolgen Sie die amtlichen Meldungen."
+        "detail": "Geh ins nächste stabile Gebäude und verfolge die amtlichen Meldungen."
       },
       "best_spot": {
         "title": "Den sichersten Platz wählen",
-        "detail": "Ein Keller oder die Mitte eines großen Ziegel- oder Betongebäudes, mit Wänden zwischen Ihnen und draußen; meiden Sie obere Stockwerke, das Dach und Fenster."
+        "detail": "Ein Keller oder die Mitte eines großen Ziegel- oder Betongebäudes, mit Wänden zwischen dir und draußen; meide obere Stockwerke, das Dach und Fenster."
       },
       "outer_clothes": {
         "title": "Oberste Kleidungsschicht ausziehen",
@@ -497,11 +497,11 @@
       },
       "wash_self": {
         "title": "Duschen oder sich abwischen",
-        "detail": "Waschen Sie sich mit Wasser und Seife oder wischen Sie freie Haut mit einem feuchten Tuch ab; keine Handdesinfektion und keine Reinigungstücher verwenden."
+        "detail": "Wasch dich mit Wasser und Seife oder wisch freie Haut mit einem feuchten Tuch ab; keine Handdesinfektion und keine Reinigungstücher verwenden."
       },
       "stay_24h": {
         "title": "Mindestens 24 Stunden im Schutz bleiben",
-        "detail": "Gehen Sie nur früher, wenn unmittelbare Gefahr droht oder die Behörden es anordnen."
+        "detail": "Geh nur früher, wenn unmittelbare Gefahr droht oder die Behörden es anordnen."
       },
       "decay_7_10": {
         "title": "Wissen: Der Niederschlag klingt schnell ab",
@@ -513,18 +513,18 @@
       },
       "pets_inside": {
         "title": "Haustiere hereinholen",
-        "detail": "Bürsten und waschen Sie Tiere, die draußen waren."
+        "detail": "Bürste und wasch Tiere, die draußen waren."
       },
       "move_on_orders": {
         "title": "Erst auf Anweisung den Ort wechseln",
-        "detail": "Folgen Sie den amtlichen Anweisungen, wann und wohin Sie gehen sollen."
+        "detail": "Folge den amtlichen Anweisungen, wann und wohin du gehen sollst."
       }
     }
   },
   "solar_storm": {
     "title": "Sonnensturm",
-    "summary": "Starkes Weltraumwetter kann Stromnetze, GPS, Funk und Satelliten stören. Meist gibt es eine Vorwarnung; bereiten Sie sich vor wie auf einen langen Stromausfall.",
-    "note": "Ein koronaler Massenauswurf braucht meist 3 bis 4 Tage bis zur Erde; ein geomagnetischer Sturm lässt sich etwa eine halbe Stunde vorher vorhersagen. Die hier verwendeten amtlichen Quellen nennen keine Systeme, die sicher weiter funktionieren – planen Sie daher wie für einen langen Stromausfall.",
+    "summary": "Starkes Weltraumwetter kann Stromnetze, GPS, Funk und Satelliten stören. Meist gibt es eine Vorwarnung; bereite dich vor wie auf einen langen Stromausfall.",
+    "note": "Ein koronaler Massenauswurf braucht meist 3 bis 4 Tage bis zur Erde; ein geomagnetischer Sturm lässt sich etwa eine halbe Stunde vorher vorhersagen. Die hier verwendeten amtlichen Quellen nennen keine Systeme, die sicher weiter funktionieren – plane daher wie für einen langen Stromausfall.",
     "steps": {
       "long_outage_kit": {
         "title": "Vorsorgen wie für einen langen Stromausfall",
@@ -552,11 +552,11 @@
       },
       "low_power": {
         "title": "Stromverbrauch gering halten",
-        "detail": "Ziehen Sie Stecker, wenn die Behörden dazu auffordern."
+        "detail": "Zieh Stecker, wenn die Behörden dazu auffordern."
       },
       "follow_alerts": {
         "title": "Amtliche Warnungen verfolgen",
-        "detail": "Telefonieren Sie nur, wenn es nötig ist."
+        "detail": "Telefoniere nur, wenn es nötig ist."
       },
       "expect_disruption": {
         "title": "Mit Störungen bei GPS, Funk und Strom rechnen",
@@ -564,7 +564,7 @@
       },
       "food_check": {
         "title": "Zu warm gewordene Lebensmittel entsorgen",
-        "detail": "Werfen Sie gekühlte Lebensmittel weg, die 2 Stunden oder länger über 4 °C lagen."
+        "detail": "Wirf gekühlte Lebensmittel weg, die 2 Stunden oder länger über 4 °C lagen."
       },
       "long_cut_ready": {
         "title": "Auf einen längeren Ausfall einstellen",
@@ -574,7 +574,7 @@
   },
   "winter_outage": {
     "title": "Stromausfall im Winter",
-    "summary": "Ohne Heizung kühlt die Wohnung schnell aus. Halten Sie einen Raum warm, kleiden Sie sich in Schichten, heizen Sie sicher und wissen Sie, wann Sie besser woanders unterkommen.",
+    "summary": "Ohne Heizung kühlt die Wohnung schnell aus. Halte einen Raum warm, kleide dich in Schichten, heize sicher und wisse, wann du besser woanders unterkommst.",
     "steps": {
       "winter_gear": {
         "title": "Warme Kleidung, Decken und Schlafsäcke bereithalten",
@@ -582,11 +582,11 @@
       },
       "where_to_stay": {
         "title": "Ausweichquartier absprechen",
-        "detail": "Vereinbaren Sie mit Nachbarn, Familie oder Freunden, wo Sie unterkommen, falls Ihre Wohnung nicht warm bleibt."
+        "detail": "Vereinbare mit Nachbarn, Familie oder Freunden, wo du unterkommst, falls deine Wohnung nicht warm bleibt."
       },
       "insulate": {
         "title": "Wohnung abdichten und dämmen",
-        "detail": "Legen Sie auch eine Winterausrüstung ins Auto."
+        "detail": "Leg auch eine Winterausrüstung ins Auto."
       },
       "co_alarm": {
         "title": "Kohlenmonoxid-Melder installieren",
@@ -594,11 +594,11 @@
       },
       "one_room": {
         "title": "In einem Raum zusammenrücken",
-        "detail": "Schließen Sie die Türen zu ungenutzten Räumen und die Vorhänge; hängen Sie Decken vor die Fenster und legen Sie Teppiche aus."
+        "detail": "Schließ die Türen zu ungenutzten Räumen und die Vorhänge; häng Decken vor die Fenster und leg Teppiche aus."
       },
       "no_indoor_burners": {
-        "title": "Nie Grill, Campingkocher oder Generator drinnen nutzen",
-        "detail": "Sie erzeugen Kohlenmonoxid; nutzen Sie drinnen nur dafür zugelassene Geräte und heizen Sie nie mit dem Gasherd."
+        "title": "Grill, Campingkocher oder Stromerzeuger nie in Innenräumen betreiben",
+        "detail": "Diese Geräte erzeugen Kohlenmonoxid; nutze drinnen nur dafür zugelassene Geräte und heize nie mit dem Gasherd."
       },
       "layers": {
         "title": "In Schichten kleiden, Wolle direkt auf der Haut",
@@ -610,7 +610,7 @@
       },
       "ventilate_safe": {
         "title": "Regelmäßig lüften",
-        "detail": "Lassen Sie im Schlaf keine Öfen oder Kerzen brennen und halten Sie Kerzen von Vorhängen fern."
+        "detail": "Lass im Schlaf keine Öfen oder Kerzen brennen und halte Kerzen von Vorhängen fern."
       },
       "hypothermia": {
         "title": "Auf Unterkühlung und Erfrierungen achten",
@@ -618,11 +618,11 @@
       },
       "frozen_pipes": {
         "title": "Leitungen vor Frost schützen",
-        "detail": "Tauen Sie gefrorene Rohre nie mit offener Flamme auf; drehen Sie das Wasser ab und rufen Sie einen Installateur."
+        "detail": "Taue gefrorene Rohre nie mit offener Flamme auf; dreh das Wasser ab und ruf einen Installateur."
       },
       "move_warm": {
         "title": "Woanders unterkommen, wenn es nicht warm bleibt",
-        "detail": "Gehen Sie wie vereinbart zu Nachbarn, Familie oder Freunden."
+        "detail": "Geh wie vereinbart zu Nachbarn, Familie oder Freunden."
       }
     }
   }
