@@ -1,0 +1,459 @@
+{
+  "notPrediction": "Grobes Lernmodell – keine Vorhersage",
+  "band": {
+    "low": "Gering",
+    "moderate": "Mäßig",
+    "elevated": "Erhöht",
+    "high": "Hoch",
+    "unknown": "Zu wenige Daten"
+  },
+  "bandMeaning": {
+    "low": "Wenige bekannte Faktoren sprechen hier gegen Sie. Halten Sie Ihren Grundplan aktuell.",
+    "moderate": "Einige Faktoren sprechen gegen Sie. Kleine Schritte bewirken hier viel.",
+    "elevated": "Mehrere Faktoren sprechen gegen Sie. Es lohnt sich, gezielt vorzusorgen.",
+    "high": "Viele bekannte Faktoren sprechen gegen Sie. Setzen Sie die Tipps für diesen Bereich zuerst um."
+  },
+  "factor": {
+    "notSet": "Nicht angegeben",
+    "missing": "Keine Daten",
+    "noneWithin": "Keine im Umkreis von {distance} kartiert",
+    "m3s": "{value} m³/s",
+    "ratio": "{value} × normal",
+    "days_one": "{count} Tag",
+    "days_other": "{count} Tage",
+    "landShare": "{value} der kartierten Flächennutzungs-Polygone",
+    "index": "{value} von 1",
+    "caption": "Faktoren des Teilwerts {sub}",
+    "name": "Faktor",
+    "value": "Wert",
+    "effect": "Wirkung"
+  },
+  "effect": {
+    "helps": "Hilft",
+    "neutral": "Neutral",
+    "hurts": "Spricht dagegen",
+    "missing": "Keine Daten",
+    "none": "Nicht gewertet"
+  },
+  "range": {
+    "text": "Schätzung: {band}. Plausibler Bereich: {lo} bis {hi}.",
+    "unknown": "Zu wenige Daten für eine Schätzung.",
+    "lessResilient": "Höhere Exposition",
+    "moreResilient": "Geringere Exposition"
+  },
+  "coverage": {
+    "label": "Datenabdeckung",
+    "aria": "Datenabdeckung {value}",
+    "good": "gut",
+    "partial": "teilweise – mit Vorsicht lesen",
+    "low": "gering – große Unsicherheit"
+  },
+  "scenario": {
+    "legend": "Szenario",
+    "general": "Allgemein",
+    "blackout": "Stromausfall",
+    "flood": "Hochwasser",
+    "nuclear": "Nuklear",
+    "solar": "Sonnensturm",
+    "supply": "Versorgungsengpass",
+    "winter": "Winterausfall"
+  },
+  "scenarioHint": {
+    "general": "Ausgewogene Gewichte für alle Bereiche, nachbarschaftlicher Zusammenhalt etwas stärker gewichtet.",
+    "blackout": "Mehr Gewicht auf Wärme, Wasser und Gemeinschaft; Evakuierung und strategische Orte zählen weniger.",
+    "flood": "Das meiste Gewicht liegt auf Naturgefahren und Evakuierungswegen.",
+    "nuclear": "Das meiste Gewicht liegt auf dem Abstand zu strategischen Orten, danach Evakuierung, Wasser und Gemeinschaft.",
+    "solar": "Ähnlich wie ein langer Stromausfall: Versorgung, Wasser, Wärme und Gemeinschaft zählen mehr.",
+    "supply": "Das meiste Gewicht liegt auf der Versorgungsabhängigkeit und lokalen Lebensmitteln, danach Gemeinschaft.",
+    "winter": "Das meiste Gewicht liegt auf Wärme und Energie, danach Versorgung, Infrastruktur und Gemeinschaft."
+  },
+  "method": {
+    "kicker": "Methode",
+    "title": "So wird der Index berechnet",
+    "lede": "Jeder Schwellenwert hier ist eine dokumentierte Faustregel für die Planung, kein an Ereignisdaten angepasster Wert. Die Stufen beschreiben Exposition, keine Wahrscheinlichkeiten.",
+    "weightsTitle": "Gewichte je Szenario",
+    "weightsHint": "Die Szenariogewichte bestimmen nur, wie stark jeder Teilwert in den Gesamtindex eingeht. Die Teilwerte selbst bleiben gleich.",
+    "subScore": "Teilwert",
+    "overallTitle": "Gesamtindex, Stufen und Unsicherheit",
+    "overallFormula": "Gesamtindex = Summe aus (Szenariogewicht × Teilwert) ÷ Summe der Szenariogewichte, über alle Teilwerte mit ausreichend Daten.",
+    "bandsFormula": "Stufen: Index ≥ 0,75 gering, ≥ 0,55 mäßig, ≥ 0,35 erhöht, darunter hohe Exposition.",
+    "bandsFormulaValues": "Stufen: Index ≥ {low} geringe Exposition, ≥ {moderate} mäßig, ≥ {elevated} erhöht, darunter hoch.",
+    "completenessFormula": "Datenabdeckung = Anteil des Faktorgewichts mit echten Daten. Unter {min} wird keine Stufe angezeigt.",
+    "uncertaintyFormula": "Plausibler Bereich = Index ± (0,07 + 0,25 × (1 − Datenabdeckung)); er wird breiter, wenn Daten fehlen.",
+    "missingRule": "Fehlende Daten werden nie geschätzt: Ein Faktor ohne Daten fällt weg und senkt die Abdeckung.",
+    "noOutcomes": "Der Index nennt nie Wahrscheinlichkeiten für Überleben, Schaden, Kriminalität oder Plünderung.",
+    "privacy": "Koordinaten werden auf 0,01° (etwa 1 km) gerundet, bevor sie an Open-Meteo oder USGS gehen.",
+    "subFormula": "Teilwert = Summe aus (Faktorgewicht × Faktorwert) ÷ Summe der Gewichte aller Faktoren mit Daten. Faktorwerte stammen aus den Schwellenkurven unten (Eingabe → Wert, dazwischen linear).",
+    "weight": "Gewicht {w}",
+    "socialFormula": "Sozialer Teilwert = ({c} × Zusammenhalt + {i} × Isolation + {k} × Koordination [+ bis zu {s} × Sicherheit zu Hause, nur wenn Selbstschutz aktiviert ist]) ÷ Summe der verwendeten Gewichte.",
+    "socialCap": "Liegt der Zusammenhalt unter {below}, wird der Teilwert auf {cap} begrenzt: Sicherheit zu Hause kann schwache Bindungen nicht ausgleichen.",
+    "socialParts": "Städtische oder ländliche Lage dient nur der Einordnung und bringt für sich allein weder Bonus noch Abzug."
+  },
+  "location": {
+    "unnamed": "Gespeicherter Ort",
+    "change": "Auf der Karte ändern",
+    "noneTitle": "Noch kein Ort gespeichert",
+    "noneText": "Legen Sie zuerst Ihren Wohnort auf der Karte fest. Er bleibt auf diesem Gerät.",
+    "setOnMap": "Ort auf der Karte festlegen"
+  },
+  "provider": {
+    "openmeteo": "Open-Meteo Höhe",
+    "glofas": "Open-Meteo Hochwasser (GloFAS)",
+    "usgs": "USGS Erdbeben",
+    "osm": "OpenStreetMap-Fakten"
+  },
+  "errors": {
+    "declined": "Nicht verwendet, weil Sie abgelehnt haben: {list}. Diese Faktoren gelten als fehlend.",
+    "failed": "Konnte nicht geladen werden: {list}. Wo vorhanden, werden gespeicherte Werte genutzt; sonst gelten diese Faktoren als fehlend."
+  },
+  "overall": {
+    "kicker": "Gesamt · {scenario}",
+    "title": "Gesamtexposition",
+    "headline": "Exposition: {band}",
+    "noBand": "Noch zu wenige Daten",
+    "index": "Resilienzindex {value} (0 bis 1, höher bedeutet widerstandsfähiger).",
+    "plausible": "Plausibler Bereich {lo} bis {hi}.",
+    "analysed": "Daten abgerufen {age}.",
+    "notAnalysed": "Bisher fließen nur Ihre eigenen Angaben ein."
+  },
+  "subs": {
+    "hazards": {
+      "title": "Naturgefahren",
+      "lede": "Geländehöhe, Abfluss des Flusses im Vergleich zum jüngsten Normalwert und wie oft spürbare Erdbeben in der Nähe auftraten."
+    },
+    "supply": {
+      "title": "Versorgungsabhängigkeit",
+      "lede": "Wie weit der Alltagsbedarf entfernt ist und wie viel Ackerland im Vergleich zu bebauter Fläche Sie umgibt."
+    },
+    "water": {
+      "title": "Wasser",
+      "lede": "Kartierte Trinkwasserstellen, Quellen und Brunnen in der Nähe und ob ein Fluss nahe vorbeifließt."
+    },
+    "food": {
+      "title": "Nahrung und Sammeln",
+      "lede": "Anteil von Ackerland und Wald in Ihrer Umgebung als grober Hinweis auf lokale Nahrungsquellen."
+    },
+    "heat": {
+      "title": "Wärme und Energie",
+      "lede": "Wie viele Tage Ihr gelagerter Brennstoff heizen könnte und wie unabhängig Ihre Heizung vom Stromnetz ist."
+    },
+    "infra": {
+      "title": "Erreichbarkeit der Infrastruktur",
+      "lede": "Entfernungen zum nächsten Krankenhaus, zur Apotheke, zur Feuerwache und zur Polizei."
+    },
+    "evac": {
+      "title": "Evakuierungswege",
+      "lede": "Wie viele Straßen im Umkreis von 5 km kartiert sind und wie weit die nächsten größeren Städte entfernt liegen."
+    },
+    "strategic": {
+      "title": "Strategische Orte in der Nähe",
+      "lede": "Entfernungen zu kartierten Kernkraftwerken, militärischen Anlagen, Talsperren, Umspannwerken, Chemiewerken, Flughäfen und Häfen."
+    },
+    "social": {
+      "title": "Sozialer Zusammenhalt und Sicherheit",
+      "lede": "Ihre Kontakte zu Nachbarn, Absprachen für allein lebende Menschen und die Abstimmung im Haushalt."
+    }
+  },
+  "factors": {
+    "elevation": "Geländehöhe",
+    "floodRatio": "Abfluss im Vergleich zu normal",
+    "riverSize": "Größe des nächsten Flusses",
+    "quakes": "Erdbeben ab M4 im Umkreis von 100 km (20 Jahre)",
+    "supermarketKm": "Nächster Supermarkt",
+    "fuelKm": "Nächste Tankstelle",
+    "farmShare": "Ackerlandanteil im Umkreis von 5 km",
+    "builtShare": "Bebauter Anteil im Umkreis von 5 km",
+    "waterCount": "Wasserstellen im Umkreis von 5 km",
+    "waterKm": "Nächste Wasserstelle",
+    "riverPresent": "Fließgewässer in der Nähe",
+    "forestShare": "Waldanteil im Umkreis von 5 km",
+    "heatDays": "Heiztage aus gelagertem Brennstoff",
+    "heatIndependence": "Heizungsunabhängigkeit (Ihre Angabe)",
+    "hospitalKm": "Nächstes Krankenhaus",
+    "pharmacyKm": "Nächste Apotheke",
+    "fireKm": "Nächste Feuerwache",
+    "policeKm": "Nächste Polizeidienststelle",
+    "roads5": "Kartierte Straßen im Umkreis von 5 km",
+    "city50Km": "Nächste Stadt über 50.000",
+    "city250Km": "Nächste Großstadt über 250.000",
+    "nuclearKm": "Nächstes Kernkraftwerk",
+    "militaryKm": "Nächste militärische Anlage",
+    "damKm": "Nächste Talsperre",
+    "substationKm": "Nächstes großes Umspannwerk",
+    "chemicalKm": "Nächstes Chemiewerk",
+    "airportKm": "Nächster Flughafen",
+    "portKm": "Nächster Hafen",
+    "cohesion": "Zusammenhalt und gegenseitige Hilfe",
+    "isolation": "Isolation und Absprachen zum Nachsehen",
+    "coordination": "Abstimmung und Information",
+    "urbanRural": "Städtische oder ländliche Lage",
+    "security": "Grundlegende Sicherheit zu Hause"
+  },
+  "factorsHelp": {
+    "elevation": "Tief liegendes Gelände wird häufiger überflutet oder von Sturmfluten getroffen. Die Höhe allein sagt nichts über Flusstäler.",
+    "floodRatio": "Höchster vorhergesagter Abfluss der nächsten 30 Tage geteilt durch den Median der letzten 92 Tage. Ein grobes Signal, keine Hochwasserwarnung.",
+    "riverSize": "Große Flüsse können weite Flächen überfluten. GloFAS nutzt ein 5-km-Raster und rastet auf die nächste Flusszelle ein.",
+    "quakes": "Anzahl aus dem USGS-Katalog. Die Häufigkeit in der Vergangenheit ist keine Vorhersage.",
+    "supermarketKm": "Kurze Wege erleichtern das Nachkaufen, wenn Verkehr eingeschränkt ist.",
+    "fuelKm": "Treibstoff für Generator und Fahrzeuge ist in der Nähe leichter zu bekommen; Zapfsäulen brauchen Strom.",
+    "farmShare": "Mehr Ackerland in der Nähe bedeutet mehr lokale Lebensmittelerzeugung. Näherung: Anteil der kartierten Flächennutzungs-Polygone im Umkreis von 5 km (Anzahl, nicht Fläche).",
+    "builtShare": "Dicht bebaute Gebiete hängen stärker von täglichen Lieferungen ab. Näherung: Anteil der Flächennutzungs-Polygone (Anzahl, nicht Fläche); es geht um Lieferketten, nicht um eine Bewertung von Orten.",
+    "waterCount": "Kartierte Trinkwasserstellen, Quellen und Brunnen. Das Wasser kann trotzdem Aufbereitung brauchen.",
+    "waterKm": "Entfernung zur nächsten kartierten Wasserstelle.",
+    "riverPresent": "Fließendes Wasser in der Nähe ist eine Reservequelle, muss aber immer aufbereitet werden.",
+    "forestShare": "Wald bietet Brennholz und etwas Essbares. Näherung: Anteil der Flächennutzungs-Polygone (Anzahl, nicht Fläche). Die Nutzung ist oft geregelt; eigene Vorräte zählen mehr.",
+    "heatDays": "Aus dem Heizungsmodul: Tage, die Ihr gelagerter Brennstoff die genutzten Räume heizen könnte.",
+    "heatIndependence": "Ihre eigene Einschätzung, wie weit Ihre Heizung ohne Netzstrom funktioniert.",
+    "hospitalKm": "Kurze Wege helfen, wenn Verkehr und Telefon eingeschränkt sind.",
+    "pharmacyKm": "Für Nachschub wichtiger Medikamente.",
+    "fireKm": "Nahe Feuerwachen sind schneller vor Ort, auch freiwillige Wehren.",
+    "policeKm": "Hilfreich für Meldungen und Informationen, wenn Telefone ausfallen.",
+    "roads5": "Mehr Straßenverbindungen bedeuten meist mehr Wege hinaus. Kartierte Straßenabschnitte werden als Näherung gezählt.",
+    "city50Km": "In einer großen Stadt nutzen viele dieselben Wege; sehr weit entfernt liegen Hilfe und Notunterkünfte weiter weg.",
+    "city250Km": "Großstädte bieten Notunterkünfte und Krankenhäuser, aber auch verstopfte Wege.",
+    "nuclearKm": "Relevant für radiologische Notfälle und Planungszonen. Ein Vorhandensein ist keine Gefahrenaussage.",
+    "militaryKm": "Kartierte militärische Flächen. OSM ist unvollständig; ein Vorhandensein ist keine Gefahrenaussage.",
+    "damKm": "Talsperren können flussabwärts für Hochwasser wichtig sein. Die Fließrichtung ist hier nicht bekannt.",
+    "substationKm": "Wichtige Netzknoten. Die Nähe ist im Alltag keine Gefahr.",
+    "chemicalKm": "Industrieanlagen können bei Unfällen dazu auffordern, im Haus zu bleiben.",
+    "airportKm": "Große Verkehrsknoten; der Vollständigkeit halber mit kleinem Gewicht.",
+    "portKm": "Große Verkehrsknoten; der Vollständigkeit halber mit kleinem Gewicht.",
+    "cohesion": "Am besten belegt: Menschen helfen einander ganz überwiegend, und soziale Bindungen schützen. Aus Ihrem Regler, bekannten Nachbarn, Helfern in der Nähe und lokalen Gruppen.",
+    "isolation": "Allein leben ohne feste Absprachen ist ein gut belegtes Risiko. Aus Ihrer Absprache mit Nachbarn, Ihren Kontakten und der Abgeschiedenheit.",
+    "coordination": "Aus Ihrem schriftlichen Plan, Treffpunkten, Kenntnis offizieller Warnkanäle und Übung.",
+    "urbanRural": "Studien zeigen, dass Resilienz sowohl in Städten als auch auf dem Land stark schwankt; diese Angabe verändert den Wert daher nicht.",
+    "security": "Optional und gering gewichtet: die Wohnung abschließen und sichern können. Kann den Zusammenhalt nie überwiegen."
+  },
+  "tips": {
+    "title": "Was hier helfen würde",
+    "floodPlan": "Prüfen Sie Ihre Hochwasserlage und planen Sie, wohin Sie gehen würden.",
+    "floodWatch": "Achten Sie auf offizielle Hochwasserwarnungen für Ihre Region.",
+    "quakeSecure": "Sichern Sie schwere Möbel und lernen Sie, was bei Erschütterungen zu tun ist.",
+    "hazardKnow": "Schalten Sie die Gefahren-Ebenen auf der Karte ein, um zu sehen, was Sie betrifft.",
+    "stockDays": "Legen Sie einen Vorrat an, der länger reicht als die offiziellen Mindestempfehlungen.",
+    "fuelReserve": "Halten Sie eine sicher gelagerte Treibstoffreserve, wenn Sie auf Generator oder Auto angewiesen sind.",
+    "waterStore": "Lagern Sie Trinkwasser für jede Person und jedes Haustier.",
+    "waterTreat": "Halten Sie eine Möglichkeit bereit, Wasser zu filtern und zu desinfizieren.",
+    "foodStore": "Ergänzen Sie lange haltbare Lebensmittel, die Sie auch wirklich essen.",
+    "forageCaution": "Verlassen Sie sich nicht aufs Sammeln; es ist saisonal, oft geregelt und erfordert echtes Wissen.",
+    "heatBackup": "Planen Sie eine sichere Ersatzwärmequelle und genug Brennstoff.",
+    "heatRoom": "Bereiten Sie einen Raum vor, den Sie warm halten können, und Decken für alle.",
+    "firstAid": "Halten Sie einen Erste-Hilfe-Kasten bereit und lernen Sie Erste Hilfe.",
+    "meds": "Legen Sie nach Möglichkeit einen Vorrat wichtiger Medikamente an.",
+    "fireSafety": "Prüfen Sie Rauch- und CO-Melder und halten Sie einen Feuerlöscher bereit.",
+    "emergencyNumbers": "Notieren Sie Notrufnummern und die nächsten Wachen auf Papier.",
+    "evacRoutes": "Kennen Sie zwei Wege aus Ihrem Gebiet.",
+    "meetingPoint": "Vereinbaren Sie Treffpunkte in der Nähe und außerhalb Ihres Gebiets.",
+    "goBag": "Halten Sie einen Notfallrucksack für den schnellen Aufbruch bereit.",
+    "radiologicalGuide": "Lesen Sie den Leitfaden zu radiologischen Notfällen und kennen Sie Ihre örtlichen Warnkanäle.",
+    "knowWarnings": "Wissen Sie, wie offizielle Warnungen Sie erreichen, auch per Radio.",
+    "chemicalGuide": "Lernen Sie, wie man bei einem Chemieunfall im Haus Schutz sucht.",
+    "meetNeighbors": "Lernen Sie einige Nachbarn kennen und vereinbaren Sie, aufeinander zu achten.",
+    "checkIn": "Vereinbaren Sie regelmäßiges Nachsehen bei allen, die allein leben oder Hilfe brauchen.",
+    "writePlan": "Schreiben Sie einen Haushaltsplan mit Kontakten und Treffpunkten auf.",
+    "lockUp": "Schließen und sichern Sie die Wohnung beim Verlassen; bleiben Sie nie entgegen einer Evakuierungsanordnung zurück."
+  },
+  "strategic": {
+    "caveat": "OpenStreetMap ist unvollständig; ein Vorhandensein ist keine Gefahrenaussage. Diese Entfernungen dienen nur der Einordnung bei der Planung."
+  },
+  "food": {
+    "caveat": "Die Flächennutzung ist nur eine Näherung. Sammeln ist saisonal und geregelt; eigene Vorräte zählen weit mehr."
+  },
+  "print": {
+    "title": "Resilienzindex",
+    "band": "Exposition",
+    "factors": "Faktoren"
+  },
+  "index": {
+    "kicker": "Resilienzindex",
+    "title": "Wie exponiert ist Ihr Ort?",
+    "lede": "Ein nachvollziehbarer Überblick aus offenen Daten rund um Ihren gespeicherten Ort und Ihren eigenen Angaben. Er zeigt, wo Vorsorge am meisten bringt.",
+    "analyze": "Analysieren",
+    "consentHint": "Vor dem Abruf bei Open-Meteo und USGS fragt die Analyse um Ihre Erlaubnis. Kartenfakten stammen, sofern verfügbar, aus OpenStreetMap.",
+    "working": "Daten werden abgerufen …",
+    "done": "Aktualisiert.",
+    "failed": "Etwas ist schiefgegangen. Bitte versuchen Sie es erneut.",
+    "notYetTitle": "Noch nicht analysiert",
+    "notYetText": "Wählen Sie Analysieren, um Höhen-, Fluss- und Erdbebendaten für Ihre Gegend abzurufen.",
+    "subsTitle": "Teilwerte",
+    "subsHint": "Öffnen Sie eine Zeile für Faktoren, Quellen, Datenabdeckung und Verbesserungsmöglichkeiten."
+  },
+  "actions": {
+    "export": "JSON exportieren",
+    "print": "Drucken"
+  },
+  "consent": {
+    "dataSent": "Ungefähre Koordinaten des Ortes (auf etwa 1 km gerundet)."
+  },
+  "social": {
+    "kicker": "Ihre Angaben",
+    "title": "Gemeinschaft und Haushalt",
+    "lede": "Diese Angaben fließen in den sozialen Teilwert und den Wärme-Teilwert ein. Sie bleiben auf diesem Gerät.",
+    "notSet": "Nicht angegeben",
+    "clear": "Zurücksetzen",
+    "middle": "dazwischen",
+    "weak": "schwach",
+    "strong": "stark",
+    "cohesion": "Zusammenhalt in Ihrer Nachbarschaft",
+    "cohesionHint": "Wie gut kennen und helfen sich die Menschen um Sie herum?",
+    "helpers": "Menschen in der Nähe, auf die Sie zählen können",
+    "helpersHint": "Freunde, Familie oder Nachbarn in Gehweite.",
+    "helpersValue_one": "{count} Person",
+    "helpersValue_other": "{count} Personen",
+    "knowNeighbors": "Nachbarn, die Sie mit Namen kennen",
+    "knowNeighborsHint": "Einige Nachbarn zu kennen gehört zu den wirksamsten Schutzfaktoren eines Haushalts.",
+    "know0": "Noch keine",
+    "know1": "Ein oder zwei",
+    "know2": "Mehrere",
+    "know3": "Viele",
+    "localGroups": "Mitglied in einer lokalen Gruppe",
+    "localGroupsHint": "Verein, Club, Glaubensgemeinschaft oder Hilfsorganisation.",
+    "volunteerFire": "Freiwillige Feuerwehr oder Rettungsgruppe in der Nähe",
+    "volunteerFireHint": "Sie wissen, wie Sie sie erreichen, oder sind Mitglied.",
+    "sharedResources": "Mit Nachbarn geteilte Ressourcen",
+    "sharedResourcesHint": "Zum Beispiel Werkzeug, ein Generator oder ein Wassertank, deren Teilung Sie vereinbart haben.",
+    "remoteness": "Entfernung zu den nächsten Nachbarn",
+    "remotenessHint": "Abgelegene Häuser können isoliert sein, wenn Straßen oder Telefone ausfallen.",
+    "closeBy": "nah",
+    "remote": "abgelegen",
+    "urbanRural": "Städtische oder ländliche Lage",
+    "urbanRuralHint": "Nur zur Einordnung; Studien finden keinen generellen Vorteil für eines von beiden.",
+    "urban": "städtisch",
+    "rural": "ländlich",
+    "heatIndependence": "Heizen ohne Netzstrom",
+    "heatIndependenceHint": "Wie viel Ihrer Wohnung könnten Sie bei einem langen Stromausfall warm halten?",
+    "dependent": "ganz vom Netz abhängig",
+    "independent": "unabhängig",
+    "spWeight": "Gewicht der grundlegenden Sicherheit zu Hause",
+    "spWeightHint": "Optional und bewusst gering (höchstens 0,10). Kann einen niedrigen Zusammenhalt nicht anheben.",
+    "researchTitle": "Was die Forschung sagt",
+    "weightsNote": "Die Gewichte sind eine Einschätzung nach Stärke der Belege, nicht aus Daten geschätzt.",
+    "cappedNote": "Begrenzt, weil die nachbarschaftlichen Bindungen schwach sind: Sicherheitsmaßnahmen können das nicht ausgleichen."
+  },
+  "compare": {
+    "kicker": "Vergleich",
+    "title": "Zwei Orte vergleichen",
+    "lede": "Sehen Sie Teilwert für Teilwert, wie sich Ihr gespeicherter Ort und ein zweiter Ort unter demselben Szenario unterscheiden.",
+    "colA": "Gespeicherter Ort",
+    "colB": "Vergleichsort",
+    "formLabel": "Name",
+    "formLat": "Breitengrad",
+    "formLon": "Längengrad",
+    "formSave": "Diesen Ort verwenden",
+    "formInvalid": "Geben Sie einen Breitengrad zwischen −90 und 90 und einen Längengrad zwischen −180 und 180 ein.",
+    "defaultLabel": "Vergleich",
+    "mapHint": "Oder suchen Sie einen Ort auf der Karte und wählen Sie ihn zum Vergleich.",
+    "mapLink": "Karte öffnen",
+    "change": "Ändern",
+    "remove": "Entfernen",
+    "analyze": "Beide analysieren",
+    "needBothTitle": "Zwei Orte nötig",
+    "needBothText": "Speichern Sie Ihren Ort und fügen Sie einen Vergleichsort hinzu.",
+    "notYetText": "Wählen Sie Beide analysieren, um Daten für beide Orte abzurufen.",
+    "notAnalysed": "Noch nicht analysiert",
+    "difference": "Unterschied",
+    "overall": "Gesamt",
+    "tableLabel": "Expositionsstufen im Vergleich",
+    "summary_one": "{count} Zeile unterscheidet sich im Szenario {scenario}.",
+    "summary_other": "{count} Zeilen unterscheiden sich im Szenario {scenario}.",
+    "withinUncertainty": "(Bereiche überlappen)",
+    "howToRead": "Pfeile markieren Zeilen mit unterschiedlicher Stufe. Überlappende Bereiche bedeuten, dass der Unterschied womöglich nicht real ist.",
+    "diff": {
+      "na": "Nicht vergleichbar (Daten fehlen)",
+      "same": "Gleiche Stufe",
+      "lower": "Geringere Exposition bei {b}",
+      "higher": "Höhere Exposition bei {b}"
+    }
+  },
+  "blast": {
+    "kicker": "Explosionsrechner",
+    "title": "Was eine nukleare Detonation erfassen würde",
+    "lede": "Ein Lernwerkzeug, das die ungefähre Reichweite von Druckwelle und Hitze einer hypothetischen Explosion nach veröffentlichten Skalierungsregeln zeigt.",
+    "mapLabel": "Karte zum Setzen eines hypothetischen Nullpunkts",
+    "mapHint": "Klicken oder tippen Sie auf die Karte, um einen hypothetischen Nullpunkt zu setzen.",
+    "noMap": "Die Karte wird nicht angezeigt (sie braucht Ihre Erlaubnis zum Laden der Kacheln oder ist nicht verfügbar). Die Ringe unten sind maßstabsgetreu ohne Karte gezeichnet.",
+    "placeCenter": "In der Kartenmitte setzen",
+    "clear": "Entfernen",
+    "gzSet": "Hypothetischer Nullpunkt: {lat}, {lon}",
+    "gzNone": "Noch kein Nullpunkt gesetzt.",
+    "yield": "Sprengkraft",
+    "custom": "Eigene",
+    "yieldHint": "15 kt entsprechen etwa der Hiroshima-Bombe; 100 kt und 1 Mt (1.000 kt) stehen für größere moderne Waffen.",
+    "kt": "{value} kt",
+    "mt": "{value} Mt",
+    "burst": "Explosionsart",
+    "airburst": "Luftdetonation",
+    "surface": "Bodendetonation",
+    "burstHint": "Luftdetonationen tragen die Druckwelle weiter; Bodendetonationen erzeugen viel mehr lokalen Fallout.",
+    "legendKicker": "{yield} · {burst}",
+    "legendNote": "Die Entfernungen sind Radien um den Nullpunkt auf flachem, offenem Gelände bei klarer Luft. Gebäude, Gelände und Wetter verändern die tatsächlichen Wirkungen stark.",
+    "schematicLabel": "Maßstabsgetreue konzentrische Ringe; der äußere Ring hat einen Radius von {km}",
+    "schematicNote": "Maßstabsgetreu: Der äußere Ring hat einen Radius von {km}.",
+    "effects": {
+      "fireball": {
+        "name": "Feuerball",
+        "desc": "Größte Ausdehnung des Feuerballs."
+      },
+      "psi20": {
+        "name": "Starke Druckwelle (20 psi)",
+        "desc": "Selbst massive Betonbauten werden schwer beschädigt."
+      },
+      "psi5": {
+        "name": "Mittlere Druckwelle (5 psi)",
+        "desc": "Die meisten Gebäude stürzen ein; Verletzungen sind weit verbreitet."
+      },
+      "thermal3": {
+        "name": "Hitze (Verbrennungen 3. Grades)",
+        "desc": "Ungeschützte Haut kann schwere Verbrennungen erleiden; Innenräume oder Schatten schützen."
+      },
+      "psi1": {
+        "name": "Leichte Druckwelle (1 psi)",
+        "desc": "Fenster zerbersten; Verletzungen durch Glassplitter. Halten Sie sich von Fenstern fern."
+      }
+    },
+    "fallout": {
+      "title": "Fallout (schematische Form)",
+      "airburst": "Luftdetonationen in optimaler Höhe erzeugen wenig lokalen Fallout, daher wird keine Fallout-Form gezeichnet. Wählen Sie eine Bodendetonation, um das idealisierte Muster zu sehen.",
+      "lede": "Fallout treibt mit dem Höhenwind. Die Form folgt dem idealisierten Muster bei Glasstone & Dolan (Tabelle 9.93) und dient nur der Veranschaulichung.",
+      "windReference": "Referenzwind aus West mit 24 km/h (die 15 mph der Quelltabelle), nicht das aktuelle Wetter.",
+      "windLive": "Wind aus {from} ({deg}°) mit {speed} km/h in {level}, abgerufen {age}.",
+      "drift": "Treibt nach {to}.",
+      "windOutOfRange": "Der Wind liegt außerhalb des Bereichs von 8–45 mph, für den die Skalierungsregel gilt; die Form ist noch ungenauer.",
+      "fetchWind": "Aktuellen Höhenwind verwenden",
+      "windMissing": "Es wurden keine verwertbaren Winddaten geliefert.",
+      "needGz": "Setzen Sie einen Nullpunkt auf der Karte, um dort den Wind abzurufen.",
+      "zone0": "Innere Zone",
+      "zone1": "Mittlere Zone",
+      "zone2": "Äußere Zone",
+      "dims": "{length} lang, bis {width} breit",
+      "rate": "Idealisierte Dosisleistungslinie von {rate} rad/h eine Stunde nach der Explosion, reine Spaltungsenergie angenommen.",
+      "caveat": "Regen, Gelände, Windscherung und Waffenbauart verändern den tatsächlichen Fallout stark. Am besten schützt es, in ein massives Gebäude zu gehen und dort zu bleiben.",
+      "zoomOut": "Die Karte zeigt die Druckringe; zoomen Sie heraus, um die ganze Fallout-Form zu sehen."
+    },
+    "nearby": {
+      "title": "Kartierte Orte in der Nähe des Punkts",
+      "unavailable": "Kartenfakten sind noch nicht verfügbar.",
+      "fromGz": "Entfernungen vom hypothetischen Nullpunkt.",
+      "fromSaved": "Entfernungen von Ihrem gespeicherten Ort.",
+      "nuclear": "Kernkraftwerk",
+      "military": "Militärische Anlage",
+      "item": "{name} – {distance} {dir}",
+      "unnamed": "Ohne Namen",
+      "none": "In den geladenen Kartendaten nichts gefunden"
+    },
+    "guide": {
+      "title": "Reingehen, drinbleiben, informiert bleiben.",
+      "text": "Käme es je zu einer Detonation, schützt es am besten vor Fallout, in die Mitte oder den Keller eines massiven Gebäudes zu gehen und mindestens 24 Stunden dort zu bleiben. Folgen Sie den offiziellen Durchsagen.",
+      "link": "Leitfaden zur nuklearen Detonation lesen"
+    },
+    "how": {
+      "scaling": "Überdruck-Entfernungen skalieren mit der Kubikwurzel der Sprengkraft: r(W) = r(1 kt) × W^(1/3) (Glasstone & Dolan §3.73).",
+      "airburst": "Luftdetonation = größte Bodenentfernung für jeden Überdruck in seiner optimalen Detonationshöhe (Sublette NWFAQ 5.6.2, im Einklang mit Glasstone & Dolan Abb. 3.73b/c).",
+      "surface": "Bodendetonation = Überdruck-Entfernungen bei Detonationshöhe null, abgelesen aus Glasstone & Dolan Abb. 3.73b/c (Ablesegenauigkeit etwa ±5 %).",
+      "thermal": "Verbrennungen 3. Grades: r = 0,67 km × W^0,41 bei klarer Luft (NWFAQ 5.6.1.1). Bodendetonationen nutzen einen effektiven Wärmeanteil von 0,18 statt 0,35 (Glasstone & Dolan §7.101).",
+      "fallout": "Fallout: idealisierte Dosisleistungslinien (H+1) für eine Bodendetonation bei 15 mph Wind (Glasstone & Dolan Tabelle 9.93); Länge in Windrichtung × F, mit F = 1 + (v − 15)/60 über 15 mph und 1 + (v − 15)/30 darunter (§9.97). Wind: Open-Meteo 500 hPa, ersatzweise 850 hPa.",
+      "limits": "Grobes Lernmodell: flaches Gelände, Luft auf Meereshöhe, klare Sicht, keine Abschirmung. Die Wirklichkeit weicht ab.",
+      "refRow": "{effect}, Referenz 1 kt"
+    }
+  }
+}

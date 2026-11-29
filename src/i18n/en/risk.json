@@ -1,0 +1,459 @@
+{
+  "notPrediction": "Rough educational model – not a prediction",
+  "band": {
+    "low": "Low",
+    "moderate": "Moderate",
+    "elevated": "Elevated",
+    "high": "High",
+    "unknown": "Not enough data"
+  },
+  "bandMeaning": {
+    "low": "Few known factors work against you here. Keep your basic plan current.",
+    "moderate": "Some factors work against you. Small steps make a real difference.",
+    "elevated": "Several factors work against you. Worth planning for specifically.",
+    "high": "Many known factors work against you. Prioritise the tips for this area."
+  },
+  "factor": {
+    "notSet": "Not set",
+    "missing": "No data",
+    "noneWithin": "None mapped within {distance}",
+    "m3s": "{value} m³/s",
+    "ratio": "{value} × normal",
+    "days_one": "{count} day",
+    "days_other": "{count} days",
+    "landShare": "{value} of mapped land-use polygons",
+    "index": "{value} of 1",
+    "caption": "Factors behind the {sub} sub-score",
+    "name": "Factor",
+    "value": "Value",
+    "effect": "Effect"
+  },
+  "effect": {
+    "helps": "Helps",
+    "neutral": "Neutral",
+    "hurts": "Weighs against",
+    "missing": "No data",
+    "none": "Not scored"
+  },
+  "range": {
+    "text": "Estimate: {band}. Plausible range: {lo} to {hi}.",
+    "unknown": "Not enough data for an estimate.",
+    "lessResilient": "Higher exposure",
+    "moreResilient": "Lower exposure"
+  },
+  "coverage": {
+    "label": "Data coverage",
+    "aria": "Data coverage {value}",
+    "good": "good",
+    "partial": "partial – read with care",
+    "low": "low – wide uncertainty"
+  },
+  "scenario": {
+    "legend": "Scenario",
+    "general": "General",
+    "blackout": "Blackout",
+    "flood": "Flood",
+    "nuclear": "Nuclear",
+    "solar": "Solar storm",
+    "supply": "Supply disruption",
+    "winter": "Winter outage"
+  },
+  "scenarioHint": {
+    "general": "Balanced weights across all areas, with community ties weighted a little higher.",
+    "blackout": "Puts more weight on heat, water and community; evacuation and strategic sites matter less.",
+    "flood": "Puts most weight on natural hazards and evacuation routes.",
+    "nuclear": "Puts most weight on distance to strategic sites, then evacuation, water and community.",
+    "solar": "Similar to a long blackout: supply, water, heat and community weigh more.",
+    "supply": "Puts most weight on supply dependence and local food, then community.",
+    "winter": "Puts most weight on heat and energy, then supply, infrastructure and community."
+  },
+  "method": {
+    "kicker": "Method",
+    "title": "How the index is calculated",
+    "lede": "Every threshold here is a documented heuristic chosen for planning, not a value fitted to outcome data. The bands describe exposure, not chances.",
+    "weightsTitle": "Scenario weights",
+    "weightsHint": "Scenario weights only change how much each sub-score counts towards the overall index. Sub-scores themselves do not change.",
+    "subScore": "Sub-score",
+    "overallTitle": "Overall index, bands and uncertainty",
+    "overallFormula": "Overall index = sum of (scenario weight × sub-score) ÷ sum of scenario weights, over sub-scores that have enough data.",
+    "bandsFormula": "Bands: index ≥ 0.75 low, ≥ 0.55 moderate, ≥ 0.35 elevated, below that high exposure.",
+    "bandsFormulaValues": "Bands: index ≥ {low} low exposure, ≥ {moderate} moderate, ≥ {elevated} elevated, below that high.",
+    "completenessFormula": "Data coverage = share of factor weight with real data. Below {min} no band is shown.",
+    "uncertaintyFormula": "Plausible range = index ± (0.07 + 0.25 × (1 − data coverage)); it widens when data is missing.",
+    "missingRule": "Missing data is never guessed: a factor without data is left out and lowers coverage.",
+    "noOutcomes": "The index never states probabilities of survival, harm, crime or looting.",
+    "privacy": "Coordinates are rounded to 0.01° (about 1 km) before they are sent to Open-Meteo or USGS.",
+    "subFormula": "Sub-score = sum of (factor weight × factor score) ÷ sum of weights of factors with data. Factor scores come from the threshold curves below (input → score, linear in between).",
+    "weight": "weight {w}",
+    "socialFormula": "Social sub-score = ({c} × cohesion + {i} × isolation + {k} × coordination [+ up to {s} × home security, only if self-protection is enabled]) ÷ sum of weights used.",
+    "socialCap": "If cohesion is below {below}, the sub-score is capped at {cap}: home security cannot make up for weak ties.",
+    "socialParts": "Urban or rural setting is shown for context only and gives no bonus or penalty by itself."
+  },
+  "location": {
+    "unnamed": "Saved location",
+    "change": "Change on the map",
+    "noneTitle": "No location saved yet",
+    "noneText": "Set your home location on the map first. It stays on this device.",
+    "setOnMap": "Set location on the map"
+  },
+  "provider": {
+    "openmeteo": "Open-Meteo elevation",
+    "glofas": "Open-Meteo flood (GloFAS)",
+    "usgs": "USGS earthquakes",
+    "osm": "OpenStreetMap facts"
+  },
+  "errors": {
+    "declined": "Not used because you declined: {list}. Those factors count as missing.",
+    "failed": "Could not load: {list}. Cached values are used where available; otherwise those factors count as missing."
+  },
+  "overall": {
+    "kicker": "Overall · {scenario}",
+    "title": "Overall exposure",
+    "headline": "{band} exposure",
+    "noBand": "Not enough data yet",
+    "index": "Resilience index {value} (0 to 1, higher is more resilient).",
+    "plausible": "Plausible range {lo} to {hi}.",
+    "analysed": "Data fetched {age}.",
+    "notAnalysed": "Only your own answers are included so far."
+  },
+  "subs": {
+    "hazards": {
+      "title": "Natural hazards",
+      "lede": "Ground height, river discharge compared with its recent normal, and how often noticeable earthquakes happened nearby."
+    },
+    "supply": {
+      "title": "Supply dependence",
+      "lede": "How far everyday supplies are and how much farmland versus built-up land surrounds you."
+    },
+    "water": {
+      "title": "Water",
+      "lede": "Mapped drinking-water points, springs and wells nearby, and whether a river runs close."
+    },
+    "food": {
+      "title": "Food and forage",
+      "lede": "Share of farmland and forest around you, as a rough proxy for local food sources."
+    },
+    "heat": {
+      "title": "Heat and energy",
+      "lede": "How many days your stored fuel could heat your home, and how independent your heating is from the grid."
+    },
+    "infra": {
+      "title": "Infrastructure access",
+      "lede": "Distances to the nearest hospital, pharmacy, fire station and police station."
+    },
+    "evac": {
+      "title": "Evacuation routes",
+      "lede": "How many roads are mapped within 5 km and how far the next larger towns are."
+    },
+    "strategic": {
+      "title": "Strategic sites nearby",
+      "lede": "Distances to mapped nuclear plants, military sites, dams, substations, chemical works, airports and ports."
+    },
+    "social": {
+      "title": "Social cohesion and security",
+      "lede": "Your ties with neighbours, check-ins for people living alone, and household coordination."
+    }
+  },
+  "factors": {
+    "elevation": "Ground height",
+    "floodRatio": "River discharge vs. normal",
+    "riverSize": "Size of nearest river",
+    "quakes": "Earthquakes M4+ within 100 km (20 years)",
+    "supermarketKm": "Nearest supermarket",
+    "fuelKm": "Nearest fuel station",
+    "farmShare": "Farmland share within 5 km",
+    "builtShare": "Built-up share within 5 km",
+    "waterCount": "Water points within 5 km",
+    "waterKm": "Nearest water point",
+    "riverPresent": "River flow nearby",
+    "forestShare": "Forest share within 5 km",
+    "heatDays": "Heating days from stored fuel",
+    "heatIndependence": "Heating independence (your answer)",
+    "hospitalKm": "Nearest hospital",
+    "pharmacyKm": "Nearest pharmacy",
+    "fireKm": "Nearest fire station",
+    "policeKm": "Nearest police station",
+    "roads5": "Mapped roads within 5 km",
+    "city50Km": "Nearest town over 50,000",
+    "city250Km": "Nearest city over 250,000",
+    "nuclearKm": "Nearest nuclear plant",
+    "militaryKm": "Nearest military site",
+    "damKm": "Nearest dam",
+    "substationKm": "Nearest major substation",
+    "chemicalKm": "Nearest chemical works",
+    "airportKm": "Nearest airport",
+    "portKm": "Nearest port",
+    "cohesion": "Cohesion and mutual aid",
+    "isolation": "Isolation and check-ins",
+    "coordination": "Coordination and information",
+    "urbanRural": "Urban or rural setting",
+    "security": "Home security basics"
+  },
+  "factorsHelp": {
+    "elevation": "Low-lying ground floods and is hit by storm surge more often. Height alone says nothing about river valleys.",
+    "floodRatio": "Highest forecast discharge in the next 30 days divided by the median of the past 92 days. A rough signal, not a flood warning.",
+    "riverSize": "Large rivers can flood wide areas. GloFAS uses a 5 km grid and snaps to the nearest river cell.",
+    "quakes": "Count from the USGS catalogue. Past frequency is not a forecast.",
+    "supermarketKm": "Short distances make restocking easier when transport is limited.",
+    "fuelKm": "Fuel for generators and vehicles is easier to get nearby; pumps need power.",
+    "farmShare": "More farmland nearby means more local food production. Proxy: share of mapped land-use polygons within 5 km (a count, not area).",
+    "builtShare": "Dense built-up areas depend more on daily deliveries. Proxy: share of land-use polygons (a count, not area); this is about supply chains, not a judgement of places.",
+    "waterCount": "Mapped drinking water, springs and wells. Water from them may still need treatment.",
+    "waterKm": "Distance to the nearest mapped water point.",
+    "riverPresent": "Flowing water nearby is a backup source, but always needs treatment.",
+    "forestShare": "Forests offer firewood and some forage. Proxy: share of land-use polygons (a count, not area). Use is often regulated; stored food matters more.",
+    "heatDays": "From the heating module: days your stored fuel could heat the rooms you use.",
+    "heatIndependence": "Your own estimate of how far your heating works without grid power.",
+    "hospitalKm": "Short distances help when transport and phones are limited.",
+    "pharmacyKm": "For refills of essential medicines.",
+    "fireKm": "Fire services nearby respond faster, including volunteer stations.",
+    "policeKm": "Helpful for reporting and information when phones fail.",
+    "roads5": "More road links usually mean more ways out. Mapped road segments are counted as a proxy.",
+    "city50Km": "Inside a large town many people use the same routes; very far away, help and shelters are further.",
+    "city250Km": "Big cities offer shelters and hospitals but also congested routes.",
+    "nuclearKm": "Relevant for radiological emergencies and protective-action zones. Presence is not a threat statement.",
+    "militaryKm": "Mapped military areas. OSM is incomplete; presence is not a threat statement.",
+    "damKm": "Dams can matter for flooding downstream. Direction of flow is not known here.",
+    "substationKm": "Major grid nodes. Being close is not a hazard in daily life.",
+    "chemicalKm": "Industrial sites may issue shelter-in-place alerts during accidents.",
+    "airportKm": "Large transport hubs; included with a small weight for completeness.",
+    "portKm": "Large transport hubs; included with a small weight for completeness.",
+    "cohesion": "Strongest evidence: people overwhelmingly help each other, and social ties protect. From your slider, neighbours you know, helpers nearby and local groups.",
+    "isolation": "Living alone without check-ins is a well documented risk. From your neighbour check-in arrangement, contacts and remoteness.",
+    "coordination": "From your written plan, meeting points, knowing official alert channels and practice.",
+    "urbanRural": "Research finds resilience varies within both cities and the countryside, so this setting does not change the score.",
+    "security": "Optional and minor: being able to lock and secure the home. It can never outweigh cohesion."
+  },
+  "tips": {
+    "title": "What would improve this",
+    "floodPlan": "Check your flood exposure and plan where you would go.",
+    "floodWatch": "Watch official flood warnings for your area.",
+    "quakeSecure": "Secure heavy furniture and learn what to do during shaking.",
+    "hazardKnow": "Turn on the hazard layers on the map to see what applies to you.",
+    "stockDays": "Build up a stock that lasts longer than official minimums.",
+    "fuelReserve": "Keep a safely stored fuel reserve if you rely on a generator or car.",
+    "waterStore": "Store drinking water for every person and pet.",
+    "waterTreat": "Keep a way to filter and disinfect water.",
+    "foodStore": "Add long-lasting food that you actually eat.",
+    "forageCaution": "Do not count on foraging; it is seasonal, often regulated and needs real knowledge.",
+    "heatBackup": "Plan a safe backup heat source and enough fuel.",
+    "heatRoom": "Prepare one room you can keep warm and blankets for everyone.",
+    "firstAid": "Keep a first-aid kit and learn basic first aid.",
+    "meds": "Keep a reserve of essential medicines where possible.",
+    "fireSafety": "Check smoke and CO detectors and keep an extinguisher ready.",
+    "emergencyNumbers": "Note emergency numbers and the nearest stations on paper.",
+    "evacRoutes": "Know two ways out of your area.",
+    "meetingPoint": "Agree on meeting points near and outside your area.",
+    "goBag": "Keep a grab bag ready for a quick departure.",
+    "radiologicalGuide": "Read the radiological emergency guide and know your local alert channels.",
+    "knowWarnings": "Know how official warnings reach you, including by radio.",
+    "chemicalGuide": "Learn how to shelter in place during a chemical incident.",
+    "meetNeighbors": "Get to know a few neighbours and agree to look out for each other.",
+    "checkIn": "Arrange check-ins for anyone who lives alone or needs help.",
+    "writePlan": "Write down a household plan with contacts and meeting points.",
+    "lockUp": "Lock and secure the home when you leave; never stay behind against an evacuation order."
+  },
+  "strategic": {
+    "caveat": "OpenStreetMap is incomplete; presence is not a threat statement. These distances are for planning context only."
+  },
+  "food": {
+    "caveat": "Land use is only a proxy. Foraging is seasonal and regulated; your own stores matter far more."
+  },
+  "print": {
+    "title": "Resilience index",
+    "band": "Exposure",
+    "factors": "Factors"
+  },
+  "index": {
+    "kicker": "Resilience index",
+    "title": "How exposed is your location?",
+    "lede": "A transparent overview built from open data around your saved location and your own answers. Use it to decide where preparation helps most.",
+    "analyze": "Analyze",
+    "consentHint": "Analyze asks your permission before contacting Open-Meteo and USGS. Map facts come from OpenStreetMap when available.",
+    "working": "Fetching data…",
+    "done": "Updated.",
+    "failed": "Something went wrong. Please try again.",
+    "notYetTitle": "Not analysed yet",
+    "notYetText": "Choose Analyze to fetch elevation, river and earthquake data for your area.",
+    "subsTitle": "Sub-scores",
+    "subsHint": "Open a row to see the factors, sources, data coverage and what would improve it."
+  },
+  "actions": {
+    "export": "Export JSON",
+    "print": "Print"
+  },
+  "consent": {
+    "dataSent": "Approximate coordinates of the location (rounded to about 1 km)."
+  },
+  "social": {
+    "kicker": "Your answers",
+    "title": "Community and household",
+    "lede": "These answers feed the social sub-score and heat sub-score. They stay on this device.",
+    "notSet": "Not set",
+    "clear": "Clear",
+    "middle": "in between",
+    "weak": "weak",
+    "strong": "strong",
+    "cohesion": "Ties in your neighbourhood",
+    "cohesionHint": "How much do people around you know and help each other?",
+    "helpers": "People you could count on nearby",
+    "helpersHint": "Friends, family or neighbours within walking distance.",
+    "helpersValue_one": "{count} person",
+    "helpersValue_other": "{count} people",
+    "knowNeighbors": "Neighbours you know by name",
+    "knowNeighborsHint": "Knowing a few neighbours is one of the most protective things a household can do.",
+    "know0": "None yet",
+    "know1": "One or two",
+    "know2": "Several",
+    "know3": "Many",
+    "localGroups": "Member of a local group",
+    "localGroupsHint": "Association, club, faith group or volunteer organisation.",
+    "volunteerFire": "Volunteer fire service or rescue group nearby",
+    "volunteerFireHint": "You know how to reach it or are a member.",
+    "sharedResources": "Shared resources with neighbours",
+    "sharedResourcesHint": "For example tools, a generator or a water tank you agreed to share.",
+    "remoteness": "Distance to the nearest neighbours",
+    "remotenessHint": "Remote homes can be isolated when roads or phones fail.",
+    "closeBy": "close by",
+    "remote": "remote",
+    "urbanRural": "Urban or rural setting",
+    "urbanRuralHint": "Shown for context only; research finds no general advantage for either.",
+    "urban": "urban",
+    "rural": "rural",
+    "heatIndependence": "Heating without grid power",
+    "heatIndependenceHint": "How much of your home could you keep warm in a long power cut?",
+    "dependent": "fully grid dependent",
+    "independent": "independent",
+    "spWeight": "Weight of home security basics",
+    "spWeightHint": "Optional and kept minor (at most 0.10). It cannot lift a low cohesion score.",
+    "researchTitle": "What the research says",
+    "weightsNote": "Weights are a judgement based on the strength of the evidence, not estimated from data.",
+    "cappedNote": "Capped because neighbourhood ties are weak: security measures cannot make up for them."
+  },
+  "compare": {
+    "kicker": "Compare",
+    "title": "Compare two locations",
+    "lede": "See how your saved location and a second place differ, sub-score by sub-score, under the same scenario.",
+    "colA": "Saved location",
+    "colB": "Comparison location",
+    "formLabel": "Name",
+    "formLat": "Latitude",
+    "formLon": "Longitude",
+    "formSave": "Use this location",
+    "formInvalid": "Enter a latitude between −90 and 90 and a longitude between −180 and 180.",
+    "defaultLabel": "Comparison",
+    "mapHint": "Or search for a place on the map and choose it for comparison.",
+    "mapLink": "Open the map",
+    "change": "Change",
+    "remove": "Remove",
+    "analyze": "Analyze both",
+    "needBothTitle": "Two locations needed",
+    "needBothText": "Save your location and add a comparison location to compare them.",
+    "notYetText": "Choose Analyze both to fetch data for the two locations.",
+    "notAnalysed": "Not analysed yet",
+    "difference": "Difference",
+    "overall": "Overall",
+    "tableLabel": "Exposure bands side by side",
+    "summary_one": "{count} row differs under the {scenario} scenario.",
+    "summary_other": "{count} rows differ under the {scenario} scenario.",
+    "withinUncertainty": "(ranges overlap)",
+    "howToRead": "Arrows mark rows where the bands differ. Overlapping ranges mean the difference may not be real.",
+    "diff": {
+      "na": "Not comparable (missing data)",
+      "same": "Same band",
+      "lower": "Lower exposure at {b}",
+      "higher": "Higher exposure at {b}"
+    }
+  },
+  "blast": {
+    "kicker": "Blast estimator",
+    "title": "What a nuclear detonation would affect",
+    "lede": "An educational tool that shows the rough reach of blast and heat for a hypothetical explosion, using published scaling rules.",
+    "mapLabel": "Map for placing a hypothetical ground zero",
+    "mapHint": "Click or tap the map to place a hypothetical ground zero.",
+    "noMap": "The map is not shown (it needs your permission to load tiles, or is unavailable). The rings below are drawn to scale without a map.",
+    "placeCenter": "Place at map centre",
+    "clear": "Clear",
+    "gzSet": "Hypothetical ground zero: {lat}, {lon}",
+    "gzNone": "No ground zero placed yet.",
+    "yield": "Yield",
+    "custom": "Custom",
+    "yieldHint": "15 kt is about the Hiroshima bomb; 100 kt and 1 Mt (1,000 kt) represent larger modern weapons.",
+    "kt": "{value} kt",
+    "mt": "{value} Mt",
+    "burst": "Burst type",
+    "airburst": "Air burst",
+    "surface": "Surface burst",
+    "burstHint": "Air bursts spread blast further; surface bursts throw up much more local fallout.",
+    "legendKicker": "{yield} · {burst}",
+    "legendNote": "Distances are radii from ground zero on flat open ground in clear air. Buildings, terrain and weather change real effects a lot.",
+    "schematicLabel": "Concentric rings drawn to scale; the outer ring has a radius of {km}",
+    "schematicNote": "Drawn to scale: the outer ring has a radius of {km}.",
+    "effects": {
+      "fireball": {
+        "name": "Fireball",
+        "desc": "Maximum size of the fireball."
+      },
+      "psi20": {
+        "name": "Heavy blast (20 psi)",
+        "desc": "Even heavily built concrete buildings are severely damaged."
+      },
+      "psi5": {
+        "name": "Moderate blast (5 psi)",
+        "desc": "Most buildings collapse; injuries are widespread."
+      },
+      "thermal3": {
+        "name": "Thermal (3rd-degree burns)",
+        "desc": "Exposed skin can suffer severe burns; being indoors or in shade protects."
+      },
+      "psi1": {
+        "name": "Light blast (1 psi)",
+        "desc": "Windows shatter; injuries from flying glass. Stay away from windows."
+      }
+    },
+    "fallout": {
+      "title": "Fallout (illustrative shape)",
+      "airburst": "Air bursts at their optimum height produce little local fallout, so no fallout shape is drawn. Choose a surface burst to see the idealized pattern.",
+      "lede": "Fallout drifts with the upper-level wind. The shape follows the idealized pattern in Glasstone & Dolan (Table 9.93) and is illustrative only.",
+      "windReference": "Reference wind from the west at 24 km/h (the 15 mph used in the source table), not current weather.",
+      "windLive": "Wind from {from} ({deg}°) at {speed} km/h at {level}, fetched {age}.",
+      "drift": "Drifts towards {to}.",
+      "windOutOfRange": "The wind is outside the 8–45 mph range for which the scaling rule was stated; the shape is even less reliable.",
+      "fetchWind": "Use current upper-level wind",
+      "windMissing": "No usable wind data was returned.",
+      "needGz": "Place a ground zero on the map to fetch the wind there.",
+      "zone0": "Inner zone",
+      "zone1": "Middle zone",
+      "zone2": "Outer zone",
+      "dims": "{length} long, up to {width} wide",
+      "rate": "Idealized dose-rate contour of {rate} rad/h one hour after the burst, all-fission yield assumed.",
+      "caveat": "Rain, terrain, wind shear and the weapon design change real fallout greatly. Getting inside a solid building and staying there gives the best protection.",
+      "zoomOut": "The map frames the blast rings; zoom out to see the whole fallout shape."
+    },
+    "nearby": {
+      "title": "Mapped sites near the point",
+      "unavailable": "Map facts are not available yet.",
+      "fromGz": "Distances from the hypothetical ground zero.",
+      "fromSaved": "Distances from your saved location.",
+      "nuclear": "Nuclear plant",
+      "military": "Military site",
+      "item": "{name} – {distance} {dir}",
+      "unnamed": "Unnamed",
+      "none": "None found in the loaded map data"
+    },
+    "guide": {
+      "title": "Get inside, stay inside, stay tuned.",
+      "text": "If a detonation ever happened, going into the middle or basement of a solid building and staying there for at least 24 hours protects most from fallout. Follow official broadcasts.",
+      "link": "Read the nuclear detonation guide"
+    },
+    "how": {
+      "scaling": "Overpressure distances scale with the cube root of yield: r(W) = r(1 kt) × W^(1/3) (Glasstone & Dolan §3.73).",
+      "airburst": "Air burst = the largest ground range for each overpressure at its optimum burst height (Sublette NWFAQ 5.6.2, consistent with Glasstone & Dolan Figs. 3.73b/c).",
+      "surface": "Surface burst = overpressure ranges at height of burst zero, read from Glasstone & Dolan Figs. 3.73b/c (reading accuracy about ±5 %).",
+      "thermal": "3rd-degree burns: r = 0.67 km × W^0.41 in clear air (NWFAQ 5.6.1.1). Surface bursts use an effective thermal partition of 0.18 instead of 0.35 (Glasstone & Dolan §7.101).",
+      "fallout": "Fallout: idealized unit-time dose-rate contours for a contact surface burst at 15 mph wind (Glasstone & Dolan Table 9.93); downwind length × F, with F = 1 + (v − 15)/60 above 15 mph and 1 + (v − 15)/30 below (§9.97). Wind: Open-Meteo 500 hPa, falling back to 850 hPa.",
+      "limits": "Rough educational model: flat terrain, sea-level air, clear visibility, no shielding. Real outcomes differ.",
+      "refRow": "{effect}, 1 kt reference"
+    }
+  }
+}
