@@ -1,0 +1,234 @@
+{
+  "title": "Nachrichten und Warnungen",
+  "lede": "Amtliche Warnungen und einige verlässliche Redaktionen, sortiert nach dem, was in einer Krise zählt. Nur Schlagzeilen, jeweils mit Link zur Quelle. Geladen wird erst, wenn Sie es erlauben.",
+  "tabs": {
+    "all": "Alle",
+    "alerts": "Warnungen",
+    "weather": "Wetter & Natur",
+    "space": "Weltraumwetter",
+    "security": "Sicherheit & Infrastruktur",
+    "health": "Gesundheit",
+    "energy": "Energie & Versorgung"
+  },
+  "topics": {
+    "alerts": "Warnung",
+    "weather": "Wetter & Natur",
+    "space": "Weltraumwetter",
+    "security": "Sicherheit",
+    "health": "Gesundheit",
+    "energy": "Energie & Versorgung",
+    "general": "Allgemein"
+  },
+  "refresh": "Aktualisieren",
+  "filters": {
+    "region": {
+      "label": "Region",
+      "location": "In meiner Nähe",
+      "country": "Mein Land",
+      "world": "Welt"
+    },
+    "noLocation": "Noch kein Standort gespeichert, daher werden Nachrichten für Ihr Land gezeigt.",
+    "noCountry": "Noch kein Land festgelegt, daher werden weltweite Nachrichten gezeigt.",
+    "fixLocation": "Standort speichern",
+    "fixCountry": "Land festlegen",
+    "langs": "Sprachen",
+    "langsHint": "Gilt für Redaktionen. Amtliche Warnungen werden immer angezeigt, egal in welcher Sprache.",
+    "oneLang": "Mindestens eine Sprache muss ausgewählt bleiben."
+  },
+  "connect": {
+    "kicker": "Noch nichts geladen",
+    "title": "Wählen Sie die Quellen, die geladen werden sollen",
+    "lede": "PREPPER hat keinen eigenen Server. Ihr Browser fragt jeden Anbieter direkt an, und zwar erst, nachdem Sie es erlaubt haben. Haken Sie die Anbieter an, denen Sie vertrauen; alle anderen bleiben stumm.",
+    "services": "Warnungen für Ihre Gegend",
+    "feeds": "Nachrichten und amtliche Feeds",
+    "allow": "Auswahl erlauben und laden",
+    "selectAll": "Alle auswählen",
+    "none": "Wählen Sie zuerst mindestens einen Anbieter aus.",
+    "granted_one": "{count} Anbieter erlaubt. Schlagzeilen werden geladen…",
+    "granted_other": "{count} Anbieter erlaubt. Schlagzeilen werden geladen…",
+    "revoke": "Jede Erlaubnis können Sie jederzeit unter Einstellungen > Quellen widerrufen.",
+    "moreTitle": "Weitere Quellen für Ihre Filter"
+  },
+  "consent": {
+    "ip": "Ihre IP-Adresse und die Anfrage selbst, wie bei jeder Website. Kein Standort, kein Konto.",
+    "ipLocation": "Ihre IP-Adresse und Ihr gespeicherter Standort, gerundet auf ein Zehntelgrad (etwa 10 km).",
+    "viaProxy": "Die Anfrage läuft über den von Ihnen eingerichteten CORS-Proxy, der sie ebenfalls sehen kann."
+  },
+  "status": {
+    "checking": "Quellen werden abgefragt…",
+    "offline": "Offline",
+    "offlineCached_one": "{count} gespeicherte Schlagzeile von {age}.",
+    "offlineCached_other": "{count} gespeicherte Schlagzeilen von {age}.",
+    "offlineEmpty": "Auf diesem Gerät ist noch nichts gespeichert. Verbinden Sie sich mit dem Internet, um Schlagzeilen zu laden.",
+    "never": "Noch nicht geladen.",
+    "updated_one": "Aktualisiert {age} · {count} Schlagzeile",
+    "updated_other": "Aktualisiert {age} · {count} Schlagzeilen",
+    "offlineToast": "Sie sind offline. Gespeicherte Schlagzeilen bleiben sichtbar; aktualisieren Sie, sobald Sie wieder online sind.",
+    "upToDate": "Bereits aktuell. Jede Quelle wird erst nach ihrem Mindestabstand erneut gefragt."
+  },
+  "problems": {
+    "cors": "Diese Anbieter haben die Anfrage aus Ihrem Browser blockiert (CORS): {names}. Richten Sie einen eigenen CORS-Proxy ein, um sie zu laden.",
+    "other_one": "{count} Quelle konnte gerade nicht geladen werden: {names}. Details unter Quellen und Status.",
+    "other_other": "{count} Quellen konnten gerade nicht geladen werden: {names}. Details unter Quellen und Status.",
+    "needsProxy_one": "{count} weitere Quelle für Ihre Filter funktioniert nur über einen CORS-Proxy.",
+    "needsProxy_other": "{count} weitere Quellen für Ihre Filter funktionieren nur über einen CORS-Proxy.",
+    "setProxy": "CORS-Proxy einrichten"
+  },
+  "alerts": {
+    "title": "Aktive Warnungen in Ihrer Nähe",
+    "none": "Keine aktiven Warnungen",
+    "noneHint": "Laut den erlaubten Diensten, für Ihren gespeicherten Standort.",
+    "noLocation": "Speichern Sie einen Standort auf der Karte, um Warnungen für Ihre Gegend zu erhalten.",
+    "distance": "{km} entfernt",
+    "kpTitle": "Geomagnetischer Sturm G{g} (planetarer Kp-Index {kp})"
+  },
+  "space": {
+    "kicker": "Planetarer K-Index aktuell",
+    "storm": "Geomagnetischer Sturm",
+    "active": "Unruhig bis aktiv",
+    "quiet": "Ruhig",
+    "hint": "Ab 5 herrscht ein geomagnetischer Sturm (G1 bis G5), der Stromnetze, Satelliten und Funk stören kann."
+  },
+  "empty": {
+    "title": "Keine aktuellen Schlagzeilen in {topic}",
+    "text": "Aus den letzten 24 Stunden passt nichts zu diesem Thema und Ihren Filtern. Versuchen Sie eine größere Region, mehr Sprachen oder erlauben Sie weitere Quellen."
+  },
+  "list": {
+    "label": "Schlagzeilen: {topic}",
+    "more_one": "{count} weitere zeigen",
+    "more_other": "{count} weitere zeigen"
+  },
+  "sources": {
+    "title": "Quellen und Status",
+    "terms": "Nutzungsbedingungen",
+    "loaded_one": "Geladen, {count} Eintrag",
+    "loaded_other": "Geladen, {count} Einträge",
+    "waiting": "Wartet auf erste Abfrage",
+    "error": {
+      "offline": "Offline",
+      "cors": "Durch CORS blockiert",
+      "timeout": "Zeitüberschreitung",
+      "http": "Serverfehler",
+      "ratelimit": "Abfragelimit erreicht",
+      "parse": "Format nicht lesbar",
+      "consent": "Nicht erlaubt"
+    },
+    "reason": {
+      "failed": "Nicht verfügbar",
+      "needsInput": "Hier nicht nutzbar",
+      "needsLocation": "Braucht gespeicherten Standort",
+      "region": "Außerhalb Ihrer Region",
+      "disabled": "Ausgeschaltet",
+      "lang": "Sprache nicht ausgewählt",
+      "needsProxy": "Braucht CORS-Proxy",
+      "consent": "Noch nicht erlaubt"
+    },
+    "allow": "Erlauben",
+    "minInterval_one": "höchstens jede Minute",
+    "minInterval_other": "höchstens alle {count} Minuten",
+    "lastFetch": "Letzte Abfrage {age}",
+    "neverFetched": "Noch nie abgefragt",
+    "hidden_one": "{count} weitere Quelle ist aus dem Browser nicht nutzbar und wird nicht aufgeführt.",
+    "hidden_other": "{count} weitere Quellen sind aus dem Browser nicht nutzbar und werden nicht aufgeführt.",
+    "note": "Gezeigt werden nur Schlagzeile, Quelle, Zeit und Link. Artikeltexte werden nie übernommen.",
+    "manage": "Feeds verwalten"
+  },
+  "ai": {
+    "title": "Lage für meinen Standort zusammenfassen (optional, KI)",
+    "unavailable": "Die KI-Zusammenfassung ist gerade nicht verfügbar."
+  },
+  "item": {
+    "fetched": "Zeit unbekannt, geladen {age}",
+    "opensNew": "öffnet in neuem Tab"
+  },
+  "kind": {
+    "official": "Amtlich",
+    "media": "Medien",
+    "custom": "Eigener Feed"
+  },
+  "level": {
+    "critical": "Schwere Warnung",
+    "warning": "Warnung",
+    "watch": "Vorabinformation",
+    "unknown": "Hinweis",
+    "ok": "Entwarnung"
+  },
+  "banner": {
+    "title_one": "{count} aktive Warnung",
+    "title_other": "{count} aktive Warnungen",
+    "announce": "{level}: {title}. Quelle: {source}.",
+    "andMore_one": "Und {count} weitere Warnung.",
+    "andMore_other": "Und {count} weitere Warnungen.",
+    "dismiss": "Warnung ausblenden: {title}",
+    "dismissed": "Warnung ausgeblendet. Sie bleibt auf diesem Gerät ausgeblendet.",
+    "undo": "Rückgängig",
+    "more_one": "{count} weitere zeigen",
+    "more_other": "{count} weitere zeigen",
+    "fewer": "Weniger zeigen",
+    "all": "Alle Warnungen"
+  },
+  "ticker": {
+    "label": "Nachrichtenticker",
+    "title": "Schlagzeilen",
+    "announce": "Neue Warnung: {title}. Quelle: {source}.",
+    "empty": "Noch keine Schlagzeilen geladen.",
+    "open": "Nachrichten öffnen",
+    "prev": "Vorherige Schlagzeile",
+    "next": "Nächste Schlagzeile",
+    "pause": "Ticker anhalten",
+    "play": "Ticker fortsetzen",
+    "close": "Ticker schließen",
+    "closed": "Ticker ausgeschaltet.",
+    "undo": "Rückgängig",
+    "position": "{n}/{total}"
+  },
+  "settings": {
+    "world": "Weltweit",
+    "interval_one": "Feeds werden jede Minute abgefragt, solange PREPPER geöffnet, sichtbar und online ist, und nie öfter, als der jeweilige Anbieter erlaubt.",
+    "interval_other": "Feeds werden alle {count} Minuten abgefragt, solange PREPPER geöffnet, sichtbar und online ist, und nie öfter, als der jeweilige Anbieter erlaubt.",
+    "intervalLink": "Intervall ändern",
+    "officialTitle": "Amtliche Warndienste",
+    "officialLede": "Behörden und internationale Organisationen, auf Erreichbarkeit geprüft am {date}.",
+    "mediaTitle": "Redaktionen",
+    "mediaLede": "Öffentlich-rechtliche Sender und etablierte Redaktionen. Nur Schlagzeilen und Links, für private, nicht kommerzielle Nutzung nach den Bedingungen des jeweiligen Anbieters.",
+    "customTitle": "Eigene Feeds",
+    "customLede": "Fügen Sie beliebige RSS-, Atom- oder JSON-Feeds hinzu. Ihr Browser ruft sie wie die eingebauten ab; sie erscheinen als eigener Feed.",
+    "noCustom": "Noch keine Feeds hinzugefügt.",
+    "verified": {
+      "ok": "Verfügbar",
+      "needsProxy": "Braucht CORS-Proxy",
+      "failed": "Aus dem Browser nicht verfügbar"
+    },
+    "sendsLocation": "Sendet gerundeten Standort",
+    "revoke": "Erlaubnis widerrufen",
+    "revoked": "Erlaubnis für {provider} widerrufen.",
+    "kind": {
+      "rss": "RSS oder Atom",
+      "json": "JSON"
+    },
+    "test": "Verbindung testen",
+    "testing": "Wird getestet…",
+    "testOk_one": "Funktioniert, {count} Schlagzeile gefunden.",
+    "testOk_other": "Funktioniert, {count} Schlagzeilen gefunden.",
+    "testLatest": "Neueste: {title}",
+    "testFailed": "Hat nicht funktioniert",
+    "testError": {
+      "invalidUrl": "Geben Sie eine vollständige Webadresse ein, die mit https:// oder http:// beginnt.",
+      "consent": "Nicht getestet, weil die Anfrage nicht erlaubt wurde.",
+      "empty": "Die Adresse hat geantwortet, enthält aber keine Schlagzeilen."
+    },
+    "remove": "Entfernen",
+    "removeTitle": "Diesen Feed entfernen?",
+    "removeText": "{label} und die gespeicherten Schlagzeilen werden von diesem Gerät entfernt.",
+    "form": {
+      "label": "Name",
+      "labelPlaceholder": "z. B. Stadtverwaltung",
+      "url": "Feed-Adresse",
+      "urlHint": "Viele Websites hindern Browser daran, ihre Feeds zu lesen. Testen Sie zuerst; ein CORS-Proxy unter Einstellungen > Schlüssel kann helfen.",
+      "kind": "Format"
+    },
+    "add": "Feed hinzufügen",
+    "duplicate": "Dieser Feed ist bereits in Ihrer Liste.",
+    "added": "{label} hinzugefügt."
+  }
+}

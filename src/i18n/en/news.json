@@ -1,0 +1,234 @@
+{
+  "title": "News and warnings",
+  "lede": "Official warnings and a few trusted newsrooms, sorted by what matters in a crisis. Headlines only, each linked to its source. Nothing loads until you allow it.",
+  "tabs": {
+    "all": "All",
+    "alerts": "Alerts & Warnings",
+    "weather": "Weather & Nature",
+    "space": "Space Weather",
+    "security": "Security & Infrastructure",
+    "health": "Health",
+    "energy": "Energy & Supply"
+  },
+  "topics": {
+    "alerts": "Warning",
+    "weather": "Weather & nature",
+    "space": "Space weather",
+    "security": "Security",
+    "health": "Health",
+    "energy": "Energy & supply",
+    "general": "General"
+  },
+  "refresh": "Refresh",
+  "filters": {
+    "region": {
+      "label": "Region",
+      "location": "Near me",
+      "country": "My country",
+      "world": "World"
+    },
+    "noLocation": "No saved location yet, so news for your country is shown.",
+    "noCountry": "No country set yet, so world news is shown.",
+    "fixLocation": "Save a location",
+    "fixCountry": "Set your country",
+    "langs": "Languages",
+    "langsHint": "Applies to newsrooms. Official warnings are always shown, whatever their language.",
+    "oneLang": "Keep at least one language selected."
+  },
+  "connect": {
+    "kicker": "Nothing has been loaded",
+    "title": "Choose the sources you want to load",
+    "lede": "PREPPER has no server. Your browser asks each provider directly, and only after you allow it. Tick the providers you trust; the rest stay silent.",
+    "services": "Warnings for your area",
+    "feeds": "News and official feeds",
+    "allow": "Allow selected and load",
+    "selectAll": "Select all",
+    "none": "Select at least one provider first.",
+    "granted_one": "Allowed {count} provider. Loading headlines…",
+    "granted_other": "Allowed {count} providers. Loading headlines…",
+    "revoke": "You can withdraw each permission at any time under Settings > Feeds.",
+    "moreTitle": "More sources for your filters"
+  },
+  "consent": {
+    "ip": "Your IP address and the request itself, as with any website. No location, no account.",
+    "ipLocation": "Your IP address and your saved location, rounded to one decimal degree (about 10 km).",
+    "viaProxy": "The request goes through the CORS proxy you configured, which can see it too."
+  },
+  "status": {
+    "checking": "Checking sources…",
+    "offline": "Offline",
+    "offlineCached_one": "Showing {count} saved headline from {age}.",
+    "offlineCached_other": "Showing {count} saved headlines from {age}.",
+    "offlineEmpty": "Nothing saved on this device yet. Connect to the internet to load headlines.",
+    "never": "Not loaded yet.",
+    "updated_one": "Updated {age} · {count} headline",
+    "updated_other": "Updated {age} · {count} headlines",
+    "offlineToast": "You are offline. Saved headlines stay visible; refresh once you are back online.",
+    "upToDate": "Already up to date. Sources are asked again after their minimum interval."
+  },
+  "problems": {
+    "cors": "These providers blocked the request from your browser (CORS): {names}. Set your own CORS proxy to load them.",
+    "other_one": "{count} source could not be loaded right now: {names}. Details under Sources and status.",
+    "other_other": "{count} sources could not be loaded right now: {names}. Details under Sources and status.",
+    "needsProxy_one": "{count} more source for your filters only works through a CORS proxy.",
+    "needsProxy_other": "{count} more sources for your filters only work through a CORS proxy.",
+    "setProxy": "Set a CORS proxy"
+  },
+  "alerts": {
+    "title": "Active warnings near you",
+    "none": "No active warnings",
+    "noneHint": "From the services you allowed, for your saved location.",
+    "noLocation": "Save a location on the map to get warnings for your area.",
+    "distance": "{km} away",
+    "kpTitle": "Geomagnetic storm G{g} (planetary Kp index {kp})"
+  },
+  "space": {
+    "kicker": "Planetary K-index now",
+    "storm": "Geomagnetic storm",
+    "active": "Unsettled to active",
+    "quiet": "Quiet",
+    "hint": "From 5 upwards a geomagnetic storm (G1 to G5) can disturb power grids, satellites and radio."
+  },
+  "empty": {
+    "title": "No current headlines in {topic}",
+    "text": "Nothing from the last 24 hours matches this topic and your filters. Try a wider region, more languages, or allow more sources."
+  },
+  "list": {
+    "label": "Headlines: {topic}",
+    "more_one": "Show {count} more",
+    "more_other": "Show {count} more"
+  },
+  "sources": {
+    "title": "Sources and status",
+    "terms": "Terms of use",
+    "loaded_one": "Loaded, {count} item",
+    "loaded_other": "Loaded, {count} items",
+    "waiting": "Waiting for first load",
+    "error": {
+      "offline": "Offline",
+      "cors": "Blocked by CORS",
+      "timeout": "Timed out",
+      "http": "Server error",
+      "ratelimit": "Rate limited",
+      "parse": "Unreadable format",
+      "consent": "Not allowed"
+    },
+    "reason": {
+      "failed": "Unavailable",
+      "needsInput": "Not usable here",
+      "needsLocation": "Needs a saved location",
+      "region": "Outside your region",
+      "disabled": "Turned off",
+      "lang": "Language not selected",
+      "needsProxy": "Needs a CORS proxy",
+      "consent": "Not allowed yet"
+    },
+    "allow": "Allow",
+    "minInterval_one": "at most every {count} minute",
+    "minInterval_other": "at most every {count} minutes",
+    "lastFetch": "Last request {age}",
+    "neverFetched": "Never requested",
+    "hidden_one": "{count} further source is not usable from a browser and is not listed.",
+    "hidden_other": "{count} further sources are not usable from a browser and are not listed.",
+    "note": "Only headline, source, time and link are shown. Article texts are never copied.",
+    "manage": "Manage feeds"
+  },
+  "ai": {
+    "title": "Summarize the situation for my location (optional AI)",
+    "unavailable": "The AI summary is not available right now."
+  },
+  "item": {
+    "fetched": "time unknown, loaded {age}",
+    "opensNew": "opens in a new tab"
+  },
+  "kind": {
+    "official": "Official",
+    "media": "Media",
+    "custom": "Your feed"
+  },
+  "level": {
+    "critical": "Severe warning",
+    "warning": "Warning",
+    "watch": "Advisory",
+    "unknown": "Notice",
+    "ok": "All clear"
+  },
+  "banner": {
+    "title_one": "{count} active warning",
+    "title_other": "{count} active warnings",
+    "announce": "{level}: {title}. Source: {source}.",
+    "andMore_one": "And {count} more warning.",
+    "andMore_other": "And {count} more warnings.",
+    "dismiss": "Hide warning: {title}",
+    "dismissed": "Warning hidden. It stays hidden on this device.",
+    "undo": "Undo",
+    "more_one": "Show {count} more",
+    "more_other": "Show {count} more",
+    "fewer": "Show fewer",
+    "all": "All warnings"
+  },
+  "ticker": {
+    "label": "News ticker",
+    "title": "Headlines",
+    "announce": "New warning: {title}. Source: {source}.",
+    "empty": "No headlines loaded yet.",
+    "open": "Open News",
+    "prev": "Previous headline",
+    "next": "Next headline",
+    "pause": "Pause ticker",
+    "play": "Resume ticker",
+    "close": "Close ticker",
+    "closed": "Ticker turned off.",
+    "undo": "Undo",
+    "position": "{n}/{total}"
+  },
+  "settings": {
+    "world": "Worldwide",
+    "interval_one": "Feeds are checked every {count} minute while PREPPER is open, visible and online, and never more often than each provider allows.",
+    "interval_other": "Feeds are checked every {count} minutes while PREPPER is open, visible and online, and never more often than each provider allows.",
+    "intervalLink": "Change interval",
+    "officialTitle": "Official warning services",
+    "officialLede": "Public authorities and international agencies, checked for availability on {date}.",
+    "mediaTitle": "Newsrooms",
+    "mediaLede": "Public broadcasters and established newsrooms. Headlines and links only, for private, non-commercial use under each provider's terms.",
+    "customTitle": "Your own feeds",
+    "customLede": "Add any RSS, Atom or JSON feed. It is fetched by your browser like the built-in ones and shown as your feed.",
+    "noCustom": "No feeds added yet.",
+    "verified": {
+      "ok": "Available",
+      "needsProxy": "Needs a CORS proxy",
+      "failed": "Unavailable from browsers"
+    },
+    "sendsLocation": "Sends rounded location",
+    "revoke": "Withdraw permission",
+    "revoked": "Permission for {provider} withdrawn.",
+    "kind": {
+      "rss": "RSS or Atom",
+      "json": "JSON"
+    },
+    "test": "Test connection",
+    "testing": "Testing…",
+    "testOk_one": "Works, {count} headline found.",
+    "testOk_other": "Works, {count} headlines found.",
+    "testLatest": "Latest: {title}",
+    "testFailed": "Did not work",
+    "testError": {
+      "invalidUrl": "Enter a full web address starting with https:// or http://.",
+      "consent": "Not tested, because the request was not allowed.",
+      "empty": "The address answered, but no headlines were found in it."
+    },
+    "remove": "Remove",
+    "removeTitle": "Remove this feed?",
+    "removeText": "{label} and its saved headlines will be removed from this device.",
+    "form": {
+      "label": "Name",
+      "labelPlaceholder": "e.g. Local council",
+      "url": "Feed address",
+      "urlHint": "Many sites block browsers from reading their feeds. Test first; a CORS proxy under Settings > Keys can help.",
+      "kind": "Format"
+    },
+    "add": "Add feed",
+    "duplicate": "This feed is already in your list.",
+    "added": "{label} added."
+  }
+}

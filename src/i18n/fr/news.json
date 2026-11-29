@@ -1,0 +1,234 @@
+{
+  "title": "Actualités et alertes",
+  "lede": "Les alertes officielles et quelques rédactions fiables, classées selon ce qui compte en situation de crise. Uniquement des titres, chacun relié à sa source. Rien ne se charge sans votre accord.",
+  "tabs": {
+    "all": "Tout",
+    "alerts": "Alertes et vigilances",
+    "weather": "Météo et nature",
+    "space": "Météo spatiale",
+    "security": "Sécurité et infrastructures",
+    "health": "Santé",
+    "energy": "Énergie et approvisionnement"
+  },
+  "topics": {
+    "alerts": "Alerte",
+    "weather": "Météo et nature",
+    "space": "Météo spatiale",
+    "security": "Sécurité",
+    "health": "Santé",
+    "energy": "Énergie et appro.",
+    "general": "Général"
+  },
+  "refresh": "Actualiser",
+  "filters": {
+    "region": {
+      "label": "Région",
+      "location": "Près de moi",
+      "country": "Mon pays",
+      "world": "Monde"
+    },
+    "noLocation": "Aucun lieu enregistré : les actualités de votre pays sont affichées.",
+    "noCountry": "Aucun pays défini : les actualités du monde sont affichées.",
+    "fixLocation": "Enregistrer un lieu",
+    "fixCountry": "Choisir votre pays",
+    "langs": "Langues",
+    "langsHint": "S’applique aux rédactions. Les alertes officielles sont toujours affichées, quelle que soit leur langue.",
+    "oneLang": "Gardez au moins une langue sélectionnée."
+  },
+  "connect": {
+    "kicker": "Rien n’a été chargé",
+    "title": "Choisissez les sources à charger",
+    "lede": "PREPPER n’a pas de serveur. Votre navigateur interroge directement chaque fournisseur, et seulement après votre accord. Cochez les fournisseurs en qui vous avez confiance ; les autres restent muets.",
+    "services": "Alertes pour votre secteur",
+    "feeds": "Actualités et flux officiels",
+    "allow": "Autoriser la sélection et charger",
+    "selectAll": "Tout sélectionner",
+    "none": "Sélectionnez d’abord au moins un fournisseur.",
+    "granted_one": "{count} fournisseur autorisé. Chargement des titres…",
+    "granted_other": "{count} fournisseurs autorisés. Chargement des titres…",
+    "revoke": "Vous pouvez retirer chaque autorisation à tout moment dans Réglages > Flux.",
+    "moreTitle": "Autres sources pour vos filtres"
+  },
+  "consent": {
+    "ip": "Votre adresse IP et la requête elle-même, comme pour tout site web. Ni position, ni compte.",
+    "ipLocation": "Votre adresse IP et votre lieu enregistré, arrondi au dixième de degré (environ 10 km).",
+    "viaProxy": "La requête passe par le proxy CORS que vous avez configuré, qui peut aussi la voir."
+  },
+  "status": {
+    "checking": "Interrogation des sources…",
+    "offline": "Hors ligne",
+    "offlineCached_one": "{count} titre enregistré, datant de {age}.",
+    "offlineCached_other": "{count} titres enregistrés, datant de {age}.",
+    "offlineEmpty": "Rien n’est encore enregistré sur cet appareil. Connectez-vous à Internet pour charger des titres.",
+    "never": "Pas encore chargé.",
+    "updated_one": "Mis à jour {age} · {count} titre",
+    "updated_other": "Mis à jour {age} · {count} titres",
+    "offlineToast": "Vous êtes hors ligne. Les titres enregistrés restent visibles ; actualisez une fois la connexion revenue.",
+    "upToDate": "Déjà à jour. Chaque source n’est interrogée à nouveau qu’après son intervalle minimal."
+  },
+  "problems": {
+    "cors": "Ces fournisseurs ont bloqué la requête de votre navigateur (CORS) : {names}. Configurez votre propre proxy CORS pour les charger.",
+    "other_one": "{count} source n’a pas pu être chargée pour l’instant : {names}. Détails sous Sources et état.",
+    "other_other": "{count} sources n’ont pas pu être chargées pour l’instant : {names}. Détails sous Sources et état.",
+    "needsProxy_one": "{count} source supplémentaire pour vos filtres ne fonctionne qu’avec un proxy CORS.",
+    "needsProxy_other": "{count} sources supplémentaires pour vos filtres ne fonctionnent qu’avec un proxy CORS.",
+    "setProxy": "Configurer un proxy CORS"
+  },
+  "alerts": {
+    "title": "Alertes en cours près de chez vous",
+    "none": "Aucune alerte en cours",
+    "noneHint": "Selon les services autorisés, pour votre lieu enregistré.",
+    "noLocation": "Enregistrez un lieu sur la carte pour recevoir les alertes de votre secteur.",
+    "distance": "à {km}",
+    "kpTitle": "Tempête géomagnétique G{g} (indice planétaire Kp {kp})"
+  },
+  "space": {
+    "kicker": "Indice K planétaire actuel",
+    "storm": "Tempête géomagnétique",
+    "active": "Agité à actif",
+    "quiet": "Calme",
+    "hint": "À partir de 5, une tempête géomagnétique (G1 à G5) peut perturber les réseaux électriques, les satellites et la radio."
+  },
+  "empty": {
+    "title": "Aucun titre récent dans {topic}",
+    "text": "Rien des dernières 24 heures ne correspond à ce thème et à vos filtres. Essayez une région plus large, plus de langues ou autorisez d’autres sources."
+  },
+  "list": {
+    "label": "Titres : {topic}",
+    "more_one": "Afficher {count} de plus",
+    "more_other": "Afficher {count} de plus"
+  },
+  "sources": {
+    "title": "Sources et état",
+    "terms": "Conditions d’utilisation",
+    "loaded_one": "Chargé, {count} élément",
+    "loaded_other": "Chargé, {count} éléments",
+    "waiting": "En attente du premier chargement",
+    "error": {
+      "offline": "Hors ligne",
+      "cors": "Bloqué par CORS",
+      "timeout": "Délai dépassé",
+      "http": "Erreur du serveur",
+      "ratelimit": "Limite de requêtes atteinte",
+      "parse": "Format illisible",
+      "consent": "Non autorisé"
+    },
+    "reason": {
+      "failed": "Indisponible",
+      "needsInput": "Inutilisable ici",
+      "needsLocation": "Nécessite un lieu enregistré",
+      "region": "Hors de votre région",
+      "disabled": "Désactivé",
+      "lang": "Langue non sélectionnée",
+      "needsProxy": "Nécessite un proxy CORS",
+      "consent": "Pas encore autorisé"
+    },
+    "allow": "Autoriser",
+    "minInterval_one": "au plus toutes les {count} minute",
+    "minInterval_other": "au plus toutes les {count} minutes",
+    "lastFetch": "Dernière requête {age}",
+    "neverFetched": "Jamais interrogé",
+    "hidden_one": "{count} autre source n’est pas utilisable depuis un navigateur et n’est pas listée.",
+    "hidden_other": "{count} autres sources ne sont pas utilisables depuis un navigateur et ne sont pas listées.",
+    "note": "Seuls le titre, la source, l’heure et le lien sont affichés. Les textes des articles ne sont jamais copiés.",
+    "manage": "Gérer les flux"
+  },
+  "ai": {
+    "title": "Résumer la situation pour mon lieu (IA, facultatif)",
+    "unavailable": "Le résumé par IA n’est pas disponible pour le moment."
+  },
+  "item": {
+    "fetched": "heure inconnue, chargé {age}",
+    "opensNew": "s’ouvre dans un nouvel onglet"
+  },
+  "kind": {
+    "official": "Officiel",
+    "media": "Média",
+    "custom": "Votre flux"
+  },
+  "level": {
+    "critical": "Alerte grave",
+    "warning": "Alerte",
+    "watch": "Vigilance",
+    "unknown": "Information",
+    "ok": "Fin d’alerte"
+  },
+  "banner": {
+    "title_one": "{count} alerte en cours",
+    "title_other": "{count} alertes en cours",
+    "announce": "{level} : {title}. Source : {source}.",
+    "andMore_one": "Et {count} autre alerte.",
+    "andMore_other": "Et {count} autres alertes.",
+    "dismiss": "Masquer l’alerte : {title}",
+    "dismissed": "Alerte masquée. Elle reste masquée sur cet appareil.",
+    "undo": "Annuler",
+    "more_one": "Afficher {count} de plus",
+    "more_other": "Afficher {count} de plus",
+    "fewer": "Afficher moins",
+    "all": "Toutes les alertes"
+  },
+  "ticker": {
+    "label": "Bandeau d’actualités",
+    "title": "À la une",
+    "announce": "Nouvelle alerte : {title}. Source : {source}.",
+    "empty": "Aucun titre chargé pour l’instant.",
+    "open": "Ouvrir les actualités",
+    "prev": "Titre précédent",
+    "next": "Titre suivant",
+    "pause": "Mettre le bandeau en pause",
+    "play": "Reprendre le bandeau",
+    "close": "Fermer le bandeau",
+    "closed": "Bandeau désactivé.",
+    "undo": "Annuler",
+    "position": "{n}/{total}"
+  },
+  "settings": {
+    "world": "Monde entier",
+    "interval_one": "Les flux sont consultés toutes les {count} minute tant que PREPPER est ouvert, visible et en ligne, et jamais plus souvent que chaque fournisseur ne l’autorise.",
+    "interval_other": "Les flux sont consultés toutes les {count} minutes tant que PREPPER est ouvert, visible et en ligne, et jamais plus souvent que chaque fournisseur ne l’autorise.",
+    "intervalLink": "Modifier l’intervalle",
+    "officialTitle": "Services d’alerte officiels",
+    "officialLede": "Autorités publiques et agences internationales, disponibilité vérifiée le {date}.",
+    "mediaTitle": "Rédactions",
+    "mediaLede": "Médias publics et rédactions reconnues. Titres et liens uniquement, pour un usage privé et non commercial selon les conditions de chaque fournisseur.",
+    "customTitle": "Vos propres flux",
+    "customLede": "Ajoutez n’importe quel flux RSS, Atom ou JSON. Votre navigateur le récupère comme les flux intégrés ; il apparaît comme votre flux.",
+    "noCustom": "Aucun flux ajouté pour l’instant.",
+    "verified": {
+      "ok": "Disponible",
+      "needsProxy": "Nécessite un proxy CORS",
+      "failed": "Indisponible depuis un navigateur"
+    },
+    "sendsLocation": "Envoie un lieu arrondi",
+    "revoke": "Retirer l’autorisation",
+    "revoked": "Autorisation pour {provider} retirée.",
+    "kind": {
+      "rss": "RSS ou Atom",
+      "json": "JSON"
+    },
+    "test": "Tester la connexion",
+    "testing": "Test en cours…",
+    "testOk_one": "Fonctionne, {count} titre trouvé.",
+    "testOk_other": "Fonctionne, {count} titres trouvés.",
+    "testLatest": "Le plus récent : {title}",
+    "testFailed": "Échec",
+    "testError": {
+      "invalidUrl": "Saisissez une adresse web complète commençant par https:// ou http://.",
+      "consent": "Non testé, car la requête n’a pas été autorisée.",
+      "empty": "L’adresse a répondu, mais aucun titre n’y a été trouvé."
+    },
+    "remove": "Supprimer",
+    "removeTitle": "Supprimer ce flux ?",
+    "removeText": "{label} et ses titres enregistrés seront supprimés de cet appareil.",
+    "form": {
+      "label": "Nom",
+      "labelPlaceholder": "p. ex. Mairie",
+      "url": "Adresse du flux",
+      "urlHint": "Beaucoup de sites empêchent les navigateurs de lire leurs flux. Testez d’abord ; un proxy CORS dans Réglages > Clés peut aider.",
+      "kind": "Format"
+    },
+    "add": "Ajouter le flux",
+    "duplicate": "Ce flux figure déjà dans votre liste.",
+    "added": "{label} ajouté."
+  }
+}

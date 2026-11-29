@@ -1,0 +1,234 @@
+{
+  "title": "Noticias y avisos",
+  "lede": "Avisos oficiales y algunas redacciones de confianza, ordenados según lo que importa en una crisis. Solo titulares, cada uno enlazado a su fuente. No se carga nada hasta que lo permita.",
+  "tabs": {
+    "all": "Todo",
+    "alerts": "Alertas y avisos",
+    "weather": "Tiempo y naturaleza",
+    "space": "Clima espacial",
+    "security": "Seguridad e infraestructuras",
+    "health": "Salud",
+    "energy": "Energía y suministro"
+  },
+  "topics": {
+    "alerts": "Aviso",
+    "weather": "Tiempo y naturaleza",
+    "space": "Clima espacial",
+    "security": "Seguridad",
+    "health": "Salud",
+    "energy": "Energía y suministro",
+    "general": "General"
+  },
+  "refresh": "Actualizar",
+  "filters": {
+    "region": {
+      "label": "Región",
+      "location": "Cerca de mí",
+      "country": "Mi país",
+      "world": "Mundo"
+    },
+    "noLocation": "Aún no hay ubicación guardada, así que se muestran noticias de su país.",
+    "noCountry": "Aún no hay país definido, así que se muestran noticias de todo el mundo.",
+    "fixLocation": "Guardar una ubicación",
+    "fixCountry": "Elegir su país",
+    "langs": "Idiomas",
+    "langsHint": "Se aplica a las redacciones. Los avisos oficiales se muestran siempre, sea cual sea su idioma.",
+    "oneLang": "Mantenga al menos un idioma seleccionado."
+  },
+  "connect": {
+    "kicker": "Todavía no se ha cargado nada",
+    "title": "Elija las fuentes que quiere cargar",
+    "lede": "PREPPER no tiene servidor propio. Su navegador consulta directamente a cada proveedor, y solo después de que usted lo permita. Marque los proveedores en los que confía; el resto no se consulta.",
+    "services": "Avisos para su zona",
+    "feeds": "Noticias y canales oficiales",
+    "allow": "Permitir la selección y cargar",
+    "selectAll": "Seleccionar todo",
+    "none": "Seleccione primero al menos un proveedor.",
+    "granted_one": "{count} proveedor permitido. Cargando titulares…",
+    "granted_other": "{count} proveedores permitidos. Cargando titulares…",
+    "revoke": "Puede retirar cada permiso cuando quiera en Ajustes > Fuentes.",
+    "moreTitle": "Más fuentes para sus filtros"
+  },
+  "consent": {
+    "ip": "Su dirección IP y la propia solicitud, como en cualquier sitio web. Sin ubicación ni cuenta.",
+    "ipLocation": "Su dirección IP y su ubicación guardada, redondeada a una décima de grado (unos 10 km).",
+    "viaProxy": "La solicitud pasa por el proxy CORS que usted configuró, que también puede verla."
+  },
+  "status": {
+    "checking": "Consultando fuentes…",
+    "offline": "Sin conexión",
+    "offlineCached_one": "Se muestra {count} titular guardado de {age}.",
+    "offlineCached_other": "Se muestran {count} titulares guardados de {age}.",
+    "offlineEmpty": "Todavía no hay nada guardado en este dispositivo. Conéctese a internet para cargar titulares.",
+    "never": "Aún no se ha cargado.",
+    "updated_one": "Actualizado {age} · {count} titular",
+    "updated_other": "Actualizado {age} · {count} titulares",
+    "offlineToast": "Está sin conexión. Los titulares guardados siguen visibles; actualice cuando vuelva a estar en línea.",
+    "upToDate": "Ya está al día. Cada fuente se vuelve a consultar solo tras su intervalo mínimo."
+  },
+  "problems": {
+    "cors": "Estos proveedores bloquearon la solicitud de su navegador (CORS): {names}. Configure su propio proxy CORS para cargarlos.",
+    "other_one": "{count} fuente no se pudo cargar ahora: {names}. Detalles en Fuentes y estado.",
+    "other_other": "{count} fuentes no se pudieron cargar ahora: {names}. Detalles en Fuentes y estado.",
+    "needsProxy_one": "{count} fuente más para sus filtros solo funciona a través de un proxy CORS.",
+    "needsProxy_other": "{count} fuentes más para sus filtros solo funcionan a través de un proxy CORS.",
+    "setProxy": "Configurar un proxy CORS"
+  },
+  "alerts": {
+    "title": "Avisos activos cerca de usted",
+    "none": "No hay avisos activos",
+    "noneHint": "Según los servicios permitidos, para su ubicación guardada.",
+    "noLocation": "Guarde una ubicación en el mapa para recibir avisos de su zona.",
+    "distance": "a {km}",
+    "kpTitle": "Tormenta geomagnética G{g} (índice planetario Kp {kp})"
+  },
+  "space": {
+    "kicker": "Índice K planetario actual",
+    "storm": "Tormenta geomagnética",
+    "active": "Inestable a activo",
+    "quiet": "Tranquilo",
+    "hint": "A partir de 5 hay tormenta geomagnética (G1 a G5), que puede perturbar redes eléctricas, satélites y radio."
+  },
+  "empty": {
+    "title": "No hay titulares recientes en {topic}",
+    "text": "Nada de las últimas 24 horas coincide con este tema y sus filtros. Pruebe una región más amplia, más idiomas o permita más fuentes."
+  },
+  "list": {
+    "label": "Titulares: {topic}",
+    "more_one": "Mostrar {count} más",
+    "more_other": "Mostrar {count} más"
+  },
+  "sources": {
+    "title": "Fuentes y estado",
+    "terms": "Condiciones de uso",
+    "loaded_one": "Cargado, {count} elemento",
+    "loaded_other": "Cargado, {count} elementos",
+    "waiting": "Esperando la primera carga",
+    "error": {
+      "offline": "Sin conexión",
+      "cors": "Bloqueado por CORS",
+      "timeout": "Tiempo agotado",
+      "http": "Error del servidor",
+      "ratelimit": "Límite de solicitudes",
+      "parse": "Formato ilegible",
+      "consent": "No permitido"
+    },
+    "reason": {
+      "failed": "No disponible",
+      "needsInput": "No utilizable aquí",
+      "needsLocation": "Necesita una ubicación guardada",
+      "region": "Fuera de su región",
+      "disabled": "Desactivado",
+      "lang": "Idioma no seleccionado",
+      "needsProxy": "Necesita un proxy CORS",
+      "consent": "Aún no permitido"
+    },
+    "allow": "Permitir",
+    "minInterval_one": "como máximo cada {count} minuto",
+    "minInterval_other": "como máximo cada {count} minutos",
+    "lastFetch": "Última consulta {age}",
+    "neverFetched": "Nunca consultado",
+    "hidden_one": "{count} fuente más no se puede usar desde un navegador y no aparece en la lista.",
+    "hidden_other": "{count} fuentes más no se pueden usar desde un navegador y no aparecen en la lista.",
+    "note": "Solo se muestran titular, fuente, hora y enlace. Nunca se copian textos de artículos.",
+    "manage": "Gestionar fuentes"
+  },
+  "ai": {
+    "title": "Resumir la situación para mi ubicación (IA, opcional)",
+    "unavailable": "El resumen con IA no está disponible en este momento."
+  },
+  "item": {
+    "fetched": "hora desconocida, cargado {age}",
+    "opensNew": "se abre en una pestaña nueva"
+  },
+  "kind": {
+    "official": "Oficial",
+    "media": "Medio",
+    "custom": "Su fuente"
+  },
+  "level": {
+    "critical": "Aviso grave",
+    "warning": "Aviso",
+    "watch": "Precaución",
+    "unknown": "Información",
+    "ok": "Fin del aviso"
+  },
+  "banner": {
+    "title_one": "{count} aviso activo",
+    "title_other": "{count} avisos activos",
+    "announce": "{level}: {title}. Fuente: {source}.",
+    "andMore_one": "Y {count} aviso más.",
+    "andMore_other": "Y {count} avisos más.",
+    "dismiss": "Ocultar aviso: {title}",
+    "dismissed": "Aviso ocultado. Seguirá oculto en este dispositivo.",
+    "undo": "Deshacer",
+    "more_one": "Mostrar {count} más",
+    "more_other": "Mostrar {count} más",
+    "fewer": "Mostrar menos",
+    "all": "Todos los avisos"
+  },
+  "ticker": {
+    "label": "Cinta de noticias",
+    "title": "Titulares",
+    "announce": "Nuevo aviso: {title}. Fuente: {source}.",
+    "empty": "Todavía no se han cargado titulares.",
+    "open": "Abrir noticias",
+    "prev": "Titular anterior",
+    "next": "Titular siguiente",
+    "pause": "Pausar la cinta",
+    "play": "Reanudar la cinta",
+    "close": "Cerrar la cinta",
+    "closed": "Cinta desactivada.",
+    "undo": "Deshacer",
+    "position": "{n}/{total}"
+  },
+  "settings": {
+    "world": "Todo el mundo",
+    "interval_one": "Las fuentes se consultan cada {count} minuto mientras PREPPER está abierto, visible y en línea, y nunca con más frecuencia de la que permite cada proveedor.",
+    "interval_other": "Las fuentes se consultan cada {count} minutos mientras PREPPER está abierto, visible y en línea, y nunca con más frecuencia de la que permite cada proveedor.",
+    "intervalLink": "Cambiar el intervalo",
+    "officialTitle": "Servicios oficiales de avisos",
+    "officialLede": "Autoridades públicas y organismos internacionales, disponibilidad comprobada el {date}.",
+    "mediaTitle": "Redacciones",
+    "mediaLede": "Medios públicos y redacciones consolidadas. Solo titulares y enlaces, para uso privado y no comercial según las condiciones de cada proveedor.",
+    "customTitle": "Sus propias fuentes",
+    "customLede": "Añada cualquier fuente RSS, Atom o JSON. Su navegador la consulta igual que las integradas y aparece como su fuente.",
+    "noCustom": "Todavía no ha añadido fuentes.",
+    "verified": {
+      "ok": "Disponible",
+      "needsProxy": "Necesita un proxy CORS",
+      "failed": "No disponible desde navegadores"
+    },
+    "sendsLocation": "Envía ubicación redondeada",
+    "revoke": "Retirar permiso",
+    "revoked": "Permiso para {provider} retirado.",
+    "kind": {
+      "rss": "RSS o Atom",
+      "json": "JSON"
+    },
+    "test": "Probar conexión",
+    "testing": "Probando…",
+    "testOk_one": "Funciona, {count} titular encontrado.",
+    "testOk_other": "Funciona, {count} titulares encontrados.",
+    "testLatest": "Más reciente: {title}",
+    "testFailed": "No ha funcionado",
+    "testError": {
+      "invalidUrl": "Introduzca una dirección web completa que empiece por https:// o http://.",
+      "consent": "No se probó porque la solicitud no se permitió.",
+      "empty": "La dirección respondió, pero no se encontraron titulares."
+    },
+    "remove": "Eliminar",
+    "removeTitle": "¿Eliminar esta fuente?",
+    "removeText": "{label} y sus titulares guardados se eliminarán de este dispositivo.",
+    "form": {
+      "label": "Nombre",
+      "labelPlaceholder": "p. ej. Ayuntamiento",
+      "url": "Dirección de la fuente",
+      "urlHint": "Muchos sitios impiden que los navegadores lean sus fuentes. Pruebe primero; un proxy CORS en Ajustes > Claves puede ayudar.",
+      "kind": "Formato"
+    },
+    "add": "Añadir fuente",
+    "duplicate": "Esta fuente ya está en su lista.",
+    "added": "{label} añadida."
+  }
+}
